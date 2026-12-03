@@ -144,6 +144,15 @@ window.CT_POSTS = [
   },
   {
     section: "ontap",
+    title: "Ôn kiểm tra Chính trị (lần 1 và lần 2)",
+    desc: "140 câu trắc nghiệm theo 2 file ôn tập: lần 1 bài 2–5, lần 2 bài 7–10. Ôn tập chấm ngay từng câu, lọc theo bài, làm lại câu sai; thi thử lấy câu ngẫu nhiên, trộn phương án, nộp bài tính điểm.",
+    short: "140 câu trắc nghiệm Chính trị lần 1, lần 2, có chế độ thi thử.",
+    date: "2026-12-03",
+    href: "/onchinhtri",
+    order: 5
+  },
+  {
+    section: "ontap",
     title: "Điện Tử Cơ Bản",
     desc: "Bài tập trắc nghiệm môn Điện Tử Cơ Bản.",
     date: "2026-09-11",
