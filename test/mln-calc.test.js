@@ -142,3 +142,47 @@ test('num formats with Vietnamese decimal comma', () => {
   assert.equal(num(-86.6), '−86,6');
   assert.equal(num(-0.001), '0');
 });
+
+test('ôn tập bài 5: ideal 6 V source fixes V_A, I through it comes from K1 at A', () => {
+  const a = answers(byId[5]);
+  near(a.V_A, 6);
+  near(a.V_B, -0.5);
+  near(a.I_1, 3.25);
+  near(a.I_2, -2);
+  near(a.I, 7.25);
+  const s = solve(byId[5]);
+  near(s.pSources.E_2, 43.5);
+  near(s.pSum, 124);
+  near(s.pLoad, 124);
+});
+
+test('ôn tập bài 6: V_A = −4,5 V, V_B = 6,5 V, I = 2,75 A, P_R1 = 30,25 W', () => {
+  const a = answers(byId[6]);
+  assert.deepEqual(Object.keys(a), ['V_A', 'V_B', 'I']);
+  near(a.V_A, -4.5);
+  near(a.V_B, 6.5);
+  near(a.I, 2.75);
+  near(solve(byId[6]).pLoads.R_1, 30.25);
+  const s = solve(byId[6]);
+  near(s.pSum, s.pLoad);
+});
+
+test('ôn tập bài 7: V₁ = 24 V, V₂ = −4 V, V₃ = 20 V', () => {
+  const a = answers(byId[7]);
+  assert.deepEqual(Object.keys(a), ['V_A', 'V_B', 'V_1', 'V_2', 'V_3']);
+  near(a.V_1, 24);
+  near(a.V_2, -4);
+  near(a.V_3, 20);
+  const s = solve(byId[7]);
+  near(s.pSum, 252);
+  near(s.pLoad, 252);
+});
+
+test('ôn tập set lists bài 5–7 and every step line matches the computed answers', () => {
+  assert.deepEqual(globalThis.MLN_SETS.find((s) => s.id === 3).problems, [5, 6, 7]);
+  const text = (id) => byId[id].steps.flatMap((s) => s.lines).join('\n');
+  for (const [id, want] of [[5, ['V_B = −0,5 V', 'I = I_1 + J − I_2 = 3,25 + 2 − (−2) = 7,25 A']], [6, ['V_A = Δ_A/Δ = −4,5 V', '30,25 W']], [7, ['V_1 = V_A − V_B = 20 − (−4) = 24 V']]]) {
+    for (const w of want) assert.ok(text(id).includes(w), `bài ${id} thiếu "${w}"`);
+  }
+  for (const id of [5, 6, 7]) assert.ok(text(id).includes('Chọn nút C làm nút gốc ⇒ V_C = 0'));
+});

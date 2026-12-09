@@ -38,10 +38,40 @@
 
   var KEYMAP = { U_d: "Ud", U_p: "Up", Z_p: "Zp", I_p: "Ip", I_d: "Id", "φ": "phi", "cosφ": "cos", P: "P", Q: "Q", S: "S" };
   var UNITS = { U_d: "V", U_p: "V", Z_p: "Ω", I_p: "A", I_d: "A", "φ": "°", "cosφ": "", P: "W", Q: "VAr", S: "VA" };
+  /* Bai 2 tai: them chi so 1, 2 (I_d1, P_1, cosφ_2…); khong chi so = toan mach. */
+  ["1", "2"].forEach(function (k) {
+    ["U_p", "I_p", "I_d", "Z_p"].forEach(function (b) { UNITS[b + k] = UNITS[b]; });
+    ["P", "Q", "S", "cosφ"].forEach(function (b) { UNITS[b + "_" + k] = UNITS[b]; });
+  });
+
+  /* ---------- 2 tai doi xung chung 1 nguon (bo qua duong day) ---------- */
+  /**
+   * p.loads = [{ conn, R, X }, { conn, R, X }] (X < 0: tai co tinh dung).
+   * @returns {{Ud:number, loads:Object[], P:number, Q:number, S:number, cos:number, Id:number}}
+   */
+  function solveTwo(p) {
+    var Ud = lineVoltage(p);
+    var loads = p.loads.map(function (l) { return solve({ conn: l.conn, Ud: Ud, R: l.R, X: l.X }); });
+    var P = loads[0].P + loads[1].P, Q = loads[0].Q + loads[1].Q, S = Math.hypot(P, Q);
+    return { Ud: Ud, loads: loads, P: P, Q: Q, S: S, cos: P / S, Id: S / (SQ3 * Ud) };
+  }
+
+  /** Gia tri 1 o cua bai 2 tai: "I_d1" -> tai 1, "P_2" -> tai 2, "P" -> toan mach. */
+  function twoValue(t, key) {
+    var m = /^(U_p|I_p|I_d|Z_p)([12])$/.exec(key) || /^(P|Q|S|cosφ)_([12])$/.exec(key);
+    if (m) return t.loads[+m[2] - 1][KEYMAP[m[1]]];
+    return key === "U_d" ? t.Ud : t[KEYMAP[key]];
+  }
 
   /** Gia tri cac o nhap, theo thu tu p.ask (vd. ["I_p", "I_d", "P", "cosφ"]). */
   function answers(p) {
-    var s = solve(p), out = {};
+    var out = {};
+    if (p.loads) {
+      var t = solveTwo(p);
+      p.ask.forEach(function (k) { out[k] = twoValue(t, k); });
+      return out;
+    }
+    var s = solve(p);
     p.ask.forEach(function (k) { out[k] = s[KEYMAP[k]]; });
     return out;
   }
@@ -56,8 +86,8 @@
 
   /** So hien trong dap so: cong suat 1 chu so, cos 3 chu so, con lai 2 chu so. */
   function fmt(key, x) {
-    if (key === "cosφ") return num(x, 3);
-    if (key === "P" || key === "Q" || key === "S") return num(x, 1);
+    if (key.indexOf("cosφ") === 0) return num(x, 3);
+    if (/^[PQS](_[12])?$/.test(key)) return num(x, 1);
     return num(x, 2);
   }
 
@@ -169,8 +199,60 @@
     ];
   }
 
+  /** "8 − j8" ; "5 + j6" ; "5" */
+  function zText(R, X) {
+    if (!X) return num(R);
+    return num(R) + (X < 0 ? " − j" : " + j") + num(Math.abs(X));
+  }
+
+  var CONN_NAME = { Y: "nối Y", D: "nối Δ" };
+
+  function stepsLoad(p, t, i) {
+    var l = p.loads[i], s = t.loads[i], k = String(i + 1), Ip = num(s.Ip);
+    var lines = [
+      "Z_" + k + " = " + zText(l.R, l.X) + " Ω ⇒ R = " + num(l.R) + " Ω, X = " + num(l.X) + " Ω ; |Z_" + k + "| = √(" + num(l.R) + "² + " + (l.X < 0 ? "(" + num(l.X) + ")" : num(l.X)) + "²) = " + num(s.Zp) + " Ω",
+      "I_p" + k + " = U_p" + k + "/|Z_" + k + "| = " + num(s.Up) + "/" + num(s.Zp) + " = " + Ip + " A",
+      l.conn === "Y" ? "Tải " + k + " nối Y: I_d" + k + " = I_p" + k + " = " + num(s.Id) + " A"
+        : "Tải " + k + " nối Δ: I_d" + k + " = √3 × I_p" + k + " = √3 × " + Ip + " = " + num(s.Id) + " A",
+      "cosφ_" + k + " = R/|Z_" + k + "| = " + num(l.R) + "/" + num(s.Zp) + " = " + fmt("cosφ", s.cos) +
+        (l.X < 0 ? " (X < 0: tải có tính dung, dòng sớm pha hơn áp)" : l.X > 0 ? " (tải có tính cảm)" : " (tải thuần trở)"),
+      "P_" + k + " = 3 × R × I_p" + k + "² = 3 × " + num(l.R) + " × " + Ip + "² = " + fmt("P", s.P) + " W",
+      "Q_" + k + " = 3 × X × I_p" + k + "² = 3 × " + (l.X < 0 ? "(" + num(l.X) + ")" : num(l.X)) + " × " + Ip + "² = " + fmt("Q", s.Q) + " VAr" +
+        (l.X < 0 ? " (Q âm: tải phát công suất phản kháng)" : ""),
+      "S_" + k + " = 3 × U_p" + k + " × I_p" + k + " = 3 × " + num(s.Up) + " × " + Ip + " = " + fmt("S", s.S) + " VA"
+    ];
+    return lines;
+  }
+
+  function stepsTwo(p) {
+    var t = solveTwo(p), v = [];
+    if (p.source) v.push("Nguồn " + p.source + " V nghĩa là điện áp pha nguồn 220 V, điện áp dây U_d = 380 V.");
+    else if (p.Ud == null) v.push("Nguồn nối Y: U_d = √3 × U_p = √3 × " + num(p.Up) + " = " + num(t.Ud) + " V");
+    else v.push("Điện áp dây U_d = " + num(t.Ud) + " V. Bỏ qua đường dây nên cả hai tải cùng nằm trên U_d này.");
+    p.loads.forEach(function (l, i) {
+      var k = String(i + 1);
+      v.push(l.conn === "Y" ? "Tải " + k + " nối Y: U_p" + k + " = U_d/√3 = " + num(t.Ud) + "/√3 = " + num(t.loads[i].Up) + " V"
+        : "Tải " + k + " nối Δ: U_p" + k + " = U_d = " + num(t.Ud) + " V");
+    });
+    var sumId = t.loads[0].Id + t.loads[1].Id;
+    return [
+      { title: "Bước 1. Điện áp đặt lên từng tải", lines: v },
+      { title: "Bước 2. Tải 1 (" + CONN_NAME[p.loads[0].conn] + ")", lines: stepsLoad(p, t, 0) },
+      { title: "Bước 3. Tải 2 (" + CONN_NAME[p.loads[1].conn] + ")", lines: stepsLoad(p, t, 1) },
+      { title: "Bước 4. Toàn mạch", lines: [
+        "P = P_1 + P_2 = " + fmt("P", t.loads[0].P) + " + " + fmt("P", t.loads[1].P) + " = " + fmt("P", t.P) + " W",
+        "Q = Q_1 + Q_2 = " + fmt("Q", t.loads[0].Q) + " + (" + fmt("Q", t.loads[1].Q) + ") = " + fmt("Q", t.Q) + " VAr (cộng có dấu: Q tải dung mang dấu −)",
+        "S = √(P² + Q²) = √(" + fmt("P", t.P) + "² + " + fmt("Q", t.Q) + "²) = " + fmt("S", t.S) + " VA (không cộng thẳng S_1 + S_2)",
+        "cosφ chung = P/S = " + fmt("P", t.P) + "/" + fmt("S", t.S) + " = " + fmt("cosφ", t.cos),
+        "Dòng điện dây tổng nguồn cấp: I_d = S/(√3 × U_d) = " + fmt("S", t.S) + "/(√3 × " + num(t.Ud) + ") = " + num(t.Id) + " A",
+        "Lưu ý: I_d1 + I_d2 = " + num(sumId) + " A " + (Math.abs(sumId - t.Id) > 0.01 ? "lớn hơn I_d vì hai dòng lệch pha nhau, không cộng thẳng được." : "bằng I_d chỉ vì hai tải cùng hệ số công suất (dòng cùng pha).")
+      ] }
+    ];
+  }
+
   /** @returns {{title:string, lines:string[]}[]} */
   function steps(p) {
+    if (p.loads) return stepsTwo(p);
     var s = solve(p);
     return [
       { title: "Bước 1. Điện áp", lines: stepsVoltage(p, s) },
@@ -180,7 +262,7 @@
   }
 
   root.BP3_CALC = {
-    solve: solve, answers: answers, steps: steps, generate: generate, describe: describe,
+    solve: solve, solveTwo: solveTwo, answers: answers, steps: steps, zText: zText, generate: generate, describe: describe,
     num: num, fmt: fmt, parseNumber: parseNumber, matches: matches, UNITS: UNITS, KINDS: KINDS
   };
 })(typeof window !== "undefined" ? window : globalThis);

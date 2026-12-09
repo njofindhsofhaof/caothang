@@ -35,6 +35,11 @@
   function unitOf(k) { return C.UNITS[k] ? " " + C.UNITS[k] : ""; }
 
   function zLabel(p) {
+    if (p.loads) {
+      return p.loads.map(function (l, i) {
+        return "Z_" + (i + 1) + " = " + C.zText(l.R, l.X) + " Ω (tải " + (i + 1) + " nối " + (l.conn === "D" ? "Δ" : "Y") + ")";
+      }).join(" ; ");
+    }
     var s = "Z_p = " + C.num(p.R) + (p.X ? " + j" + C.num(p.X) : "") + " Ω mỗi pha";
     if (p.Rd || p.Xd) s += " ; Z_d = " + C.num(p.Rd) + " + j" + C.num(p.Xd) + " Ω mỗi dây";
     return s;

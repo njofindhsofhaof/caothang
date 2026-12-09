@@ -142,11 +142,9 @@
   function findRes(p, s) { return p.resistors.filter(function (r) { return r.sym === s; })[0]; }
   function findVb(p, s) { return (p.vbranches || []).filter(function (v) { return v.sym === s; })[0]; }
 
-  /** @returns {Object<string,number>} dong nhanh theo ten, da tinh dau theo mui ten tren hinh. */
+  /** @returns {Object<string,number>} dong nhanh theo ten, da tinh dau theo mui ten tren hinh (MLN_CALC ap dung sign). */
   function branchValues(p) {
-    var s = M.solve(p), out = {};
-    p.currents.forEach(function (c) { out[c.name] = (c.sign || 1) * s.branch[c.name]; });
-    return out;
+    return M.solve(p).branch;
   }
 
   function meshCurrentLine(p, c, im, val) {

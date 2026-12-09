@@ -9,7 +9,8 @@
    - steps: [{ title, lines }]; "_x" trong dong = chi so duoi (I_m1, V_A, P_tải). */
 window.MLN_SETS = [
   { id: 1, title: "Dòng mắt lưới", problems: [1, 2] },
-  { id: 2, title: "Điện thế nút", problems: [3, 4] }
+  { id: 2, title: "Điện thế nút", problems: [3, 4] },
+  { id: 3, title: "Ôn tập KT 54 phút lần 2", problems: [5, 6, 7] }
 ];
 
 window.MLN_PROBLEMS = [
@@ -271,6 +272,195 @@ window.MLN_PROBLEMS = [
         "P_nguồn = E_1 × I_1 + E_2 × I_2 + V_A × J = 24 × 5 + 16 × 4 + 14 × 4 = 120 + 64 + 56 = 240 W",
         "P_tải = R_1 × I_1² + R_2 × I_2² + R_3 × I_3² + R_4 × I_4² + R_5 × I_5² = 2 × 5² + 1 × 4² + 1 × 2² + 2 × 7² + 2 × 6² = 50 + 16 + 4 + 98 + 72 = 240 W",
         "⇒ P_nguồn = P_tải ✓"
+      ] }
+    ]
+  },
+  {
+    id: 5,
+    method: "nodal",
+    title: "Nguồn áp lý tưởng nối thẳng vào nút gốc",
+    ask: "Chọn C làm nút gốc (V_C = 0). Chỉ dùng phương pháp điện thế nút, tính dòng điện I qua nguồn E₂ = 6 V (cùng các điện thế V_A, V_B và dòng I₁, I₂).",
+    nodes: ["A", "B"],
+    resistors: [
+      { sym: "R_2", value: 2, nodes: [1] },
+      { sym: "R_3", value: 3, nodes: [0] },
+      { sym: "R_4", value: 2, nodes: [0, 1] }
+    ],
+    /* E1 = 17 V noi tiep R1 giua B va C, cuc + quay ve phia C ⇒ value am. */
+    vbranches: [{ sym: "E_1", value: -17, rSym: "R_1", r: 3, node: 1 }],
+    vfixed: [{ sym: "E_2", value: 6, node: 0 }],
+    isources: [{ sym: "J", value: 2, from: 0, to: 1 }],
+    currents: [
+      { name: "I", of: "E_2" }, { name: "I_1", of: "R_4" }, { name: "I_2", of: "R_3", sign: -1 },
+      { name: "I_E1", of: "E_1", sign: -1 }
+    ],
+    show: ["V_A", "V_B", "I_1", "I_2", "I"],
+    size: [640, 300],
+    draw: [
+      ["w", 40, 130, 540, 130], ["w", 40, 260, 540, 260],
+      ["w", 40, 130, 40, 260], ["w", 220, 130, 220, 260], ["w", 420, 130, 420, 260], ["w", 540, 130, 540, 260],
+      ["w", 220, 130, 220, 40], ["w", 220, 40, 420, 40], ["w", 420, 40, 420, 130],
+      ["v", 40, 195, "u", "E₁ = 17 V"], ["r", 130, 130, "h", "R₁ = 3 Ω"], ["r", 220, 195, "v", "R₂ = 2 Ω"],
+      ["r", 320, 40, "h", "R₃ = 3 Ω"], ["v", 320, 130, "r", "E₂ = 6 V", "b"], ["r", 420, 195, "v", "R₄ = 2 Ω"],
+      ["i", 540, 195, "d", "J = 2 A"],
+      ["a", 266, 130, "r", "I"], ["a", 420, 84, "d", "I₂"], ["a", 420, 156, "d", "I₁"],
+      ["n", 220, 130, "C"], ["n", 420, 130, "A"], ["n", 220, 260, "B"], ["n", 420, 260, ""]
+    ],
+    transformed: {
+      afterStep: 0,
+      caption: "Mạch sau khi biến đổi nhánh E₁ nối tiếp R₁ thành nguồn dòng J₁ = E₁/R₁ = 17/3 A song song R₁ (J₁ chỉ về phía cực + của E₁, tức là đi từ B lên C).",
+      size: [740, 300],
+      draw: [
+        ["w", 140, 130, 640, 130], ["w", 140, 260, 640, 260],
+        ["w", 140, 130, 140, 260], ["w", 220, 130, 220, 260], ["w", 320, 130, 320, 260], ["w", 520, 130, 520, 260], ["w", 640, 130, 640, 260],
+        ["w", 320, 130, 320, 40], ["w", 320, 40, 520, 40], ["w", 520, 40, 520, 130],
+        ["i", 140, 195, "u", "J₁ = 17/3 A", "l"], ["r", 220, 195, "v", "R₁ = 3 Ω"], ["r", 320, 195, "v", "R₂ = 2 Ω"],
+        ["r", 420, 40, "h", "R₃ = 3 Ω"], ["v", 420, 130, "r", "E₂ = 6 V", "b"], ["r", 520, 195, "v", "R₄ = 2 Ω"],
+        ["i", 640, 195, "d", "J = 2 A"],
+        ["n", 320, 130, "C"], ["n", 520, 130, "A"], ["n", 320, 260, "B"]
+      ]
+    },
+    steps: [
+      { title: "Bước 1. Gọi điện thế các nút, chọn nút gốc và biến đổi nguồn", lines: [
+        "Gọi V_A, V_B, V_C là điện thế tại các nút A, B, C. Chọn nút C làm nút gốc ⇒ V_C = 0.",
+        "Giữa C và A chỉ có nguồn áp lý tưởng E_2 = 6 V (cực − ở C, cực + ở A) ⇒ V_A − V_C = E_2 ⇒ V_A = 6 V. Nút A đã biết điện thế nên không cần viết phương trình cho nút A; ẩn còn lại chỉ là V_B.",
+        "Nhánh E_1 nối tiếp R_1 (giữa B và C, cực + quay về phía C) đổi thành nguồn dòng J_1 = E_1/R_1 = 17/3 A song song R_1. J_1 chỉ về phía cực + nên đi từ B lên C, tức là đi ra khỏi nút B."
+      ] },
+      { title: "Bước 2. Viết phương trình cho nút B (trên mạch đã biến đổi)", lines: [
+        "Nút B (J = 2 A đổ vào, J_1 đi ra): (1/R_1 + 1/R_2 + 1/R_4)V_B − (1/R_4)V_A − (1/R_1 + 1/R_2)V_C = J − J_1",
+        "⇒ (1/3 + 1/2 + 1/2)V_B − (1/2) × 6 − 0 = 2 − 17/3 ⇒ (4/3)V_B − 3 = −11/3   (1)"
+      ] },
+      { title: "Bước 3. Giải phương trình", lines: [
+        "(4/3)V_B = 3 − 11/3 = −2/3 ⇒ V_B = −0,5 V"
+      ] },
+      { title: "Bước 4. Dòng điện các nhánh", lines: [
+        "Dòng qua điện trở tính bằng định luật Ohm, theo chiều mũi tên trên hình:",
+        "I_1 = (V_A − V_B)/R_4 = (6 − (−0,5))/2 = 3,25 A (từ A xuống B)",
+        "I_2 = (V_C − V_A)/R_3 = (0 − 6)/3 = −2 A ⇒ dòng thật 2 A đi từ A về C, ngược chiều mũi tên",
+        "Nhánh có nguồn áp E_2 tính bằng định luật Kirchhoff 1 (K1) tại nút A: dòng vào A = dòng ra khỏi A",
+        "I + I_2 = I_1 + J ⇒ I = I_1 + J − I_2 = 3,25 + 2 − (−2) = 7,25 A"
+      ] },
+      { title: "Bước 5. Kiểm tra", lines: [
+        "Dòng qua R_2 (từ C xuống B, định luật Ohm): I_R2 = (V_C − V_B)/R_2 = (0 − (−0,5))/2 = 0,25 A",
+        "Dòng nhánh E_1, R_1 (từ B lên C) tính bằng K1 tại nút B: dòng vào B = dòng ra khỏi B ⇒ J + I_1 + I_R2 = I_E1 ⇒ I_E1 = 2 + 3,25 + 0,25 = 5,5 A",
+        "K1 tại nút C: dòng vào C = I_E1 = 5,5 A ; dòng ra khỏi C = I + I_2 + I_R2 = 7,25 − 2 + 0,25 = 5,5 A ✓",
+        "Công suất nguồn: P_E1 = E_1 × I_E1 = 17 × 5,5 = 93,5 W ; P_E2 = E_2 × I = 6 × 7,25 = 43,5 W ; P_J = U_BA × J = (−0,5 − 6) × 2 = −13 W (nguồn dòng đang thu công suất)",
+        "P_nguồn = 93,5 + 43,5 − 13 = 124 W",
+        "P_tải = R_1 × 5,5² + R_2 × 0,25² + R_3 × 2² + R_4 × 3,25² = 90,75 + 0,125 + 12 + 21,125 = 124 W ⇒ P_nguồn = P_tải ✓"
+      ] }
+    ]
+  },
+  {
+    id: 6,
+    method: "nodal",
+    title: "Hai nguồn dòng, tính dòng và công suất trên R₁",
+    ask: "Chọn C làm nút gốc (V_C = 0). a) Chỉ dùng phương pháp điện thế nút, tính dòng điện I qua R₁. b) Tính công suất P_R1 trên điện trở R₁.",
+    nodes: ["A", "B"],
+    resistors: [
+      { sym: "R_1", value: 4, nodes: [1, 0] },
+      { sym: "R_2", value: 2, nodes: [0] },
+      { sym: "R_3", value: 2, nodes: [1] }
+    ],
+    isources: [
+      { sym: "J_1", value: 1, from: null, to: 0 },
+      { sym: "J_2", value: 6, from: 0, to: 1 }
+    ],
+    currents: [{ name: "I", of: "R_1" }, { name: "I_2", of: "R_2" }, { name: "I_3", of: "R_3" }],
+    show: ["V_A", "V_B", "I"],
+    size: [480, 300],
+    draw: [
+      ["w", 60, 130, 400, 130], ["w", 60, 260, 400, 260],
+      ["w", 60, 130, 60, 260], ["w", 200, 130, 200, 260], ["w", 400, 130, 400, 260],
+      ["w", 200, 130, 200, 50], ["w", 200, 50, 400, 50], ["w", 400, 50, 400, 130],
+      ["i", 60, 195, "u", "J₁ = 1 A"], ["r", 200, 195, "v", "R₂ = 2 Ω"], ["r", 300, 130, "h", "R₁ = 4 Ω", "b"],
+      ["r", 400, 195, "v", "R₃ = 2 Ω"], ["i", 300, 50, "r", "J₂ = 6 A"],
+      ["a", 248, 130, "l", "I"], ["a", 200, 160, "d", "I₂"], ["a", 400, 160, "d", "I₃"],
+      ["n", 200, 130, "A"], ["n", 400, 130, "B"], ["n", 200, 260, ""], ["n", 400, 260, "C"]
+    ],
+    steps: [
+      { title: "Bước 1. Gọi điện thế các nút, chọn nút gốc", lines: [
+        "Gọi V_A, V_B, V_C là điện thế tại các nút A, B, C. Chọn nút C làm nút gốc ⇒ V_C = 0. Ẩn còn lại là V_A, V_B.",
+        "Mạch chỉ có nguồn dòng nên không cần biến đổi nguồn: viết thẳng phương trình nút."
+      ] },
+      { title: "Bước 2. Viết phương trình cho nút A và nút B", lines: [
+        "Nút A (J_1 đổ vào, J_2 đi ra): (1/R_1 + 1/R_2)V_A − (1/R_1)V_B = J_1 − J_2",
+        "⇒ (1/4 + 1/2)V_A − (1/4)V_B = 1 − 6 ⇒ 0,75V_A − 0,25V_B = −5   (1)",
+        "Nút B (J_2 đổ vào): −(1/R_1)V_A + (1/R_1 + 1/R_3)V_B = J_2",
+        "⇒ −(1/4)V_A + (1/4 + 1/2)V_B = 6 ⇒ −0,25V_A + 0,75V_B = 6   (2)"
+      ] },
+      { title: "Bước 3. Giải hệ phương trình (định thức)", lines: [
+        "Δ = 0,75 × 0,75 − (−0,25) × (−0,25) = 0,5",
+        "Δ_A = (−5) × 0,75 − (−0,25) × 6 = −2,25 ⇒ V_A = Δ_A/Δ = −4,5 V",
+        "Δ_B = 0,75 × 6 − (−0,25) × (−5) = 3,25 ⇒ V_B = Δ_B/Δ = 6,5 V"
+      ] },
+      { title: "Bước 4. Dòng điện I và công suất trên R₁", lines: [
+        "a) I chạy từ B sang A qua R_1 (định luật Ohm): I = (V_B − V_A)/R_1 = (6,5 − (−4,5))/4 = 2,75 A",
+        "b) P_R1 = R_1 × I² = 4 × 2,75² = 30,25 W"
+      ] },
+      { title: "Bước 5. Kiểm tra", lines: [
+        "I_2 = V_A/R_2 = −4,5/2 = −2,25 A ; I_3 = V_B/R_3 = 6,5/2 = 3,25 A",
+        "K1 tại nút A: J_1 + I = J_2 + I_2 ⇒ 1 + 2,75 = 6 + (−2,25) = 3,75 ✓ ; K1 tại nút B: J_2 = I + I_3 ⇒ 6 = 2,75 + 3,25 ✓",
+        "P_J1 = U_AC × J_1 = −4,5 × 1 = −4,5 W (thu) ; P_J2 = U_BA × J_2 = (6,5 − (−4,5)) × 6 = 66 W ⇒ P_nguồn = 61,5 W",
+        "P_tải = 4 × 2,75² + 2 × 2,25² + 2 × 3,25² = 30,25 + 10,125 + 21,125 = 61,5 W ⇒ P_nguồn = P_tải ✓"
+      ] }
+    ]
+  },
+  {
+    id: 7,
+    method: "nodal",
+    title: "Ba nguồn dòng, tính điện áp V₁, V₂, V₃",
+    ask: "Chọn C làm nút gốc (V_C = 0). Dùng phương pháp điện thế nút, tính các điện áp V₁, V₂, V₃ (cực + ghi trên hình).",
+    nodes: ["A", "B"],
+    resistors: [
+      { sym: "R_1", value: 4, nodes: [0, 1] },
+      { sym: "R_2", value: 2, nodes: [1] },
+      { sym: "R_3", value: 4, nodes: [0] }
+    ],
+    isources: [
+      { sym: "J_1", value: 5, from: 1, to: 0 },
+      { sym: "J_2", value: 3, from: 1, to: null },
+      { sym: "J_3", value: 6, from: null, to: 0 }
+    ],
+    voltages: [{ name: "V_1", plus: "A", minus: "B" }, { name: "V_2", plus: "B", minus: null }, { name: "V_3", plus: "A", minus: null }],
+    show: ["V_A", "V_B", "V_1", "V_2", "V_3"],
+    size: [580, 330],
+    draw: [
+      ["w", 120, 50, 460, 50], ["w", 120, 290, 460, 290],
+      ["w", 120, 50, 120, 290], ["w", 120, 170, 240, 170], ["w", 240, 50, 240, 290], ["w", 360, 50, 360, 290], ["w", 460, 50, 460, 290],
+      ["r", 120, 110, "v", "R₁ = 4 Ω", "l"], ["i", 120, 230, "d", "J₂ = 3 A", "l"],
+      ["i", 240, 110, "u", "J₁ = 5 A"], ["r", 240, 230, "v", "R₂ = 2 Ω"],
+      ["i", 360, 170, "u", "J₃ = 6 A", "l"], ["r", 460, 170, "v", "R₃ = 4 Ω", "l"],
+      ["t", 140, 92, "+"], ["t", 146, 115, "V₁", "start"], ["t", 140, 140, "−"],
+      ["t", 228, 212, "+"], ["t", 222, 235, "V₂", "end"], ["t", 228, 258, "−"],
+      ["t", 486, 130, "+"], ["t", 480, 175, "V₃", "start"], ["t", 486, 218, "−"],
+      ["n", 240, 50, "A"], ["n", 240, 170, "B"], ["n", 120, 170, ""], ["n", 360, 290, "C"], ["n", 240, 290, ""]
+    ],
+    steps: [
+      { title: "Bước 1. Gọi điện thế các nút, chọn nút gốc", lines: [
+        "Gọi V_A, V_B, V_C là điện thế tại các nút A, B, C. Chọn nút C làm nút gốc ⇒ V_C = 0. Ẩn còn lại là V_A, V_B.",
+        "Các điện áp cần tìm: V_1 = V_A − V_B ; V_2 = V_B − V_C = V_B ; V_3 = V_A − V_C = V_A."
+      ] },
+      { title: "Bước 2. Viết phương trình cho nút A và nút B", lines: [
+        "Nút A (J_1 và J_3 đổ vào): (1/R_1 + 1/R_3)V_A − (1/R_1)V_B = J_1 + J_3",
+        "⇒ (1/4 + 1/4)V_A − (1/4)V_B = 5 + 6 ⇒ 0,5V_A − 0,25V_B = 11   (1)",
+        "Nút B (J_1 và J_2 đi ra): −(1/R_1)V_A + (1/R_1 + 1/R_2)V_B = −J_1 − J_2",
+        "⇒ −(1/4)V_A + (1/4 + 1/2)V_B = −5 − 3 ⇒ −0,25V_A + 0,75V_B = −8   (2)"
+      ] },
+      { title: "Bước 3. Giải hệ phương trình (định thức)", lines: [
+        "Δ = 0,5 × 0,75 − (−0,25) × (−0,25) = 0,3125",
+        "Δ_A = 11 × 0,75 − (−0,25) × (−8) = 6,25 ⇒ V_A = 6,25/0,3125 = 20 V",
+        "Δ_B = 0,5 × (−8) − (−0,25) × 11 = −1,25 ⇒ V_B = −1,25/0,3125 = −4 V"
+      ] },
+      { title: "Bước 4. Các điện áp", lines: [
+        "V_1 = V_A − V_B = 20 − (−4) = 24 V",
+        "V_2 = V_B = −4 V (đầu dưới của R_2 dương hơn đầu trên)",
+        "V_3 = V_A = 20 V"
+      ] },
+      { title: "Bước 5. Kiểm tra", lines: [
+        "Dòng qua các điện trở (định luật Ohm): I_R1 = V_1/R_1 = 24/4 = 6 A (A → B) ; I_R2 = V_2/R_2 = −4/2 = −2 A ; I_R3 = V_3/R_3 = 20/4 = 5 A",
+        "K1 tại nút A: J_1 + J_3 = I_R1 + I_R3 ⇒ 5 + 6 = 6 + 5 ✓ ; K1 tại nút B: I_R1 = J_1 + J_2 + I_R2 ⇒ 6 = 5 + 3 − 2 ✓",
+        "P_J1 = U_AB × J_1 = 24 × 5 = 120 W ; P_J2 = U_CB × J_2 = 4 × 3 = 12 W ; P_J3 = U_AC × J_3 = 20 × 6 = 120 W ⇒ P_nguồn = 252 W",
+        "P_tải = 4 × 6² + 2 × 2² + 4 × 5² = 144 + 8 + 100 = 252 W ⇒ P_nguồn = P_tải ✓"
       ] }
     ]
   }

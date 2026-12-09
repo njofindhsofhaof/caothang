@@ -6,6 +6,7 @@ window.BP3_SETS = [
   { id: 1, title: "Tải nối sao Y", problems: [1, 2] },
   { id: 2, title: "Tải nối tam giác Δ", problems: [3, 4] },
   { id: 3, title: "Có xét đường dây", problems: [5, 6] },
+  { id: 5, title: "Ôn tập KT 54 phút lần 2", problems: [7, 8, 9, 10, 11, 12, 13, 14] },
   { id: 4, title: "Đề ngẫu nhiên", random: true }
 ];
 
@@ -51,5 +52,59 @@ window.BP3_PROBLEMS = [
     text: "Mạng điện 3 pha có U_d = 380 V cấp cho tải đối xứng nối hình tam giác (Δ), R_p = 33 Ω, X_p = 42 Ω. Mỗi dây dẫn có R_d = 1 Ω, X_d = 2 Ω. Tính I_d, I_p, điện áp U_p trên mỗi pha tải và P, Q, S của tải.",
     ask: ["I_d", "I_p", "U_p", "P", "Q", "S"],
     note: "Chỉ chia 3 trở kháng tải, không chia trở kháng đường dây: dây vẫn nối tiếp với từng pha của sơ đồ sao tương đương."
+  },
+  {
+    id: 7, title: "Tải Δ có điện trở đường dây",
+    conn: "D", Ud: 380, R: 12, X: 9, Rd: 2, Xd: 0,
+    text: "Tải 3 pha nối tam giác, đối xứng, đấu vào nguồn điện 3 pha có điện áp dây 380 V; điện trở R_p = 12 Ω, cảm kháng X_p = 9 Ω; điện trở đường dây là 2 Ω. a/ Vẽ sơ đồ mạch. b/ Tính I_p và I_d. c/ Tính P, Q, S, cosφ của tải.",
+    ask: ["I_p", "I_d", "P", "Q", "S", "cosφ"],
+    note: "Điện trở đường dây nối tiếp với từng dây, không nằm trong tam giác, nên phải đổi tải Δ sang sao tương đương (chia 3) rồi mới cộng với R_d. Nếu bỏ qua đường dây thì I_p = 380/15 = 25,33 A: sai."
+  },
+  {
+    id: 8, title: "Tải Y cảm và tải Δ dung chung nguồn 120 V",
+    Ud: 120, loads: [{ conn: "Y", R: 5, X: 6 }, { conn: "D", R: 4, X: -3 }],
+    text: "Nguồn 3 pha đối xứng thứ tự thuận, điện áp dây 120 V. Tải 1 cân bằng mắc hình sao, tổng trở pha Z_1 = 5 + j6 Ω. Tải 2 cân bằng mắc tam giác, tổng trở pha Z_2 = 4 − j3 Ω. a/ Tính P, Q, S toàn mạch. b/ Tính I_d.",
+    ask: ["P", "Q", "S", "I_d"]
+  },
+  {
+    id: 9, title: "Tải Y thuần trở và tải Δ có tụ, U_d = 100 V",
+    Ud: 100, loads: [{ conn: "Y", R: 5, X: 0 }, { conn: "D", R: 8, X: -6 }],
+    text: "Nguồn 3 pha có U_d = 100 V cấp cho tải 1 nối sao, mỗi pha điện trở 5 Ω, và tải 2 nối tam giác, mỗi pha gồm điện trở 8 Ω nối tiếp tụ điện có dung kháng 6 Ω (Z_2 = 8 − j6 Ω). a/ Tính P, Q, S của tải 1, tính I_d tải 1. b/ Tính P, Q, S của tải 2, tính I_d tải 2. c/ Tính P, Q, S toàn mạch và dòng điện dây tổng.",
+    ask: ["I_d1", "P_1", "Q_1", "S_1", "I_d2", "P_2", "Q_2", "S_2", "P", "Q", "S", "I_d"]
+  },
+  {
+    id: 10, title: "Hai tải Y, nguồn 220/380 V",
+    Ud: 380, source: "220/380", loads: [{ conn: "Y", R: 8, X: -8 }, { conn: "Y", R: 24, X: 24 }],
+    text: "Nguồn áp 3 pha 220 V/380 V cung cấp điện cho 2 tải. Tải 1 đấu Y đối xứng, tổng trở pha Z_1 = 8 − j8 Ω. Tải 2 đấu Y đối xứng, tổng trở pha Z_2 = 24 + j24 Ω. Bỏ qua điện trở đường dây. a/ Vẽ sơ đồ, tính dòng điện dây của tải 1 và tải 2. b/ Tính dòng điện dây tổng mà nguồn cung cấp cho 2 tải. c/ Tính P, Q, S, cosφ từng tải và cosφ chung của 2 tải.",
+    ask: ["I_d1", "I_d2", "I_d", "P_1", "Q_1", "S_1", "cosφ_1", "P_2", "Q_2", "S_2", "cosφ_2", "cosφ"],
+    note: "Nếu lấy U_p = 220 V tròn thì I_d1 = 220/11,31 = 19,45 A, I_d2 = 6,48 A: vẫn chấm đúng vì lệch dưới 1%."
+  },
+  {
+    id: 11, title: "Hai tải Δ, nguồn 220/380 V",
+    Ud: 380, source: "220/380", loads: [{ conn: "D", R: 8, X: -8 }, { conn: "D", R: 24, X: 24 }],
+    text: "Nguồn áp 3 pha 220 V/380 V cung cấp điện cho 2 tải. Tải 1 đấu Δ đối xứng, tổng trở pha Z_1 = 8 − j8 Ω. Tải 2 đấu Δ đối xứng, tổng trở pha Z_2 = 24 + j24 Ω. Bỏ qua điện trở đường dây. a/ Vẽ sơ đồ, tính dòng điện dây của tải 1 và tải 2. b/ Tính dòng điện dây tổng mà nguồn cung cấp cho 2 tải. c/ Tính P, Q, S, cosφ từng tải và cosφ chung của 2 tải.",
+    ask: ["I_d1", "I_d2", "I_d", "P_1", "Q_1", "S_1", "cosφ_1", "P_2", "Q_2", "S_2", "cosφ_2", "cosφ"],
+    note: "So với bài 10 (cùng Z nhưng đấu Y): đấu Δ thì mỗi pha chịu 380 V thay vì 220 V nên công suất mỗi tải tăng gấp 3."
+  },
+  {
+    id: 12, title: "Tải 1 nối Y, tải 2 nối Δ, nguồn 220/380 V",
+    Ud: 380, source: "220/380", loads: [{ conn: "Y", R: 8, X: -8 }, { conn: "D", R: 24, X: 24 }],
+    text: "Nguồn áp 3 pha 220 V/380 V cung cấp điện cho 2 tải. Tải 1 đấu Y đối xứng, tổng trở pha Z_1 = 8 − j8 Ω. Tải 2 đấu Δ đối xứng, tổng trở pha Z_2 = 24 + j24 Ω. Bỏ qua điện trở đường dây. a/ Vẽ sơ đồ, tính dòng điện dây của tải 1 và tải 2. b/ Tính dòng điện dây tổng mà nguồn cung cấp cho 2 tải. c/ Tính P, Q, S, cosφ từng tải và cosφ chung của 2 tải.",
+    ask: ["I_d1", "I_d2", "I_d", "P_1", "Q_1", "S_1", "cosφ_1", "P_2", "Q_2", "S_2", "cosφ_2", "cosφ"],
+    note: "Ở bài này Q_1 = −Q_2 nên Q toàn mạch = 0, cosφ chung = 1: tải dung bù vừa đủ cho tải cảm, dòng điện dây tổng nhỏ nhất."
+  },
+  {
+    id: 13, title: "Nguồn Y có U_p = 1000 V, tải Δ 6 + j8 Ω",
+    conn: "D", Up: 1000, zForm: "complex", R: 6, X: 8,
+    text: "Nguồn 3 pha nối Y, điện áp giữa đầu dây a và điểm trung tính là 1000 V (điện áp pha nguồn), cấp cho tải nối tam giác ABC, mỗi pha Z_p = 6 + j8 Ω. a/ Tính dòng điện dây và dòng điện trong 3 pha của tải. b/ Tính công suất tác dụng, phản kháng, biểu kiến của tải.",
+    ask: ["I_p", "I_d", "P", "Q", "S"],
+    note: "Mũi tên 1000 V trên hình đi từ đầu a xuống điểm nối chung của 3 cuộn dây nguồn, tức là điện áp pha nguồn. Tải Δ chịu điện áp dây U_d = 1000√3 ≈ 1732 V, không phải 1000 V. Ba pha tải đối xứng nên dòng trong 3 pha bằng nhau, cùng bằng I_p, chỉ lệch pha nhau 120°."
+  },
+  {
+    id: 14, title: "Tải Δ 16 + j12 Ω, U_AC = 380 V",
+    conn: "D", Ud: 380, zForm: "complex", R: 16, X: 12,
+    text: "Mạch điện ba pha nguồn đối xứng, tải mắc tam giác. Tổng trở mỗi pha Z_p = 16 + j12 Ω (R = 16 Ω, X = 12 Ω). Điện áp hiệu dụng giữa hai điểm A và C là 380 V. a/ Tính dòng điện I_p và I_d. b/ Tính P, Q, S toàn mạch.",
+    ask: ["I_p", "I_d", "P", "Q", "S"],
+    note: "U_AC là điện áp giữa hai dây pha nên chính là điện áp dây U_d = 380 V; tải Δ nên U_p = U_d."
   }
 ];

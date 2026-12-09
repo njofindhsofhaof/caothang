@@ -338,8 +338,8 @@ window.CT_POSTS = [
   {
     section: "ontap",
     title: "Bài tập dòng mắt lưới và điện thế nút (Chương 3)",
-    desc: "4 bài tự chấm: 2 bài dòng mắt lưới (có nguồn dòng), 2 bài điện thế nút (có biến đổi nguồn áp thành nguồn dòng). Lời giải từng bước, kiểm tra lại bằng K1 và cân bằng công suất.",
-    short: "4 bài dòng mắt lưới và điện thế nút, tự chấm có lời giải.",
+    desc: "7 bài tự chấm: 2 bài dòng mắt lưới (có nguồn dòng), 2 bài điện thế nút (có biến đổi nguồn áp thành nguồn dòng) và 3 bài điện thế nút ôn tập kiểm tra 54 phút lần 2. Lời giải từng bước, kiểm tra lại bằng K1 và cân bằng công suất.",
+    short: "7 bài mắt lưới, điện thế nút, có ôn tập KT lần 2, tự chấm.",
     date: "2026-11-27",
     href: "/baitapmatluoinut",
     parent: "/lythuyetmach"
@@ -347,7 +347,7 @@ window.CT_POSTS = [
   {
     section: "ontap",
     title: "Bài tập mạch 3 pha (Chương 4)",
-    desc: "Tải 3 pha đối xứng nối Y và Δ: tính Up, Ip, Id, cosφ, P, Q, S, có dạng xét tổng trở đường dây và đề ngẫu nhiên không giới hạn. Tự chấm, có hình mạch và lời giải từng bước.",
+    desc: "Tải 3 pha đối xứng nối Y và Δ: tính Up, Ip, Id, cosφ, P, Q, S, có dạng xét tổng trở đường dây, 8 bài ôn tập kiểm tra 54 phút lần 2 (có dạng 2 tải chung nguồn) và đề ngẫu nhiên không giới hạn. Tự chấm, có hình mạch và lời giải từng bước.",
     short: "Bài tập mạch 3 pha nối Y và Δ, tự chấm, có đề ngẫu nhiên.",
     date: "2026-11-27",
     href: "/baitap3pha",

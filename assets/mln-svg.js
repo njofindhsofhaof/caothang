@@ -72,6 +72,8 @@
       if (d[1]) text(g, x - 10, y + 5, label, "end", "kh-cur");
       else text(g, x, y + 20, label, "middle", "kh-cur");
     },
+    /* Chu tu do (ghi dau +, −, ten dien ap). */
+    t: function (g, x, y, str, anchor) { text(g, x, y, str, anchor || "middle", "kh-cur"); },
     n: function (g, x, y, name) {
       s("circle", { cx: x, cy: y, r: 3.5, "class": "kh-dot" }, g);
       if (name) text(g, x + 6, y < 150 ? y - 8 : y + 18, name, "start", "kh-node");
