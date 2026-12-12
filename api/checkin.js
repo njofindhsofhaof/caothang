@@ -5,6 +5,7 @@ import { verifyToken, verifyTicket, makeTicket } from './_lib/token.js';
 import { parseCheckinBody, evaluateCheckin, normalizeMssv, otherOpenSessions } from './_lib/checkin-rules.js';
 import { loadCheckinStats, subjectOf } from './_lib/tally.js';
 import { aliasMap } from './_lib/alias.js';
+import { loadDuty } from './_lib/duty.js';
 import { logCheckin, attemptEntry } from './_lib/checkin-log.js';
 
 const DEVICE_BIND_TTL_S = 400 * 86_400;
@@ -40,8 +41,17 @@ async function current(res) {
   send(res, 200, { ok: true, now, active: null, next: pub(next) ?? null });
 }
 
+// GET ?duty=1&mssv=: trực nhật hôm nay. Có họ tên thật nên chỉ trả khi MSSV thuộc lớp.
+async function duty(req, res) {
+  // Cả lớp có thể chung một IP wifi trường nên giới hạn rộng.
+  if (await isRateLimited(`duty:${clientIp(req)}`, 200)) return send(res, 429, { ok: false, message: 'Thử quá nhiều lần. Đợi một phút.' });
+  const mssv = normalizeMssv(req.query.mssv);
+  if (!/^\d{6,12}$/.test(mssv)) return send(res, 400, { ok: false, message: 'MSSV gồm 6–12 chữ số.' });
+  send(res, 200, { ok: true, duty: await loadDuty(mssv, Date.now()) });
+}
+
 export default handler(async (req, res) => {
-  if (req.method === 'GET') return current(res);
+  if (req.method === 'GET') return req.query.duty ? duty(req, res) : current(res);
   if (req.method !== 'POST') return send(res, 405, { ok: false, message: 'Method not allowed' });
 
   // Bước 1: trang vừa mở bằng QR → đổi token 10 giây lấy vé 90 giây cho máy này.

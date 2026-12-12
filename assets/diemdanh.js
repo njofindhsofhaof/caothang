@@ -98,10 +98,26 @@
     change.type = 'button';
     change.textContent = 'Không phải bạn?';
     change.addEventListener('click', () => {
-      store.del(STORE_MSSV); store.del(STORE_NAME); showAward(null);
+      store.del(STORE_MSSV); store.del(STORE_NAME); showAward(null); showDuty();
       $('whoView').hidden = true; $('mssvForm').hidden = false; $('mssvInput').focus();
     });
     $('whoMssv').append(change);
+  }
+
+  // Trực nhật hôm nay: cả lớp đều thấy; tải riêng nên lỗi cũng không cản điểm danh.
+  async function showDuty() {
+    const mssv = store.get(STORE_MSSV);
+    $('dutyCard').hidden = true;
+    if (!mssv) return;
+    let r;
+    try { r = await api(`/api/checkin?duty=1&mssv=${encodeURIComponent(mssv)}`); } catch { return; } // mất mạng: bỏ qua, phần điểm danh tự báo lỗi
+    if (!r.ok || !r.duty || store.get(STORE_MSSV) !== mssv) return;
+    $('dutyList').replaceChildren(...r.duty.names.map((d) => {
+      const li = el('li', d.me ? 'is-me' : '', d.name);
+      if (d.me) li.append(el('span', '', 'Bạn'));
+      return li;
+    }));
+    $('dutyCard').hidden = false;
   }
 
   async function submit() {
@@ -150,6 +166,7 @@
       showTally(r.tally);
       showAlias(r.alias);
       showAward(r.alias);
+      showDuty();
       if (navigator.vibrate) navigator.vibrate(60);
     } catch {
       fail('Mạng không ổn định. Hãy thử lại.');
@@ -291,6 +308,7 @@
     store.set(STORE_MSSV, mssv);
     store.set(STORE_NAME, r.name);
     showWho(mssv, r.name);
+    showDuty();
     if (qrToken) submit(); else showReady();
   });
 
@@ -307,6 +325,7 @@
   if (savedMssv) {
     showWho(savedMssv, store.get(STORE_NAME) || '');
     window.CTAwards?.showCongrats($('awardBox'), window.CTAwards.store.get());
+    showDuty();
     if (qrToken) submit(); else showReady();
   } else {
     $('mssvForm').hidden = false;
