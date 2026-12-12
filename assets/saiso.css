@@ -1,0 +1,19 @@
+/* Bo sung cho kirchhoff.css + phanap.css + diode.css + quiz.css: trang /baitapsaiso. */
+.ss-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;}
+.ss-part{font-family:var(--serif);font-size:21px;font-weight:600;margin:32px 0 4px;scroll-margin-top:16px;}
+.ss-ask{margin:10px 0 4px;font-size:15px;}
+.ss-prob h3.kh-ask{font-family:var(--serif);font-size:17px;font-weight:600;}
+.ss-prob .kh-hint{margin-top:10px;}
+.ss-steps{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 16px 12px;margin-top:6px;color:var(--ink);}
+.ss-steps h4{font-family:var(--sans);font-size:14.5px;font-weight:600;margin:12px 0 4px;}
+.kh-sol .ss-steps p{font-family:var(--mono);font-size:13.5px;color:var(--ink);margin:0 0 5px;}
+.kh-sol .ss-steps p.say-why{font-family:var(--sans);color:var(--ink-soft);margin-top:6px;}
+.ss-steps .ans{color:var(--accent);font-weight:600;}
+.ss-steps .frac,.pa-theory .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;}
+.ss-steps .frac span:first-child,.pa-theory .frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px;}
+.ss-theory ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;}
+.ss-theory li{margin:6px 0;}
+.kh-field select{font:inherit;font-size:16px;color:var(--ink);min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);}
+.kh-field select:focus{outline:2px solid var(--accent);outline-offset:1px;}
+.kh-field select.ok{border-color:var(--good);background:var(--good-bg);}
+.kh-field select.bad{border-color:var(--bad);background:var(--bad-bg);}

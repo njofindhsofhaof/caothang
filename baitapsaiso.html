@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập Chương 1: Sai số và cấp chính xác · Đo lường điện · Thông tin học tập - Ôn tập ngành Điện Điện Tử</title>
+<meta name="description" content="Bài tập Chương 1 Đo lường điện: 7 câu trắc nghiệm và 14 câu tự luận về đại lượng đo, sai số tuyệt đối, sai số tương đối, cấp chính xác và cách viết kết quả đo; tự chấm, có lời giải từng bước.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DDT26C Cao Thắng">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Bài tập Chương 1: Sai số và cấp chính xác · Đo lường điện">
+<meta property="og:description" content="Bài tập Chương 1 Đo lường điện: 7 câu trắc nghiệm và 14 câu tự luận về đại lượng đo, sai số tuyệt đối, sai số tương đối, cấp chính xác và cách viết kết quả đo; tự chấm, có lời giải từng bước.">
+<meta property="og:url" content="https://caothang-gray.vercel.app/baitapsaiso">
+<link rel="canonical" href="https://caothang-gray.vercel.app/baitapsaiso">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://caothang-gray.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261108d">
+<link rel="stylesheet" href="/assets/kirchhoff.css">
+<link rel="stylesheet" href="/assets/phanap.css?v=2">
+<link rel="stylesheet" href="/assets/diode.css?v=3">
+<link rel="stylesheet" href="/assets/quiz.css?v=1">
+<link rel="stylesheet" href="/assets/saiso.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Bài tập Chương 1: Sai số và cấp chính xác</h1>
+    <div class="headright">
+      <a href="mailto:caothang.cdddt26c@gmail.com" class="feedbacklink">Contact: caothang.cdddt26c@gmail.com</a>
+      <a href="https://www.tiktok.com/@ckcddt26c" class="feedbacklink" target="_blank" rel="noopener">Tiktok: @ckcddt26c</a>
+    </div>
+  </header>
+  <nav class="menu" id="siteNav" aria-label="Menu chính">
+    <a href="/">Trang chủ</a>
+    <a href="/hoctap">Học tập</a>
+    <a href="/ontap">Ôn tập</a>
+    <a href="/duan">Dự án</a>
+    <a href="/hoatdong">Hoạt động</a>
+    <a href="/event">Bài viết</a>
+    <a href="/diemdanh">Điểm danh</a>
+  </nav>
+  <div class="backbar">
+    <a class="backlink" href="/doluongdien">&larr; Đo Lường Điện</a>
+  </div>
+  <nav class="ss-jump" aria-label="Các phần của bài tập">
+    <a class="backlink" href="#trac-nghiem">A · Trắc nghiệm (7 câu)</a>
+    <a class="backlink" href="#tu-luan">B · Tự luận (14 câu)</a>
+  </nav>
+  <details class="pa-theory">
+    <summary>Nhắc lại công thức</summary>
+    <ul>
+      <li><strong>Sai số tuyệt đối:</strong> ΔX = |X<sub>Đ</sub> − X<sub>T</sub>|, với X<sub>Đ</sub> là giá trị đo được, X<sub>T</sub> là giá trị thực (giá trị định mức hoặc số chỉ của đồng hồ mẫu). ΔX cùng đơn vị với X.</li>
+      <li><strong>Sai số tương đối:</strong> δ<sub>X</sub> = <span class="frac"><span>ΔX</span><span>X<sub>T</sub></span></span> · 100%, dùng để đánh giá phép đo.</li>
+      <li><strong>Cấp chính xác:</strong> CCX = <span class="frac"><span>ΔX<sub>max</sub></span><span>X<sub>max</sub></span></span> · 100%, với X<sub>max</sub> là giới hạn đo (tầm đo). Suy ra ΔX<sub>max</sub> = <span class="frac"><span>CCX · X<sub>max</sub></span><span>100</span></span>.</li>
+      <li><strong>Viết kết quả đo:</strong> X<sub>Đ</sub> = X<sub>T</sub> ± ΔX hoặc X<sub>Đ</sub> = X<sub>T</sub> ± δ<sub>X</sub>. Từ khoảng [a; b]: X<sub>T</sub> = (a + b) / 2, ΔX = (b − a) / 2.</li>
+      <li>Đơn vị: volt <span class="say" title="Cách đọc">vôn</span> (V) · ampere <span class="say" title="Cách đọc">am-pe</span> (A) · ohm <span class="say" title="Cách đọc">ôm</span> (Ω) · hertz <span class="say" title="Cách đọc">héc</span> (Hz).</li>
+    </ul>
+  </details>
+  <main>
+    <h2 class="ss-part" id="trac-nghiem">A · Trắc nghiệm</h2>
+    <p class="kh-intro">Chọn một đáp án, trang báo đúng sai kèm giải thích ngay.</p>
+    <div class="quiz" id="quiz"></div>
+    <h2 class="ss-part" id="tu-luan">B · Tự luận</h2>
+    <p class="kh-intro">Câu 1 – 3 là lý thuyết, câu 4 – 14 là tính toán: nhập kết quả để tự chấm rồi mở lời giải để so cách làm.</p>
+    <div id="ssApp"></div>
+  </main>
+</div>
+<script src="/assets/posts.js?v=20261108d"></script>
+<script src="/assets/site.js?v=20261108d"></script>
+<script src="/assets/saiso-calc.js"></script>
+<script src="/assets/saiso-data.js"></script>
+<script src="/assets/saiso.js"></script>
+<script src="/assets/quiz.js?v=3"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
