@@ -144,8 +144,8 @@ window.CT_POSTS = [
   {
     section: "ontap",
     title: "Bài tập sai số và cấp chính xác (Chương 1)",
-    desc: "7 câu trắc nghiệm và 14 câu tự luận Chương 1: đại lượng đo, sai số tuyệt đối, sai số tương đối, cấp chính xác, viết kết quả đo. Tự chấm, có lời giải từng bước.",
-    short: "7 câu trắc nghiệm, 14 câu tự luận về sai số, có lời giải.",
+    desc: "7 câu trắc nghiệm và 11 câu tự luận Chương 1: sai số tuyệt đối, sai số tương đối, cấp chính xác, viết kết quả đo. Tự chấm, có lời giải từng bước.",
+    short: "7 câu trắc nghiệm, 11 câu tự luận về sai số, có lời giải.",
     date: "2026-12-12",
     href: "/baitapsaiso",
     parent: "/doluongdien"

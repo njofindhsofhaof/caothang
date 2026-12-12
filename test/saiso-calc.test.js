@@ -8,7 +8,7 @@ const C = globalThis.SAISO_CALC;
 const byId = (id) => globalThis.SAISO_PROBLEMS.find((p) => p.id === id);
 
 test('check problems: absolute error, relative error, accuracy class', () => {
-  const expected = { 4: ['5', '2,27', '2'], 5: ['35', '9,21', '3,5'], 10: ['6', '4', '2,4'], 11: ['3,7', '2,43', '1,23'], 12: ['0,2', '0,4', '0,2'] };
+  const expected = { 1: ['5', '2,27', '2'], 2: ['35', '9,21', '3,5'], 7: ['6', '4', '2,4'], 8: ['3,7', '2,43', '1,23'], 9: ['0,2', '0,4', '0,2'] };
   for (const [id, want] of Object.entries(expected)) {
     const p = byId(+id);
     const dx = C.absError(p.measured, p.actual);
@@ -17,7 +17,7 @@ test('check problems: absolute error, relative error, accuracy class', () => {
 });
 
 test('limit problems: largest error, relative error, interval', () => {
-  const expected = { 7: ['0,2', '4', '4,8', '5,2'], 8: ['0,3', '2,5', '11,7', '12,3'], 9: ['2,5', '1,45', '169,5', '174,5'], 14: ['8', '5,33', '142', '158'] };
+  const expected = { 4: ['0,2', '4', '4,8', '5,2'], 5: ['0,3', '2,5', '11,7', '12,3'], 6: ['2,5', '1,45', '169,5', '174,5'], 11: ['8', '5,33', '142', '158'] };
   for (const [id, want] of Object.entries(expected)) {
     const p = byId(+id);
     const dx = C.maxError(p.cls, p.max);
@@ -36,8 +36,8 @@ test('answers are graded to the rounding, not to 1%', () => {
   assert.ok(!C.isCorrect('abc', 1));
 });
 
-test('7 quiz questions and 14 written problems, in order', () => {
+test('7 quiz questions and 11 written problems, in order', () => {
   assert.equal(globalThis.CT_QUIZ.map((q) => 'ABCD'[q.a]).join(''), 'ADBDACB');
   globalThis.CT_QUIZ.forEach((q) => assert.equal(q.opts.length, 4));
-  assert.deepEqual(globalThis.SAISO_PROBLEMS.map((p) => p.id), Array.from({ length: 14 }, (_, i) => i + 1));
+  assert.deepEqual(globalThis.SAISO_PROBLEMS.map((p) => p.id), Array.from({ length: 11 }, (_, i) => i + 1));
 });

@@ -11,8 +11,6 @@
 .ss-steps .ans{color:var(--accent);font-weight:600;}
 .ss-steps .frac,.pa-theory .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;}
 .ss-steps .frac span:first-child,.pa-theory .frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px;}
-.ss-theory ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;}
-.ss-theory li{margin:6px 0;}
 .kh-field select{font:inherit;font-size:16px;color:var(--ink);min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);}
 .kh-field select:focus{outline:2px solid var(--accent);outline-offset:1px;}
 .kh-field select.ok{border-color:var(--good);background:var(--good-bg);}

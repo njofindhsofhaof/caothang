@@ -114,11 +114,7 @@
     };
   }
 
-  function theory(q) {
-    return { items: [], html: "<ul>" + q.answer.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" };
-  }
-
-  var BUILD = { check: check, limit: limit, freq: freq, load: load, theory: theory };
+  var BUILD = { check: check, limit: limit, freq: freq, load: load };
 
   /* ---------- o nhap va tu cham ---------- */
   function buildField(it, id) {
@@ -175,20 +171,18 @@
   }
 
   function buildProblem(q) {
-    var d = BUILD[q.type](q), isTheory = q.type === "theory";
+    var d = BUILD[q.type](q);
     var card = el("article", { "class": "kh-prob pa-prob ss-prob" }, [
       el("div", { "class": "kh-head" }, [el("span", { "class": "kh-num", text: "Câu " + q.id }), el("h3", { "class": "kh-ask", text: q.title })]),
       el("p", { "class": "ss-ask", html: q.ask })
     ]);
     if (q.parts && q.parts.length) card.appendChild(el("ul", { "class": "pa-asks" }, q.parts.map(function (t) { return el("li", { html: t }); })));
     var solution = el("details", { "class": "kh-sol" }, [
-      el("summary", { text: isTheory ? "Xem đáp án gợi ý" : "Xem đáp án & lời giải chi tiết" }),
-      el("div", { "class": "ss-steps" + (isTheory ? " ss-theory" : ""), html: d.html })
+      el("summary", { text: "Xem đáp án & lời giải chi tiết" }),
+      el("div", { "class": "ss-steps", html: d.html })
     ]);
-    if (d.items.length) {
-      card.appendChild(el("p", { "class": "kh-hint", text: "Làm tròn 2 chữ số sau dấu phẩy; dấu phẩy hay chấm đều được." }));
-      card.appendChild(buildForm(d, q.id, card, solution));
-    }
+    card.appendChild(el("p", { "class": "kh-hint", text: "Làm tròn 2 chữ số sau dấu phẩy; dấu phẩy hay chấm đều được." }));
+    card.appendChild(buildForm(d, q.id, card, solution));
     card.appendChild(solution);
     return card;
   }
