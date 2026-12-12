@@ -1,7 +1,7 @@
 /* Thông báo chúc mừng (.aw, dùng ở /sinhvien, /diemdanh) và bài tổng kết Leo rank (.tk). */
 [data-rank="1"]{--medal:#C8921A;--medal-ink:#241A00;}
-[data-rank="2"]{--medal:#8C9BA8;--medal-ink:#10181F;}
-[data-rank="3"]{--medal:#B06A3B;--medal-ink:#FFFFFF;}
+[data-rank="2"]{--medal:#2F6FD6;--medal-ink:#FFFFFF;}
+[data-rank="3"]{--medal:#1E8A4F;--medal-ink:#FFFFFF;}
 .aw{margin:0 0 14px;}
 .dd > .aw{margin-top:14px;}
 .aw[hidden]{display:none;}
