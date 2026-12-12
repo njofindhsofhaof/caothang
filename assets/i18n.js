@@ -18,6 +18,9 @@
   var meta = document.querySelector('meta[name="ct-i18n"]');
   if (!meta) return;
 
+  /* Tạm ngưng bản tiếng Anh từ 12/12/2026: nút bị ẩn, trang luôn là tiếng Việt (bỏ qua ?lang=en và lựa chọn đã lưu).
+     Muốn mở lại: đổi thành true rồi tăng ?v= của i18n.js trong các trang. */
+  var EN_ENABLED = false;
   var STORAGE_KEY = "ct-lang";
   var root = document.documentElement;
   var DICT_URL = meta.getAttribute("content");
@@ -238,6 +241,7 @@
   };
 
   function start() {
+    if (!EN_ENABLED) return;
     mountButton();
     var q = null;
     try { q = new URLSearchParams(location.search).get("lang"); } catch (e) { /* bỏ qua */ }
