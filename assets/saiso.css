@@ -17,3 +17,4 @@
 .kh-field select:focus{outline:2px solid var(--accent);outline-offset:1px;}
 .kh-field select.ok{border-color:var(--good);background:var(--good-bg);}
 .kh-field select.bad{border-color:var(--bad);background:var(--bad-bg);}
+.ss-given{display:flex;flex-wrap:wrap;gap:2px 22px;border-bottom:1px dashed var(--line);padding:4px 0 5px;}

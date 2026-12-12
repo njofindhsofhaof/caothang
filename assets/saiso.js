@@ -30,13 +30,22 @@
     return p(name + " = " + (top ? frac(top, bottom) + " · 100% = " : "") + frac(a, b) + " · 100% = " + ans(n(value) + "%"));
   }
   function delta(sym) { return "Δ" + sym; }
+  /** Phan "cho truoc" dau loi giai: moi dai luong 1 dong. */
+  function given(lines) { return '<div class="ss-given">' + lines.map(p).join("") + "</div>"; }
+  /** "U_Đ ∈ [U_T − ΔU; U_T + ΔU] ⇒ U_Đ ∈ [142 V; 158 V]" */
+  function within(x, center, d, r, u) {
+    return p(x + " ∈ [" + center + " − " + d + "; " + center + " + " + d + "]") +
+      p("⇒ " + x + " ∈ " + ans("[" + n(r.lo) + u + "; " + n(r.hi) + u + "]"));
+  }
   function num(label, unit, want) { return { label: label, unit: unit, want: want }; }
 
   /* ---------- tung dang: tra ve o nhap (items) va loi giai (html) ---------- */
   function check(q) {
     var s = q.sym, u = " " + q.unit, dx = C.absError(q.measured, q.actual), rel = C.relError(dx, q.actual);
     var items = [num(delta(s), q.unit, dx), num(sub("δ", s), "%", rel)];
-    var html = p(q.note) + h((q.hasClass ? "a. " : "") + "Sai số tuyệt đối, tương đối") +
+    var html = given([(q.isNominal ? sub(s, "đm") + " = " : "") + sub(s, "T") + " = " + n(q.actual) + u,
+      sub(s, "Đ") + " = " + n(q.measured) + u, sub(s, "max") + " = " + n(q.max) + u]) +
+      (q.note ? '<p class="say-why">' + q.note + "</p>" : "") + h((q.hasClass ? "a. " : "") + "Sai số tuyệt đối, tương đối") +
       p(delta(s) + " = |" + sub(s, "Đ") + " − " + sub(s, "T") + "| = |" + n(q.measured) + " − " + n(q.actual) + "| = " + ans(n(dx) + u)) +
       percent(sub("δ", s), delta(s), sub(s, "T"), n(dx), n(q.actual), rel);
     if (!q.hasClass) return { items: items, html: html };
@@ -51,24 +60,23 @@
   function limit(q) {
     var s = q.sym, u = " " + q.unit, dx = C.maxError(q.cls, q.max), rel = C.relError(dx, q.value), r = C.interval(q.value, dx);
     var dm = sub(delta(s), "max");
-    var first = p(dm + " = " + frac("CCX · " + sub(s, "max"), "100") + " = " + frac(n(q.cls) + " · " + n(q.max), "100") + " = " + ans(n(dx) + u));
+    var known = sub(s, q.fromReading ? "Đ" : "T"), asked = sub(s, q.fromReading ? "T" : "Đ");
+    var head = given([sub(s, "max") + " = " + n(q.max) + u, "CCX = " + n(q.cls) + "%", known + " = " + n(q.value) + u]);
+    var first = p("CCX = " + frac(dm, sub(s, "max")) + " · 100%") +
+      p("⇒ " + dm + " = " + frac(sub(s, "max") + " · CCX", "100") + " = " + frac(n(q.max) + " · " + n(q.cls), "100") + " = " + ans(n(dx) + u));
     var range = [num("Từ", q.unit, r.lo), num("Đến", q.unit, r.hi)];
     if (q.fromReading) {
       return {
         items: [num(dm, q.unit, dx)].concat(range),
-        html: h("Sai số tuyệt đối lớn nhất") + first + h("Khoảng giá trị thực") +
-          p("Ampe kế chỉ " + sub(s, "Đ") + " = " + n(q.value) + u + " nên " + sub(s, "T") + " nằm trong khoảng " + sub(s, "Đ") + " ± " + dm + ":") +
-          p(n(q.value) + " − " + n(dx) + " ≤ " + sub(s, "T") + " ≤ " + n(q.value) + " + " + n(dx)) +
-          p(ans(n(r.lo) + u + " ≤ " + sub(s, "T") + " ≤ " + n(r.hi) + u) + " hay [" + n(r.lo) + u + "; " + n(r.hi) + u + "]")
+        html: head + h("Sai số tuyệt đối lớn nhất") + first + h("Khoảng giá trị thực") + within(asked, known, delta(s), r, u)
       };
     }
     return {
       items: [num(dm, q.unit, dx), num(sub("δ", s), "%", rel)].concat(q.hasRange ? range : []),
-      html: h((q.hasRange ? "a. " : "") + "Giới hạn sai số và kết quả đo") + first +
-        percent(sub("δ", s), dm, sub(s, "T"), n(dx), n(q.value), rel) +
-        p(sub(s, "Đ") + " = " + ans(n(q.value) + u + " ± " + n(dx) + u) + " hoặc " + ans(n(q.value) + u + " ± " + n(rel) + "%")) +
-        (q.hasRange ? h("b. Khoảng giá trị") + p(n(q.value) + " − " + n(dx) + " ≤ " + sub(s, "Đ") + " ≤ " + n(q.value) + " + " + n(dx)) +
-          p(ans(n(r.lo) + u + " ≤ " + sub(s, "Đ") + " ≤ " + n(r.hi) + u)) : "")
+      html: head + h((q.hasRange ? "a. " : "") + "Giới hạn sai số và kết quả đo") + first +
+        percent(sub("δ", s), delta(s), known, n(dx), n(q.value), rel) +
+        p(asked + " = " + ans(n(q.value) + u + " ± " + n(rel) + "%") + " hoặc " + ans(n(q.value) + u + " ± " + n(dx) + u)) +
+        (q.hasRange ? h("b. Khoảng giá trị") + within(asked, known, delta(s), r, u) : "")
     };
   }
 
@@ -91,16 +99,16 @@
   }
 
   function load(q) {
-    var it = q.u / q.r, dx = C.maxError(q.delta, it), r = C.interval(it, dx), ccx = C.accuracyClass(dx, q.max);
+    var it = q.u / q.r, dx = C.maxError(q.delta, it), ccx = C.accuracyClass(dx, q.max);
     return {
-      items: [num("I<sub>T</sub>", "A", it), num("I<sub>Đ</sub> nhỏ", "A", r.lo), num("I<sub>Đ</sub> lớn", "A", r.hi), num("ΔI", "A", dx), num("CCX", "%", ccx)],
-      html: h("a. Dòng điện ampe kế đo được") +
-        p("Kết quả tính toán: I<sub>T</sub> = " + frac("U", "R") + " = " + frac(n(q.u), n(q.r)) + " = " + ans(n(it) + " A")) +
-        p("I<sub>Đ</sub> = I<sub>T</sub> ± " + n(q.delta) + "% · I<sub>T</sub> = " + n(it) + " ± " + frac(n(q.delta) + " · " + n(it), "100") + " = " + n(it) + " ± " + n(dx) + " (A)") +
-        p("⇒ I<sub>Đ</sub> = " + ans(n(r.hi) + " A") + " (chỉ dư) hoặc I<sub>Đ</sub> = " + ans(n(r.lo) + " A") + " (chỉ thiếu)") +
-        '<p class="say-why">Đề chỉ cho độ lớn sai số, không nói ampe kế chỉ dư hay chỉ thiếu, nên có hai giá trị.</p>' +
+      items: [num("I<sub>T</sub>", "A", it), num("δ<sub>I</sub>", "%", q.delta), num("ΔI", "A", dx), num("CCX", "%", ccx)],
+      html: given(["U<sub>đm</sub> = U<sub>T</sub> = " + n(q.u) + " V", "R = " + n(q.r) + " Ω", "I<sub>max</sub> = " + n(q.max) + " A"]) +
+        h("a. Dòng điện ampe kế đo được") +
+        p("I<sub>T</sub> = " + frac("U", "R") + " = " + frac(n(q.u), n(q.r)) + " = " + ans(n(it) + " A")) +
+        p("I<sub>Đ</sub> = " + ans(n(it) + " A ± " + n(q.delta) + "%")) +
         h("b. Sai số tuyệt đối") +
-        p("ΔI = |I<sub>Đ</sub> − I<sub>T</sub>| = |" + n(r.hi) + " − " + n(it) + "| = |" + n(r.lo) + " − " + n(it) + "| = " + ans(n(dx) + " A")) +
+        p("δ<sub>I</sub> = " + n(q.delta) + "%, mà δ<sub>I</sub> = " + frac("ΔI", "I<sub>T</sub>") + " · 100%") +
+        p("⇒ ΔI = " + frac("δ<sub>I</sub> · I<sub>T</sub>", "100") + " = " + frac(n(q.delta) + " · " + n(it), "100") + " = " + ans(n(dx) + " A")) +
         h("c. Cấp chính xác") +
         percent("CCX", "ΔI<sub>max</sub>", "I<sub>max</sub>", n(dx), n(q.max), ccx)
     };

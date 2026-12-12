@@ -4,6 +4,7 @@
    - "theory": cau ly thuyet, answer = dap an goi y.
    - "check": biet so do va gia tri thuc -> ΔX, δ_X (va CCX neu hasClass).
    - "limit": biet cap chinh xac va tam do -> ΔX_max, δ_X (hasRange: them khoang gia tri; fromReading: so cho la X_Đ).
+     isNominal: gia tri thuc lay theo dinh muc U_đm. note: ghi chu ngan trong loi giai.
    - "freq": so sanh hai phep do. "load": ampe ke do dong qua tai.
    Dap an so va loi giai tinh bang assets/saiso-calc.js, khong ghi tay. */
 (function () {
@@ -58,12 +59,12 @@
       sym: "U", unit: "V", actual: 220, measured: 215, max: 250,
       ask: "Nguồn điện xoay chiều một pha có điện áp định mức U<sub>đm</sub> = 220 V, sử dụng vôn kế có tầm đo 250 V thì đo được điện áp là U = 215 V.",
       parts: ["a. Tính sai số tuyệt đối, sai số tương đối của phép đo.", "b. Tính cấp chính xác của vôn kế, giả sử sai số câu a xem như là sai số tuyệt đối lớn nhất."],
-      note: "Giá trị thực lấy theo điện áp định mức: U<sub>T</sub> = U<sub>đm</sub> = 220 V; giá trị đo được U<sub>Đ</sub> = 215 V." },
+      isNominal: true },
     { id: 5, type: "check", title: "Vôn kế đo điện áp dây 380 V", hasClass: true,
       sym: "U", unit: "V", actual: 380, measured: 415, max: 1000,
       ask: "Nguồn điện xoay chiều 3 pha có điện áp dây U<sub>đm</sub> = 380 V, sử dụng vôn kế có tầm đo 1000 V thì đo được điện áp là U = 415 V.",
       parts: ["a. Tính sai số tuyệt đối, sai số tương đối của phép đo.", "b. Tính cấp chính xác của vôn kế, giả sử sai số câu a xem như là sai số tuyệt đối lớn nhất."],
-      note: "Giá trị thực lấy theo điện áp định mức: U<sub>T</sub> = U<sub>đm</sub> = 380 V; giá trị đo được U<sub>Đ</sub> = 415 V." },
+      isNominal: true },
     { id: 6, type: "freq", title: "So sánh hai phép đo tần số",
       f: [{ value: 50, dx: 1 }, { value: 100, dx: 1 }],
       ask: "Đo tần số hai nguồn điện xoay chiều lần lượt là f<sub>1</sub> = 50 ± 1 (Hz), f<sub>2</sub> = 100 ± 1 (Hz).",
@@ -80,17 +81,17 @@
     { id: 10, type: "check", title: "Sai số tương đối của phép đo",
       sym: "U", unit: "V", actual: 150, measured: 156, max: 250,
       ask: "Một vôn kế có giới hạn đo 250 V, dùng vôn kế này đo điện áp 150 V thì vôn kế chỉ 156 V. Tính sai số tương đối của phép đo.", parts: [],
-      note: "Giá trị thực U<sub>T</sub> = 150 V; giá trị đo được U<sub>Đ</sub> = 156 V. Giới hạn đo 250 V không dùng tới khi tính sai số tương đối." },
+      note: "Tính sai số tương đối không cần dùng tới giới hạn đo U<sub>max</sub>." },
     { id: 11, type: "check", title: "Kiểm tra vôn kế bằng vôn kế mẫu", hasClass: true,
       sym: "U", unit: "V", actual: 152, measured: 155.7, max: 300,
       ask: "Người ta cần kiểm tra cấp chính xác của một vôn kế, biết vôn kế này có giới hạn đo là 300 V. Dùng một vôn kế mẫu có cấp chính xác là 0,1 và giới hạn đo là 300 V để kiểm tra. Khi đo điện áp, vôn kế mẫu chỉ 152 V và vôn kế cần kiểm tra chỉ 155,7 V.",
       parts: ["a. Tính sai số tuyệt đối, sai số tương đối của vôn kế cần kiểm tra.", "b. Tìm cấp chính xác của vôn kế cần kiểm tra, biết rằng sai số tuyệt đối đã tìm được là sai số tuyệt đối lớn nhất."],
-      note: "Vôn kế mẫu chính xác hơn nên lấy số chỉ của nó làm giá trị thực: U<sub>T</sub> = 152 V; vôn kế cần kiểm tra cho U<sub>Đ</sub> = 155,7 V." },
+      note: "Vôn kế mẫu chính xác hơn nên lấy số chỉ của nó làm giá trị thực U<sub>T</sub>." },
     { id: 12, type: "check", title: "Vôn kế đo nguồn 50 V", hasClass: true,
       sym: "U", unit: "V", actual: 50, measured: 50.2, max: 100,
       ask: "Một nguồn điện có điện áp định mức là 50 V. Dùng vôn kế có tầm đo cực đại là 100 V để đo điện áp này. Kết quả đo được 50,2 V.",
       parts: ["a. Tính sai số tuyệt đối, sai số tương đối của kết quả đo trên.", "b. Giả sử sai số tuyệt đối đã tìm được là cực đại, tìm cấp chính xác của đồng hồ đo."],
-      note: "Giá trị thực lấy theo điện áp định mức: U<sub>T</sub> = 50 V; giá trị đo được U<sub>Đ</sub> = 50,2 V." },
+      isNominal: true },
     { id: 13, type: "load", title: "Ampe kế đo dòng điện qua tải",
       u: 50, r: 5, delta: 5, max: 20,
       ask: "Một nguồn điện có điện áp định mức là 50 V, dùng để cấp điện cho một tải 5 Ω. Khi đo dòng điện qua tải bằng ampe kế, kết quả đo có sai số là 5% so với kết quả tính toán.",
