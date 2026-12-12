@@ -120,12 +120,19 @@
     render(r);
   }
 
+  // Thông báo chúc mừng hạng 1–3 của đợt Leo rank đã chốt (assets/awards.js).
+  function showAward(alias) {
+    window.CTAwards?.store.set(alias);
+    window.CTAwards?.showCongrats($('awardBox'), alias);
+  }
+
   function render(r) {
     exams = Array.isArray(r.exams) ? r.exams : [];
     renderExams();
     $('mssvForm').hidden = true;
     $('report').hidden = false;
     $('whoName').textContent = r.alias || 'Sinh viên';
+    showAward(r.alias);
     $('whoMssv').textContent = `MSSV ${mssv}`;
     $('monthLabel').textContent = monthText(r.month);
 
@@ -169,7 +176,7 @@
     $('mssvMsg').textContent = 'Đang tải…';
     load();
   });
-  $('changeBtn').addEventListener('click', () => { store.del(STORE_MSSV); mssv = ''; showForm(); });
+  $('changeBtn').addEventListener('click', () => { store.del(STORE_MSSV); mssv = ''; showAward(null); showForm(); });
   $('prevBtn').addEventListener('click', () => { month = shiftMonth(month, -1); load(); });
   $('nextBtn').addEventListener('click', () => { if (month < vnMonth()) { month = shiftMonth(month, 1); load(); } });
 

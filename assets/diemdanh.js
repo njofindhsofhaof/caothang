@@ -98,7 +98,7 @@
     change.type = 'button';
     change.textContent = 'Không phải bạn?';
     change.addEventListener('click', () => {
-      store.del(STORE_MSSV); store.del(STORE_NAME);
+      store.del(STORE_MSSV); store.del(STORE_NAME); showAward(null);
       $('whoView').hidden = true; $('mssvForm').hidden = false; $('mssvInput').focus();
     });
     $('whoMssv').append(change);
@@ -149,6 +149,7 @@
       setStatus('ok', title, `${r.name} · lúc ${time}${r.late ? ' · ghi trễ' : ''}${next}`);
       showTally(r.tally);
       showAlias(r.alias);
+      showAward(r.alias);
       if (navigator.vibrate) navigator.vibrate(60);
     } catch {
       fail('Mạng không ổn định. Hãy thử lại.');
@@ -228,6 +229,13 @@
     $('statusExtra').hidden = false;
   }
 
+  // Thông báo chúc mừng hạng 1–3 của đợt Leo rank đã chốt (assets/awards.js). Máy chủ chỉ trả biệt danh
+  // khi điểm danh xong, nên nhớ lại trên máy để lần sau mở trang là thấy.
+  function showAward(alias) {
+    window.CTAwards?.store.set(alias);
+    window.CTAwards?.showCongrats($('awardBox'), alias);
+  }
+
   const fmt = (ms) => new Date(ms).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
 
   // Chế độ khung giờ: hỏi máy chủ buổi nào đang mở.
@@ -298,6 +306,7 @@
   const savedMssv = store.get(STORE_MSSV);
   if (savedMssv) {
     showWho(savedMssv, store.get(STORE_NAME) || '');
+    window.CTAwards?.showCongrats($('awardBox'), window.CTAwards.store.get());
     if (qrToken) submit(); else showReady();
   } else {
     $('mssvForm').hidden = false;

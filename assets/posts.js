@@ -93,6 +93,14 @@ window.CT_POSTS = [
   },
   {
     section: "hoatdong",
+    title: "Tổng kết Leo rank tháng 11",
+    desc: "Kết quả thi đua chuyên cần tháng 11: 69 bạn đạt hạng 1, 2, 3, trong đó 26 bạn đúng giờ đủ 16/16 buổi.",
+    short: "69 bạn đạt hạng 1, 2, 3; 26 bạn đúng giờ đủ 16 buổi.",
+    date: "2026-12-12",
+    href: "/tongket-thang11"
+  },
+  {
+    section: "hoatdong",
     title: "Leo rank tháng 11",
     desc: "Thi đua chuyên cần: ai đi học đúng giờ nhiều buổi nhất tháng 11.",
     date: "2026-11-05",
