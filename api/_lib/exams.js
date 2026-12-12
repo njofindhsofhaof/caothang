@@ -9,7 +9,7 @@ export const EXAMS = [
   { date: '2026-11-29', endDate: '2026-12-06', title: 'Học quân sự', kind: 'Từ Chủ nhật 29/11 đến Chủ nhật 06/12', detail: 'Tập trung lúc 8h30 tại trường, Chủ nhật 29/11' },
   { date: '2026-12-07', subject: 'Điện tử cơ bản', kind: 'Kiểm tra 1 tiết', review: ['/dientucoban', '/namnhat-dientucoban'] },
   { date: '2026-12-09', subject: 'Lý thuyết mạch', kind: 'Kiểm tra 1 tiết', review: ['/lythuyetmach', '/namnhat-lythuyetmach'] },
-  { date: '2026-12-17', subject: 'Đo lường điện', kind: 'Kiểm tra', review: ['/doluongdien', '/namnhat-doluongdien'] },
+  { date: '2026-12-17', subject: 'Đo lường điện', kind: 'Kiểm tra 1 tiết', review: ['/doluongdien', '/namnhat-doluongdien'] },
 ];
 
 /** Các mục chưa kết thúc tính đến hôm nay (YYYY-MM-DD, giờ Việt Nam), sớm nhất trước. */
