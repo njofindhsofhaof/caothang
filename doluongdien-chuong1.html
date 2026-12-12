@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 1: Tổng quan về đo lường điện · Đo lường điện · Thông tin học tập - Ôn tập ngành Điện Điện Tử</title>
+<meta name="description" content="Đo lường điện Chương 1 tóm tắt: khái niệm đo lường, đại lượng đo, đơn vị SI, độ nhạy, phương pháp đo, sơ đồ cấu trúc, chuẩn hoá, sai số tuyệt đối, sai số tương đối và cấp chính xác.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DDT26C Cao Thắng">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Chương 1: Tổng quan về đo lường điện · Đo lường điện">
+<meta property="og:description" content="Đo lường điện Chương 1 tóm tắt: khái niệm đo lường, đại lượng đo, đơn vị SI, độ nhạy, phương pháp đo, sơ đồ cấu trúc, chuẩn hoá, sai số tuyệt đối, sai số tương đối và cấp chính xác.">
+<meta property="og:url" content="https://caothang-gray.vercel.app/doluongdien-chuong1">
+<link rel="canonical" href="https://caothang-gray.vercel.app/doluongdien-chuong1">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://caothang-gray.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261108d">
+<link rel="stylesheet" href="/assets/quiz.css?v=1">
+<style>
+.post{max-width:760px;font-size:16px;line-height:1.65;}
+.post .byline{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);margin:0 0 22px;}
+.post h2{font-family:var(--serif);font-size:24px;font-weight:600;margin:40px 0 10px;scroll-margin-top:16px;}
+.post h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:24px 0 6px;}
+.post p{margin:0 0 12px;}
+.post ol,.post ul{margin:0 0 16px;padding-left:22px;}
+.post li{margin-bottom:6px;}
+.post .num{font-family:var(--mono);font-size:13px;color:var(--accent-warm);margin-right:8px;}
+.post .toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 8px;}
+.post .toc p{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 6px;}
+.post .toc ol{columns:2;column-gap:28px;margin:0;font-size:14.5px;}
+.post .toc li{margin-bottom:4px;break-inside:avoid;}
+.post .toc a{color:var(--ink);text-decoration:none;}
+.post .toc a:hover{color:var(--accent);}
+.post .def{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;margin:8px 0 14px;}
+.post .def strong:first-child{color:var(--accent);}
+.post .note{background:var(--surface-2);border:1px dashed var(--line);border-radius:10px;padding:10px 16px;margin:8px 0 14px;font-size:15px;color:var(--ink-soft);}
+.post .note strong{color:var(--accent-warm);}
+.post .formula{font-family:var(--serif);font-size:20px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:6px 0 12px;}
+.post .formula small{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-soft);margin-top:4px;}
+.post .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;}
+.post .frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px;}
+.post .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:12px 0 8px;}
+.post table{width:100%;min-width:600px;border-collapse:collapse;font-size:14px;line-height:1.5;}
+.post th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);text-align:left;padding:10px 12px 8px;border-bottom:1px solid var(--line);}
+.post td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+.post tr:last-child td{border-bottom:none;}
+.post td:first-child{font-weight:600;}
+.post figure{margin:10px 0 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;}
+.post figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-soft);text-align:center;margin-top:6px;}
+.post .steps{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 18px 10px;margin:8px 0 14px;}
+.post .steps h4{font-family:var(--sans);font-size:14.5px;font-weight:600;margin:12px 0 4px;}
+.post .steps p{font-family:var(--mono);font-size:13.5px;margin:0 0 4px;}
+.post .steps .ans{color:var(--accent);font-weight:500;}
+.hero{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent-warm);border-radius:10px;padding:16px 20px 6px;margin:0 0 18px;}
+.post figure.photo{background:var(--surface);padding:12px;display:flex;gap:16px;align-items:center;}
+.post figure.photo img{flex:0 0 auto;width:42%;max-height:240px;object-fit:contain;border-radius:8px;background:#fff;height:auto;}
+.post figure.photo figcaption{flex:1;font-family:var(--sans);font-size:14.5px;color:var(--ink);text-align:left;margin:0;}
+.post figure.photo figcaption strong:first-child{color:var(--accent);}
+.post figure.photo .credit{display:block;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:8px;}
+.post figure.photo a{color:var(--accent);}
+@media (max-width:600px){.post figure.photo{flex-direction:column;align-items:stretch;}.post figure.photo img{width:100%;max-height:260px;}}
+.post .goals{margin:0 0 8px;padding-left:22px;font-size:15.5px;}
+.post .goals li{margin-bottom:5px;}
+.post .goals a{color:var(--accent);text-decoration:none;border-bottom:1px dotted currentColor;}
+.hero-k{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-warm);margin:0 0 8px !important;}
+.post .tag{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--accent-ink);background:var(--accent-warm);border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:1px;}
+.post .easy{font-size:16.5px;margin:4px 0 10px;}
+.post figure.ill{padding:14px 12px 10px;}
+.il{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.il .water{fill:#5B9BD5;opacity:.8;}
+.il .tank,.il .wire,.il .plate{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;}
+.il .plate{stroke-width:4;}
+.il .loop{fill:none;stroke:#5B9BD5;stroke-opacity:.8;stroke-width:16;}
+.il .dot circle{fill:#fff;opacity:.95;}
+.il .qdot circle{fill:var(--accent-warm);}
+.il .ruler,.il .tk line,.il .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.6;}
+.il .ground{stroke:var(--ink);stroke-width:2;stroke-dasharray:8 5;}
+.il .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.il .cut{stroke:var(--accent-warm);stroke-width:1.6;stroke-dasharray:4 4;}
+.il .field{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 5;opacity:.8;}
+.il .arr{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .arr-ac{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .curve-ac{fill:none;stroke:var(--accent);stroke-width:2.6;}
+.il .curve-warm{fill:none;stroke:var(--accent-warm);stroke-width:2.6;}
+.il .heat{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-linecap:round;}
+.il .pump{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .blade{stroke:var(--accent-warm);stroke-width:5;stroke-linecap:round;}
+.il .load{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .bulb{fill:var(--accent-warm);fill-opacity:.25;stroke:var(--ink);stroke-width:2.2;}
+.il .base{fill:var(--surface-2);stroke:var(--ink);stroke-width:2;}
+.il .ray line{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.il .bar-warm{fill:var(--accent-warm);}
+.il .bar-ac{fill:var(--accent);}
+.il text{fill:var(--ink);}
+.il .s{fill:var(--ink-soft);font-size:12.5px;}
+.il .b{font-weight:600;font-size:14px;}
+.il .big{font-size:17px;}
+.il .ac{fill:var(--accent);}
+.il .warm{fill:var(--accent-warm);}
+.il .sub{font-size:10px;}
+.post table.small{min-width:0;}
+.units{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px 4px;margin:6px 0 14px;}
+.units-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 6px !important;}
+.units .tablewrap{border:none;margin:0;background:none;}
+.post table.small td{padding:7px 10px;}
+.post table.small th{padding:8px 10px 6px;}
+.post tr.base td{background:var(--surface-2);color:var(--accent);}
+.units-ex{font-size:14px;margin:8px 0 6px !important;}
+.units-ex li{margin-bottom:2px !important;}
+
+.il .mask{fill:var(--surface-2);}
+.il .srcc{fill:var(--surface-2);stroke:var(--ink);stroke-width:2.2;}
+.il .br1,.il .br2,.il .br3{fill:none;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;}
+.il .br1{stroke:var(--accent-warm);} .il .c1{fill:var(--accent-warm);}
+.il .br2{stroke:var(--accent);} .il .c2{fill:var(--accent);}
+.il .br3{stroke:#3E9E6B;} .il .c3{fill:#3E9E6B;}
+.il .node{fill:var(--ink);stroke:var(--surface-2);stroke-width:2;}
+.il .outer{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-dasharray:7 5;}
+.il .loopv{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .pm{font-size:16px;font-weight:700;}
+.sym{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;font-family:var(--mono);font-size:12.5px;}
+.sym .w,.kh-svg .kh-w{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;}
+.sym .src,.kh-svg .kh-src{fill:var(--surface-2);stroke:var(--ink);stroke-width:1.8;}
+.sym .t,.kh-svg .kh-t{fill:var(--ink);}
+.sym .lbl{fill:var(--ink-soft);}
+.sym .pm,.kh-svg .kh-pm{fill:var(--ink);font-size:14px;font-weight:600;}
+.sym .ac{fill:var(--accent);}
+.kh-svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:var(--mono);font-size:13px;}
+.kh-svg .kh-mask{fill:var(--surface-2);}
+.kh-svg .kh-arrow,.kh-svg .kh-dot{fill:var(--accent);}
+.kh-svg .kh-cur{fill:var(--accent);font-weight:600;}
+.kh-svg .kh-node{fill:var(--accent);font-weight:600;}
+.kh-svg .kh-loop{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
+.kh-svg .kh-loop-t{fill:var(--ink-soft);font-size:12px;}
+.vidone{max-width:340px;margin:14px auto 18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.vidone iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#000;}
+.vidone p{font-family:var(--mono);font-size:12px;color:var(--ink-soft);padding:8px 12px;margin:0;}
+.vidone a{color:var(--accent);text-decoration:none;}
+.exlist a.card h2{font-size:18px;margin:0 0 6px;}
+.exlist{display:flex;flex-direction:column;gap:12px;margin:10px 0;}
+.exlist a.card .go{font-family:var(--mono);font-size:11px;color:var(--accent-warm);margin-top:8px;display:block;}
+.post .back{display:block;width:fit-content;margin:30px 0 0 auto;font-family:var(--mono);font-size:13px;color:var(--ink-soft);}
+.post .back-top{display:flex;width:fit-content;align-items:center;gap:6px;margin:0 0 10px auto;padding:6px 12px;font-family:var(--mono);font-size:13px;color:var(--accent);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:6px;transition:border-color .15s;}
+.post .back-top:hover{border-color:var(--accent);}
+.post .back-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (max-width:600px){.post h2{font-size:21px;}.post .toc ol{columns:1;}.post .formula{font-size:18px;}}
+
+/* Mô phỏng tương tác (.sim) */
+.sim{--flow-g:#2E8B57;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sim{--flow-g:#5CC08A;}}
+:root[data-theme="dark"] .sim{--flow-g:#5CC08A;}
+.post figure.sim{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:14px 14px 16px;margin:16px 0 18px;}
+.sim .sim-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 8px;}
+.sim .simbox{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px;background:var(--surface-2);padding:6px 0;}
+.sim svg{display:block;width:100%;min-width:500px;max-width:620px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.sim svg text{fill:var(--ink);}
+.sim .s{fill:var(--ink-soft);font-size:12.5px;}
+.sim .b{font-weight:600;font-size:14px;}
+.sim .sub{font-size:10px;}
+.sim .ac{fill:var(--accent);}
+.sim .warm{fill:var(--accent-warm);}
+.sim .grn{fill:var(--flow-g);}
+.sim .w{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.sim .thin{fill:none;stroke:var(--ink-soft);stroke-width:1.6;}
+.sim .water{fill:#5B9BD5;opacity:.8;}
+.sim .src,.sim .part{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.sim .node{fill:var(--ink);}
+.sim .ring{fill:none;stroke:var(--accent-warm);stroke-width:2.5;}
+.sim .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.sim .ref{stroke:var(--accent-warm);stroke-width:2;stroke-dasharray:8 5;}
+.sim .uarr{stroke:var(--accent-warm);stroke-width:2.4;}
+.sim .mk{fill:var(--accent-warm);}
+.sim .loopv{fill:none;stroke:var(--accent-warm);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.sim .heat{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-linecap:round;}
+.sim .bulb{fill:var(--accent-warm);stroke:var(--ink);stroke-width:2.2;}
+.sim .ray line{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.sim .track{fill:var(--surface);stroke:var(--line);}
+.sim .fillU{fill:var(--accent-warm);}
+.sim .fillI{fill:var(--accent);}
+.sim .fillP{fill:var(--flow-g);}
+.sim .ov{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s;}
+.sim .ov.c-w{stroke:var(--accent-warm);}
+.sim .ov.c-g{stroke:var(--flow-g);}
+.sim .ov.lane{stroke:#fff;stroke-width:3;stroke-dasharray:2 14;}
+.sim .ov.off,.sim .hide{opacity:0;}
+.sim g,.sim .ring,.sim .uarr,.sim text{transition:opacity .3s;}
+@media (prefers-reduced-motion:no-preference){
+  .sim .ov{stroke-dasharray:8 8;animation:simflow var(--dur,1s) linear infinite;}
+  .sim .ov.lane{stroke-dasharray:2 14;}
+  .sim .ov.rev{animation-direction:reverse;}
+}
+@keyframes simflow{to{stroke-dashoffset:-16;}}
+.sim .controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px;}
+.sim button{font-family:var(--mono);font-size:12.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;transition:border-color .15s,color .15s;}
+.sim button:hover,.sim button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);}
+.sim button[aria-pressed="true"]{background:var(--surface);box-shadow:inset 0 -2px 0 var(--accent);}
+.sim button:focus-visible,.sim input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.sim .sl{display:grid;grid-template-columns:150px minmax(0,1fr) 76px;gap:10px;align-items:center;font-size:14px;margin:6px 0;}
+.sim .sl input{width:100%;margin:0;accent-color:var(--accent);}
+.sim .sl input:disabled{opacity:.5;}
+.sim .sl output{font-family:var(--mono);font-size:13px;text-align:right;color:var(--ink);}
+.sim .live{font-size:14.5px;line-height:1.6;margin:10px 0 0;background:var(--surface-2);border-radius:8px;padding:10px 12px;}
+.sim .live b{color:var(--accent);}
+.sim .live .ok{color:var(--flow-g);font-weight:600;}
+.sim .live .neg{color:var(--accent-warm);font-weight:600;}
+.sim .plate{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;}
+.sim .gap{fill:var(--surface-2);}
+.sim .cu{fill:none;stroke:var(--accent-warm);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
+.sim .ci{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
+.sim .k-u{color:var(--accent-warm);font-weight:600;}
+.sim .k-i{color:var(--accent);font-weight:600;}
+.sim .iarr path{fill:var(--accent);stroke:var(--surface-2);stroke-width:1.5;stroke-linejoin:round;transition:fill .2s;}
+.sim .iarr.neg path{fill:var(--accent-warm);}
+.post figure.sim figcaption{font-family:var(--sans);font-size:13.5px;text-align:left;margin-top:8px;}
+@media (max-width:600px){.sim .sl{grid-template-columns:96px minmax(0,1fr) 64px;gap:8px;font-size:13px;}.post figure.sim{padding:12px 10px 14px;}}
+</style>
+<style>
+.il .nuc{fill:var(--accent-warm);fill-opacity:.25;stroke:var(--accent-warm);stroke-width:2;}
+.il .orb{fill:none;stroke:var(--ink-faint);stroke-width:1.4;}
+.il .el{fill:var(--accent);}
+.il .el-t{fill:#fff;font-size:12px;font-weight:700;}
+.il .cell{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.il .cap{fill:var(--ink);}
+.sim .cell{fill:var(--surface);stroke:var(--ink);stroke-width:1.8;}
+.sim .cellfill{fill:var(--flow-g);opacity:.35;}
+.sim .warnt{fill:var(--accent-warm);font-weight:600;}
+.post ol.ans{margin-top:4px;}
+.post .gallery{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px 14px;margin:6px 0 16px;}
+.post .gallery-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 10px;}
+.post .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.post figure.gcard{margin:0;padding:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;}
+.post figure.gcard img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:6px;}
+.post figure.gcard figcaption{font-family:var(--sans);font-size:13.5px;color:var(--ink);text-align:left;margin-top:8px;}
+.post figure.gcard figcaption strong:first-child{color:var(--accent);}
+.post figure.gcard .credit{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-top:6px;}
+.post figure.gcard a{color:var(--accent);}
+.sim .cursor{stroke:var(--accent-warm);}
+@media (max-width:560px){.sim svg{min-width:0;font-size:18px;}.sim svg .s{font-size:17px;}.sim svg .b{font-size:19px;}}
+</style>
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Đo lường điện – Chương 1: Tổng quan về đo lường điện</h1>
+    <div class="headright">
+      <a href="mailto:caothang.cdddt26c@gmail.com" class="feedbacklink">Contact: caothang.cdddt26c@gmail.com</a>
+      <a href="https://www.tiktok.com/@ckcddt26c" class="feedbacklink" target="_blank" rel="noopener">Tiktok: @ckcddt26c</a>
+    </div>
+  </header>
+  <nav class="menu" id="siteNav" aria-label="Menu chính">
+    <a href="/">Trang chủ</a>
+    <a href="/hoctap">Học tập</a>
+    <a href="/ontap">Ôn tập</a>
+    <a href="/duan">Dự án</a>
+    <a href="/hoatdong">Hoạt động</a>
+    <a href="/event">Bài viết</a>
+    <a href="/diemdanh">Điểm danh</a>
+  </nav>
+
+  <article class="post">
+    <a class="back-top" href="/namnhat-doluongdien">← Đo lường điện (Năm nhất)</a>
+    <p class="byline">12/12/2026 · Học tập · Năm nhất · Đo lường điện · Chương 1</p>
+
+    <div class="hero">
+      <p class="hero-k">Sau khi học Chương 1, bạn cần nắm</p>
+      <ol class="goals">
+        <li>Nói được <a href="#khai-niem">đo lường là gì</a>, viết kết quả đo X = A·X<sub>0</sub>.</li>
+        <li>Phân loại <a href="#dai-luong">đại lượng đo</a>: điện (tác động, thụ động) và không điện.</li>
+        <li>Nhớ <a href="#don-vi">7 đơn vị cơ bản SI</a>, đơn vị điện và các tiền tố.</li>
+        <li>Hiểu <a href="#dac-tinh">đặc tính thiết bị đo</a>: độ nhạy, tốc độ đo, độ tin cậy, điện trở vào.</li>
+        <li>Phân biệt <a href="#phuong-phap">đo trực tiếp và gián tiếp</a>, vẽ được hai <a href="#cau-truc">sơ đồ cấu trúc</a>.</li>
+        <li>Kể được <a href="#chuan-hoa">4 cấp chuẩn hoá</a>.</li>
+        <li>Nêu <a href="#sai-so">nguyên nhân và các loại sai số</a>.</li>
+        <li><a href="#tinh-sai-so">Tính được</a> sai số tuyệt đối, tương đối, cấp chính xác và viết kết quả đo.</li>
+      </ol>
+    </div>
+    <nav class="toc" aria-label="Mục lục">
+      <p>Nội dung</p>
+      <ol>
+        <li><a href="#khai-niem">Đo lường là gì</a></li>
+        <li><a href="#dai-luong">Đại lượng đo</a></li>
+        <li><a href="#don-vi">Đơn vị đo</a></li>
+        <li><a href="#dac-tinh">Đặc tính của thiết bị đo</a></li>
+        <li><a href="#phuong-phap">Phương pháp đo</a></li>
+        <li><a href="#cau-truc">Sơ đồ cấu trúc thiết bị đo</a></li>
+        <li><a href="#chuan-hoa">Chuẩn hoá trong đo lường</a></li>
+        <li><a href="#sai-so">Sai số: nguyên nhân, phân loại</a></li>
+        <li><a href="#tinh-sai-so">Tính sai số, viết kết quả</a></li>
+        <li><a href="#vi-du">Ví dụ giải mẫu</a></li>
+        <li><a href="#tom-tat">Bảng tóm tắt</a></li>
+        <li><a href="#trac-nghiem">Trắc nghiệm ôn tập</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1 -->
+    <h2 id="khai-niem"><span class="num">01</span>Đo lường là gì</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Đo là <strong>so với mẫu</strong>: bàn dài 5 gang tay nghĩa là lấy gang tay làm mẫu rồi đếm được 5 lần.</p>
+    <div class="def"><strong>Đo lường</strong> là so sánh đại lượng chưa biết (đại lượng đo) với đại lượng đã được chuẩn hoá (đại lượng mẫu). Kết quả là <strong>một con số kèm đơn vị</strong>.</div>
+    <div class="formula">X = A · X<sub>0</sub><small>X: đại lượng cần đo · A: giá trị đo được (con số) · X<sub>0</sub>: đơn vị đo</small></div>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 560 130" role="img" aria-label="Dòng điện I bằng 5 ampere: thanh dài X được ghép từ 5 đoạn mẫu X 0, mỗi đoạn 1 ampere">
+        <rect class="bar-ac" x="60" y="24" width="400" height="22" rx="3"/>
+        <text class="b" x="30" y="41">X</text>
+        <g class="cell"><rect x="60" y="66" width="80" height="22"/><rect x="140" y="66" width="80" height="22"/><rect x="220" y="66" width="80" height="22"/><rect x="300" y="66" width="80" height="22"/><rect x="380" y="66" width="80" height="22"/></g>
+        <g class="s" text-anchor="middle"><text x="100" y="82">1 A</text><text x="180" y="82">1 A</text><text x="260" y="82">1 A</text><text x="340" y="82">1 A</text><text x="420" y="82">1 A</text></g>
+        <text class="b" x="26" y="82">X<tspan class="sub" dy="3">0</tspan></text>
+        <text class="b warm" x="260" y="116" text-anchor="middle">I = 5 A: con số A = 5, đơn vị X<tspan class="sub" dy="3">0</tspan><tspan dy="-3"> = 1 A</tspan></text>
+      </svg>
+      <figcaption>Đổi đơn vị thì con số đổi theo: 5 A = 5000 mA, nhưng dòng điện vẫn vậy</figcaption>
+    </figure>
+    <p><strong>Ý nghĩa:</strong> muốn điều khiển một đối tượng thì phải biết thông số của nó, mà muốn biết thì phải đo.</p>
+
+    <!-- 2 -->
+    <h2 id="dai-luong"><span class="num">02</span><span class="tag">Trọng tâm</span>Đại lượng đo</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span><strong>Tác động</strong> là tự có điện, <strong>thụ động</strong> là phải cấp điện mới đo được, <strong>không điện</strong> là phải nhờ cảm biến.</p>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 600 210" role="img" aria-label="Sơ đồ phân loại: đại lượng đo chia thành đại lượng điện và đại lượng không điện; đại lượng điện chia tiếp thành tác động và thụ động">
+        <path class="wire" d="M300 42 V58 M170 58 H470 M170 58 V72 M470 58 V72 M170 106 V122 M90 122 H250 M90 122 V136 M250 122 V136"/>
+        <g class="cell"><rect x="225" y="10" width="150" height="32" rx="6"/><rect x="95" y="72" width="150" height="34" rx="6"/><rect x="385" y="72" width="170" height="34" rx="6"/><rect x="20" y="136" width="140" height="60" rx="6"/><rect x="180" y="136" width="140" height="60" rx="6"/></g>
+        <g class="b" text-anchor="middle"><text x="300" y="31">Đại lượng đo</text><text x="170" y="94">Đại lượng điện</text><text x="470" y="94">Không điện</text><text class="warm" x="90" y="160">Tác động</text><text class="ac" x="250" y="160">Thụ động</text></g>
+        <g class="s" text-anchor="middle"><text x="90" y="182">U, I, P</text><text x="250" y="182">R, L, C, hỗ cảm</text><text x="470" y="128">nhiệt độ, áp suất,</text><text x="470" y="146">vận tốc, ánh sáng…</text></g>
+      </svg>
+      <figcaption>Phân loại đại lượng đo theo tính chất</figcaption>
+    </figure>
+    <div class="tablewrap">
+      <table class="small">
+        <thead><tr><th>Loại</th><th>Đặc điểm</th><th>Khi đo</th></tr></thead>
+        <tbody>
+          <tr><td>Điện tác động</td><td>Tự <strong>mang năng lượng điện</strong>: U, I, P</td><td>Không cần nguồn ngoài. Quá lớn thì giảm, quá nhỏ thì khuếch đại</td></tr>
+          <tr><td>Điện thụ động</td><td><strong>Không mang năng lượng điện</strong>: R, L, C, hỗ cảm</td><td>Phải cấp nguồn (pin) ổn định, liên tục</td></tr>
+          <tr><td>Không điện</td><td>Nhiệt độ, áp suất, trọng lượng, lưu lượng…</td><td>Đổi sang tín hiệu điện bằng <strong>cảm biến</strong>, phải phản ánh trung thực</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>Đo nóng – đo nguội</strong> (với đại lượng thụ động): đo <strong>nóng</strong> khi phần tử đang hoạt động trong mạch; đo <strong>nguội</strong> khi phần tử đã ngưng hoạt động hoặc tháo ra khỏi mạch.</div>
+
+    <!-- 3 -->
+    <h2 id="don-vi"><span class="num">03</span>Đơn vị đo</h2>
+    <p>Các nước dùng chung <strong>hệ SI</strong>, gồm hai nhóm: <strong>7 đơn vị cơ bản</strong> và các <strong>đơn vị kéo theo</strong> (dẫn xuất, suy ra từ đơn vị cơ bản).</p>
+    <div class="units">
+      <p class="units-h">7 đơn vị cơ bản</p>
+      <div class="tablewrap">
+        <table class="small">
+          <thead><tr><th>Đại lượng</th><th>Đơn vị</th><th>Ký hiệu</th></tr></thead>
+          <tbody>
+            <tr><td>Chiều dài</td><td>metre <span class="say" title="Cách đọc">mét</span></td><td>m</td></tr>
+            <tr><td>Khối lượng</td><td>kilogram <span class="say" title="Cách đọc">ki-lô-gam</span></td><td>kg</td></tr>
+            <tr><td>Thời gian</td><td>second <span class="say" title="Cách đọc">giây</span></td><td>s</td></tr>
+            <tr class="base"><td>Cường độ dòng điện</td><td>ampere <span class="say" title="Cách đọc">am-pe</span></td><td>A</td></tr>
+            <tr><td>Nhiệt độ</td><td>kelvin <span class="say" title="Cách đọc">ken-vin</span></td><td>K</td></tr>
+            <tr><td>Cường độ sáng</td><td>candela <span class="say" title="Cách đọc">can-đê-la</span></td><td>cd</td></tr>
+            <tr><td>Lượng chất</td><td>mole <span class="say" title="Cách đọc">mol</span></td><td>mol</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="units">
+      <p class="units-h">Đơn vị kéo theo hay gặp trong ngành điện</p>
+      <div class="tablewrap">
+        <table class="small">
+          <thead><tr><th>Đại lượng</th><th>Đơn vị</th><th>Ký hiệu</th></tr></thead>
+          <tbody>
+            <tr><td>Công suất</td><td>watt <span class="say" title="Cách đọc">oát</span></td><td>W</td></tr>
+            <tr><td>Điện tích</td><td>coulomb <span class="say" title="Cách đọc">cu-lông</span></td><td>C</td></tr>
+            <tr><td>Điện áp</td><td>volt <span class="say" title="Cách đọc">vôn</span></td><td>V</td></tr>
+            <tr><td>Điện trở</td><td>ohm <span class="say" title="Cách đọc">ôm</span></td><td>Ω</td></tr>
+            <tr><td>Điện dẫn</td><td>siemens <span class="say" title="Cách đọc">si-men</span></td><td>S</td></tr>
+            <tr><td>Điện dung</td><td>farad <span class="say" title="Cách đọc">fa-ra</span></td><td>F</td></tr>
+            <tr><td>Điện cảm</td><td>henry <span class="say" title="Cách đọc">hen-ri</span></td><td>H</td></tr>
+            <tr><td>Tần số</td><td>hertz <span class="say" title="Cách đọc">héc</span></td><td>Hz</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="units">
+      <p class="units-h">Tiền tố: bội số và ước số (tô màu là hay dùng)</p>
+      <div class="tablewrap">
+        <table class="small">
+          <thead><tr><th>Ước số</th><th>Giá trị</th><th>Bội số</th><th>Giá trị</th></tr></thead>
+          <tbody>
+            <tr class="base"><td>mili <span class="say" title="Cách đọc">mi-li</span> (m)</td><td>10<sup>−3</sup></td><td>kilo <span class="say" title="Cách đọc">ki-lô</span> (k)</td><td>10<sup>3</sup></td></tr>
+            <tr class="base"><td>micro <span class="say" title="Cách đọc">mi-crô</span> (µ)</td><td>10<sup>−6</sup></td><td>mega <span class="say" title="Cách đọc">mê-ga</span> (M)</td><td>10<sup>6</sup></td></tr>
+            <tr class="base"><td>nano <span class="say" title="Cách đọc">na-nô</span> (n)</td><td>10<sup>−9</sup></td><td>giga <span class="say" title="Cách đọc">gi-ga</span> (G)</td><td>10<sup>9</sup></td></tr>
+            <tr class="base"><td>pico <span class="say" title="Cách đọc">pi-cô</span> (p)</td><td>10<sup>−12</sup></td><td>tera <span class="say" title="Cách đọc">tê-ra</span> (T)</td><td>10<sup>12</sup></td></tr>
+            <tr><td>femto (f)</td><td>10<sup>−15</sup></td><td>peta (P)</td><td>10<sup>15</sup></td></tr>
+            <tr><td>atto (a)</td><td>10<sup>−18</sup></td><td>exa (E)</td><td>10<sup>18</sup></td></tr>
+            <tr><td>zepto (z)</td><td>10<sup>−21</sup></td><td>zetta (Z)</td><td>10<sup>21</sup></td></tr>
+            <tr><td>yocto (y)</td><td>10<sup>−24</sup></td><td>yotta (Y)</td><td>10<sup>24</sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="units-ex">Ví dụ: 2 kΩ = 2·10<sup>3</sup> Ω · 100 µA = 100·10<sup>−6</sup> A = 0,1 mA.</p>
+    </div>
+
+    <!-- 4 -->
+    <h2 id="dac-tinh"><span class="num">04</span>Đặc tính của thiết bị đo</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Cân tiểu ly nhúc nhích khi thêm một hạt gạo, cân tạ thì không: cân tiểu ly có <strong>độ nhạy</strong> cao hơn.</p>
+    <p><strong>Chức năng:</strong> biến đại lượng cần đo thành tín hiệu dễ quan sát (kim, số, dạng sóng).</p>
+    <div class="def"><strong>Độ nhạy S</strong>: tỉ số giữa biến thiên đầu ra và biến thiên đầu vào tương ứng. Thiết bị tuyến tính thì Y = S·X.</div>
+    <div class="formula">S = <span class="frac"><span>ΔY</span><span>ΔX</span></span><small>ΔY: biến thiên đầu <strong>ra</strong> (vd. góc quay kim) · ΔX: biến thiên đầu <strong>vào</strong> (đại lượng đo)</small></div>
+    <div class="def"><strong>Ngưỡng nhạy ε</strong>: giá trị nhỏ nhất thiết bị còn phân biệt được. ΔX &lt; ε thì kim đứng yên do ma sát, hiện tượng trễ. Vd. công tơ một pha không quay khi tải quá nhỏ, chẳng hạn dưới 10 W.</div>
+    <figure class="sim" id="simS">
+      <p class="sim-h">Thử ngay · Độ nhạy và ngưỡng nhạy của vôn kế kim</p>
+      <div class="simbox">
+        <svg viewBox="0 0 600 220" role="img" aria-labelledby="sTitle">
+          <title id="sTitle">Mặt vôn kế kim: kim quay một góc bằng độ nhạy nhân điện áp, đứng yên khi điện áp nhỏ hơn ngưỡng nhạy.</title>
+          <rect class="part" x="160" y="14" width="280" height="196" rx="12"/>
+          <g id="sTicks"></g>
+          <line class="ring" id="sNeedle" x1="300" y1="180" x2="300" y2="70" style="stroke-width:3"/>
+          <circle class="node" cx="300" cy="180" r="8"/>
+          <text class="b" x="300" y="150" text-anchor="middle">V</text>
+          <text class="b warm" id="sAng" x="454" y="60"></text>
+          <text class="s" id="sState" x="454" y="84"></text>
+        </svg>
+      </div>
+      <div class="sl"><label for="sX">Điện áp vào X</label><input type="range" id="sX" min="0" max="30" step="0.5" value="10"><output id="sXo" for="sX">10 V</output></div>
+      <div class="sl"><label for="sS">Độ nhạy S</label><input type="range" id="sS" min="0.5" max="3" step="0.5" value="2"><output id="sSo" for="sS">2 °/V</output></div>
+      <div class="sl"><label for="sE">Ngưỡng nhạy ε</label><input type="range" id="sE" min="0" max="5" step="0.5" value="1"><output id="sEo" for="sE">1 V</output></div>
+      <p class="live" id="sLive" aria-live="polite"></p>
+      <figcaption>Tăng S: cùng điện áp mà kim quay nhiều hơn, dễ đọc hơn. Kéo X xuống dưới ε: kim đứng yên.</figcaption>
+    </figure>
+    <div class="tablewrap">
+      <table class="small">
+        <thead><tr><th>Đặc tính</th><th>Ý nghĩa</th></tr></thead>
+        <tbody>
+          <tr><td>Tốc độ đo</td><td>v = <span class="frac"><span>1</span><span>ΔT</span></span>, với ΔT là thời gian ngắn nhất giữa hai lần đo ổn định. ΔT càng nhỏ, đo càng nhanh</td></tr>
+          <tr><td>Độ tin cậy</td><td>Khả năng làm việc không hư hỏng trong thời gian quy định. Phụ thuộc linh kiện, kết cấu, điều kiện làm việc</td></tr>
+          <tr><td>Điện trở vào</td><td>Nội trở của thiết bị đo. Thiết bị lấy bớt năng lượng của mạch nên <strong>gây ra sai số</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>Mẹo:</strong> vôn kế mắc song song nên điện trở vào cần <strong>càng lớn càng tốt</strong>; ampe kế mắc nối tiếp nên cần <strong>càng nhỏ càng tốt</strong>.</div>
+
+    <!-- 5 -->
+    <h2 id="phuong-phap"><span class="num">05</span>Phương pháp đo</h2>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 600 190" role="img" aria-label="Bên trái đo trực tiếp: ohm kế mắc vào điện trở, đọc ngay R. Bên phải đo gián tiếp: vôn kế mắc song song, ampe kế mắc nối tiếp với điện trở rồi tính P bằng U nhân I">
+        <text class="b ac" x="130" y="18" text-anchor="middle">Trực tiếp</text>
+        <path class="wire" d="M60 70 H112 M148 70 H200 V132 H160 M60 70 V132 H100"/>
+        <circle class="load" cx="130" cy="70" r="18"/><rect class="load" x="100" y="122" width="60" height="20" rx="3"/>
+        <g class="b" text-anchor="middle"><text x="130" y="75">Ω</text><text x="130" y="162">R</text></g>
+        <text class="s" x="130" y="184" text-anchor="middle">đọc ngay R = 220 Ω</text>
+        <line class="dash" x1="262" y1="10" x2="262" y2="180"/>
+        <text class="b warm" x="430" y="18" text-anchor="middle">Gián tiếp</text>
+        <path class="wire" d="M310 132 V100 M310 88 V50 H342 M378 50 H500 V68 M500 112 V132 H310 M500 50 H556 V72 M556 108 V132 H500"/>
+        <path class="wire" d="M296 100 H324"/><path class="plate" d="M303 88 H317"/>
+        <circle class="load" cx="360" cy="50" r="18"/><circle class="load" cx="556" cy="90" r="18"/><rect class="load" x="490" y="68" width="20" height="44" rx="3"/>
+        <g class="b" text-anchor="middle"><text x="360" y="55">A</text><text x="556" y="95">V</text><text x="474" y="95">R</text></g>
+        <text class="s" x="430" y="162" text-anchor="middle">đọc U = 12 V, I = 0,5 A</text>
+        <text class="s" x="430" y="184" text-anchor="middle">rồi tính P = U·I = 6 W</text>
+      </svg>
+      <figcaption>Trực tiếp: đo một lần là có kết quả. Gián tiếp: đo vài đại lượng rồi tính</figcaption>
+    </figure>
+    <div class="tablewrap">
+      <table class="small">
+        <thead><tr><th></th><th>Trực tiếp</th><th>Gián tiếp</th></tr></thead>
+        <tbody>
+          <tr><td>Kết quả</td><td>Có ngay từ <strong>một lần đo</strong></td><td><strong>Tính</strong> từ nhiều kết quả đo trực tiếp</td></tr>
+          <tr><td>Ví dụ</td><td>Ohm kế đo R, ampe kế đo I</td><td>Đo U và I rồi tính P = U·I</td></tr>
+          <tr><td>Lưu ý</td><td>Nhanh, đơn giản</td><td>Sai số <strong>tích luỹ</strong> qua các lần đo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>Phân biệt chỉ mang tính tương đối:</strong> đo dòng bằng đồng hồ số xem là trực tiếp, nhưng bên trong, dòng được đổi thành điện áp rồi mới đo.</div>
+
+    <!-- 6 -->
+    <h2 id="cau-truc"><span class="num">06</span>Sơ đồ cấu trúc thiết bị đo</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span><strong>Biến đổi thẳng</strong> đi một mạch tới hiển thị. <strong>So sánh</strong> có thêm đường hồi tiếp quay về để so với mẫu.</p>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 600 270" role="img" aria-label="Sơ đồ biến đổi thẳng: đại lượng cần đo, chuyển đổi sơ cấp, biến đổi, hiển thị. Sơ đồ so sánh: đại lượng cần đo, chuyển đổi sơ cấp, so sánh, biến đổi, hiển thị, có khối biến đổi ngược hồi tiếp từ sau khối biến đổi về khối so sánh">
+        <text class="b ac" x="10" y="18">Dạng biến đổi thẳng</text>
+        <path class="arr" d="M110 54 H150 m-7 -5 l7 5 l-7 5 M260 54 H310 m-7 -5 l7 5 l-7 5 M410 54 H470 m-7 -5 l7 5 l-7 5"/>
+        <g class="cell"><rect x="10" y="32" width="100" height="44" rx="5"/><rect x="150" y="32" width="110" height="44" rx="5"/><rect x="310" y="32" width="100" height="44" rx="5"/><rect x="470" y="32" width="100" height="44" rx="5"/></g>
+        <g class="s" text-anchor="middle"><text x="60" y="50">Đại lượng</text><text x="60" y="67">cần đo</text><text x="205" y="50">Chuyển đổi</text><text x="205" y="67">sơ cấp</text><text x="360" y="59">Biến đổi</text><text x="520" y="59">Hiển thị</text></g>
+        <text class="b warm" x="10" y="118">Dạng so sánh</text>
+        <path class="arr" d="M96 154 H120 m-7 -5 l7 5 l-7 5 M216 154 H240 m-7 -5 l7 5 l-7 5 M330 154 H360 m-7 -5 l7 5 l-7 5 M450 154 H500 m-7 -5 l7 5 l-7 5"/>
+        <path class="heat" d="M474 154 V226 H420 m7 -5 l-7 5 l7 5 M320 226 H285 V176 m-5 7 l5 -7 l5 7"/>
+        <g class="cell"><rect x="10" y="132" width="86" height="44" rx="5"/><rect x="120" y="132" width="96" height="44" rx="5"/><rect x="240" y="132" width="90" height="44" rx="5"/><rect x="360" y="132" width="90" height="44" rx="5"/><rect x="500" y="132" width="90" height="44" rx="5"/><rect x="320" y="204" width="100" height="44" rx="5"/></g>
+        <g class="s" text-anchor="middle"><text x="53" y="150">Đại lượng</text><text x="53" y="167">cần đo</text><text x="168" y="150">Chuyển đổi</text><text x="168" y="167">sơ cấp</text><text x="285" y="159">So sánh</text><text x="405" y="159">Biến đổi</text><text x="545" y="159">Hiển thị</text><text x="370" y="222">Biến đổi</text><text x="370" y="239">ngược</text></g>
+        <text class="s warm" x="484" y="214">hồi tiếp</text>
+      </svg>
+      <figcaption>Khác nhau ở khối So sánh và khối Biến đổi ngược</figcaption>
+    </figure>
+    <ul>
+      <li><strong>Chuyển đổi sơ cấp:</strong> đổi đại lượng cần đo thành tín hiệu điện (cảm biến).</li>
+      <li><strong>Biến đổi:</strong> tính toán, đổi tín hiệu cho hợp với lưu trữ, hiển thị.</li>
+      <li><strong>Biến đổi ngược:</strong> đưa tín hiệu hồi tiếp về khối so sánh.</li>
+      <li><strong>So sánh:</strong> so đại lượng cần đo với đại lượng mẫu.</li>
+      <li><strong>Hiển thị:</strong> thể hiện kết quả, có 3 loại dưới đây.</li>
+    </ul>
+    <div class="gallery">
+      <p class="gallery-h">3 kiểu hiển thị ngoài thực tế</p>
+      <div class="ggrid">
+        <figure class="gcard">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Analogmultimeter.jpg" alt="Đồng hồ vạn năng kim" width="444" height="600" loading="lazy">
+          <figcaption><strong>Cơ điện (chỉ thị kim).</strong> Đồng hồ vạn năng kim (VOM).<span class="credit">Ảnh: Michael Häckel · Public domain · <a href="https://commons.wikimedia.org/w/index.php?curid=2491147" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+        </figure>
+        <figure class="gcard">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Hameg_oscilloscope_HM_207.jpg/960px-Hameg_oscilloscope_HM_207.jpg" alt="Máy hiện sóng dùng ống tia điện tử" width="960" height="1142" loading="lazy">
+          <figcaption><strong>Tự ghi (ống tia điện tử).</strong> Máy hiện sóng vẽ dạng sóng lên màn hình.<span class="credit">Ảnh: Wolfgang Stief · CC0 · <a href="https://commons.wikimedia.org/w/index.php?curid=126926614" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+        </figure>
+        <figure class="gcard">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Digital_Multimeter_%28To_measure_Voltage%2C_Current_and_Resistance%29.jpg/960px-Digital_Multimeter_%28To_measure_Voltage%2C_Current_and_Resistance%29.jpg" alt="Đồng hồ vạn năng số" width="720" height="960" loading="lazy">
+          <figcaption><strong>Số (LCD, LED).</strong> Đồng hồ vạn năng số, đọc thẳng con số.<span class="credit">Ảnh: K.Venkataramana · CC0 · <a href="https://commons.wikimedia.org/w/index.php?curid=163067537" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <a class="practice" href="/machbuck"><span class="practice-k">Dự án</span><span class="practice-t">Mạch hạ áp Buck 24V xuống 12V</span><span class="practice-d">Ứng dụng hồi tiếp và so sánh: IC liên tục đo áp ra, so với mẫu rồi chỉnh cho đúng 12 V.</span><span class="practice-go" aria-hidden="true">Xem mạch →</span></a>
+
+    <!-- 7 -->
+    <h2 id="chuan-hoa"><span class="num">07</span>Chuẩn hoá trong đo lường</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Giống <strong>chỉnh đồng hồ theo giờ chuẩn</strong>: cấp dưới lấy cấp trên làm mẫu.</p>
+    <p><strong>Vì sao cần?</strong> Vận chuyển và sử dụng làm thiết bị giảm độ chính xác, nên phải <strong>kiểm định định kỳ</strong>; giấy chứng nhận chỉ có giá trị trong một thời hạn. Thiết bị càng chính xác càng đắt, nên chọn cấp <strong>vừa đủ</strong> cho công việc.</p>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 600 220" role="img" aria-label="Hình tháp 4 cấp chuẩn hoá từ trên xuống: quốc tế, quốc gia, khu vực, phòng thí nghiệm">
+        <g class="cell"><path d="M150 10 L180 58 H120 Z"/><path d="M120 58 H180 L210 108 H90 Z"/><path d="M90 108 H210 L240 158 H60 Z"/><path d="M60 158 H240 L270 208 H30 Z"/></g>
+        <g class="b" text-anchor="middle"><text x="150" y="48">1</text><text x="150" y="90">2</text><text x="150" y="140">3</text><text x="150" y="190">4</text></g>
+        <path class="dash" d="M172 44 H300 M200 90 H300 M230 140 H300 M260 190 H300"/>
+        <g class="b"><text class="warm" x="308" y="40">Chuẩn quốc tế</text><text x="308" y="86">Chuẩn quốc gia</text><text x="308" y="136">Chuẩn khu vực</text><text x="308" y="186">Chuẩn phòng thí nghiệm</text></g>
+        <g class="s"><text x="308" y="57">Trung tâm đo lường quốc tế, Paris (Pháp)</text><text x="308" y="103">Viện định chuẩn của mỗi nước</text><text x="308" y="153">Trung tâm định chuẩn từng khu vực</text><text x="308" y="203">chuẩn hoá thiết bị dùng trong sản xuất</text></g>
+      </svg>
+      <figcaption>International → National → Zone → Lab standard: càng lên cao càng chính xác</figcaption>
+    </figure>
+
+    <!-- 8 -->
+    <h2 id="sai-so"><span class="num">08</span><span class="tag">Trọng tâm</span>Sai số: nguyên nhân và phân loại</h2>
+    <div class="def"><strong>Sai số</strong> là độ lệch của kết quả đo so với giá trị đúng. <strong>Mọi phép đo đều có sai số</strong>, chỉ khác lớn hay bé.</div>
+    <h3>Nguyên nhân</h3>
+    <ul>
+      <li><strong>Chủ quan</strong> (do người đo): không nắm nguyên lý, không bảo đảm điều kiện đo, ghi sai kết quả.</li>
+      <li><strong>Khách quan</strong> (còn lại): do thiết bị đo hoặc do môi trường.</li>
+    </ul>
+    <h3>Phân loại</h3>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 600 200" role="img" aria-label="Hai bia bắn: sai số hệ thống thì các điểm chụm lại nhưng cùng lệch một phía; sai số ngẫu nhiên thì các điểm rải đều quanh tâm">
+        <g class="orb"><circle cx="150" cy="90" r="76"/><circle cx="150" cy="90" r="50"/><circle cx="150" cy="90" r="24"/><circle cx="450" cy="90" r="76"/><circle cx="450" cy="90" r="50"/><circle cx="450" cy="90" r="24"/></g>
+        <g class="cap"><circle cx="150" cy="90" r="3"/><circle cx="450" cy="90" r="3"/></g>
+        <g class="bar-warm"><circle cx="190" cy="52" r="5"/><circle cx="200" cy="60" r="5"/><circle cx="186" cy="64" r="5"/><circle cx="198" cy="46" r="5"/><circle cx="208" cy="52" r="5"/></g>
+        <g class="bar-ac"><circle cx="412" cy="70" r="5"/><circle cx="478" cy="52" r="5"/><circle cx="492" cy="112" r="5"/><circle cx="430" cy="134" r="5"/><circle cx="444" cy="42" r="5"/><circle cx="462" cy="104" r="5"/></g>
+        <g class="b" text-anchor="middle"><text class="warm" x="150" y="190">Hệ thống: lệch đều một phía</text><text class="ac" x="450" y="190">Ngẫu nhiên: rải quanh tâm</text></g>
+      </svg>
+      <figcaption>Tâm bia là giá trị đúng, mỗi chấm là một lần đo</figcaption>
+    </figure>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Loại</th><th>Do đâu</th><th>Đặc điểm</th><th>Cách giảm</th></tr></thead>
+        <tbody>
+          <tr><td>Chủ quan</td><td>Lỗi người dùng: đọc sai, dùng sai, chọn sai dụng cụ</td><td>Tránh được</td><td>Làm đúng quy trình, đọc kỹ</td></tr>
+          <tr><td>Hệ thống</td><td>Bản thân dụng cụ; nhiệt độ, độ ẩm, từ trường, điện trường nhiễu</td><td>Lặp lại, <strong>có quy luật</strong></td><td><strong>Kiểm định thiết bị thường xuyên</strong></td></tr>
+          <tr><td>Ngẫu nhiên</td><td>Yếu tố bất thường, nhiều ảnh hưởng nhỏ</td><td><strong>Không có quy luật</strong></td><td><strong>Đo nhiều lần</strong>, xử lý bằng thống kê (lấy trung bình)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 9 -->
+    <h2 id="tinh-sai-so"><span class="num">09</span><span class="tag">Trọng tâm</span>Tính sai số và viết kết quả đo</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Ba công thức đều lấy <strong>ΔX ở tử số</strong>. Chia cho giá trị thực là sai số tương đối, chia cho cả thang đo là sai số quy dẫn.</p>
+    <h3>Sai số tuyệt đối</h3>
+    <div class="formula">ΔX = | X<sub>Đ</sub> − X<sub>T</sub> |<small>X<sub>Đ</sub>: giá trị đo được · X<sub>T</sub>: giá trị thực · ΔX cùng đơn vị với X</small></div>
+    <div class="note"><strong>X<sub>T</sub> lấy ở đâu?</strong> Giá trị đúng tuyệt đối thường không biết trước, nên dùng giá trị thực X<sub>T</sub>: số đo của dụng cụ <strong>chính xác hơn</strong>, hoặc trung bình của nhiều lần đo độc lập.</div>
+    <h3>Sai số tương đối (giới hạn sai số)</h3>
+    <div class="formula">δ<sub>X</sub> = <span class="frac"><span>ΔX</span><span>X<sub>T</sub></span></span> · 100%<small>Dùng để đánh giá độ chính xác của <strong>phép đo</strong></small></div>
+    <h3>Sai số quy dẫn và cấp chính xác</h3>
+    <div class="formula">δ<sub>qd</sub> = <span class="frac"><span>ΔX</span><span>X<sub>max</sub></span></span> · 100% &nbsp;&nbsp;&nbsp; CCX = <span class="frac"><span>ΔX<sub>max</sub></span><span>X<sub>max</sub></span></span> · 100%<small>X<sub>max</sub>: giá trị lớn nhất của thang đo (định mức) · ΔX<sub>max</sub>: sai số tuyệt đối lớn nhất cho phép</small></div>
+    <div class="def"><strong>Cấp chính xác CCX</strong> là sai số quy dẫn lớn nhất cho phép, dùng để đánh giá <strong>dụng cụ đo</strong>. Các cấp thường gặp: 0,02; 0,05; 0,1; 0,2; 0,5; 1; 1,5; 2,5; 4; 5. Số càng nhỏ càng chính xác; dụng cụ sai vượt mức thì phải hạ cấp.</div>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 600 210" role="img" aria-label="Mặt ampe kế kim thang 0 đến 10 ampere, góc dưới bên phải ghi số 2.5 là cấp chính xác, nghĩa là sai số lớn nhất 0,25 ampere">
+        <rect class="cell" x="40" y="10" width="240" height="190" rx="10"/>
+        <path class="axis" d="M75 97 A120 120 0 0 1 245 97"/>
+        <path class="axis" d="M75 97 l-7 -7 M113.5 71.5 l-3.8 -9.2 M160 62 v-10 M206.5 71.5 l3.8 -9.2 M245 97 l7 -7"/>
+        <g class="s" text-anchor="middle"><text x="60" y="86">0</text><text x="105" y="56">2,5</text><text x="160" y="46">5</text><text x="215" y="56">7,5</text><text x="260" y="86">10</text></g>
+        <path class="heat" d="M160 182 L134 82"/>
+        <circle class="cap" cx="160" cy="182" r="7"/>
+        <text class="b big" x="160" y="128" text-anchor="middle">A</text>
+        <circle class="outer" cx="244" cy="170" r="20"/><text class="b warm" x="244" y="175" text-anchor="middle">2.5</text>
+        <path class="arr" d="M330 170 H272 m7 -5 l-7 5 l7 5"/>
+        <text class="b" x="338" y="60">I<tspan class="sub" dy="3">max</tspan><tspan dy="-3"> = 10 A, CCX = 2,5%</tspan></text>
+        <text class="b ac" x="338" y="90">ΔI<tspan class="sub" dy="3">max</tspan><tspan dy="-3"> = 2,5% · 10 A = 0,25 A</tspan></text>
+        <text class="s" x="338" y="166">cấp chính xác ghi ngay</text><text class="s" x="338" y="183">trên mặt đồng hồ</text>
+      </svg>
+      <figcaption>Đọc cấp chính xác trên mặt ampe kế kim</figcaption>
+    </figure>
+    <figure class="photo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Analog_panel_%28switch%29_voltmeter_M_364.jpg/960px-Analog_panel_%28switch%29_voltmeter_M_364.jpg" alt="Vôn kế kim gắn bảng thang 0 đến 6 V, số 4,0 bên cạnh ngôi sao là cấp chính xác" width="960" height="854" loading="lazy">
+      <figcaption><strong>Thiết bị thực tế · Vôn kế gắn bảng.</strong> Thang 0 – 6 V, góc trái mặt số ghi <strong>4,0</strong>: cấp chính xác 4, sai số lớn nhất 0,24 V.<span class="credit">Ảnh: Andrey Shtanko · CC BY 4.0 · <a href="https://commons.wikimedia.org/w/index.php?curid=79201779" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+    </figure>
+    <h3>Viết kết quả đo</h3>
+    <p>Kết quả đo là <strong>một khoảng giá trị</strong>, không phải một con số duy nhất:</p>
+    <div class="formula">X<sub>T</sub> − ΔX ≤ X<sub>Đ</sub> ≤ X<sub>T</sub> + ΔX<small>Viết gọn: X<sub>Đ</sub> = X<sub>T</sub> ± ΔX &nbsp;hoặc&nbsp; X<sub>Đ</sub> = X<sub>T</sub> ± δ<sub>X</sub></small></div>
+    <ul>
+      <li>[190 V; 210 V] ⇒ U = 200 V ± 10 V hoặc U = 200 V ± 5%.</li>
+      <li>[180 Ω; 220 Ω] ⇒ R = 200 Ω ± 20 Ω hoặc R = 200 Ω ± 10%.</li>
+    </ul>
+    <figure class="sim" id="simE">
+      <p class="sim-h">Thử ngay · Chọn tầm đo để sai số nhỏ</p>
+      <div class="simbox">
+        <svg viewBox="0 0 600 150" role="img" aria-labelledby="eTitle">
+          <title id="eTitle">Thang đo từ 0 đến U max, vạch giá trị thực và dải sai số cho phép quanh nó.</title>
+          <rect class="track" x="40" y="60" width="520" height="26" rx="4"/>
+          <rect class="fillU" id="eBand" x="0" y="60" width="10" height="26" style="opacity:.45"/>
+          <line class="cursor" id="eMark" x1="0" y1="48" x2="0" y2="98" style="stroke-width:3"/>
+          <g id="eTicks"></g>
+          <text class="b warm" id="eLab" x="0" y="38" text-anchor="middle"></text>
+        </svg>
+      </div>
+      <div class="controls" id="eRanges" role="group" aria-label="Tầm đo">
+        <button type="button" data-r="150" aria-pressed="false">Tầm 150 V</button>
+        <button type="button" data-r="300" aria-pressed="true">Tầm 300 V</button>
+        <button type="button" data-r="600" aria-pressed="false">Tầm 600 V</button>
+      </div>
+      <div class="sl"><label for="eU">Điện áp thực U<sub>T</sub></label><input type="range" id="eU" min="10" max="300" step="5" value="120"><output id="eUo" for="eU">120 V</output></div>
+      <div class="sl"><label for="eC">Cấp chính xác</label><input type="range" id="eC" min="0" max="6" step="1" value="3"><output id="eCo" for="eC">1</output></div>
+      <p class="live" id="eLive" aria-live="polite"></p>
+      <figcaption>Cùng đo 120 V: tầm 150 V cho sai số 1,25%, tầm 600 V tới 5%. Chọn <strong>tầm nhỏ nhất mà vẫn lớn hơn</strong> giá trị cần đo.</figcaption>
+    </figure>
+    <h3>Kiểm định đồng hồ</h3>
+    <p>So đồng hồ cần kiểm với đồng hồ chuẩn <strong>chính xác hơn</strong>:</p>
+    <div class="tablewrap">
+      <table class="small">
+        <thead><tr><th>Cần kiểm định</th><th>Dùng để so</th></tr></thead>
+        <tbody>
+          <tr><td>Đồng hồ thường, CCX từ 0,5 – 1 trở lên</td><td>Đồng hồ CCX 0,1; 0,2</td></tr>
+          <tr><td>Chuẩn cấp 2 (0,1 ≤ CCX ≤ 0,2)</td><td>Chuẩn cấp 1</td></tr>
+          <tr><td>Chuẩn cấp 1 (CCX &lt; 0,1)</td><td>Đồng hồ chuẩn gốc, phương pháp đặc biệt</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 10 -->
+    <h2 id="vi-du"><span class="num">10</span>Ví dụ giải mẫu</h2>
+    <h3>Ví dụ 1: kiểm tra vôn kế bằng vôn kế mẫu</h3>
+    <p>Vôn kế cần kiểm có tầm 200 V chỉ <strong>124,5 V</strong>; vôn kế mẫu (CCX 0,1) chỉ <strong>128 V</strong>. Tính ΔU, δ<sub>U</sub> và CCX, biết ΔU này là lớn nhất.</p>
+    <div class="steps">
+      <h4>a. Sai số tuyệt đối, tương đối</h4>
+      <p>ΔU = |U<sub>Đ</sub> − U<sub>T</sub>| = |124,5 − 128| = <span class="ans">3,5 V</span></p>
+      <p>δ<sub>U</sub> = <span class="frac"><span>ΔU</span><span>U<sub>T</sub></span></span> · 100% = <span class="frac"><span>3,5</span><span>128</span></span> · 100% = <span class="ans">2,73%</span></p>
+      <h4>b. Cấp chính xác</h4>
+      <p>CCX = <span class="frac"><span>ΔU<sub>max</sub></span><span>U<sub>max</sub></span></span> · 100% = <span class="frac"><span>3,5</span><span>200</span></span> · 100% = <span class="ans">1,75%</span></p>
+    </div>
+    <h3>Ví dụ 2: đo nguồn 30 V</h3>
+    <p>Nguồn định mức 30 V, vôn kế tầm 50 V đo được <strong>30,1 V</strong>. Tính ΔU, δ<sub>U</sub> và CCX, biết ΔU này là lớn nhất.</p>
+    <div class="steps">
+      <h4>a. Sai số tuyệt đối, tương đối</h4>
+      <p>ΔU = |30,1 − 30| = <span class="ans">0,1 V</span></p>
+      <p>δ<sub>U</sub> = <span class="frac"><span>0,1</span><span>30</span></span> · 100% = <span class="ans">0,33%</span></p>
+      <h4>b. Cấp chính xác</h4>
+      <p>CCX = <span class="frac"><span>0,1</span><span>50</span></span> · 100% = <span class="ans">0,2%</span></p>
+    </div>
+    <h3>Ví dụ 3: biết cấp chính xác, tìm khoảng kết quả</h3>
+    <p>Vôn kế có sai số tầm đo ±1% ở tầm 300 V, dùng đo điện áp <strong>120 V</strong>. Tính giới hạn sai số, viết kết quả và tìm khoảng giá trị.</p>
+    <div class="steps">
+      <h4>a. Giới hạn sai số và kết quả đo</h4>
+      <p>ΔU<sub>max</sub> = <span class="frac"><span>CCX · U<sub>max</sub></span><span>100</span></span> = <span class="frac"><span>1 · 300</span><span>100</span></span> = <span class="ans">3 V</span></p>
+      <p>δ<sub>U</sub> = <span class="frac"><span>3</span><span>120</span></span> · 100% = <span class="ans">2,5%</span></p>
+      <p>U<sub>Đ</sub> = <span class="ans">120 V ± 3 V</span> hoặc <span class="ans">120 V ± 2,5%</span></p>
+      <h4>b. Khoảng giá trị</h4>
+      <p><span class="ans">117 V ≤ U<sub>Đ</sub> ≤ 123 V</span></p>
+    </div>
+    <div class="note"><strong>Hay nhầm:</strong> sai số tương đối chia cho <strong>giá trị thực</strong>, cấp chính xác chia cho <strong>giá trị lớn nhất của thang đo</strong>. Vì X<sub>T</sub> ≤ X<sub>max</sub> nên với cùng ΔX, δ<sub>X</sub> không bao giờ nhỏ hơn δ<sub>qd</sub>.</div>
+
+    <!-- 11 -->
+    <h2 id="tom-tat"><span class="num">11</span>Bảng tóm tắt</h2>
+    <div class="tablewrap">
+      <table class="small">
+        <thead><tr><th>Nội dung</th><th>Cần nhớ</th></tr></thead>
+        <tbody>
+          <tr><td>Đo lường</td><td>So với mẫu: X = A·X<sub>0</sub></td></tr>
+          <tr><td>Đại lượng đo</td><td>Điện (tác động: U, I, P; thụ động: R, L, C) và không điện (cần cảm biến)</td></tr>
+          <tr><td>Độ nhạy</td><td>S = <span class="frac"><span>ΔY</span><span>ΔX</span></span> = <span class="frac"><span>ra</span><span>vào</span></span>; ngưỡng nhạy ε</td></tr>
+          <tr><td>Tốc độ đo</td><td>v = <span class="frac"><span>1</span><span>ΔT</span></span></td></tr>
+          <tr><td>Phương pháp đo</td><td>Trực tiếp (đọc ngay), gián tiếp (đo rồi tính)</td></tr>
+          <tr><td>Cấu trúc</td><td>Biến đổi thẳng; so sánh (có hồi tiếp)</td></tr>
+          <tr><td>4 cấp chuẩn</td><td>Quốc tế → quốc gia → khu vực → phòng thí nghiệm</td></tr>
+          <tr><td>Loại sai số</td><td>Chủ quan; hệ thống (kiểm định); ngẫu nhiên (đo nhiều lần)</td></tr>
+          <tr><td>Sai số tuyệt đối</td><td>ΔX = |X<sub>Đ</sub> − X<sub>T</sub>|</td></tr>
+          <tr><td>Sai số tương đối</td><td>δ<sub>X</sub> = <span class="frac"><span>ΔX</span><span>X<sub>T</sub></span></span> · 100%, đánh giá phép đo</td></tr>
+          <tr><td>Cấp chính xác</td><td>CCX = <span class="frac"><span>ΔX<sub>max</sub></span><span>X<sub>max</sub></span></span> · 100%, đánh giá dụng cụ đo</td></tr>
+          <tr><td>Kết quả đo</td><td>X<sub>Đ</sub> = X<sub>T</sub> ± ΔX hoặc X<sub>T</sub> ± δ<sub>X</sub></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 12 -->
+    <h2 id="trac-nghiem"><span class="num">12</span>Trắc nghiệm ôn tập</h2>
+    <p>13 câu, chọn đáp án để xem giải thích.</p>
+    <div class="quiz" id="quiz"></div>
+
+    <a class="back" href="/namnhat-doluongdien">← Về Đo lường điện (Năm nhất)</a>
+  </article>
+</div>
+<script src="/assets/posts.js?v=20261108d"></script>
+<script src="/assets/site.js?v=20261108d"></script>
+<script>
+/* Mô phỏng Chương 1 Đo lường điện: độ nhạy – ngưỡng nhạy, chọn tầm đo theo cấp chính xác */
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  /* Nút VI/EN (assets/i18n.js) đặt <html lang> rồi phát "ct:lang": mỗi mô phỏng vẽ lại theo ngôn ngữ. */
+  function isEn() { return document.documentElement.lang === "en"; }
+  function tr(vi, en) { return isEn() ? en : vi; }
+  function fmt(x, d) {
+    var p = Math.pow(10, d == null ? 2 : d), t = String(Math.round(x * p) / p);
+    return isEn() ? t : t.replace(".", ",");
+  }
+  function frac(a, b) { return '<span class="frac"><span>' + a + "</span><span>" + b + "</span></span>"; }
+  function svgEl(tag, attrs, text) {
+    var el = document.createElementNS(NS, tag);
+    Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  function bind(ids, draw) {
+    ids.forEach(function (id) { $(id).addEventListener("input", draw); });
+    document.addEventListener("ct:lang", draw);
+    draw();
+  }
+
+  /* 1. Góc quay kim α = S·X, đứng yên khi X < ε */
+  function initSensitivity() {
+    var CX = 300, CY = 180, FULL = 90;
+    function polar(deg, r) {
+      var a = (deg - FULL / 2) * Math.PI / 180;
+      return { x: CX + r * Math.sin(a), y: CY - r * Math.cos(a) };
+    }
+    for (var d = 0; d <= FULL; d += 15) {
+      var p = polar(d, 118), q = polar(d, 128), t = polar(d, 142);
+      $("sTicks").appendChild(svgEl("line", { "class": "thin", x1: p.x, y1: p.y, x2: q.x, y2: q.y }));
+      $("sTicks").appendChild(svgEl("text", { "class": "s", x: t.x, y: t.y + 4, "text-anchor": "middle" }, d + "°"));
+    }
+    bind(["sX", "sS", "sE"], function () {
+      var x = +$("sX").value, s = +$("sS").value, e = +$("sE").value;
+      var isStill = x === 0 || x < e, a = isStill ? 0 : s * x, tip = polar(a, 112);
+      $("sXo").textContent = fmt(x, 1) + " V";
+      $("sSo").textContent = fmt(s, 1) + " °/V";
+      $("sEo").textContent = fmt(e, 1) + " V";
+      $("sNeedle").setAttribute("x2", tip.x);
+      $("sNeedle").setAttribute("y2", tip.y);
+      $("sAng").textContent = "α = " + fmt(a, 1) + "°";
+      $("sState").textContent = isStill ? tr("kim đứng yên", "needle at rest") : tr("kim quay", "needle moves");
+      $("sLive").innerHTML = x === 0
+        ? tr("Chưa có điện áp vào nên kim ở vạch 0.", "No input voltage, so the needle stays at 0.")
+        : isStill
+          ? tr("X = " + fmt(x, 1) + " V &lt; ε = " + fmt(e, 1) + " V: <span class=\"neg\">dưới ngưỡng nhạy</span>, thiết bị không nhận ra.",
+            "X = " + fmt(x, 1) + " V &lt; ε = " + fmt(e, 1) + " V: <span class=\"neg\">below the threshold</span>, the instrument does not respond.")
+          : "α = S·X = " + fmt(s, 1) + " × " + fmt(x, 1) + " = <b>" + fmt(a, 2) + "°</b>. " +
+            tr("Tăng thêm 1 V thì kim quay thêm ", "One more volt turns the needle by another ") + fmt(s, 1) + "°.";
+    });
+  }
+
+  /* 2. ΔU_max = CCX·U_max/100 không đổi trên cả tầm đo nên tầm càng lớn, sai số tương đối càng lớn */
+  function initRange() {
+    var CLASSES = [0.1, 0.2, 0.5, 1, 1.5, 2.5, 5], X0 = 40, W = 520, range = 300;
+    var buttons = Array.prototype.slice.call(document.querySelectorAll("#eRanges button"));
+    function draw() {
+      var u = +$("eU").value, c = CLASSES[+$("eC").value], du = c * range / 100, delta = du / u * 100;
+      function xs(v) { return X0 + W * clamp(v, 0, range) / range; }
+      $("eUo").textContent = u + " V";
+      $("eCo").textContent = fmt(c, 1);
+      var ticks = $("eTicks");
+      ticks.textContent = "";
+      for (var i = 0; i <= 6; i++) {
+        var v = range * i / 6;
+        ticks.appendChild(svgEl("line", { "class": "thin", x1: xs(v), y1: 86, x2: xs(v), y2: 96 }));
+        ticks.appendChild(svgEl("text", { "class": "s", x: xs(v), y: 114, "text-anchor": "middle" }, String(v)));
+      }
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(+b.dataset.r === range));
+        b.textContent = tr("Tầm ", "Range ") + b.dataset.r + " V";
+      });
+      var isOver = u > range, lab = $("eLab");
+      $("eBand").style.display = isOver ? "none" : "";
+      $("eBand").setAttribute("x", xs(u - du));
+      $("eBand").setAttribute("width", Math.max(2, xs(u + du) - xs(u - du)));
+      $("eMark").setAttribute("x1", xs(u));
+      $("eMark").setAttribute("x2", xs(u));
+      lab.setAttribute("x", clamp(xs(u), 110, 490));
+      lab.textContent = isOver ? tr("Vượt tầm đo!", "Over range!") : u + " V ± " + fmt(du) + " V";
+      $("eLive").innerHTML = isOver
+        ? tr("<span class=\"neg\">U<sub>T</sub> = " + u + " V lớn hơn tầm " + range + " V</span>: kim vượt thang, có thể hỏng đồng hồ. Chọn tầm lớn hơn.",
+          "<span class=\"neg\">U<sub>T</sub> = " + u + " V exceeds the " + range + " V range</span>: the needle goes off scale and the meter may be damaged. Pick a larger range.")
+        : "ΔU<sub>max</sub> = " + frac(fmt(c, 1) + " · " + range, "100") + " = <b>" + fmt(du) + " V</b> · δ<sub>U</sub> = " +
+          frac(fmt(du), u) + " · 100% = <b>" + fmt(delta) + "%</b>. " +
+          tr("Kết quả nằm trong khoảng ", "The result lies within ") + "[" + fmt(u - du) + " V; " + fmt(u + du) + " V].";
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () { range = +b.dataset.r; draw(); });
+    });
+    bind(["eU", "eC"], draw);
+  }
+
+  initSensitivity();
+  initRange();
+})();
+</script>
+<script>
+window.CT_QUIZ = [
+  { q: "Đại lượng đo lường được chia thành:",
+    opts: ["Đại lượng điện và đại lượng vật lý", "Đại lượng điện và đại lượng không điện", "Đại lượng điện và đại lượng cơ", "Đại lượng trực tiếp và đại lượng gián tiếp"], a: 1,
+    why: "Chia theo tính chất: điện (U, I, R…) và không điện (nhiệt độ, áp suất…). Đại lượng điện cũng là đại lượng vật lý nên A không phân biệt được; C chỉ là một phần của không điện; trực tiếp, gián tiếp là phương pháp đo." },
+  { q: "Trong đo lường, sai số hệ thống thường được gây ra bởi:",
+    opts: ["Người thực hiện phép đo", "Dụng cụ đo", "Đại lượng cần đo", "Phương pháp đo"], a: 1,
+    why: "Sai số hệ thống lặp lại có quy luật, chủ yếu do bản thân dụng cụ đo (thêm ảnh hưởng của môi trường). Lỗi của người đo là sai số chủ quan." },
+  { q: "Để giảm nhỏ sai số hệ thống thường dùng phương pháp:",
+    opts: ["Kiểm định thiết bị đo thường xuyên", "Thực hiện phép đo nhiều lần", "Cải tiến phương pháp đo", "Tất cả đều sai"], a: 0,
+    why: "Sai số hệ thống do dụng cụ nên phải kiểm định dụng cụ. Đo nhiều lần không giúp được, vì lần nào dụng cụ cũng lệch cùng một phía." },
+  { q: "Để giảm nhỏ sai số ngẫu nhiên thường dùng phương pháp:",
+    opts: ["Kiểm định thiết bị đo thường xuyên", "Thực hiện phép đo nhiều lần", "Cải tiến phương pháp đo", "Khắc phục điều kiện môi trường"], a: 1,
+    why: "Sai số ngẫu nhiên lúc dương lúc âm, đo nhiều lần rồi lấy trung bình thì chúng bù trừ bớt. Kiểm định dành cho sai số hệ thống." },
+  { q: "Sai số tuyệt đối là:",
+    opts: ["Hiệu số giữa giá trị thực với giá trị định mức", "Tỉ số giữa giá trị thực với giá trị định mức", "Tỉ số giữa giá trị thực với giá trị đo được", "Hiệu số giữa giá trị thực với giá trị đo được"], a: 3,
+    why: "ΔX = |X<sub>Đ</sub> − X<sub>T</sub>|: hiệu giữa giá trị đo được và giá trị thực, lấy trị tuyệt đối nên trừ theo chiều nào cũng được. Kết quả có cùng đơn vị với đại lượng đo, còn tỉ số thì không có đơn vị." },
+  { q: "Sai số tương đối là:",
+    opts: ["Tỉ số giữa giá trị đo được với giá trị định mức", "Tỉ số giữa sai số tuyệt đối với giá trị đo được", "Tỉ số giữa sai số tuyệt đối với giá trị thực", "Tỉ số giữa sai số tuyệt đối với giá trị định mức"], a: 2,
+    why: "δ<sub>X</sub> = <span class='frac'><span>ΔX</span><span>X<sub>T</sub></span></span> · 100%: mẫu số là giá trị thực. Phương án D chia cho giá trị định mức là sai số quy dẫn." },
+  { q: "Cấp chính xác của thiết bị đo là:",
+    opts: ["Sai số giới hạn tính theo giá trị định mức của thiết bị đo", "Sai số giới hạn tính theo giá trị thực của đại lượng cần đo", "Sai số giới hạn tính theo giá trị trung bình cộng số đo", "Sai số giới hạn tính theo giá trị đo được"], a: 0,
+    why: "CCX = <span class='frac'><span>ΔX<sub>max</sub></span><span>X<sub>max</sub></span></span> · 100%, với X<sub>max</sub> là giá trị định mức (lớn nhất của thang đo). Giá trị thực và giá trị đo được thay đổi theo từng lần đo nên không dùng để xếp cấp thiết bị." },
+  { q: "Sai số nào sau đây được dùng để đánh giá độ chính xác của phép đo?",
+    opts: ["Sai số tuyệt đối", "Sai số tương đối", "Sai số quy dẫn", "Sai số quy dẫn cho phép lớn nhất"], a: 1,
+    why: "Sai số tương đối so ΔX với chính giá trị thực nên cho biết phép đo chính xác tới đâu: cùng sai 1 V, đo 100 V (1%) chính xác hơn đo 10 V (10%). Sai số quy dẫn tính theo thang đo, dùng cho dụng cụ." },
+  { q: "Sai số nào sau đây được dùng để đánh giá độ chính xác của dụng cụ đo?",
+    opts: ["Sai số tuyệt đối", "Sai số tương đối", "Sai số quy dẫn", "Sai số quy dẫn cho phép lớn nhất"], a: 3,
+    why: "Sai số quy dẫn cho phép lớn nhất chính là cấp chính xác (CCX), ghi trên mặt dụng cụ. Sai số quy dẫn ở C chỉ là của một lần đo, chưa phải mức giới hạn của cả dụng cụ." },
+  { q: "Việc chuẩn hoá thiết bị đo thường được xác định theo:",
+    opts: ["2 cấp", "3 cấp", "4 cấp", "5 cấp"], a: 2,
+    why: "4 cấp từ cao xuống thấp: quốc tế → quốc gia → khu vực → phòng thí nghiệm." },
+  { q: "Đại lượng điện thụ động là những đại lượng điện ở trạng thái bình thường:",
+    opts: ["Có mang năng lượng điện", "Có dòng điện", "Không mang năng lượng điện", "Có điện áp"], a: 2,
+    why: "R, L, C không tự mang năng lượng điện, nên khi đo phải cấp nguồn (vd. pin trong ohm kế). Có dòng điện, điện áp sẵn là đại lượng tác động." },
+  { q: "Đại lượng điện tác động là những đại lượng điện ở trạng thái bình thường:",
+    opts: ["Có mang năng lượng điện", "Không mang năng lượng điện", "Có dòng điện", "Có điện áp"], a: 0,
+    why: "Điện áp, dòng điện, công suất tự mang năng lượng điện nên khi đo không cần cấp nguồn. C và D chỉ nêu từng trường hợp riêng, A mới là đặc điểm chung." },
+  { q: "Một thiết bị đo có độ nhạy càng lớn thì sai số do thiết bị đo gây ra:",
+    opts: ["Càng lớn", "Không thay đổi", "Càng bé", "Tuỳ thuộc phương pháp đo"], a: 2,
+    why: "Độ nhạy lớn thì đại lượng đo thay đổi ít, kim đã quay nhiều, nên nhận ra được thay đổi nhỏ và đọc sai ít hơn. Đây là xét khi các yếu tố khác như nhau; mức sai số của thiết bị vẫn phải xem ở cấp chính xác." }
+];
+</script>
+<script src="/assets/quiz.js?v=3"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

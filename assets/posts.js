@@ -335,6 +335,16 @@ window.CT_POSTS = [
     order: 4
   },
   {
+    section: "hoctap",
+    parent: "/namnhat-doluongdien",
+    title: "Chương 1: Tổng quan về đo lường điện",
+    desc: "Đại lượng đo, đơn vị SI, độ nhạy, phương pháp đo, sơ đồ cấu trúc, chuẩn hoá, sai số tuyệt đối, sai số tương đối, cấp chính xác và cách viết kết quả đo; có mô phỏng và trắc nghiệm.",
+    short: "Đại lượng đo, đơn vị, sai số và cấp chính xác, bản tóm tắt.",
+    date: "2026-12-12",
+    href: "/doluongdien-chuong1",
+    order: 1
+  },
+  {
     section: "ontap",
     title: "Bài tập Kirchhoff Law 1,2 môn Lý thuyết Mạch",
     desc: "Bài tập tự chấm định luật Kirchhoff K1, K2: chọn đề, nhập dòng nhánh rồi kiểm tra. Có bài nâng cao giải chi tiết kèm công suất.",
