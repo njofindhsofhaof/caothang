@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 4: Đo điện trở · Đo lường điện · Thông tin học tập - Ôn tập ngành Điện Điện Tử</title>
+<meta name="description" content="Đo lường điện Chương 4 tóm tắt: điện trở và đơn vị ohm, điện trở dây dẫn, ghép song song, đo điện trở bằng vôn kế và ampe kế, Ohm kế từ điện và cân chỉnh 0 Ω; có mô phỏng và trắc nghiệm.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DDT26C Cao Thắng">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Chương 4: Đo điện trở · Đo lường điện">
+<meta property="og:description" content="Đo lường điện Chương 4 tóm tắt: điện trở và đơn vị ohm, điện trở dây dẫn, ghép song song, đo điện trở bằng vôn kế và ampe kế, Ohm kế từ điện và cân chỉnh 0 Ω; có mô phỏng và trắc nghiệm.">
+<meta property="og:url" content="https://caothang-gray.vercel.app/doluongdien-chuong4">
+<link rel="canonical" href="https://caothang-gray.vercel.app/doluongdien-chuong4">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://caothang-gray.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261108d">
+<link rel="stylesheet" href="/assets/quiz.css?v=1">
+<style>
+.post{max-width:760px;font-size:16px;line-height:1.65;}
+.post .byline{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);margin:0 0 22px;}
+.post h2{font-family:var(--serif);font-size:24px;font-weight:600;margin:40px 0 10px;scroll-margin-top:16px;}
+.post h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:24px 0 6px;}
+.post p{margin:0 0 12px;}
+.post ol,.post ul{margin:0 0 16px;padding-left:22px;}
+.post li{margin-bottom:6px;}
+.post .num{font-family:var(--mono);font-size:13px;color:var(--accent-warm);margin-right:8px;}
+.post .toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 8px;}
+.post .toc p{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 6px;}
+.post .toc ol{columns:2;column-gap:28px;margin:0;font-size:14.5px;}
+.post .toc li{margin-bottom:4px;break-inside:avoid;}
+.post .toc a{color:var(--ink);text-decoration:none;}
+.post .toc a:hover{color:var(--accent);}
+.post .def{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;margin:8px 0 14px;}
+.post .def strong:first-child{color:var(--accent);}
+.post .note{background:var(--surface-2);border:1px dashed var(--line);border-radius:10px;padding:10px 16px;margin:8px 0 14px;font-size:15px;color:var(--ink-soft);}
+.post .note strong{color:var(--accent-warm);}
+.post .formula{font-family:var(--serif);font-size:20px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:6px 0 12px;}
+.post .formula small{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-soft);margin-top:4px;}
+.post .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;}
+.post .frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px;}
+.post .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:12px 0 8px;}
+.post table{width:100%;min-width:600px;border-collapse:collapse;font-size:14px;line-height:1.5;}
+.post th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);text-align:left;padding:10px 12px 8px;border-bottom:1px solid var(--line);}
+.post td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+.post tr:last-child td{border-bottom:none;}
+.post td:first-child{font-weight:600;}
+.post figure{margin:10px 0 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;}
+.post figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-soft);text-align:center;margin-top:6px;}
+.post .steps{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 18px 10px;margin:8px 0 14px;}
+.post .steps h4{font-family:var(--sans);font-size:14.5px;font-weight:600;margin:12px 0 4px;}
+.post .steps p{font-family:var(--mono);font-size:13.5px;margin:0 0 4px;}
+.post .steps .ans{color:var(--accent);font-weight:500;}
+.hero{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent-warm);border-radius:10px;padding:16px 20px 6px;margin:0 0 18px;}
+.post figure.photo{background:var(--surface);padding:12px;display:flex;gap:16px;align-items:center;}
+.post figure.photo img{flex:0 0 auto;width:42%;max-height:240px;object-fit:contain;border-radius:8px;background:#fff;height:auto;}
+.post figure.photo figcaption{flex:1;font-family:var(--sans);font-size:14.5px;color:var(--ink);text-align:left;margin:0;}
+.post figure.photo figcaption strong:first-child{color:var(--accent);}
+.post figure.photo .credit{display:block;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:8px;}
+.post figure.photo a{color:var(--accent);}
+@media (max-width:600px){.post figure.photo{flex-direction:column;align-items:stretch;}.post figure.photo img{width:100%;max-height:260px;}}
+.post .goals{margin:0 0 8px;padding-left:22px;font-size:15.5px;}
+.post .goals li{margin-bottom:5px;}
+.post .goals a{color:var(--accent);text-decoration:none;border-bottom:1px dotted currentColor;}
+.hero-k{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-warm);margin:0 0 8px !important;}
+.post .tag{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--accent-ink);background:var(--accent-warm);border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:1px;}
+.post .easy{font-size:16.5px;margin:4px 0 10px;}
+.post figure.ill{padding:14px 12px 10px;}
+.il{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.il .water{fill:#5B9BD5;opacity:.8;}
+.il .tank,.il .wire,.il .plate{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;}
+.il .plate{stroke-width:4;}
+.il .loop{fill:none;stroke:#5B9BD5;stroke-opacity:.8;stroke-width:16;}
+.il .dot circle{fill:#fff;opacity:.95;}
+.il .qdot circle{fill:var(--accent-warm);}
+.il .ruler,.il .tk line,.il .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.6;}
+.il .ground{stroke:var(--ink);stroke-width:2;stroke-dasharray:8 5;}
+.il .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.il .cut{stroke:var(--accent-warm);stroke-width:1.6;stroke-dasharray:4 4;}
+.il .field{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 5;opacity:.8;}
+.il .arr{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .arr-ac{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .curve-ac{fill:none;stroke:var(--accent);stroke-width:2.6;}
+.il .curve-warm{fill:none;stroke:var(--accent-warm);stroke-width:2.6;}
+.il .heat{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-linecap:round;}
+.il .pump{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .blade{stroke:var(--accent-warm);stroke-width:5;stroke-linecap:round;}
+.il .load{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .bulb{fill:var(--accent-warm);fill-opacity:.25;stroke:var(--ink);stroke-width:2.2;}
+.il .base{fill:var(--surface-2);stroke:var(--ink);stroke-width:2;}
+.il .ray line{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.il .bar-warm{fill:var(--accent-warm);}
+.il .bar-ac{fill:var(--accent);}
+.il text{fill:var(--ink);}
+.il .s{fill:var(--ink-soft);font-size:12.5px;}
+.il .b{font-weight:600;font-size:14px;}
+.il .big{font-size:17px;}
+.il .ac{fill:var(--accent);}
+.il .warm{fill:var(--accent-warm);}
+.il .sub{font-size:10px;}
+.post table.small{min-width:0;}
+.units{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px 4px;margin:6px 0 14px;}
+.units-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 6px !important;}
+.units .tablewrap{border:none;margin:0;background:none;}
+.post table.small td{padding:7px 10px;}
+.post table.small th{padding:8px 10px 6px;}
+.post tr.base td{background:var(--surface-2);color:var(--accent);}
+.units-ex{font-size:14px;margin:8px 0 6px !important;}
+.units-ex li{margin-bottom:2px !important;}
+
+.il .mask{fill:var(--surface-2);}
+.il .srcc{fill:var(--surface-2);stroke:var(--ink);stroke-width:2.2;}
+.il .br1,.il .br2,.il .br3{fill:none;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;}
+.il .br1{stroke:var(--accent-warm);} .il .c1{fill:var(--accent-warm);}
+.il .br2{stroke:var(--accent);} .il .c2{fill:var(--accent);}
+.il .br3{stroke:#3E9E6B;} .il .c3{fill:#3E9E6B;}
+.il .node{fill:var(--ink);stroke:var(--surface-2);stroke-width:2;}
+.il .outer{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-dasharray:7 5;}
+.il .loopv{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .pm{font-size:16px;font-weight:700;}
+.sym{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;font-family:var(--mono);font-size:12.5px;}
+.sym .w,.kh-svg .kh-w{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;}
+.sym .src,.kh-svg .kh-src{fill:var(--surface-2);stroke:var(--ink);stroke-width:1.8;}
+.sym .t,.kh-svg .kh-t{fill:var(--ink);}
+.sym .lbl{fill:var(--ink-soft);}
+.sym .pm,.kh-svg .kh-pm{fill:var(--ink);font-size:14px;font-weight:600;}
+.sym .ac{fill:var(--accent);}
+.kh-svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:var(--mono);font-size:13px;}
+.kh-svg .kh-mask{fill:var(--surface-2);}
+.kh-svg .kh-arrow,.kh-svg .kh-dot{fill:var(--accent);}
+.kh-svg .kh-cur{fill:var(--accent);font-weight:600;}
+.kh-svg .kh-node{fill:var(--accent);font-weight:600;}
+.kh-svg .kh-loop{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
+.kh-svg .kh-loop-t{fill:var(--ink-soft);font-size:12px;}
+.vidone{max-width:340px;margin:14px auto 18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.vidone iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#000;}
+.vidone p{font-family:var(--mono);font-size:12px;color:var(--ink-soft);padding:8px 12px;margin:0;}
+.vidone a{color:var(--accent);text-decoration:none;}
+.exlist a.card h2{font-size:18px;margin:0 0 6px;}
+.exlist{display:flex;flex-direction:column;gap:12px;margin:10px 0;}
+.exlist a.card .go{font-family:var(--mono);font-size:11px;color:var(--accent-warm);margin-top:8px;display:block;}
+.post .back{display:block;width:fit-content;margin:30px 0 0 auto;font-family:var(--mono);font-size:13px;color:var(--ink-soft);}
+.post .back-top{display:flex;width:fit-content;align-items:center;gap:6px;margin:0 0 10px auto;padding:6px 12px;font-family:var(--mono);font-size:13px;color:var(--accent);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:6px;transition:border-color .15s;}
+.post .back-top:hover{border-color:var(--accent);}
+.post .back-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (max-width:600px){.post h2{font-size:21px;}.post .toc ol{columns:1;}.post .formula{font-size:18px;}}
+
+/* Mô phỏng tương tác (.sim) */
+.sim{--flow-g:#2E8B57;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sim{--flow-g:#5CC08A;}}
+:root[data-theme="dark"] .sim{--flow-g:#5CC08A;}
+.post figure.sim{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:14px 14px 16px;margin:16px 0 18px;}
+.sim .sim-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 8px;}
+.sim .simbox{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px;background:var(--surface-2);padding:6px 0;}
+.sim svg{display:block;width:100%;min-width:500px;max-width:620px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.sim svg text{fill:var(--ink);}
+.sim .s{fill:var(--ink-soft);font-size:12.5px;}
+.sim .b{font-weight:600;font-size:14px;}
+.sim .sub{font-size:10px;}
+.sim .ac{fill:var(--accent);}
+.sim .warm{fill:var(--accent-warm);}
+.sim .grn{fill:var(--flow-g);}
+.sim .w{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.sim .thin{fill:none;stroke:var(--ink-soft);stroke-width:1.6;}
+.sim .water{fill:#5B9BD5;opacity:.8;}
+.sim .src,.sim .part{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.sim .node{fill:var(--ink);}
+.sim .ring{fill:none;stroke:var(--accent-warm);stroke-width:2.5;}
+.sim .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.sim .ref{stroke:var(--accent-warm);stroke-width:2;stroke-dasharray:8 5;}
+.sim .uarr{stroke:var(--accent-warm);stroke-width:2.4;}
+.sim .mk{fill:var(--accent-warm);}
+.sim .loopv{fill:none;stroke:var(--accent-warm);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.sim .heat{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-linecap:round;}
+.sim .bulb{fill:var(--accent-warm);stroke:var(--ink);stroke-width:2.2;}
+.sim .ray line{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.sim .track{fill:var(--surface);stroke:var(--line);}
+.sim .fillU{fill:var(--accent-warm);}
+.sim .fillI{fill:var(--accent);}
+.sim .fillP{fill:var(--flow-g);}
+.sim .ov{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s;}
+.sim .ov.c-w{stroke:var(--accent-warm);}
+.sim .ov.c-g{stroke:var(--flow-g);}
+.sim .ov.lane{stroke:#fff;stroke-width:3;stroke-dasharray:2 14;}
+.sim .ov.off,.sim .hide{opacity:0;}
+.sim g,.sim .ring,.sim .uarr,.sim text{transition:opacity .3s;}
+@media (prefers-reduced-motion:no-preference){
+  .sim .ov{stroke-dasharray:8 8;animation:simflow var(--dur,1s) linear infinite;}
+  .sim .ov.lane{stroke-dasharray:2 14;}
+  .sim .ov.rev{animation-direction:reverse;}
+}
+@keyframes simflow{to{stroke-dashoffset:-16;}}
+.sim .controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px;}
+.sim button{font-family:var(--mono);font-size:12.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;transition:border-color .15s,color .15s;}
+.sim button:hover,.sim button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);}
+.sim button[aria-pressed="true"]{background:var(--surface);box-shadow:inset 0 -2px 0 var(--accent);}
+.sim button:focus-visible,.sim input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.sim .sl{display:grid;grid-template-columns:150px minmax(0,1fr) 76px;gap:10px;align-items:center;font-size:14px;margin:6px 0;}
+.sim .sl input{width:100%;margin:0;accent-color:var(--accent);}
+.sim .sl input:disabled{opacity:.5;}
+.sim .sl output{font-family:var(--mono);font-size:13px;text-align:right;color:var(--ink);}
+.sim .live{font-size:14.5px;line-height:1.6;margin:10px 0 0;background:var(--surface-2);border-radius:8px;padding:10px 12px;}
+.sim .live b{color:var(--accent);}
+.sim .live .ok{color:var(--flow-g);font-weight:600;}
+.sim .live .neg{color:var(--accent-warm);font-weight:600;}
+.sim .plate{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;}
+.sim .gap{fill:var(--surface-2);}
+.sim .cu{fill:none;stroke:var(--accent-warm);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
+.sim .ci{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
+.sim .k-u{color:var(--accent-warm);font-weight:600;}
+.sim .k-i{color:var(--accent);font-weight:600;}
+.sim .iarr path{fill:var(--accent);stroke:var(--surface-2);stroke-width:1.5;stroke-linejoin:round;transition:fill .2s;}
+.sim .iarr.neg path{fill:var(--accent-warm);}
+.post figure.sim figcaption{font-family:var(--sans);font-size:13.5px;text-align:left;margin-top:8px;}
+@media (max-width:600px){.sim .sl{grid-template-columns:96px minmax(0,1fr) 64px;gap:8px;font-size:13px;}.post figure.sim{padding:12px 10px 14px;}}
+</style>
+<style>
+.il .nuc{fill:var(--accent-warm);fill-opacity:.25;stroke:var(--accent-warm);stroke-width:2;}
+.il .orb{fill:none;stroke:var(--ink-faint);stroke-width:1.4;}
+.il .el{fill:var(--accent);}
+.il .el-t{fill:#fff;font-size:12px;font-weight:700;}
+.il .cell{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.il .cap{fill:var(--ink);}
+.sim .cell{fill:var(--surface);stroke:var(--ink);stroke-width:1.8;}
+.sim .cellfill{fill:var(--flow-g);opacity:.35;}
+.sim .warnt{fill:var(--accent-warm);font-weight:600;}
+.post ol.ans{margin-top:4px;}
+.post .gallery{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px 14px;margin:6px 0 16px;}
+.post .gallery-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 10px;}
+.post .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.post figure.gcard{margin:0;padding:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;}
+.post figure.gcard img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:6px;}
+.post figure.gcard figcaption{font-family:var(--sans);font-size:13.5px;color:var(--ink);text-align:left;margin-top:8px;}
+.post figure.gcard figcaption strong:first-child{color:var(--accent);}
+.post figure.gcard .credit{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-top:6px;}
+.post figure.gcard a{color:var(--accent);}
+.sim .cursor{stroke:var(--accent-warm);}
+@media (max-width:560px){.sim svg{min-width:0;font-size:18px;}.sim svg .s{font-size:17px;}.sim svg .b{font-size:19px;}}
+</style>
+<style>
+/* Chương 2: ký hiệu trên mặt dụng cụ đo, hình cơ cấu chỉ thị */
+.ks{display:block;width:64px;height:40px;}
+.ks path,.ks line,.ks circle,.ks rect,.ks polyline,.ks polygon{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ks .f{fill:var(--ink);}
+.ks text{fill:var(--ink);stroke:none;font-family:var(--sans);font-weight:600;font-size:13px;}
+.ks text.sm{font-size:9px;}
+.post table.sym-t{min-width:0;}
+.post table.sym-t td{vertical-align:middle;}
+.post table.sym-t td:first-child{width:84px;}
+.post table.sym-t tr.grp td{background:var(--surface-2);font-family:var(--sans);font-weight:600;color:var(--accent);}
+.il .mag{fill:#C0504D;fill-opacity:.18;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;}
+.il .pole{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;}
+.il .core{fill:var(--ink-faint);fill-opacity:.35;stroke:var(--ink);stroke-width:2;}
+.il .coil{fill:none;stroke:var(--accent-warm);stroke-width:5;stroke-linejoin:round;}
+.il .coilf{fill:var(--accent-warm);fill-opacity:.18;stroke:var(--accent-warm);stroke-width:2.2;}
+.il .turn{stroke:var(--accent-warm);stroke-width:1.4;}
+.il .needle{stroke:var(--accent);stroke-width:3;stroke-linecap:round;}
+.il .spring{fill:none;stroke:var(--ink);stroke-width:1.5;}
+.il .vane{fill:var(--ink-faint);fill-opacity:.55;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;}
+.il .alu{fill:#9DB4C0;fill-opacity:.65;stroke:var(--ink);stroke-width:1.8;}
+.il .call{fill:none;stroke:var(--ink-faint);stroke-width:1.2;}
+.il .nb{fill:var(--accent-warm);}
+.il .nbt{fill:#fff;font-weight:700;font-size:12px;}
+.il .farr{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
+.il .barr{fill:none;stroke:#C0504D;stroke-width:1.8;stroke-dasharray:6 4;}
+.il .red{fill:#C0504D;}
+.il .dotc{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.il .scr{fill:#1F3B4D;stroke:var(--ink);stroke-width:2;}
+.il .lcd{fill:#C9D8B6;stroke:var(--ink);stroke-width:2;}
+.il .wave{fill:none;stroke:#5CC08A;stroke-width:2.4;}
+.il .seg{fill:#1F2A1A;font-family:var(--mono);font-size:26px;font-weight:600;}
+.sim .face{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.sim .stop{fill:var(--accent-warm);}
+.sim .ndl{stroke:var(--accent);stroke-width:5;stroke-linecap:round;}
+.post .parts{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:6px 0 14px;}
+.post .parts > div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;}
+.post .parts h4{font-family:var(--sans);font-size:14.5px;color:var(--accent);margin:0 0 6px;}
+.post .parts ul{margin:0;padding-left:18px;font-size:15px;}
+.post .pros{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 14px;}
+.post .pros > div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;}
+.post .pros h4{font-family:var(--sans);font-size:14.5px;margin:0 0 6px;}
+.post .pros .good h4{color:var(--accent);}
+.post .pros .bad h4{color:var(--accent-warm);}
+.post .pros ul{margin:0;padding-left:18px;font-size:15px;}
+@media (max-width:600px){.post .parts,.post .pros{grid-template-columns:1fr;}}
+</style>
+<style>
+/* Chương 3: mạch đo dòng, áp */
+.il .mtr,.sim .mtr{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .sw,.sim .sw{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.il .ct,.sim .ct{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.il .ring1{fill:none;stroke:var(--ink-soft);stroke-width:16;opacity:.55;}
+.il .bar1{stroke:var(--accent-warm);stroke-width:8;stroke-linecap:round;fill:none;}
+.il .cl{fill:none;stroke:var(--accent-warm);stroke-width:5;}
+.sim .bar1{stroke:var(--accent-warm);stroke-width:7;stroke-linecap:round;fill:none;}
+.sim .ring1{fill:none;stroke:var(--ink-soft);stroke-width:14;opacity:.55;}
+.sim .gbar{fill:var(--accent);}
+.sim .gbar.over{fill:var(--accent-warm);}
+.sim .num-in{display:flex;flex-wrap:wrap;gap:10px 16px;margin:8px 0 4px;font-size:14px;}
+.sim .num-in label{display:flex;align-items:center;gap:6px;}
+.sim .num-in label[hidden]{display:none;}
+.sim .num-in input{width:84px;font-family:var(--mono);font-size:13px;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);color:var(--ink);}
+.sim .sl[hidden]{display:none;}
+</style>
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Đo lường điện – Chương 4: Đo điện trở</h1>
+    <div class="headright">
+      <a href="mailto:caothang.cdddt26c@gmail.com" class="feedbacklink">Contact: caothang.cdddt26c@gmail.com</a>
+      <a href="https://www.tiktok.com/@ckcddt26c" class="feedbacklink" target="_blank" rel="noopener">Tiktok: @ckcddt26c</a>
+    </div>
+  </header>
+  <nav class="menu" id="siteNav" aria-label="Menu chính">
+    <a href="/">Trang chủ</a>
+    <a href="/hoctap">Học tập</a>
+    <a href="/ontap">Ôn tập</a>
+    <a href="/duan">Dự án</a>
+    <a href="/hoatdong">Hoạt động</a>
+    <a href="/event">Bài viết</a>
+    <a href="/diemdanh">Điểm danh</a>
+  </nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rH" viewBox="0 0 40 16"><path d="M0 8 l5 -6 l6 12 l6 -12 l6 12 l6 -12 l6 12 l5 -6" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/></symbol>
+  <symbol id="rV" viewBox="0 0 16 40"><path d="M8 0 l-6 5 l12 6 l-12 6 l12 6 l-12 6 l12 6 l-6 5" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/></symbol>
+</svg>
+  <article class="post">
+    <a class="back-top" href="/namnhat-doluongdien">← Đo lường điện (Năm nhất)</a>
+    <p class="byline">13/12/2026 · Học tập · Năm nhất · Đo lường điện · Chương 4</p>
+
+    <div class="hero">
+      <p class="hero-k">Sau khi học Chương 4, bạn cần nắm</p>
+      <ol class="goals">
+        <li>Nêu được <a href="#dien-tro">khái niệm điện trở, đơn vị ohm</a> và các bội số, ước số.</li>
+        <li>Tính được <a href="#day-dan">điện trở dây dẫn</a> R = ρ·l/S và biết điện trở suất đổi theo nhiệt độ.</li>
+        <li>Đọc được <a href="#thong-so">thông số giá trị và công suất</a> của điện trở, tính <a href="#ghep">điện trở ghép song song</a>.</li>
+        <li>Đo điện trở bằng <a href="#von-ampe">vôn kế và ampe kế</a>: hai cách mắc, sai số, biết khi nào dùng cách nào.</li>
+        <li>Hiểu <a href="#ohm-ke">Ohm kế từ điện</a>: vì sao thang đo ngược, không đều, và <a href="#chinh-0">cách cân chỉnh 0 Ω bằng R<sub>2</sub></a>.</li>
+      </ol>
+    </div>
+    <nav class="toc" aria-label="Mục lục">
+      <p>Nội dung</p>
+      <ol>
+        <li><a href="#dien-tro">Điện trở và đơn vị ohm</a></li>
+        <li><a href="#day-dan">Điện trở của dây dẫn</a></li>
+        <li><a href="#thong-so">Ký hiệu, thông số điện trở</a></li>
+        <li><a href="#ghep">Ghép điện trở song song</a></li>
+        <li><a href="#von-ampe">Đo bằng vôn kế và ampe kế</a></li>
+        <li><a href="#ohm-ke">Ohm kế từ điện</a></li>
+        <li><a href="#chinh-0">Ohm kế có cân chỉnh 0 Ω</a></li>
+        <li><a href="#tom-tat">Bảng tóm tắt</a></li>
+        <li><a href="#trac-nghiem">Trắc nghiệm ôn tập</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1 -->
+    <h2 id="dien-tro"><span class="num">01</span>Điện trở và đơn vị ohm</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Điện trở giống chỗ ống nước bị bóp hẹp: càng hẹp, nước càng khó chảy. Vật dẫn tốt là ống rộng (điện trở nhỏ), vật cách điện là ống gần như bịt kín (điện trở vô cùng lớn).</p>
+    <div class="def"><strong>Điện trở (Resistor)</strong> là linh kiện cản trở dòng điện trong mạch. Đơn vị là <strong>ohm <span class="say" title="Cách đọc">ôm</span> (Ω)</strong>: 1 Ω là điện trở của vật khi đặt hiệu điện thế 1 volt <span class="say" title="Cách đọc">vôn</span> thì có dòng 1 ampere <span class="say" title="Cách đọc">am-pe</span> chạy qua.</div>
+    <div class="units">
+      <p class="units-h">Bảng 4.1 · Bội số và ước số của ohm</p>
+      <div class="tablewrap">
+        <table class="small">
+          <thead><tr><th>Ký hiệu</th><th>Giá trị</th><th>Tên</th></tr></thead>
+          <tbody>
+            <tr><td>TΩ</td><td>10<sup>12</sup> Ω</td><td>Teraohm</td></tr>
+            <tr><td>GΩ</td><td>10<sup>9</sup> Ω</td><td>Gigaohm</td></tr>
+            <tr><td>MΩ</td><td>10<sup>6</sup> Ω</td><td>Megaohm</td></tr>
+            <tr><td>kΩ</td><td>10<sup>3</sup> Ω</td><td>kiloohm</td></tr>
+            <tr class="base"><td>Ω</td><td>1 Ω</td><td>ohm</td></tr>
+            <tr><td>mΩ</td><td>10<sup>−3</sup> Ω</td><td>miliohm</td></tr>
+            <tr><td>µΩ</td><td>10<sup>−6</sup> Ω</td><td>microohm</td></tr>
+            <tr><td>nΩ</td><td>10<sup>−9</sup> Ω</td><td>nanoohm</td></tr>
+            <tr><td>pΩ</td><td>10<sup>−12</sup> Ω</td><td>picoohm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <h2 id="day-dan"><span class="num">02</span>Điện trở của dây dẫn</h2>
+    <p>Điện trở dây dẫn phụ thuộc bốn yếu tố: <strong>tiết diện, chiều dài, vật liệu và nhiệt độ</strong>. Ở một nhiệt độ nhất định:</p>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 600 160" role="img" aria-label="Đoạn dây dẫn hình trụ dài l, mặt cắt tiết diện S ở đầu dây">
+        <path class="load" d="M90 50 H470 A22 30 0 0 1 470 110 H90 Z"/>
+        <ellipse class="bulb" cx="90" cy="80" rx="22" ry="30"/>
+        <text class="b warm" x="80" y="85">S</text>
+        <path class="dash" d="M90 128 V140 M470 128 V140"/>
+        <path class="arr" d="M96 134 H464 M104 128 L96 134 L104 140 M456 128 L464 134 L456 140"/>
+        <text class="b" x="272" y="128">l</text>
+        <text class="s" x="300" y="40">vật liệu: điện trở suất ρ</text>
+      </svg>
+      <figcaption>Dây càng dài, càng nhỏ thì điện trở càng lớn</figcaption>
+    </figure>
+    <div class="formula">R = ρ · <span class="frac"><span>l</span><span>S</span></span><small>R: điện trở (Ω) · l: chiều dài (m) · S: tiết diện (m²) · ρ: điện trở suất, đặc trưng cho khả năng cản dòng của mỗi chất (Ω·m)</small></div>
+    <div class="tablewrap">
+      <table class="small">
+        <thead><tr><th>Vật liệu</th><th>Điện trở suất ở 20 °C (Ω·m)</th></tr></thead>
+        <tbody>
+          <tr><td>Bạc</td><td>1,59·10<sup>−8</sup></td></tr>
+          <tr><td>Đồng</td><td>1,72·10<sup>−8</sup></td></tr>
+          <tr><td>Vàng</td><td>2,44·10<sup>−8</sup></td></tr>
+          <tr><td>Nhôm</td><td>2,82·10<sup>−8</sup></td></tr>
+          <tr><td>Kẽm</td><td>0,8·10<sup>−7</sup></td></tr>
+          <tr><td>Sắt</td><td>1,0·10<sup>−7</sup></td></tr>
+          <tr><td>Chì</td><td>2,2·10<sup>−7</sup></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Khi nhiệt độ thay đổi, điện trở suất cũng đổi theo:</p>
+    <div class="formula">ρ = ρ<sub>0</sub>(1 + α·t)<small>ρ<sub>0</sub>: điện trở suất ở 0 °C (Ω·m) · α: hệ số nhiệt · t: nhiệt độ (°C)</small></div>
+
+    <figure class="sim" id="simW">
+      <p class="sim-h">Thử ngay · Điện trở của cuộn dây</p>
+      <div class="simbox">
+        <svg viewBox="0 0 600 130" role="img" aria-labelledby="wTitle">
+          <title id="wTitle">Thanh dây dẫn dài ngắn và to nhỏ theo thanh trượt, giá trị R hiện bên phải.</title>
+          <rect class="part" id="wBar" x="40" y="50" width="300" height="20" rx="4"/>
+          <text class="s" x="40" y="32" id="wMat"></text>
+          <text class="b ac" x="420" y="66" id="wR"></text>
+          <text class="s" x="40" y="110" id="wDim"></text>
+        </svg>
+      </div>
+      <div class="controls" id="wMats" role="group" aria-label="Vật liệu">
+        <button type="button" data-r="1.59e-8" aria-pressed="false">Bạc</button>
+        <button type="button" data-r="1.72e-8" aria-pressed="true">Đồng</button>
+        <button type="button" data-r="2.82e-8" aria-pressed="false">Nhôm</button>
+        <button type="button" data-r="1.0e-7" aria-pressed="false">Sắt</button>
+        <button type="button" data-r="2.2e-7" aria-pressed="false">Chì</button>
+      </div>
+      <div class="sl"><label for="wL">Chiều dài l</label><input type="range" id="wL" min="10" max="500" step="10" value="120"><output id="wLo" for="wL"></output></div>
+      <div class="sl"><label for="wS">Tiết diện S</label><input type="range" id="wS" min="0" max="5" step="1" value="2"><output id="wSo" for="wS"></output></div>
+      <p class="live" id="wLive" aria-live="polite"></p>
+      <figcaption>Mặc định là Ví dụ 1.31: dây đồng 120 m, 1 mm². Gấp đôi l thì R gấp đôi; gấp đôi S thì R giảm một nửa.</figcaption>
+    </figure>
+
+    <h3>Ví dụ 1.31</h3>
+    <p>Cuộn dây đồng dài 120 m, tiết diện 1 mm², điện trở suất 1,72·10<sup>−8</sup> Ω·m. Tính điện trở cuộn dây.</p>
+    <div class="steps">
+      <p>Đổi S = 1 mm² = 1·10<sup>−6</sup> m²</p>
+      <p>R = ρ·<span class="frac"><span>l</span><span>S</span></span> = 1,72·10<sup>−8</sup> · <span class="frac"><span>120</span><span>1·10<sup>−6</sup></span></span> = <span class="ans">2,06 Ω</span></p>
+    </div>
+
+    <!-- 3 -->
+    <h2 id="thong-so"><span class="num">03</span>Ký hiệu và thông số của điện trở</h2>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 600 90" role="img" aria-label="Hai ký hiệu điện trở: hình chữ nhật và đường răng cưa">
+        <path class="wire" d="M80 45 H150 M230 45 H300"/><rect class="load" x="150" y="32" width="80" height="26"/>
+        <path class="wire" d="M340 45 H400 M480 45 H540"/><use href="#rH" x="400" y="33" width="80" height="24"/>
+        <text class="s" x="140" y="85">Kiểu chữ nhật</text><text class="s" x="400" y="85">Kiểu răng cưa</text>
+      </svg>
+      <figcaption>Ký hiệu điện trở trong mạch điện</figcaption>
+    </figure>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 600 170" role="img" aria-label="Bốn loại điện trở theo công suất: 0,5 W nhỏ có vòng màu, 5 W thân sứ chữ nhật, 50 W vỏ nhôm có tai bắt vít, 200 W ống sứ lớn có chân đế">
+        <path class="wire" d="M20 60 H50 M110 60 H140"/><rect class="load" x="50" y="50" width="60" height="20" rx="9"/>
+        <path class="sw" d="M64 50 V70 M74 50 V70 M84 50 V70 M98 50 V70" style="stroke-width:4"/>
+        <text class="b" x="50" y="105">0,5 W</text>
+        <path class="wire" d="M170 60 H190 M270 60 H290"/><rect class="base" x="190" y="46" width="80" height="28"/>
+        <text class="s" x="200" y="64">5W 15Ω J</text><text class="b" x="214" y="105">5 W</text>
+        <rect class="base" x="320" y="70" width="100" height="10"/><rect class="pump" x="330" y="40" width="80" height="34" rx="3"/>
+        <path d="M335 50 H405 M335 58 H405 M335 66 H405" style="fill:none;stroke:var(--ink-soft);stroke-width:1.2"/>
+        <text class="b" x="350" y="105">50 W</text>
+        <path class="dash" d="M460 98 V78 M570 98 V78"/><rect class="load" x="450" y="42" width="130" height="34" rx="17"/>
+        <rect class="base" x="458" y="40" width="14" height="38"/><rect class="base" x="558" y="40" width="14" height="38"/>
+        <text class="b" x="497" y="125">200 W</text>
+        <text class="s" x="20" y="160">Công suất càng lớn, thân càng to để tản nhiệt tốt hơn</text>
+      </svg>
+      <figcaption>Hình 4.1 · Hình dạng một số điện trở theo công suất</figcaption>
+    </figure>
+    <div class="def"><strong>Hai thông số cơ bản</strong> của điện trở là <strong>giá trị (Ω)</strong> và <strong>công suất tiêu tán cho phép (W)</strong>. Điện trở công suất lớn thường ghi giá trị và công suất trực tiếp lên thân.</div>
+    <h3>Ví dụ 1.32</h3>
+    <p>Một điện trở ghi 5 Ω/20 W. Điện áp tối đa được đặt lên hai đầu là bao nhiêu?</p>
+    <div class="steps">
+      <p>P = <span class="frac"><span>U²</span><span>R</span></span> → U<sub>max</sub> = √(P·R) = √(20·5) = <span class="ans">10 V</span></p>
+      <p>Đặt điện áp quá 10 V thì điện trở tiêu tán quá 20 W và bị hỏng.</p>
+    </div>
+    <p>Một số giá trị điện trở thông dụng: 0,1; 0,12; 0,15; 0,18; 0,22; 0,27; 0,33; 0,39; 0,47; 0,56; 0,68; 0,82; 1; 1,2; 1,5; 1,8; 2,2 Ω; … 1; 1,2; 1,5; 1,8; 2,2 kΩ; … 10; 12; 15; 18; 22 kΩ; …</p>
+
+    <!-- 4 -->
+    <h2 id="ghep"><span class="num">04</span>Ghép điện trở song song</h2>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 600 150" role="img" aria-label="Ba điện trở R1, R2, Rn mắc song song giữa hai thanh dẫn, tương đương một điện trở R">
+        <path class="wire" d="M40 30 H340 M40 120 H340 M120 30 V55 M120 95 V120 M220 30 V55 M220 95 V120 M320 30 V55 M320 95 V120"/>
+        <use href="#rV" x="112" y="55" width="16" height="40"/><use href="#rV" x="212" y="55" width="16" height="40"/><use href="#rV" x="312" y="55" width="16" height="40"/>
+        <text class="b" x="134" y="80">R₁</text><text class="b" x="234" y="80">R₂</text><text class="b" x="334" y="80">Rₙ</text>
+        <text class="b ac" x="390" y="80">⇔</text>
+        <path class="wire" d="M440 75 H470 M550 75 H580"/><use href="#rH" x="470" y="67" width="80" height="16"/><text class="b" x="502" y="58">R</text>
+      </svg>
+      <figcaption>Hình 4.8 · Ghép các điện trở song song</figcaption>
+    </figure>
+    <div class="formula"><span class="frac"><span>1</span><span>R</span></span> = <span class="frac"><span>1</span><span>R<sub>1</sub></span></span> + <span class="frac"><span>1</span><span>R<sub>2</sub></span></span> + … + <span class="frac"><span>1</span><span>R<sub>n</sub></span></span><small>Hai điện trở: R = <span class="frac"><span>R<sub>1</sub>·R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span>, ký hiệu R<sub>1</sub> // R<sub>2</sub></small></div>
+    <div class="note"><strong>Ghi nhớ:</strong> điện trở tương đương của mạch song song luôn <strong>nhỏ hơn</strong> điện trở nhỏ nhất trong mạch. Ký hiệu // dùng rất nhiều ở các phần sau.</div>
+
+    <!-- 5 -->
+    <h2 id="von-ampe"><span class="num">05</span><span class="tag">Trọng tâm</span>Đo điện trở bằng vôn kế và ampe kế</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Biết điện áp U và dòng I thì R = U/I theo định luật Ohm. Khó ở chỗ: hai đồng hồ đều có nội trở, nên mắc kiểu nào cũng có một cái đo "lố" một chút.</p>
+    <p>Dùng vôn kế, ampe kế đo U và I rồi tính ra R là <strong>phép đo gián tiếp</strong>. Điện trở đang có điện áp và dòng chạy qua nên còn gọi là <strong>đo nóng</strong>. Có hai cách mắc:</p>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 600 190" role="img" aria-label="Hai mạch: (a) vôn kế mắc ở nguồn, ampe kế nối tiếp Rx nên vôn kế đo cả UA và UX; (b) ampe kế ở trước, vôn kế mắc song song ngay hai đầu Rx">
+        <path class="wire" d="M30 60 V40 H142 M178 40 H260 V70 M260 110 V140 H30 V100 M90 40 V72 M90 108 V140"/>
+        <circle class="srcc" cx="30" cy="80" r="18"/><text class="pm" x="24" y="76">+</text>
+        <circle class="mtr" cx="90" cy="90" r="18"/><text class="b" x="84" y="95">V</text>
+        <circle class="mtr" cx="160" cy="40" r="18"/><text class="b" x="154" y="45">A</text>
+        <use href="#rV" x="252" y="70" width="16" height="40"/><text class="b" x="274" y="95">R<tspan class="sub" dy="3">X</tspan></text>
+        <text class="b ac" x="60" y="178">(a) Ampe kế mắc gần tải</text>
+        <path class="wire" d="M330 60 V40 H402 M438 40 H560 V70 M560 110 V140 H330 V100 M500 40 V72 M500 108 V140"/>
+        <circle class="srcc" cx="330" cy="80" r="18"/><text class="pm" x="324" y="76">+</text>
+        <circle class="mtr" cx="420" cy="40" r="18"/><text class="b" x="414" y="45">A</text>
+        <circle class="mtr" cx="500" cy="90" r="18"/><text class="b" x="494" y="95">V</text>
+        <use href="#rV" x="552" y="70" width="16" height="40"/><text class="b" x="574" y="95">R<tspan class="sub" dy="3">X</tspan></text>
+        <text class="b ac" x="370" y="178">(b) Vôn kế mắc gần tải</text>
+      </svg>
+      <figcaption>Hình 4.9 · Hai cách mắc vôn kế, ampe kế để đo R<sub>X</sub></figcaption>
+    </figure>
+
+    <h3>a. Ampe kế mắc gần tải</h3>
+    <p>Ampe kế đo đúng dòng qua R<sub>X</sub>, nhưng vôn kế đo cả điện áp rơi trên ampe kế: U = U<sub>A</sub> + U<sub>X</sub>. Nếu tính R<sub>X</sub> = U/I thì kết quả thực ra là R<sub>A</sub> + R<sub>X</sub>. Giá trị thực:</p>
+    <div class="formula">R<sub>X</sub> = <span class="frac"><span>U − U<sub>A</sub></span><span>I</span></span> = <span class="frac"><span>U</span><span>I</span></span> − R<sub>A</sub> &nbsp;·&nbsp; δ<sub>R</sub> = <span class="frac"><span>R<sub>A</sub></span><span>R<sub>X</sub></span></span> · 100%<small>U: số chỉ vôn kế · I: số chỉ ampe kế · R<sub>A</sub>: nội trở ampe kế</small></div>
+    <p>Muốn sai số nhỏ thì <strong>R<sub>X</sub> phải lớn hơn nhiều lần R<sub>A</sub></strong>: cách này hợp với điện trở lớn.</p>
+    <h3>Ví dụ 1.36</h3>
+    <p>Mạch hình (a): U<sub>S</sub> = 36 V, nội trở ampe kế 4 Ω, ampe kế chỉ 0,3 A. Tính R<sub>X</sub> và sai số phép đo.</p>
+    <div class="steps">
+      <p>R<sub>A</sub> + R<sub>X</sub> = <span class="frac"><span>U</span><span>I</span></span> → R<sub>X</sub> = <span class="frac"><span>36</span><span>0,3</span></span> − 4 = <span class="ans">116 Ω</span></p>
+      <p>δ<sub>R</sub> = <span class="frac"><span>4</span><span>116</span></span> · 100 = <span class="ans">3,45%</span></p>
+    </div>
+
+    <h3>b. Vôn kế mắc gần tải</h3>
+    <p>Vôn kế đo đúng điện áp trên R<sub>X</sub>, nhưng ampe kế đo cả dòng rẽ qua vôn kế: I = I<sub>X</sub> + I<sub>V</sub>. Tính U/I thực ra ra R<sub>X</sub> // R<sub>V</sub>. Giá trị thực:</p>
+    <div class="formula">R<sub>X</sub> = <span class="frac"><span>U</span><span>I − I<sub>V</sub></span></span> &nbsp;·&nbsp; δ<sub>R</sub> = <span class="frac"><span>|R<sub>X</sub> − R<sub>X</sub>//R<sub>V</sub>|</span><span>R<sub>X</sub></span></span> · 100% = <span class="frac"><span>R<sub>X</sub></span><span>R<sub>V</sub> + R<sub>X</sub></span></span> · 100%<small>I<sub>V</sub> = U/R<sub>V</sub>: dòng qua vôn kế · R<sub>V</sub> = độ nhạy × thang đo</small></div>
+    <p>Muốn sai số nhỏ thì <strong>R<sub>X</sub> phải nhỏ hơn nhiều lần R<sub>V</sub></strong>: cách này hợp với điện trở nhỏ.</p>
+    <h3>Ví dụ 1.37</h3>
+    <p>Mạch hình (b): U<sub>S</sub> = 36 V, độ nhạy vôn kế 10 kΩ/V, ampe kế chỉ 0,3 A, vôn kế chỉ 34,8 V. Tính a. nội trở ampe kế; b. R<sub>X</sub>; c. sai số.</p>
+    <div class="steps">
+      <h4>a. Nội trở ampe kế</h4>
+      <p>R<sub>A</sub> = <span class="frac"><span>U<sub>S</sub> − U</span><span>I</span></span> = <span class="frac"><span>36 − 34,8</span><span>0,3</span></span> = <span class="ans">4 Ω</span></p>
+      <h4>b. Điện trở R<sub>X</sub></h4>
+      <p>R<sub>V</sub> = 34,8 V × 10 kΩ/V = 348 kΩ</p>
+      <p>I<sub>V</sub> = <span class="frac"><span>34,8 V</span><span>348 kΩ</span></span> = 0,1 mA</p>
+      <p>R<sub>X</sub> = <span class="frac"><span>U</span><span>I − I<sub>V</sub></span></span> = <span class="frac"><span>34,8</span><span>0,3 − 0,0001</span></span> ≈ <span class="ans">116 Ω</span></p>
+      <h4>c. Sai số</h4>
+      <p>δ<sub>R</sub> = (1 − <span class="frac"><span>348·10³</span><span>348·10³ + 116</span></span>) · 100 = <span class="ans">0,033%</span></p>
+    </div>
+    <div class="note"><strong>Kết luận:</strong> cùng R<sub>X</sub> = 116 Ω, cách (a) sai 3,45% còn cách (b) chỉ 0,033%. Tải có điện trở <strong>khá nhỏ so với vôn kế</strong> thì mắc <strong>vôn kế gần tải</strong> cho kết quả tốt hơn. Tải rất lớn (so được với R<sub>V</sub>) thì mắc ampe kế gần tải.</div>
+
+    <figure class="sim" id="simVA">
+      <p class="sim-h">Thử ngay · Mắc kiểu nào sai số nhỏ hơn?</p>
+      <div class="simbox">
+        <svg viewBox="0 0 600 150" role="img" aria-labelledby="vaTitle">
+          <title id="vaTitle">Hai thanh sai số phần trăm của cách mắc ampe kế gần tải và vôn kế gần tải, thanh ngắn hơn là cách tốt hơn.</title>
+          <text class="s" x="20" y="40">(a) Ampe kế gần tải</text>
+          <rect class="track" x="170" y="26" width="360" height="20" rx="6"/><rect class="gbar over" id="vaBa" x="170" y="26" width="0" height="20" rx="6"/>
+          <text class="b" x="538" y="42" id="vaTa"></text>
+          <text class="s" x="20" y="90">(b) Vôn kế gần tải</text>
+          <rect class="track" x="170" y="76" width="360" height="20" rx="6"/><rect class="gbar" id="vaBb" x="170" y="76" width="0" height="20" rx="6"/>
+          <text class="b" x="538" y="92" id="vaTb"></text>
+          <text class="s" x="170" y="132">Thanh đầy ứng với sai số từ 10% trở lên</text>
+        </svg>
+      </div>
+      <div class="sl"><label for="vaX">Điện trở R<sub>X</sub></label><input type="range" id="vaX" min="0" max="7" step="0.01" value="2.06"><output id="vaXo" for="vaX"></output></div>
+      <div class="sl"><label for="vaA">Nội trở R<sub>A</sub></label><input type="range" id="vaA" min="-1" max="2" step="0.01" value="0.6"><output id="vaAo" for="vaA"></output></div>
+      <div class="sl"><label for="vaV">Nội trở R<sub>V</sub></label><input type="range" id="vaV" min="3" max="7" step="0.01" value="5.54"><output id="vaVo" for="vaV"></output></div>
+      <p class="live" id="vaLive" aria-live="polite"></p>
+      <figcaption>Mặc định gần số liệu Ví dụ 1.36, 1.37. Kéo R<sub>X</sub> lên vài trăm kΩ để thấy cách (a) tốt hơn.</figcaption>
+    </figure>
+
+    <!-- 6 -->
+    <h2 id="ohm-ke"><span class="num">06</span><span class="tag">Trọng tâm</span>Ohm kế từ điện</h2>
+    <p>Đo gián tiếp thì sai số là tổng sai số của nhiều dụng cụ. Để giảm sai số, người ta chế tạo dụng cụ đo trực tiếp điện trở, gọi là <strong>Ohm kế</strong> (Ohmmeter): bất kỳ thiết bị đo nào có thang đo điện trở. Đồng hồ vạn năng (Multimeter, VOM) có phần đo điện trở chính là một Ohm kế.</p>
+    <div class="def"><strong>Đo nguội:</strong> điện trở không tự sinh năng lượng nên Ohm kế <strong>bắt buộc có pin riêng</strong>. Khi đo, điện trở phải được <strong>tách khỏi mạch điện</strong> (không có điện), vì vậy gọi là phép đo nguội.</div>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 600 190" role="img" aria-label="Pin Eb nối tiếp Rx, điện trở R1, nội trở Rg và cơ cấu G thành một vòng kín, dòng Ib bằng Ig">
+        <path class="wire" d="M60 75 V30 H140 M200 30 H260 M320 30 H380 M440 30 H470 M510 30 H550 V160 H60 V115"/>
+        <circle class="srcc" cx="60" cy="95" r="20"/><text class="pm" x="54" y="91">+</text><text class="b" x="18" y="100">E<tspan class="sub" dy="3">b</tspan></text>
+        <use href="#rH" x="140" y="22" width="60" height="16"/><text class="b" x="156" y="14">R<tspan class="sub" dy="3">X</tspan></text>
+        <use href="#rH" x="260" y="22" width="60" height="16"/><text class="b" x="278" y="14">R<tspan class="sub" dy="3">1</tspan></text>
+        <use href="#rH" x="380" y="22" width="60" height="16"/><text class="b" x="398" y="14">R<tspan class="sub" dy="3">g</tspan></text>
+        <circle class="mtr" cx="490" cy="30" r="20"/><text class="b" x="484" y="35">G</text>
+        <path class="arr-ac" d="M210 60 H250 M242 54 L250 60 L242 66"/><text class="b ac" x="200" y="82">I<tspan class="sub" dy="3">b</tspan> = I<tspan class="sub" dy="3">g</tspan></text>
+      </svg>
+      <figcaption>Hình 4.13 · Sơ đồ nguyên lý Ohm kế dùng cơ cấu từ điện (đo nối tiếp)</figcaption>
+    </figure>
+    <p>R<sub>X</sub> mắc nối tiếp với cơ cấu nên gọi là <strong>đo nối tiếp</strong>. Dòng qua cơ cấu:</p>
+    <div class="formula">I<sub>b</sub> = I<sub>g</sub> = <span class="frac"><span>E<sub>b</sub></span><span>R<sub>X</sub> + R<sub>1</sub> + R<sub>g</sub></span></span><small>E<sub>b</sub>: điện áp pin (V) · R<sub>X</sub>: điện trở cần đo · R<sub>1</sub>: điện trở cân bằng thang đo · R<sub>g</sub>: nội trở cơ cấu (Ω)</small></div>
+    <p><strong>R<sub>1</sub></strong> có tác dụng <strong>bảo vệ cơ cấu</strong>: chọn R<sub>1</sub> sao cho khi R<sub>X</sub> = 0 thì dòng vừa đúng I<sub>gm</sub>, không vượt quá giới hạn.</p>
+    <ul>
+      <li>R<sub>X</sub> = 0 (chập que đo): I<sub>g</sub> = I<sub>gm</sub>, kim lệch <strong>hết thang</strong>.</li>
+      <li>R<sub>X</sub> = ∞ (hở que đo): I<sub>g</sub> = 0, kim <strong>nằm yên</strong>.</li>
+    </ul>
+    <div class="note"><strong>Thang đo ngược và không đều:</strong> điện trở càng nhỏ, kim quay càng nhiều, nên số 0 Ω nằm ở <strong>bên phải</strong>, ngược với thang đo dòng, áp. Vì I<sub>g</sub> không tỉ lệ bậc nhất với R<sub>X</sub>, vạch chia <strong>dày dần về phía ∞</strong> (Hình 4.14). Đọc chính xác nhất khi kim ở khoảng giữa thang.</div>
+
+    <h3>Ví dụ 1.39</h3>
+    <p>E<sub>b</sub> = 1,5 V, R<sub>1</sub> + R<sub>g</sub> = 15 kΩ, cơ cấu I<sub>gm</sub> = 100 µA. Tính a. dòng qua cơ cấu khi R<sub>X</sub> = 0; b, c, d. R<sub>X</sub> khi I<sub>g</sub> = 25%, 50%, 75% I<sub>gm</sub>.</p>
+    <div class="steps">
+      <h4>a. R<sub>X</sub> = 0</h4>
+      <p>I<sub>g</sub> = <span class="frac"><span>1,5 V</span><span>0 + 15 kΩ</span></span> = <span class="ans">100 µA</span> = I<sub>gm</sub>: kim lệch lớn nhất</p>
+      <h4>b. I<sub>g</sub> = 25 µA</h4>
+      <p>R<sub>X</sub> = <span class="frac"><span>E<sub>b</sub></span><span>I<sub>g</sub></span></span> − (R<sub>1</sub> + R<sub>g</sub>) = <span class="frac"><span>1,5</span><span>25 µA</span></span> − 15 kΩ = <span class="ans">45 kΩ</span></p>
+      <h4>c. I<sub>g</sub> = 50 µA</h4>
+      <p>R<sub>X</sub> = 30 kΩ − 15 kΩ = <span class="ans">15 kΩ</span> (giữa thang thì R<sub>X</sub> bằng tổng trở trong của Ohm kế)</p>
+      <h4>d. I<sub>g</sub> = 75 µA</h4>
+      <p>R<sub>X</sub> = 20 kΩ − 15 kΩ = <span class="ans">5 kΩ</span></p>
+    </div>
+    <p>Nhìn kết quả: từ 75% xuống 50% thang, R<sub>X</sub> tăng 10 kΩ; từ 50% xuống 25%, R<sub>X</sub> tăng tới 30 kΩ. Đó chính là lý do thang đo không đều.</p>
+
+    <!-- 7 -->
+    <h2 id="chinh-0"><span class="num">07</span><span class="tag">Trọng tâm</span>Ohm kế có cân chỉnh 0 Ω</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Pin yếu dần thì chập que đo kim không còn chạy tới 0 Ω. Núm "Ω" trên mặt máy chính là biến trở R<sub>2</sub>, vặn để đưa kim về đúng 0 trước mỗi lần đo.</p>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 600 200" role="img" aria-label="Pin Eb nối tiếp Rx và R1, sau đó tách thành hai nhánh song song: Rg với cơ cấu G mang dòng Ig, và biến trở R2 mang dòng I2">
+        <path class="wire" d="M50 80 V40 H120 M180 40 H230 M290 40 H330 V20 H380 M420 20 H452 M488 20 H530 V180 H50 V120 M330 40 V90 H410 M450 90 H530"/>
+        <circle class="srcc" cx="50" cy="100" r="20"/><text class="pm" x="44" y="96">+</text><text class="b" x="8" y="105">E<tspan class="sub" dy="3">b</tspan></text>
+        <use href="#rH" x="120" y="32" width="60" height="16"/><text class="b" x="136" y="72">R<tspan class="sub" dy="3">X</tspan></text>
+        <use href="#rH" x="230" y="32" width="60" height="16"/><text class="b" x="250" y="72">R<tspan class="sub" dy="3">1</tspan></text>
+        <use href="#rH" x="380" y="12" width="40" height="16"/><text class="s" x="390" y="46">R<tspan class="sub" dy="3">g</tspan></text>
+        <circle class="mtr" cx="470" cy="20" r="16"/><text class="b" x="465" y="25">G</text>
+        <use href="#rH" x="410" y="82" width="40" height="16"/><path class="arr-ac" d="M404 108 L456 72 M448 72 L456 72 L452 80"/><text class="b" x="420" y="126">R<tspan class="sub" dy="3">2</tspan></text>
+        <circle class="node" cx="330" cy="40" r="4"/><circle class="node" cx="530" cy="40" r="4"/>
+        <path class="arr-ac" d="M190 70 H222 M214 64 L222 70 L214 76"/><text class="b ac" x="196" y="92">I<tspan class="sub" dy="3">b</tspan></text>
+        <text class="b ac" x="500" y="62">I<tspan class="sub" dy="3">g</tspan></text><text class="b ac" x="350" y="120">I<tspan class="sub" dy="3">2</tspan></text>
+      </svg>
+      <figcaption>Hình 4.15 · Ohm kế có biến trở cân chỉnh R<sub>2</sub> song song với cơ cấu</figcaption>
+    </figure>
+    <p>Trước mỗi lần đo: <strong>chập 2 que đo</strong> (R<sub>X</sub> = 0), vặn R<sub>2</sub> cho kim chỉ đúng 0 Ω (I<sub>g</sub> = I<sub>gm</sub>). Các công thức:</p>
+    <div class="formula">I<sub>b</sub> = <span class="frac"><span>E<sub>b</sub></span><span>R<sub>X</sub> + R<sub>1</sub> + (R<sub>2</sub> // R<sub>g</sub>)</span></span> &nbsp;·&nbsp; I<sub>g</sub> = <span class="frac"><span>I<sub>b</sub> · (R<sub>2</sub> // R<sub>g</sub>)</span><span>R<sub>g</sub></span></span> = I<sub>b</sub> · <span class="frac"><span>R<sub>2</sub></span><span>R<sub>2</sub> + R<sub>g</sub></span></span><small>R<sub>2</sub>: điện trở cân chỉnh 0 Ω · R<sub>2</sub> // R<sub>g</sub> = R<sub>2</sub>R<sub>g</sub>/(R<sub>2</sub> + R<sub>g</sub>)</small></div>
+    <div class="formula">Chỉnh 0: R<sub>X</sub> = 0 → I<sub>gm</sub> = <span class="frac"><span>E<sub>b</sub></span><span>R<sub>1</sub> + R<sub>2</sub>//R<sub>g</sub></span></span> · <span class="frac"><span>R<sub>2</sub></span><span>R<sub>2</sub> + R<sub>g</sub></span></span></div>
+    <div class="def"><strong>Cách tính gần đúng:</strong> nếu (R<sub>2</sub> // R<sub>g</sub>) &lt;&lt; R<sub>1</sub> thì bỏ qua nó: I<sub>b</sub> ≈ <span class="frac"><span>E<sub>b</sub></span><span>R<sub>X</sub> + R<sub>1</sub></span></span>, I<sub>g</sub> ≈ <span class="frac"><span>E<sub>b</sub></span><span>R<sub>X</sub> + R<sub>1</sub></span></span> · <span class="frac"><span>R<sub>2</sub></span><span>R<sub>2</sub> + R<sub>g</sub></span></span>. Khi biết I<sub>g</sub>, tính I<sub>b</sub> = I<sub>g</sub> + I<sub>2</sub> = I<sub>g</sub> + I<sub>g</sub>R<sub>g</sub>/R<sub>2</sub>, rồi R<sub>X</sub> ≈ E<sub>b</sub>/I<sub>b</sub> − R<sub>1</sub>.</div>
+
+    <figure class="sim" id="simO">
+      <p class="sim-h">Thử ngay · Ohm kế: đo, pin yếu, vặn núm Ω</p>
+      <div class="simbox">
+        <svg viewBox="0 0 600 240" role="img" aria-labelledby="oTitle">
+          <title id="oTitle">Mặt Ohm kế với thang đo ngược, 0 Ω bên phải, ∞ bên trái. Kim lệch theo dòng Ig chia Igm.</title>
+          <path class="face" d="M40 205 A260 260 0 0 1 560 205 Z"/>
+          <path class="thin" d="M100 200 A200 200 0 0 1 500 200"/>
+          <g id="oTicks"></g>
+          <line class="ndl" id="oNdl" x1="300" y1="200" x2="300" y2="20"/>
+          <circle class="node" cx="300" cy="200" r="7"/>
+          <text class="b ac" x="230" y="232" id="oRead"></text>
+        </svg>
+      </div>
+      <div class="sl"><label for="oX">Điện trở R<sub>X</sub></label><input type="range" id="oX" min="-1" max="6" step="0.01" value="4.18"><output id="oXo" for="oX"></output></div>
+      <div class="sl"><label for="oE">Pin E<sub>b</sub></label><input type="range" id="oE" min="1.1" max="1.6" step="0.05" value="1.5"><output id="oEo" for="oE"></output></div>
+      <div class="sl"><label for="oR2">Núm Ω (R<sub>2</sub>)</label><input type="range" id="oR2" min="0.3" max="4" step="0.01" value="1.07"><output id="oR2o" for="oR2"></output></div>
+      <div class="controls"><button type="button" id="oShort">Chập que đo (R<sub>X</sub> = 0)</button><button type="button" id="oZero">Tự chỉnh 0 Ω</button></div>
+      <p class="live" id="oLive" aria-live="polite"></p>
+      <figcaption>Số liệu Ví dụ 1.40: R<sub>1</sub> = 15 kΩ, R<sub>g</sub> = 1 kΩ, I<sub>gm</sub> = 50 µA, tính chính xác. Hạ pin xuống 1,3 V, chập que đo: kim không tới 0. Bấm "Tự chỉnh 0 Ω" xem R<sub>2</sub> cần bao nhiêu.</figcaption>
+    </figure>
+
+    <h3>Ví dụ 1.40</h3>
+    <p>Mạch Hình 4.15: E<sub>b</sub> = 1,5 V; R<sub>1</sub> = 15 kΩ; I<sub>gm</sub> = 50 µA; R<sub>g</sub> = R<sub>2</sub> = 1 kΩ.<br>a. Tính R<sub>X</sub> khi I<sub>g</sub> = 50% I<sub>gm</sub>. b. Tính R<sub>X</sub> khi I<sub>g</sub> = 75% I<sub>gm</sub>. c. Tính dòng qua cơ cấu khi R<sub>X</sub> = 0 theo cách chính xác và cách gần đúng, sai số do cách gần đúng. d. Pin giảm còn 1,3 V, R<sub>2</sub> được chỉnh để R<sub>X</sub> = 0 thì I<sub>g</sub> = I<sub>gm</sub>: tính R<sub>2</sub>. e. Với E<sub>b</sub> = 1,3 V và R<sub>2</sub> vừa tìm, tính R<sub>X</sub> khi I<sub>g</sub> = 50% I<sub>gm</sub>.</p>
+    <div class="steps">
+      <p>R<sub>2</sub> // R<sub>g</sub> = 0,5 kΩ &lt;&lt; R<sub>1</sub> = 15 kΩ → giải theo cách gần đúng.</p>
+      <h4>a. I<sub>g</sub> = 50% I<sub>gm</sub> = 25 µA</h4>
+      <p>I<sub>b</sub> = I<sub>g</sub> + <span class="frac"><span>I<sub>g</sub>R<sub>g</sub></span><span>R<sub>2</sub></span></span> = 25 + <span class="frac"><span>25·1</span><span>1</span></span> = 50 µA</p>
+      <p>R<sub>X</sub> ≈ <span class="frac"><span>E<sub>b</sub></span><span>I<sub>b</sub></span></span> − R<sub>1</sub> = <span class="frac"><span>1,5</span><span>50 µA</span></span> − 15 kΩ = <span class="ans">15 kΩ</span></p>
+      <h4>b. I<sub>g</sub> = 75% I<sub>gm</sub> = 37,5 µA</h4>
+      <p>I<sub>b</sub> = 37,5 + 37,5 = 75 µA → R<sub>X</sub> ≈ 20 kΩ − 15 kΩ = <span class="ans">5 kΩ</span></p>
+      <h4>c. R<sub>X</sub> = 0</h4>
+      <p>Chính xác: I<sub>g</sub> = <span class="frac"><span>1,5</span><span>15 k + 0,5 k</span></span> · <span class="frac"><span>1</span><span>1 + 1</span></span> = <span class="ans">48,39 µA</span></p>
+      <p>Gần đúng: I'<sub>g</sub> ≈ <span class="frac"><span>1,5</span><span>15 k</span></span> · <span class="frac"><span>1</span><span>2</span></span> = <span class="ans">50 µA</span></p>
+      <p>δ<sub>I</sub> = <span class="frac"><span>|48,39 − 50|</span><span>48,39</span></span> · 100 = <span class="ans">3,33%</span></p>
+      <h4>d. Pin còn 1,3 V</h4>
+      <p>I<sub>b</sub> ≈ <span class="frac"><span>1,3 V</span><span>0 + 15 kΩ</span></span> = 86,67 µA</p>
+      <p>R<sub>2</sub> = <span class="frac"><span>I<sub>gm</sub>·R<sub>g</sub></span><span>I<sub>b</sub> − I<sub>gm</sub></span></span> = <span class="frac"><span>50 µA · 1 kΩ</span><span>86,67 − 50 µA</span></span> = <span class="ans">1,36 kΩ</span></p>
+      <h4>e. I<sub>g</sub> = 25 µA</h4>
+      <p>I<sub>b</sub> = 25 + <span class="frac"><span>25 · 1</span><span>1,36</span></span> = 43,38 µA → R<sub>X</sub> ≈ <span class="frac"><span>1,3</span><span>43,38 µA</span></span> − 15 kΩ ≈ <span class="ans">14,96 kΩ</span></p>
+    </div>
+    <div class="note"><strong>Nhận xét:</strong> pin yếu từ 1,5 V xuống 1,3 V, sau khi chỉnh 0 thì điểm giữa thang vẫn đọc gần 15 kΩ (14,96 kΩ). Đó là ý nghĩa của núm chỉnh 0: bù cho pin yếu mà thang đo gần như không đổi.</div>
+
+    <!-- 8 -->
+    <h2 id="tom-tat"><span class="num">08</span>Bảng tóm tắt</h2>
+    <div class="tablewrap">
+      <table class="small">
+        <thead><tr><th>Nội dung</th><th>Công thức, ý chính</th></tr></thead>
+        <tbody>
+          <tr><td>Dây dẫn</td><td>R = ρ·l/S · ρ = ρ<sub>0</sub>(1 + α·t)</td></tr>
+          <tr><td>Song song</td><td>1/R = 1/R<sub>1</sub> + 1/R<sub>2</sub> + … + 1/R<sub>n</sub></td></tr>
+          <tr><td>Thông số</td><td>Giá trị (Ω) và công suất cho phép (W): U<sub>max</sub> = √(P·R)</td></tr>
+          <tr><td>Ampe kế gần tải</td><td>R<sub>X</sub> = U/I − R<sub>A</sub> · δ = R<sub>A</sub>/R<sub>X</sub> · dùng khi R<sub>X</sub> &gt;&gt; R<sub>A</sub> (R lớn)</td></tr>
+          <tr><td>Vôn kế gần tải</td><td>R<sub>X</sub> = U/(I − I<sub>V</sub>) · δ = R<sub>X</sub>/(R<sub>V</sub> + R<sub>X</sub>) · dùng khi R<sub>X</sub> &lt;&lt; R<sub>V</sub> (R nhỏ)</td></tr>
+          <tr><td>Ohm kế nối tiếp</td><td>I<sub>g</sub> = E<sub>b</sub>/(R<sub>X</sub> + R<sub>1</sub> + R<sub>g</sub>) · R<sub>X</sub> = 0 → kim hết thang · thang ngược, không đều · đo nguội, có pin riêng</td></tr>
+          <tr><td>Chỉnh 0 Ω</td><td>R<sub>2</sub> song song cơ cấu · chập que, vặn R<sub>2</sub> cho I<sub>g</sub> = I<sub>gm</sub> · gần đúng: R<sub>2</sub> = I<sub>gm</sub>R<sub>g</sub>/(I<sub>b</sub> − I<sub>gm</sub>), I<sub>b</sub> ≈ E<sub>b</sub>/R<sub>1</sub></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 9 -->
+    <h2 id="trac-nghiem"><span class="num">09</span>Trắc nghiệm ôn tập</h2>
+    <p>10 câu, chọn đáp án để xem giải thích.</p>
+    <div class="quiz" id="quiz"></div>
+
+    <a class="back" href="/namnhat-doluongdien">← Về Đo lường điện (Năm nhất)</a>
+  </article>
+</div>
+<script src="/assets/posts.js?v=20261108d"></script>
+<script src="/assets/site.js?v=20261108d"></script>
+<script>
+/* Mô phỏng Chương 4 Đo lường điện: dây dẫn, vôn-ampe kế, Ohm kế */
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function $(id) { return document.getElementById(id); }
+  function fmt(x, d) {
+    var p = Math.pow(10, d == null ? 2 : d);
+    return String(Math.round(x * p) / p).replace(".", ",");
+  }
+  function sig(x) { return Math.abs(x) >= 100 ? fmt(x, 1) : Math.abs(x) >= 10 ? fmt(x, 2) : fmt(x, 3); }
+  function fR(x) {
+    if (!isFinite(x)) return "∞";
+    if (x >= 1e6) return sig(x / 1e6) + " MΩ";
+    if (x >= 1e3) return sig(x / 1e3) + " kΩ";
+    if (x >= 1) return sig(x) + " Ω";
+    if (x === 0) return "0 Ω";
+    return sig(x * 1e3) + " mΩ";
+  }
+  function fA(x) { return x >= 1e-3 ? sig(x * 1e3) + " mA" : sig(x * 1e6) + " µA"; }
+
+  /* 1. R = ρ·l/S */
+  function initWire() {
+    var S_LIST = [0.5, 0.75, 1, 1.5, 2.5, 4];
+    var btns = [].slice.call($("wMats").querySelectorAll("button"));
+    var rho = 1.72e-8, name = "Đồng";
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        rho = parseFloat(b.dataset.r); name = b.textContent; draw();
+      });
+    });
+    function rhoTxt() { var e = Math.floor(Math.log10(rho)); return fmt(rho / Math.pow(10, e), 2) + "·10^" + e; }
+    function draw() {
+      var l = +$("wL").value, s = S_LIST[+$("wS").value], r = rho * l / (s * 1e-6);
+      $("wLo").textContent = l + " m";
+      $("wSo").textContent = fmt(s, 2) + " mm²";
+      var bar = $("wBar"), h = 6 + s * 7;
+      bar.setAttribute("width", 30 + l * 0.6);
+      bar.setAttribute("height", h);
+      bar.setAttribute("y", 60 - h / 2);
+      $("wMat").textContent = name + " · ρ = " + rhoTxt() + " Ω·m";
+      $("wR").textContent = "R = " + fR(r);
+      $("wDim").textContent = "l = " + l + " m · S = " + fmt(s, 2) + " mm²";
+      $("wLive").innerHTML = "R = ρ·l/S = " + rhoTxt().replace("^", "<sup>").replace(/$/, "</sup>") + " × " + l + " / (" + fmt(s, 2) + "·10<sup>−6</sup>) = <b>" + fR(r) + "</b>";
+    }
+    ["wL", "wS"].forEach(function (id) { $(id).addEventListener("input", draw); });
+    draw();
+  }
+
+  /* 2. Sai số hai cách mắc vôn kế, ampe kế */
+  function initVA() {
+    function draw() {
+      var rx = Math.pow(10, +$("vaX").value), ra = Math.pow(10, +$("vaA").value), rv = Math.pow(10, +$("vaV").value);
+      $("vaXo").textContent = fR(rx); $("vaAo").textContent = fR(ra); $("vaVo").textContent = fR(rv);
+      var ea = ra / rx * 100, eb = rx / (rv + rx) * 100;
+      $("vaBa").setAttribute("width", Math.min(ea, 10) * 36);
+      $("vaBb").setAttribute("width", Math.min(eb, 10) * 36);
+      $("vaTa").textContent = sig(ea) + "%";
+      $("vaTb").textContent = sig(eb) + "%";
+      var better = ea < eb ? "<span class=\"ok\">(a) ampe kế gần tải</span>" : "<span class=\"ok\">(b) vôn kế gần tải</span>";
+      $("vaLive").innerHTML = "δ<sub>a</sub> = R<sub>A</sub>/R<sub>X</sub> = " + sig(ea) + "% · δ<sub>b</sub> = R<sub>X</sub>/(R<sub>V</sub> + R<sub>X</sub>) = " + sig(eb) + "%. Nên dùng " + better +
+        ". Ranh giới khoảng R<sub>X</sub> ≈ √(R<sub>A</sub>·R<sub>V</sub>) = " + fR(Math.sqrt(ra * rv)) + ".";
+    }
+    ["vaX", "vaA", "vaV"].forEach(function (id) { $(id).addEventListener("input", draw); });
+    draw();
+  }
+
+  /* 3. Ohm kế có R2: số liệu Ví dụ 1.40, tính chính xác */
+  function initOhm() {
+    var R1 = 15e3, RG = 1e3, IGM = 50e-6, CX = 300, CY = 200, RAD = 200;
+    var MARKS = [0, 1e3, 2e3, 5e3, 10e3, 15e3, 20e3, 30e3, 50e3, 100e3, Infinity];
+    function ang(f) { return Math.PI * (1 - Math.max(0, Math.min(f, 1.06)) * 0.84 - 0.08); }
+    function pt(f, r) { var a = ang(f); return [CX + r * Math.cos(a), CY - r * Math.sin(a)]; }
+    function lbl(x) { return !isFinite(x) ? "∞" : x === 0 ? "0" : x >= 1e3 ? (x / 1e3) + "k" : String(x); }
+    function exactIg(e, rx, r2) {
+      var par = r2 * RG / (r2 + RG), ib = e / (rx + R1 + par);
+      return ib * r2 / (r2 + RG);
+    }
+    /* Thang in theo máy mới: pin 1,5 V đã chỉnh 0 → tổng trở trong RH */
+    var r2n = 0, lo = 300, hi = 4000;
+    for (var i = 0; i < 50; i++) { var m = (lo + hi) / 2; if (exactIg(1.5, 0, m) > IGM) hi = m; else lo = m; }
+    r2n = lo;
+    var RH = R1 + r2n * RG / (r2n + RG);
+    var g = $("oTicks");
+    MARKS.forEach(function (mk) {
+      var f = isFinite(mk) ? RH / (RH + mk) : 0, a = pt(f, RAD), b = pt(f, RAD + 12), t = pt(f, RAD + 28);
+      var ln = document.createElementNS(NS, "line");
+      ln.setAttribute("x1", a[0]); ln.setAttribute("y1", a[1]); ln.setAttribute("x2", b[0]); ln.setAttribute("y2", b[1]);
+      ln.setAttribute("style", "stroke:var(--ink);stroke-width:2"); g.appendChild(ln);
+      var tx = document.createElementNS(NS, "text");
+      tx.setAttribute("x", t[0]); tx.setAttribute("y", t[1] + 4); tx.setAttribute("text-anchor", "middle"); tx.setAttribute("class", "s");
+      tx.textContent = lbl(mk); g.appendChild(tx);
+    });
+    function draw() {
+      var lx = +$("oX").value, rx = lx <= -0.99 ? 0 : Math.pow(10, lx);
+      var e = +$("oE").value, r2 = +$("oR2").value * 1e3;
+      $("oXo").textContent = fR(rx); $("oEo").textContent = fmt(e, 2) + " V"; $("oR2o").textContent = fR(r2);
+      var ig = exactIg(e, rx, r2), f = ig / IGM, p = pt(f, RAD - 14);
+      $("oNdl").setAttribute("x2", p[0]); $("oNdl").setAttribute("y2", p[1]);
+      var read = f >= 1 ? 0 : RH * (1 / f - 1);
+      $("oRead").textContent = f > 1.005 ? "Kim vượt quá 0 Ω!" : "Kim chỉ ≈ " + fR(read);
+      var ib = ig * (r2 + RG) / r2;
+      var txt = "I<sub>b</sub> = " + fA(ib) + " · I<sub>g</sub> = " + fA(ig) + " = " + fmt(f * 100, 1) + "% I<sub>gm</sub>. ";
+      var ig0 = exactIg(e, 0, r2) / IGM;
+      if (Math.abs(ig0 - 1) > 0.01) {
+        txt += "<span class=\"neg\">Chưa chỉnh 0: chập que đo kim chỉ " + fmt(ig0 * 100, 1) + "% thang.</span> R<sub>X</sub> thật " + fR(rx) + " nhưng kim đọc ≈ " + fR(read) + ".";
+      } else {
+        txt += "<span class=\"ok\">Đã chỉnh 0.</span> R<sub>X</sub> thật " + fR(rx) + ", kim đọc ≈ " + fR(read) + ".";
+      }
+      $("oLive").innerHTML = txt;
+    }
+    $("oShort").addEventListener("click", function () { $("oX").value = -1; draw(); });
+    $("oZero").addEventListener("click", function () {
+      var e = +$("oE").value, a = 300, b = 4000;
+      for (var k = 0; k < 50; k++) { var mid = (a + b) / 2; if (exactIg(e, 0, mid) > IGM) b = mid; else a = mid; }
+      $("oR2").value = (a / 1e3).toFixed(2); draw();
+    });
+    ["oX", "oE", "oR2"].forEach(function (id) { $(id).addEventListener("input", draw); });
+    draw();
+  }
+
+  initWire();
+  initVA();
+  initOhm();
+})();
+</script>
+<script>
+window.CT_QUIZ = [
+  { q: "Điện trở của dây dẫn KHÔNG phụ thuộc vào yếu tố nào?",
+    opts: ["Tiết diện dây", "Chiều dài dây", "Điện áp đặt vào hai đầu dây", "Nhiệt độ của dây"], a: 2,
+    why: "Điện trở dây dẫn phụ thuộc bốn yếu tố: tiết diện, chiều dài, vật liệu và nhiệt độ (R = ρ·l/S, ρ = ρ<sub>0</sub>(1 + α·t)). Điện áp thay đổi thì dòng thay đổi theo, còn R giữ nguyên." },
+  { q: "Một dây dẫn có chiều dài tăng gấp đôi, tiết diện giữ nguyên. Điện trở của dây:",
+    opts: ["Giảm một nửa", "Tăng gấp đôi", "Tăng gấp bốn", "Không đổi"], a: 1,
+    why: "R = ρ·l/S tỉ lệ thuận với l: l gấp đôi thì R gấp đôi. Tiết diện mới nằm ở mẫu số, ảnh hưởng ngược lại." },
+  { q: "1 MΩ bằng:",
+    opts: ["10<sup>3</sup> Ω", "10<sup>6</sup> Ω", "10<sup>9</sup> Ω", "10<sup>−6</sup> Ω"], a: 1,
+    why: "Mega (M) là 10<sup>6</sup>. 10<sup>3</sup> là kilo (k), 10<sup>9</sup> là giga (G), 10<sup>−6</sup> là micro (µ)." },
+  { q: "Điện trở ghi 5 Ω/20 W. Điện áp tối đa được đặt lên hai đầu là:",
+    opts: ["4 V", "10 V", "25 V", "100 V"], a: 1,
+    why: "P = U²/R → U = √(P·R) = √(20·5) = 10 V. Đặt điện áp lớn hơn thì công suất vượt 20 W, điện trở bị hỏng." },
+  { q: "Ba điện trở 6 Ω, 6 Ω, 3 Ω mắc song song. Điện trở tương đương là:",
+    opts: ["15 Ω", "6 Ω", "1,5 Ω", "3 Ω"], a: 2,
+    why: "1/R = 1/6 + 1/6 + 1/3 = 4/6 → R = 1,5 Ω. Điện trở song song luôn nhỏ hơn điện trở nhỏ nhất (3 Ω), nên A, B, D đều sai." },
+  { q: "Đo điện trở bằng vôn kế và ampe kế được gọi là:",
+    opts: ["Đo trực tiếp, đo nguội", "Đo gián tiếp, đo nóng", "Đo trực tiếp, đo nóng", "Đo gián tiếp, đo nguội"], a: 1,
+    why: "Đo U và I rồi tính R = U/I là gián tiếp; điện trở đang có điện áp và dòng chạy qua nên gọi là đo nóng. Ohm kế mới là đo trực tiếp, đo nguội." },
+  { q: "Mắc ampe kế gần tải (vôn kế đo cả áp trên ampe kế). Muốn sai số nhỏ thì:",
+    opts: ["R<sub>X</sub> phải lớn hơn nhiều lần R<sub>A</sub>", "R<sub>X</sub> phải nhỏ hơn nhiều lần R<sub>A</sub>", "R<sub>X</sub> phải nhỏ hơn nhiều lần R<sub>V</sub>", "R<sub>A</sub> phải bằng R<sub>X</sub>"], a: 0,
+    why: "Cách này cho kết quả U/I = R<sub>X</sub> + R<sub>A</sub>, sai số δ = R<sub>A</sub>/R<sub>X</sub>. R<sub>X</sub> càng lớn so với R<sub>A</sub> thì δ càng nhỏ. Điều kiện R<sub>X</sub> nhỏ hơn nhiều R<sub>V</sub> (C) là của cách vôn kế gần tải." },
+  { q: "Đo điện trở khoảng 100 Ω bằng ampe kế (R<sub>A</sub> = 4 Ω) và vôn kế (R<sub>V</sub> = 348 kΩ). Nên mắc:",
+    opts: ["Ampe kế gần tải", "Vôn kế gần tải", "Hai cách như nhau", "Không đo được bằng cách này"], a: 1,
+    why: "Ampe kế gần tải: δ = 4/100 = 4%. Vôn kế gần tải: δ = 100/(348 000 + 100) ≈ 0,03%. Tải nhỏ so với vôn kế thì mắc vôn kế gần tải tốt hơn." },
+  { q: "Trên thang đo của Ohm kế từ điện, vị trí 0 Ω nằm ở đâu?",
+    opts: ["Bên trái, chỗ kim nằm yên", "Bên phải, chỗ kim lệch hết thang", "Chính giữa thang", "Tuỳ theo pin"], a: 1,
+    why: "R<sub>X</sub> = 0 thì dòng lớn nhất I<sub>g</sub> = I<sub>gm</sub>, kim lệch hết thang về bên phải. R<sub>X</sub> = ∞ thì I<sub>g</sub> = 0, kim nằm yên bên trái. Thang đo điện trở ngược với thang dòng, áp." },
+  { q: "Trước khi đo bằng Ohm kế, chập hai que đo mà kim không chỉ 0 Ω. Nguyên nhân và cách xử lý:",
+    opts: ["Cơ cấu hỏng, phải thay", "Pin yếu, vặn biến trở R<sub>2</sub> (núm Ω) cho kim về 0", "R<sub>1</sub> quá nhỏ, phải tăng R<sub>1</sub>", "Đổi chiều que đo"], a: 1,
+    why: "Pin giảm dần nên khi R<sub>X</sub> = 0 dòng không còn đạt I<sub>gm</sub>. Biến trở R<sub>2</sub> mắc song song cơ cấu, đưa ra mặt máy ký hiệu Ω, vặn để dòng qua cơ cấu trở lại I<sub>gm</sub>, kim chỉ đúng 0 Ω." }
+];
+</script>
+<script src="/assets/quiz.js?v=3"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

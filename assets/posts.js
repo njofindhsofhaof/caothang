@@ -383,6 +383,16 @@ window.CT_POSTS = [
     order: 3
   },
   {
+    section: "hoctap",
+    parent: "/namnhat-doluongdien",
+    title: "Chương 4: Đo điện trở",
+    desc: "Điện trở và đơn vị ohm, điện trở dây dẫn R = ρl/S, ghép song song, đo điện trở bằng vôn kế và ampe kế (hai cách mắc, sai số), Ohm kế từ điện và cân chỉnh 0 Ω; có mô phỏng và trắc nghiệm.",
+    short: "Điện trở dây dẫn, đo bằng vôn-ampe kế, Ohm kế và chỉnh 0 Ω.",
+    date: "2026-12-13",
+    href: "/doluongdien-chuong4",
+    order: 4
+  },
+  {
     section: "ontap",
     title: "Bài tập Kirchhoff Law 1,2 môn Lý thuyết Mạch",
     desc: "Bài tập tự chấm định luật Kirchhoff K1, K2: chọn đề, nhập dòng nhánh rồi kiểm tra. Có bài nâng cao giải chi tiết kèm công suất.",
