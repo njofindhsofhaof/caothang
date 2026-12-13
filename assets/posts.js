@@ -161,6 +161,15 @@ window.CT_POSTS = [
   },
   {
     section: "ontap",
+    title: "Bài tập đo điện trở (Chương 4)",
+    desc: "10 câu trắc nghiệm và 4 câu tự luận Chương 4: đo điện trở bằng vôn-ampe kế, Ohm kế nối tiếp và chỉnh 0 Ω. Có lời giải từng bước.",
+    short: "10 câu trắc nghiệm, 4 câu tự luận về vôn-ampe kế, Ohm kế.",
+    date: "2026-12-13",
+    href: "/baitapdodientro",
+    parent: "/doluongdien"
+  },
+  {
+    section: "ontap",
     title: "Anh Văn",
     desc: "Bài tập và đề thi môn Anh Văn.",
     date: "2026-11-03",

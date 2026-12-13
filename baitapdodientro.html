@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập Chương 4: Đo điện trở · Đo lường điện · Thông tin học tập - Ôn tập ngành Điện Điện Tử</title>
+<meta name="description" content="Bài tập Chương 4 Đo lường điện: 10 câu trắc nghiệm và 4 câu tự luận về đo điện trở bằng vôn-ampe kế, Ohm kế nối tiếp và chỉnh 0 Ω; có lời giải từng bước.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DDT26C Cao Thắng">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Bài tập Chương 4: Đo điện trở · Đo lường điện">
+<meta property="og:description" content="Bài tập Chương 4 Đo lường điện: 10 câu trắc nghiệm, 4 câu tự luận về vôn-ampe kế, Ohm kế; có lời giải từng bước.">
+<meta property="og:url" content="https://caothang-gray.vercel.app/baitapdodientro">
+<link rel="canonical" href="https://caothang-gray.vercel.app/baitapdodientro">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://caothang-gray.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261108d">
+<link rel="stylesheet" href="/assets/kirchhoff.css">
+<link rel="stylesheet" href="/assets/phanap.css?v=2">
+<link rel="stylesheet" href="/assets/diode.css?v=3">
+<link rel="stylesheet" href="/assets/quiz.css?v=1">
+<link rel="stylesheet" href="/assets/saiso.css">
+<style>
+.ss-prob figure{margin:10px 0 6px;padding:10px 8px 6px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;}
+.il{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.il .wire{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;}
+.il .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.il .arr-ac{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il text{fill:var(--ink);}
+.il .b{font-weight:600;font-size:14px;}
+.il .ac{fill:var(--accent);}
+.il .sub{font-size:10px;}
+.il .node{fill:var(--ink);stroke:var(--surface-2);stroke-width:2;}
+.il .mtr{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .sw{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.il .ct{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.ss-prob .kh-sol{margin-top:10px;}
+.ss-list .ss-prob{margin-bottom:18px;}
+</style>
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rH" viewBox="0 0 40 16"><path d="M0 8 l5 -6 l6 12 l6 -12 l6 12 l6 -12 l6 12 l5 -6" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/></symbol>
+  <symbol id="rV" viewBox="0 0 16 40"><path d="M8 0 l-6 5 l12 6 l-12 6 l12 6 l-12 6 l12 6 l-6 5" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/></symbol>
+</svg>
+<div class="wrap">
+  <header>
+    <h1>Bài tập Chương 4: Đo điện trở</h1>
+    <div class="headright">
+      <a href="mailto:caothang.cdddt26c@gmail.com" class="feedbacklink">Contact: caothang.cdddt26c@gmail.com</a>
+      <a href="https://www.tiktok.com/@ckcddt26c" class="feedbacklink" target="_blank" rel="noopener">Tiktok: @ckcddt26c</a>
+    </div>
+  </header>
+  <nav class="menu" id="siteNav" aria-label="Menu chính">
+    <a href="/">Trang chủ</a>
+    <a href="/hoctap">Học tập</a>
+    <a href="/ontap">Ôn tập</a>
+    <a href="/duan">Dự án</a>
+    <a href="/hoatdong">Hoạt động</a>
+    <a href="/event">Bài viết</a>
+    <a href="/diemdanh">Điểm danh</a>
+  </nav>
+  <div class="backbar">
+    <a class="backlink" href="/doluongdien">&larr; Đo Lường Điện</a>
+  </div>
+  <nav class="ss-jump" aria-label="Các phần của bài tập">
+    <a class="backlink" href="#trac-nghiem">A · Trắc nghiệm (10 câu)</a>
+    <a class="backlink" href="#tu-luan">B · Tự luận (4 câu)</a>
+  </nav>
+  <details class="pa-theory">
+    <summary>Nhắc lại công thức</summary>
+    <ul>
+      <li><strong>Điện trở dây dẫn:</strong> R = ρ·<span class="frac"><span>l</span><span>S</span></span> (S đổi ra m²).</li>
+      <li><strong>Công suất điện trở:</strong> P = <span class="frac"><span>U²</span><span>R</span></span> ⇒ U<sub>max</sub> = √(P·R).</li>
+      <li><strong>Ampe kế gần tải:</strong> R<sub>X</sub> = <span class="frac"><span>U</span><span>I</span></span> − R<sub>A</sub>; δ<sub>R</sub> = <span class="frac"><span>R<sub>A</sub></span><span>R<sub>X</sub></span></span>·100%.</li>
+      <li><strong>Vôn kế gần tải:</strong> R<sub>V</sub> = độ nhạy × thang đo; I<sub>V</sub> = <span class="frac"><span>U</span><span>R<sub>V</sub></span></span>; R<sub>X</sub> = <span class="frac"><span>U</span><span>I − I<sub>V</sub></span></span>; δ<sub>R</sub> = <span class="frac"><span>R<sub>X</sub></span><span>R<sub>V</sub> + R<sub>X</sub></span></span>·100%.</li>
+      <li><strong>Ohm kế nối tiếp:</strong> R<sub>X</sub> = <span class="frac"><span>E<sub>b</sub></span><span>I<sub>g</sub></span></span> − (R<sub>1</sub> + R<sub>g</sub>).</li>
+      <li><strong>Ohm kế có R<sub>2</sub></strong> (R<sub>2</sub> // R<sub>g</sub> &lt;&lt; R<sub>1</sub>): I<sub>b</sub> = I<sub>g</sub> + <span class="frac"><span>I<sub>g</sub>R<sub>g</sub></span><span>R<sub>2</sub></span></span>; R<sub>X</sub> ≈ <span class="frac"><span>E<sub>b</sub></span><span>I<sub>b</sub></span></span> − R<sub>1</sub>; chỉnh 0: R<sub>2</sub> = <span class="frac"><span>I<sub>gm</sub>R<sub>g</sub></span><span>I<sub>b</sub> − I<sub>gm</sub></span></span>, I<sub>b</sub> ≈ <span class="frac"><span>E<sub>b</sub></span><span>R<sub>1</sub></span></span>.</li>
+      <li>Đơn vị: volt <span class="say" title="Cách đọc">vôn</span> (V) · ampere <span class="say" title="Cách đọc">am-pe</span> (A) · ohm <span class="say" title="Cách đọc">ôm</span> (Ω) · watt <span class="say" title="Cách đọc">oát</span> (W).</li>
+    </ul>
+  </details>
+  <main>
+    <h2 class="ss-part" id="trac-nghiem">A · Trắc nghiệm</h2>
+    <p class="kh-intro">Chọn một đáp án, trang báo đúng sai kèm giải thích ngay.</p>
+    <div class="quiz" id="quiz"></div>
+
+    <h2 class="ss-part" id="tu-luan">B · Tự luận</h2>
+    <p class="kh-intro">Tự làm ra giấy trước, rồi mở lời giải để so cách làm. Cách trình bày theo các ví dụ trong <a href="/doluongdien-chuong4">bài lý thuyết Chương 4</a>.</p>
+    <div class="ss-list">
+
+    <article class="kh-prob pa-prob ss-prob" id="cau1">
+      <div class="kh-head"><span class="kh-num">Câu 1</span><h3 class="kh-ask">Ampe kế mắc gần tải</h3></div>
+      <p class="ss-ask">Đo R<sub>X</sub> bằng vôn-ampe kế, ampe kế mắc gần tải (vôn kế đo cả áp trên ampe kế): U<sub>S</sub> = 24 V, nội trở ampe kế 2 Ω, ampe kế chỉ 0,2 A. Tính R<sub>X</sub> và sai số phép đo.</p>
+      <details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+        <h4>Điện trở R<sub>X</sub></h4>
+        <p>R<sub>A</sub> + R<sub>X</sub> = <span class="frac"><span>U</span><span>I</span></span> → R<sub>X</sub> = <span class="frac"><span>24</span><span>0,2</span></span> − 2 = <span class="ans">118 Ω</span></p>
+        <h4>Sai số</h4>
+        <p>δ<sub>R</sub> = <span class="frac"><span>2</span><span>118</span></span> · 100 = <span class="ans">1,69%</span></p>
+      </div></details>
+    </article>
+
+    <article class="kh-prob pa-prob ss-prob" id="cau2">
+      <div class="kh-head"><span class="kh-num">Câu 2</span><h3 class="kh-ask">Vôn kế mắc gần tải</h3></div>
+      <p class="ss-ask">Cũng R<sub>X</sub> ở Câu 1, nay mắc vôn kế gần tải: U<sub>S</sub> = 24 V, độ nhạy vôn kế 20 kΩ/V, ampe kế chỉ 0,2 A, vôn kế chỉ 23,6 V. Tính a. nội trở ampe kế; b. R<sub>X</sub>; c. sai số. So sánh với Câu 1.</p>
+      <details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+        <h4>a. Nội trở ampe kế</h4>
+        <p>R<sub>A</sub> = <span class="frac"><span>U<sub>S</sub> − U</span><span>I</span></span> = <span class="frac"><span>24 − 23,6</span><span>0,2</span></span> = <span class="ans">2 Ω</span></p>
+        <h4>b. Điện trở R<sub>X</sub></h4>
+        <p>R<sub>V</sub> = 23,6 V × 20 kΩ/V = 472 kΩ</p>
+        <p>I<sub>V</sub> = <span class="frac"><span>23,6 V</span><span>472 kΩ</span></span> = 0,05 mA</p>
+        <p>R<sub>X</sub> = <span class="frac"><span>U</span><span>I − I<sub>V</sub></span></span> = <span class="frac"><span>23,6</span><span>0,2 − 0,00005</span></span> <span class="ans">≈ 118 Ω</span></p>
+        <h4>c. Sai số</h4>
+        <p>δ<sub>R</sub> = (1 − <span class="frac"><span>472·10³</span><span>472·10³ + 118</span></span>) · 100 = <span class="ans">0,025%</span></p>
+        <p class="say-why">Cùng R<sub>X</sub> = 118 Ω: ampe kế gần tải sai 1,69%, vôn kế gần tải chỉ 0,025%. R<sub>X</sub> nhỏ so với R<sub>V</sub> nên mắc vôn kế gần tải tốt hơn.</p>
+      </div></details>
+    </article>
+
+    <article class="kh-prob pa-prob ss-prob" id="cau3">
+      <div class="kh-head"><span class="kh-num">Câu 3</span><h3 class="kh-ask">Ohm kế nối tiếp</h3></div>
+      <p class="ss-ask">Ohm kế nối tiếp: E<sub>b</sub> = 3 V, R<sub>1</sub> + R<sub>g</sub> = 30 kΩ, cơ cấu I<sub>gm</sub> = 100 µA. Tính a. dòng qua cơ cấu khi R<sub>X</sub> = 0; b, c, d. R<sub>X</sub> khi I<sub>g</sub> = 25%, 50%, 75% I<sub>gm</sub>.</p>
+      <details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+        <h4>a. R<sub>X</sub> = 0</h4>
+        <p>I<sub>g</sub> = <span class="frac"><span>3 V</span><span>0 + 30 kΩ</span></span> = <span class="ans">100 µA</span> = I<sub>gm</sub>: kim lệch lớn nhất</p>
+        <h4>b. I<sub>g</sub> = 25 µA</h4>
+        <p>R<sub>X</sub> = <span class="frac"><span>E<sub>b</sub></span><span>I<sub>g</sub></span></span> − (R<sub>1</sub> + R<sub>g</sub>) = <span class="frac"><span>3</span><span>25 µA</span></span> − 30 kΩ = 120 − 30 = <span class="ans">90 kΩ</span></p>
+        <h4>c. I<sub>g</sub> = 50 µA</h4>
+        <p>R<sub>X</sub> = 60 kΩ − 30 kΩ = <span class="ans">30 kΩ</span> (giữa thang thì R<sub>X</sub> bằng tổng trở trong)</p>
+        <h4>d. I<sub>g</sub> = 75 µA</h4>
+        <p>R<sub>X</sub> = 40 kΩ − 30 kΩ = <span class="ans">10 kΩ</span></p>
+      </div></details>
+    </article>
+
+    <article class="kh-prob pa-prob ss-prob" id="cau4">
+      <div class="kh-head"><span class="kh-num">Câu 4</span><h3 class="kh-ask">Ohm kế có R<sub>2</sub> chỉnh 0 Ω</h3></div>
+      <p class="ss-ask">Ohm kế có R<sub>2</sub> song song cơ cấu (như Hình 4.15 trong bài lý thuyết): E<sub>b</sub> = 3 V; R<sub>1</sub> = 30 kΩ; I<sub>gm</sub> = 50 µA; R<sub>g</sub> = R<sub>2</sub> = 2 kΩ.</p>
+      <ul class="pa-asks"><li>a. Tính R<sub>X</sub> khi I<sub>g</sub> = 50% I<sub>gm</sub>.</li><li>b. Tính R<sub>X</sub> khi I<sub>g</sub> = 75% I<sub>gm</sub>.</li><li>c. Tính dòng qua cơ cấu khi R<sub>X</sub> = 0 theo cách chính xác và cách gần đúng, sai số do cách gần đúng.</li><li>d. Pin giảm còn 2,4 V, R<sub>2</sub> được chỉnh để R<sub>X</sub> = 0 thì I<sub>g</sub> = I<sub>gm</sub>: tính R<sub>2</sub>.</li><li>e. Với E<sub>b</sub> = 2,4 V và R<sub>2</sub> vừa tìm, tính R<sub>X</sub> khi I<sub>g</sub> = 50% I<sub>gm</sub>.</li></ul>
+      <details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+        <p>R<sub>2</sub> // R<sub>g</sub> = 1 kΩ &lt;&lt; R<sub>1</sub> = 30 kΩ → giải theo cách gần đúng.</p>
+        <h4>a. I<sub>g</sub> = 50% I<sub>gm</sub> = 25 µA</h4>
+        <p>I<sub>b</sub> = I<sub>g</sub> + <span class="frac"><span>I<sub>g</sub>R<sub>g</sub></span><span>R<sub>2</sub></span></span> = 25 + <span class="frac"><span>25·2</span><span>2</span></span> = 50 µA</p>
+        <p>R<sub>X</sub> ≈ <span class="frac"><span>E<sub>b</sub></span><span>I<sub>b</sub></span></span> − R<sub>1</sub> = <span class="frac"><span>3</span><span>50 µA</span></span> − 30 kΩ = <span class="ans">30 kΩ</span></p>
+        <h4>b. I<sub>g</sub> = 75% I<sub>gm</sub> = 37,5 µA</h4>
+        <p>I<sub>b</sub> = 37,5 + 37,5 = 75 µA → R<sub>X</sub> ≈ 40 kΩ − 30 kΩ = <span class="ans">10 kΩ</span></p>
+        <h4>c. R<sub>X</sub> = 0</h4>
+        <p>Chính xác: I<sub>g</sub> = <span class="frac"><span>3</span><span>30 k + 1 k</span></span> · <span class="frac"><span>2</span><span>2 + 2</span></span> = <span class="ans">48,39 µA</span></p>
+        <p>Gần đúng: I'<sub>g</sub> ≈ <span class="frac"><span>3</span><span>30 k</span></span> · <span class="frac"><span>1</span><span>2</span></span> = <span class="ans">50 µA</span></p>
+        <p>δ<sub>I</sub> = <span class="frac"><span>|48,39 − 50|</span><span>48,39</span></span> · 100 = <span class="ans">3,33%</span></p>
+        <h4>d. Pin còn 2,4 V</h4>
+        <p>I<sub>b</sub> ≈ <span class="frac"><span>E<sub>b</sub></span><span>R<sub>1</sub></span></span> = <span class="frac"><span>2,4</span><span>30 kΩ</span></span> = 80 µA</p>
+        <p>R<sub>2</sub> = <span class="frac"><span>I<sub>gm</sub>·R<sub>g</sub></span><span>I<sub>b</sub> − I<sub>gm</sub></span></span> = <span class="frac"><span>50 µA · 2 kΩ</span><span>80 − 50 µA</span></span> = <span class="ans">3,33 kΩ</span></p>
+        <h4>e. I<sub>g</sub> = 25 µA</h4>
+        <p>I<sub>b</sub> = 25 + <span class="frac"><span>25·2</span><span>3,33</span></span> ≈ 25 + 15 = 40 µA</p>
+        <p>R<sub>X</sub> ≈ <span class="frac"><span>2,4</span><span>40 µA</span></span> − 30 kΩ = 60 − 30 = <span class="ans">30 kΩ</span></p>
+        <p class="say-why">Pin yếu nhưng đã chỉnh 0 Ω bằng R<sub>2</sub> thì giữa thang vẫn đọc đúng 30 kΩ: đó là tác dụng của R<sub>2</sub>.</p>
+      </div></details>
+    </article>
+
+    </div>
+  </main>
+</div>
+<script>
+window.CT_QUIZ = [
+  { q: "Một dây dẫn có điện trở R. Nếu tăng gấp đôi chiều dài và giữ nguyên tiết diện thì điện trở dây là:",
+    opts: ["R/2", "R", "2R", "4R"], a: 2,
+    why: "R = ρ·l/S tỉ lệ thuận với chiều dài l: l gấp đôi thì R gấp đôi. R/2 là trường hợp gấp đôi tiết diện." },
+  { q: "Dây đồng dài 100 m, tiết diện 2 mm², ρ = 1,72·10<sup>−8</sup> Ω·m có điện trở là:",
+    opts: ["0,86 Ω", "3,44 Ω", "0,086 Ω", "8,6 Ω"], a: 0,
+    why: "R = 1,72·10<sup>−8</sup> · 100 / (2·10<sup>−6</sup>) = 0,86 Ω. B là nhân nhầm với tiết diện thay vì chia." },
+  { q: "Một điện trở ghi 100 Ω/1 W. Điện áp tối đa được đặt lên hai đầu là:",
+    opts: ["100 V", "1 V", "10 V", "0,1 V"], a: 2,
+    why: "U<sub>max</sub> = √(P·R) = √(1·100) = 10 V. Quá 10 V thì điện trở tiêu tán quá 1 W." },
+  { q: "Đo điện trở bằng vôn-ampe kế, mắc ampe kế gần tải thì giá trị U/I tính được bằng:",
+    opts: ["R<sub>X</sub>", "R<sub>X</sub> + R<sub>A</sub>", "R<sub>X</sub> // R<sub>V</sub>", "R<sub>X</sub> − R<sub>A</sub>"], a: 1,
+    why: "Vôn kế đo cả áp rơi trên ampe kế nên U/I = R<sub>A</sub> + R<sub>X</sub>. C là trường hợp mắc vôn kế gần tải." },
+  { q: "Cách mắc vôn kế gần tải cho kết quả tốt khi:",
+    opts: ["R<sub>X</sub> rất lớn so với R<sub>V</sub>", "R<sub>X</sub> nhỏ hơn nhiều so với R<sub>V</sub>", "R<sub>X</sub> bằng R<sub>A</sub>", "Không phụ thuộc R<sub>X</sub>"], a: 1,
+    why: "Sai số δ = R<sub>X</sub>/(R<sub>V</sub> + R<sub>X</sub>): R<sub>X</sub> càng nhỏ so với R<sub>V</sub> thì dòng rẽ qua vôn kế càng ít, sai số càng nhỏ. Tải rất lớn thì nên mắc ampe kế gần tải." },
+  { q: "Vôn kế có độ nhạy 20 kΩ/V, đang chỉ 10 V. Dòng điện rẽ qua vôn kế là:",
+    opts: ["0,5 mA", "50 µA", "2 mA", "200 µA"], a: 1,
+    why: "R<sub>V</sub> = 10 V × 20 kΩ/V = 200 kΩ; I<sub>V</sub> = 10 / 200 000 = 50 µA. Cũng chính là 1/độ nhạy." },
+  { q: "Vì sao khi đo điện trở bằng Ohm kế phải tách điện trở khỏi mạch (không có điện)?",
+    opts: ["Để kim lệch nhiều hơn", "Ohm kế dùng pin riêng; điện áp mạch ngoài làm sai kết quả và có thể hỏng máy", "Để điện trở nguội đi", "Vì Ohm kế chỉ đo được điện xoay chiều"], a: 1,
+    why: "Ohm kế tự tạo dòng đo bằng pin riêng (đo nguội). Nếu mạch còn điện, dòng ngoài chạy qua cơ cấu làm sai số đo và có thể cháy cơ cấu." },
+  { q: "Ohm kế nối tiếp có tổng trở trong R<sub>1</sub> + R<sub>g</sub> = 20 kΩ. Khi kim chỉ giữa thang (50% I<sub>gm</sub>) thì R<sub>X</sub> bằng:",
+    opts: ["10 kΩ", "40 kΩ", "20 kΩ", "0 Ω"], a: 2,
+    why: "Giữa thang: E<sub>b</sub>/(R<sub>X</sub> + R<sub>trong</sub>) = ½·E<sub>b</sub>/R<sub>trong</sub> ⇒ R<sub>X</sub> = R<sub>trong</sub> = 20 kΩ." },
+  { q: "Thang đo của Ohm kế có đặc điểm:",
+    opts: ["Đều, 0 Ω ở bên trái", "Không đều, 0 Ω ở bên phải (chỗ kim lệch hết)", "Đều, 0 Ω ở bên phải", "Không đều, 0 Ω ở bên trái"], a: 1,
+    why: "R<sub>X</sub> = 0 thì dòng lớn nhất, kim lệch hết nên 0 Ω nằm bên phải. Dòng tỉ lệ nghịch với (R<sub>X</sub> + R<sub>trong</sub>) nên thang dồn lại về phía ∞: không đều." },
+  { q: "Trong Ohm kế, biến trở R<sub>2</sub> mắc song song cơ cấu dùng để:",
+    opts: ["Đổi thang đo", "Bảo vệ cơ cấu khi đo điện áp", "Chỉnh 0 Ω khi pin yếu", "Tăng độ nhạy của cơ cấu"], a: 2,
+    why: "Pin yếu thì chập que đo kim không tới 0 Ω. Vặn R<sub>2</sub> lớn lên để dòng qua cơ cấu đủ I<sub>gm</sub>, kim lại về 0 Ω." }
+];
+</script>
+<script src="/assets/posts.js?v=20261108d"></script>
+<script src="/assets/site.js?v=20261108d"></script>
+<script src="/assets/quiz.js?v=3"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
