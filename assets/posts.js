@@ -134,6 +134,15 @@ window.CT_POSTS = [
   },
   {
     section: "ontap",
+    title: "Đề kiểm tra 1 tiết lần 2 môn Đo lường điện",
+    desc: "4 đề 45 phút: sai số (Ch.1), đo dòng điện và điện áp (Ch.3), máy biến dòng, đo điện trở (Ch.4); có lời giải từng bước.",
+    short: "4 đề kiểm tra lần 2: Ch.1, Ch.3, biến dòng, Ch.4, có lời giải.",
+    date: "2026-12-13",
+    href: "/dekiemtradoluong2",
+    parent: "/doluongdien"
+  },
+  {
+    section: "ontap",
     title: "Đề ôn kiểm tra 1 tiết môn Đo lường điện",
     desc: "6 đề: Câu 1 mạch Shunt (riêng rẽ + vạn năng) và Câu 2 mạch điện trở phụ (riêng rẽ + vạn năng), có lời giải từng bước.",
     short: "6 đề mạch Shunt và điện trở phụ, có lời giải từng bước.",

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề kiểm tra 1 tiết lần 2 Đo lường điện · Thông tin học tập - Ôn tập ngành Điện Điện Tử</title>
+<meta name="description" content="4 đề kiểm tra 1 tiết lần 2 (45 phút): sai số Chương 1, đo dòng điện và điện áp Chương 3, máy biến dòng, đo điện trở Chương 4; có lời giải từng bước.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DDT26C Cao Thắng">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đề kiểm tra 1 tiết lần 2 Đo lường điện">
+<meta property="og:description" content="4 đề kiểm tra 1 tiết lần 2 (45 phút): sai số Chương 1, đo dòng điện và điện áp Chương 3, máy biến dòng, đo điện trở Chương 4; có lời giải từng bước.">
+<meta property="og:url" content="https://caothang-gray.vercel.app/dekiemtradoluong2">
+<link rel="canonical" href="https://caothang-gray.vercel.app/dekiemtradoluong2">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://caothang-gray.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261108d">
+<link rel="stylesheet" href="/assets/kirchhoff.css?v=2">
+<link rel="stylesheet" href="/assets/phanap.css?v=2">
+<link rel="stylesheet" href="/assets/diode.css?v=3">
+<link rel="stylesheet" href="/assets/saiso.css">
+<style>
+.ss-prob figure{margin:10px 0 6px;padding:10px 8px 6px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;}
+.il{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.il .wire{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;}
+.il .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.il .arr-ac{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il text{fill:var(--ink);}
+.il .b{font-weight:600;font-size:14px;}
+.il .ac{fill:var(--accent);}
+.il .sub{font-size:10px;}
+.il .node{fill:var(--ink);stroke:var(--surface-2);stroke-width:2;}
+.il .mtr{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .sw{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.il .ct{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.ss-prob .kh-sol{margin-top:10px;}
+.ss-list .ss-prob{margin-bottom:18px;}
+</style>
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Đề kiểm tra 1 tiết lần 2 môn Đo lường điện</h1>
+    <div class="headright">
+      <a href="mailto:caothang.cdddt26c@gmail.com" class="feedbacklink">Contact: caothang.cdddt26c@gmail.com</a>
+      <a href="https://www.tiktok.com/@ckcddt26c" class="feedbacklink" target="_blank" rel="noopener">Tiktok: @ckcddt26c</a>
+    </div>
+  </header>
+  <nav class="menu" id="siteNav" aria-label="Menu chính">
+    <a href="/">Trang chủ</a>
+    <a href="/hoctap">Học tập</a>
+    <a href="/ontap">Ôn tập</a>
+    <a href="/duan">Dự án</a>
+    <a href="/hoatdong">Hoạt động</a>
+    <a href="/event">Bài viết</a>
+    <a href="/diemdanh">Điểm danh</a>
+  </nav>
+  <div class="backbar">
+    <a class="backlink" href="/doluongdien">&larr; Đo Lường Điện</a>
+  </div>
+  <p class="kh-intro">Thời gian làm bài <strong>45 phút</strong>, mỗi đề 4 câu tự luận (10 điểm): Câu 1 sai số (2,5 đ), Câu 2 đo dòng điện / điện áp (3,5 đ), Câu 3 máy biến dòng (1,5 đ), Câu 4 đo điện trở (2,5 đ). Làm ra giấy trước, rồi bấm <strong>Xem đáp án</strong> để đối chiếu.</p>
+<div class="backbar"><a class="backlink" href="#de1">Đề 1</a><a class="backlink" href="#de2">Đề 2</a><a class="backlink" href="#de3">Đề 3</a><a class="backlink" href="#de4">Đề 4</a></div>
+<main>
+<section class="ss-list" id="de1" aria-labelledby="de1h">
+<h2 class="ss-part" id="de1h">Đề 1</h2>
+<article class="kh-prob pa-prob ss-prob" id="de1c1">
+<div class="kh-head"><span class="kh-num">Câu 1 · 2,5 điểm</span><h3 class="kh-ask">Giới hạn sai số và khoảng kết quả đo</h3></div>
+<p class="ss-ask">Một vôn kế có sai số tầm đo ±2% ở tầm đo 400 V. Dùng vôn kế này để đo điện áp 150 V.</p>
+<ul class="pa-asks"><li>a. Tính giới hạn sai số và viết kết quả đo.</li><li>b. Tìm khoảng giá trị của kết quả đo.</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<h4>a. Giới hạn sai số</h4><p>ΔU<sub>max</sub> = <span class="frac"><span>CCX · U<sub>max</sub></span><span>100</span></span> = <span class="frac"><span>2 · 400</span><span>100</span></span> = <span class="ans">8 V</span></p><p>δ<sub>U</sub> = <span class="frac"><span>ΔU<sub>max</sub></span><span>U</span></span> · 100% = <span class="frac"><span>8</span><span>150</span></span> · 100% = <span class="ans">5,33%</span></p><p>Kết quả đo: <span class="ans">U = 150 ± 8 (V)</span></p><h4>b. Khoảng giá trị</h4><p>150 − 8 = 142 V; 150 + 8 = 158 V ⇒ <span class="ans">U ∈ [142 V; 158 V]</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de1c2">
+      <div class="kh-head"><span class="kh-num">Câu 2 · 3,5 điểm</span><h3 class="kh-ask">Shunt vạn năng ba thang</h3></div>
+      <p class="ss-ask">Cho mạch Shunt vạn năng như hình vẽ. Biết cơ cấu đo từ điện có giá trị giới hạn đo là 50 µA, nội trở của cơ cấu đo là 1,2 kΩ. Tính giá trị các điện trở để có ba thang đo A, B và C tương ứng với dòng điện 0,1 mA; 1 mA và 10 mA.</p>
+      <figure>
+        <svg class="il" viewBox="0 0 600 240" role="img" aria-label="Mạch Shunt vạn năng: R1, R2, R3 nối tiếp, cả chuỗi song song với cơ cấu; các điểm A, B, C lấy ra từ chuỗi, khoá S chọn thang đo">
+          <path class="wire" d="M30 140 H140 M180 140 H290 M330 140 H400 M440 140 H480 M100 140 V60 H200 M240 60 H300 M340 60 H480 V140 M480 140 V165 H522 M360 140 V190 H522 M230 140 V215 H522"/>
+          <use href="#rH" x="140" y="132" width="40" height="16"/><use href="#rH" x="290" y="132" width="40" height="16"/><use href="#rH" x="400" y="132" width="40" height="16"/><use href="#rH" x="200" y="52" width="40" height="16"/>
+          <circle class="mtr" cx="320" cy="60" r="20"/><text class="b" x="313" y="65">G</text>
+          <g class="node"><circle cx="100" cy="140" r="4"/><circle cx="230" cy="140" r="4"/><circle cx="360" cy="140" r="4"/><circle cx="480" cy="140" r="4"/></g>
+          <line class="sw" x1="575" y1="190" x2="534" y2="168"/>
+          <circle class="ct" cx="526" cy="165" r="4"/><circle class="ct" cx="526" cy="190" r="4"/><circle class="ct" cx="526" cy="215" r="4"/><circle class="ct" cx="575" cy="190" r="4"/>
+          <g class="b"><text x="540" y="160">A</text><text x="540" y="208">B</text><text x="540" y="232">C</text><text x="578" y="178">S</text>
+          <text x="150" y="124">R<tspan class="sub" dy="3">1</tspan></text><text x="300" y="124">R<tspan class="sub" dy="3">2</tspan></text><text x="410" y="124">R<tspan class="sub" dy="3">3</tspan></text><text x="208" y="44">R<tspan class="sub" dy="3">g</tspan></text></g>
+        </svg>
+      </figure>
+      <details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+        <p>(1) S ở A: R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = <span class="frac"><span>1200 · 50·10<sup>−6</sup></span><span>0,1·10<sup>−3</sup> − 50·10<sup>−6</sup></span></span> = 1200 Ω</p>
+        <p>(2) S ở B: R<sub>1</sub> + R<sub>2</sub> = <span class="frac"><span>(1200 + R<sub>3</sub>)·50·10<sup>−6</sup></span><span>10<sup>−3</sup> − 50·10<sup>−6</sup></span></span> = <span class="frac"><span>1200 + R<sub>3</sub></span><span>19</span></span></p>
+        <p>(3) S ở C: R<sub>1</sub> = <span class="frac"><span>(1200 + R<sub>2</sub> + R<sub>3</sub>)·50·10<sup>−6</sup></span><span>10·10<sup>−3</sup> − 50·10<sup>−6</sup></span></span> = <span class="frac"><span>1200 + R<sub>2</sub> + R<sub>3</sub></span><span>199</span></span></p>
+        <p>Thay R<sub>3</sub> = 1200 − (R<sub>1</sub> + R<sub>2</sub>) vào (2): 19(R<sub>1</sub> + R<sub>2</sub>) = 2400 − (R<sub>1</sub> + R<sub>2</sub>) ⇒ R<sub>1</sub> + R<sub>2</sub> = 120 Ω</p>
+        <p>Thay R<sub>2</sub> + R<sub>3</sub> = 1200 − R<sub>1</sub> vào (3): 199R<sub>1</sub> = 2400 − R<sub>1</sub> ⇒ R<sub>1</sub> = 12 Ω</p>
+        <p>Giải hệ: <span class="ans">R<sub>1</sub> = 12 Ω · R<sub>2</sub> = 108 Ω · R<sub>3</sub> = 1080 Ω</span></p>
+        <p>Kiểm tra: 12 + 108 + 1080 = 1200 ✓</p>
+      </div></details>
+    </article>
+<article class="kh-prob pa-prob ss-prob" id="de1c3">
+<div class="kh-head"><span class="kh-num">Câu 3 · 1,5 điểm</span><h3 class="kh-ask">Máy biến dòng 50/5A</h3></div>
+<p class="ss-ask">Cho một máy biến dòng, có thông số CT: 50/5A.</p>
+<ul class="pa-asks"><li>a. Phân tích ý nghĩa thông số ghi trên biến dòng.</li><li>b. Luồn trực tiếp dây dẫn qua lõi biến dòng (N<sub>1</sub> = 1 vòng). Biết dòng điện chạy trong dây dẫn là I<sub>1</sub> = 25 A. Tính dòng điện đầu ra I<sub>2</sub>?</li><li>c. Tính dòng điện đầu vào I<sub>1</sub>. Biết dòng điện đầu ra là I<sub>2</sub> = 4 A và cuộn sơ cấp được quấn 2 vòng (N<sub>1</sub> = 2 vòng).</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<h4>a. Ý nghĩa thông số</h4><p class="say-why">CT 50/5A: khi luồn dây 1 vòng, dòng sơ cấp định mức 50 A thì dòng thứ cấp định mức 5 A. Tỉ số biến dòng k<sub>I</sub> = 50/5 = 10: dòng đầu ra nhỏ hơn dòng cần đo 10 lần.</p><h4>b. Sơ cấp 1 vòng</h4><p>I<sub>2</sub> = <span class="frac"><span>I<sub>1</sub></span><span>k<sub>I</sub></span></span> = <span class="frac"><span>25</span><span>10</span></span> = <span class="ans">2,5 A</span></p><h4>c. Sơ cấp 2 vòng</h4><p>Số vòng sơ cấp tăng 2 lần thì tỉ số biến dòng giảm 2 lần: k'<sub>I</sub> = 10/2 = 5</p><p>I<sub>1</sub> = k'<sub>I</sub>·I<sub>2</sub> = 5 · 4 = <span class="ans">20 A</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de1c4">
+      <div class="kh-head"><span class="kh-num">Câu 4 · 2,5 điểm</span><h3 class="kh-ask">Ohm kế nối tiếp</h3></div>
+      <p class="ss-ask">Ohm kế nối tiếp như hình vẽ: E<sub>b</sub> = 3 V, R<sub>1</sub> + R<sub>g</sub> = 30 kΩ, cơ cấu I<sub>gm</sub> = 100 µA. Tính a. dòng qua cơ cấu khi R<sub>X</sub> = 0; b, c, d. R<sub>X</sub> khi I<sub>g</sub> = 25%, 50%, 75% I<sub>gm</sub>.</p>
+      <figure>
+        <svg class="il" viewBox="0 0 560 200" role="img" aria-label="Ohm kế nối tiếp: pin Eb, R1, cơ cấu G có Rg nối tiếp, hai que đo kẹp RX">
+          <path class="wire" d="M100 104 V30 H160 M200 30 H280 M320 30 H440 V70 M440 110 V170 H100 V116"/>
+          <line class="wire" x1="82" y1="104" x2="118" y2="104"/><line class="wire" x1="91" y1="116" x2="109" y2="116" style="stroke-width:4"/><text class="b" x="40" y="115">E<tspan class="sub" dy="3">b</tspan></text><text class="b ac" x="122" y="100">+</text>
+          <use href="#rH" x="160" y="22" width="40" height="16"/><text class="b" x="170" y="14">R<tspan class="sub" dy="3">1</tspan></text>
+          <circle class="mtr" cx="300" cy="30" r="20"/><text class="b" x="293" y="35">G</text><text class="b" x="286" y="68">R<tspan class="sub" dy="3">g</tspan></text>
+          <use href="#rV" x="432" y="70" width="16" height="40"/><text class="b" x="456" y="95">R<tspan class="sub" dy="3">X</tspan></text>
+          <circle class="ct" cx="440" cy="60" r="5"/><circle class="ct" cx="440" cy="120" r="5"/>
+          <path class="arr-ac" d="M220 22 H250 M242 16 L250 22 L242 28"/><text class="b ac" x="226" y="12">I<tspan class="sub" dy="3">g</tspan></text>
+        </svg>
+      </figure>
+      <details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+        <h4>a. R<sub>X</sub> = 0</h4>
+        <p>I<sub>g</sub> = <span class="frac"><span>3 V</span><span>0 + 30 kΩ</span></span> = <span class="ans">100 µA</span> = I<sub>gm</sub>: kim lệch lớn nhất</p>
+        <h4>b. I<sub>g</sub> = 25 µA</h4>
+        <p>R<sub>X</sub> = <span class="frac"><span>E<sub>b</sub></span><span>I<sub>g</sub></span></span> − (R<sub>1</sub> + R<sub>g</sub>) = <span class="frac"><span>3</span><span>25 µA</span></span> − 30 kΩ = 120 − 30 = <span class="ans">90 kΩ</span></p>
+        <h4>c. I<sub>g</sub> = 50 µA</h4>
+        <p>R<sub>X</sub> = 60 kΩ − 30 kΩ = <span class="ans">30 kΩ</span> (giữa thang thì R<sub>X</sub> bằng tổng trở trong)</p>
+        <h4>d. I<sub>g</sub> = 75 µA</h4>
+        <p>R<sub>X</sub> = 40 kΩ − 30 kΩ = <span class="ans">10 kΩ</span></p>
+      </div></details>
+    </article>
+</section>
+<section class="ss-list" id="de2" aria-labelledby="de2h">
+<h2 class="ss-part" id="de2h">Đề 2</h2>
+<article class="kh-prob pa-prob ss-prob" id="de2c1">
+<div class="kh-head"><span class="kh-num">Câu 1 · 2,5 điểm</span><h3 class="kh-ask">Kiểm tra vôn kế bằng vôn kế mẫu</h3></div>
+<p class="ss-ask">Người ta cần kiểm tra cấp chính xác của một vôn kế, biết vôn kế này có giới hạn đo là 300 V. Dùng một vôn kế mẫu có cấp chính xác là 0,1 và giới hạn đo là 300 V để kiểm tra. Khi đo điện áp, vôn kế mẫu chỉ 152 V và vôn kế cần kiểm tra chỉ 155,7 V.</p>
+<ul class="pa-asks"><li>a. Tính sai số tuyệt đối, sai số tương đối của vôn kế cần kiểm tra.</li><li>b. Tìm cấp chính xác của vôn kế cần kiểm tra, biết rằng sai số tuyệt đối đã tìm được là sai số tuyệt đối lớn nhất.</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<p class="say-why">Vôn kế mẫu chính xác hơn nên lấy số chỉ của nó làm giá trị thực: U<sub>T</sub> = 152 V, U<sub>Đ</sub> = 155,7 V.</p><h4>a. Sai số</h4><p>ΔU = |U<sub>Đ</sub> − U<sub>T</sub>| = |155,7 − 152| = <span class="ans">3,7 V</span></p><p>δ<sub>U</sub> = <span class="frac"><span>ΔU</span><span>U<sub>T</sub></span></span> · 100% = <span class="frac"><span>3,7</span><span>152</span></span> · 100% = <span class="ans">2,43%</span></p><h4>b. Cấp chính xác</h4><p>CCX = <span class="frac"><span>ΔU<sub>max</sub></span><span>U<sub>max</sub></span></span> · 100% = <span class="frac"><span>3,7</span><span>300</span></span> · 100% = <span class="ans">1,23%</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de2c2">
+      <div class="kh-head"><span class="kh-num">Câu 2 · 3,5 điểm</span><h3 class="kh-ask">Điện trở phụ vạn năng ba thang</h3></div>
+      <p class="ss-ask">Cho mạch điện trở phụ vạn năng như hình vẽ. Biết cơ cấu đo từ điện có giá trị giới hạn đo là 150 µA, nội trở của cơ cấu đo là 350 Ω. Tính các giá trị điện trở phụ để có ba thang đo A, B và C tương ứng với điện áp 10 V; 50 V và 150 V.</p>
+      <figure>
+        <svg class="il" viewBox="0 0 600 220" role="img" aria-label="Mạch điện trở phụ vạn năng: Rg, G, R1, R2, R3 nối tiếp; điểm A sau R1, B sau R2, C sau R3; khoá S chọn thang">
+          <path class="wire" d="M40 190 V80 H70 M110 80 H150 M190 80 H220 M260 80 H290 M330 80 H360 M400 80 H415 M275 80 V110 H452 M345 80 V135 H452 M415 80 V160 H452 M510 135 H540 V190"/>
+          <use href="#rH" x="70" y="72" width="40" height="16"/><use href="#rH" x="220" y="72" width="40" height="16"/><use href="#rH" x="290" y="72" width="40" height="16"/><use href="#rH" x="360" y="72" width="40" height="16"/>
+          <circle class="mtr" cx="170" cy="80" r="20"/><text class="b" x="163" y="85">G</text>
+          <g class="node"><circle cx="275" cy="80" r="4"/><circle cx="345" cy="80" r="4"/><circle cx="415" cy="80" r="4"/></g>
+          <line class="sw" x1="510" y1="135" x2="466" y2="112"/>
+          <circle class="ct" cx="458" cy="110" r="4"/><circle class="ct" cx="458" cy="135" r="4"/><circle class="ct" cx="458" cy="160" r="4"/><circle class="ct" cx="510" cy="135" r="4"/>
+          <circle class="ct" cx="40" cy="190" r="5"/><circle class="ct" cx="540" cy="190" r="5"/><line class="dash" x1="52" y1="190" x2="528" y2="190"/><text class="b" x="285" y="184">U</text>
+          <g class="b"><text x="470" y="104">A</text><text x="470" y="152">B</text><text x="470" y="176">C</text><text x="516" y="124">S</text>
+          <text x="78" y="62">R<tspan class="sub" dy="3">g</tspan></text><text x="228" y="62">R<tspan class="sub" dy="3">1</tspan></text><text x="298" y="62">R<tspan class="sub" dy="3">2</tspan></text><text x="368" y="62">R<tspan class="sub" dy="3">3</tspan></text></g>
+        </svg>
+      </figure>
+      <details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+        <p>R<sub>1</sub> = <span class="frac"><span>10 V</span><span>150 µA</span></span> − 350 Ω = 66 666,67 − 350 = <span class="ans">66,32 kΩ</span></p>
+        <p>R<sub>2</sub> = <span class="frac"><span>50 V</span><span>150 µA</span></span> − R<sub>g</sub> − R<sub>1</sub> = 333,33 kΩ − 66,67 kΩ = <span class="ans">266,67 kΩ</span></p>
+        <p>R<sub>3</sub> = <span class="frac"><span>150 V</span><span>150 µA</span></span> − R<sub>g</sub> − R<sub>1</sub> − R<sub>2</sub> = 1000 kΩ − 333,33 kΩ = <span class="ans">666,67 kΩ</span></p>
+        <p class="say-why">R<sub>g</sub> + R<sub>1</sub> = 66,67 kΩ và R<sub>g</sub> + R<sub>1</sub> + R<sub>2</sub> = 333,33 kΩ: thang sau "mượn" điện trở của thang trước.</p>
+      </div></details>
+    </article>
+<article class="kh-prob pa-prob ss-prob" id="de2c3">
+<div class="kh-head"><span class="kh-num">Câu 3 · 1,5 điểm</span><h3 class="kh-ask">Máy biến dòng 100/5A</h3></div>
+<p class="ss-ask">Cho một máy biến dòng, có thông số CT: 100/5A.</p>
+<ul class="pa-asks"><li>a. Phân tích ý nghĩa thông số ghi trên biến dòng.</li><li>b. Luồn trực tiếp dây dẫn qua lõi biến dòng (N<sub>1</sub> = 1 vòng). Biết dòng điện chạy trong dây dẫn là I<sub>1</sub> = 60 A. Tính dòng điện đầu ra I<sub>2</sub>?</li><li>c. Tính dòng điện đầu vào I<sub>1</sub>. Biết dòng điện đầu ra là I<sub>2</sub> = 4 A và cuộn sơ cấp được quấn 2 vòng (N<sub>1</sub> = 2 vòng).</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<h4>a. Ý nghĩa thông số</h4><p class="say-why">CT 100/5A: khi luồn dây 1 vòng, dòng sơ cấp định mức 100 A thì dòng thứ cấp định mức 5 A. Tỉ số biến dòng k<sub>I</sub> = 100/5 = 20: dòng đầu ra nhỏ hơn dòng cần đo 20 lần.</p><h4>b. Sơ cấp 1 vòng</h4><p>I<sub>2</sub> = <span class="frac"><span>I<sub>1</sub></span><span>k<sub>I</sub></span></span> = <span class="frac"><span>60</span><span>20</span></span> = <span class="ans">3 A</span></p><h4>c. Sơ cấp 2 vòng</h4><p>Số vòng sơ cấp tăng 2 lần thì tỉ số biến dòng giảm 2 lần: k'<sub>I</sub> = 20/2 = 10</p><p>I<sub>1</sub> = k'<sub>I</sub>·I<sub>2</sub> = 10 · 4 = <span class="ans">40 A</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de2c4">
+      <div class="kh-head"><span class="kh-num">Câu 4 · 2,5 điểm</span><h3 class="kh-ask">Ohm kế có R<sub>2</sub> chỉnh 0 Ω</h3></div>
+      <p class="ss-ask">Ohm kế có R<sub>2</sub> song song cơ cấu như hình vẽ: E<sub>b</sub> = 3 V; R<sub>1</sub> = 30 kΩ; I<sub>gm</sub> = 50 µA; R<sub>g</sub> = R<sub>2</sub> = 2 kΩ.</p>
+      <ul class="pa-asks"><li>a. Tính R<sub>X</sub> khi I<sub>g</sub> = 50% I<sub>gm</sub>.</li><li>b. Tính R<sub>X</sub> khi I<sub>g</sub> = 75% I<sub>gm</sub>.</li><li>c. Tính dòng qua cơ cấu khi R<sub>X</sub> = 0 theo cách chính xác và cách gần đúng, sai số do cách gần đúng.</li><li>d. Pin giảm còn 2,4 V, R<sub>2</sub> được chỉnh để R<sub>X</sub> = 0 thì I<sub>g</sub> = I<sub>gm</sub>: tính R<sub>2</sub>.</li><li>e. Với E<sub>b</sub> = 2,4 V và R<sub>2</sub> vừa tìm, tính R<sub>X</sub> khi I<sub>g</sub> = 50% I<sub>gm</sub>.</li></ul>
+      <figure>
+        <svg class="il" viewBox="0 0 560 220" role="img" aria-label="Ohm kế có R2: pin Eb nối tiếp R1, rồi cơ cấu G (Rg) mắc song song biến trở R2, hai que đo kẹp RX">
+          <path class="wire" d="M100 124 V30 H150 M190 30 H240 M240 30 V90 M240 30 H280 M320 30 H360 V90 M240 90 H280 M320 90 H360 M360 30 H440 V90 M440 130 V190 H100 V136"/>
+          <line class="wire" x1="82" y1="124" x2="118" y2="124"/><line class="wire" x1="91" y1="136" x2="109" y2="136" style="stroke-width:4"/><text class="b" x="40" y="135">E<tspan class="sub" dy="3">b</tspan></text><text class="b ac" x="122" y="120">+</text>
+          <use href="#rH" x="150" y="22" width="40" height="16"/><text class="b" x="160" y="14">R<tspan class="sub" dy="3">1</tspan></text>
+          <circle class="mtr" cx="300" cy="30" r="20"/><text class="b" x="293" y="35">G</text><text class="b" x="330" y="18">R<tspan class="sub" dy="3">g</tspan></text>
+          <use href="#rH" x="280" y="82" width="40" height="16"/><text class="b" x="290" y="118">R<tspan class="sub" dy="3">2</tspan></text>
+          <path class="arr-ac" d="M286 104 L316 76 M308 76 L316 76 L316 84"/>
+          <circle class="node" cx="240" cy="30" r="4"/><circle class="node" cx="360" cy="30" r="4"/>
+          <use href="#rV" x="432" y="90" width="16" height="40"/><text class="b" x="456" y="115">R<tspan class="sub" dy="3">X</tspan></text>
+          <circle class="ct" cx="440" cy="80" r="5"/><circle class="ct" cx="440" cy="140" r="5"/>
+          <text class="b ac" x="200" y="56">I<tspan class="sub" dy="3">b</tspan></text>
+        </svg>
+      </figure>
+      <details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+        <p>R<sub>2</sub> // R<sub>g</sub> = 1 kΩ &lt;&lt; R<sub>1</sub> = 30 kΩ → giải theo cách gần đúng.</p>
+        <h4>a. I<sub>g</sub> = 50% I<sub>gm</sub> = 25 µA</h4>
+        <p>I<sub>b</sub> = I<sub>g</sub> + <span class="frac"><span>I<sub>g</sub>R<sub>g</sub></span><span>R<sub>2</sub></span></span> = 25 + <span class="frac"><span>25·2</span><span>2</span></span> = 50 µA</p>
+        <p>R<sub>X</sub> ≈ <span class="frac"><span>E<sub>b</sub></span><span>I<sub>b</sub></span></span> − R<sub>1</sub> = <span class="frac"><span>3</span><span>50 µA</span></span> − 30 kΩ = <span class="ans">30 kΩ</span></p>
+        <h4>b. I<sub>g</sub> = 75% I<sub>gm</sub> = 37,5 µA</h4>
+        <p>I<sub>b</sub> = 37,5 + 37,5 = 75 µA → R<sub>X</sub> ≈ 40 kΩ − 30 kΩ = <span class="ans">10 kΩ</span></p>
+        <h4>c. R<sub>X</sub> = 0</h4>
+        <p>Chính xác: I<sub>g</sub> = <span class="frac"><span>3</span><span>30 k + 1 k</span></span> · <span class="frac"><span>2</span><span>2 + 2</span></span> = <span class="ans">48,39 µA</span></p>
+        <p>Gần đúng: I'<sub>g</sub> ≈ <span class="frac"><span>3</span><span>30 k</span></span> · <span class="frac"><span>1</span><span>2</span></span> = <span class="ans">50 µA</span></p>
+        <p>δ<sub>I</sub> = <span class="frac"><span>|48,39 − 50|</span><span>48,39</span></span> · 100 = <span class="ans">3,33%</span></p>
+        <h4>d. Pin còn 2,4 V</h4>
+        <p>I<sub>b</sub> ≈ <span class="frac"><span>E<sub>b</sub></span><span>R<sub>1</sub></span></span> = <span class="frac"><span>2,4</span><span>30 kΩ</span></span> = 80 µA</p>
+        <p>R<sub>2</sub> = <span class="frac"><span>I<sub>gm</sub>·R<sub>g</sub></span><span>I<sub>b</sub> − I<sub>gm</sub></span></span> = <span class="frac"><span>50 µA · 2 kΩ</span><span>80 − 50 µA</span></span> = <span class="ans">3,33 kΩ</span></p>
+        <h4>e. I<sub>g</sub> = 25 µA</h4>
+        <p>I<sub>b</sub> = 25 + <span class="frac"><span>25·2</span><span>3,33</span></span> ≈ 25 + 15 = 40 µA</p>
+        <p>R<sub>X</sub> ≈ <span class="frac"><span>2,4</span><span>40 µA</span></span> − 30 kΩ = 60 − 30 = <span class="ans">30 kΩ</span></p>
+        <p class="say-why">Pin yếu nhưng đã chỉnh 0 Ω bằng R<sub>2</sub> thì giữa thang vẫn đọc đúng 30 kΩ: đó là tác dụng của R<sub>2</sub>.</p>
+      </div></details>
+    </article>
+</section>
+<section class="ss-list" id="de3" aria-labelledby="de3h">
+<h2 class="ss-part" id="de3h">Đề 3</h2>
+<article class="kh-prob pa-prob ss-prob" id="de3c1">
+<div class="kh-head"><span class="kh-num">Câu 1 · 2,5 điểm</span><h3 class="kh-ask">Ampe kế đo dòng điện qua tải</h3></div>
+<p class="ss-ask">Một nguồn điện có điện áp định mức là 50 V, dùng để cấp điện cho một tải 5 Ω. Khi đo dòng điện qua tải bằng ampe kế, kết quả đo có sai số là 5% so với kết quả tính toán.</p>
+<ul class="pa-asks"><li>a. Xác định dòng điện mà ampe kế đo được.</li><li>b. Tính sai số tuyệt đối của ampe kế.</li><li>c. Giả sử sai số tuyệt đối đã tìm được là cực đại, tìm cấp chính xác của đồng hồ đo, biết ampe kế có giới hạn đo là 20 A.</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<h4>a. Dòng điện ampe kế đo được</h4><p>I<sub>T</sub> = <span class="frac"><span>U</span><span>R</span></span> = <span class="frac"><span>50</span><span>5</span></span> = <span class="ans">10 A</span></p><p>I<sub>Đ</sub> = <span class="ans">10 A ± 5%</span></p><h4>b. Sai số tuyệt đối</h4><p>ΔI = <span class="frac"><span>δ<sub>I</sub> · I<sub>T</sub></span><span>100</span></span> = <span class="frac"><span>5 · 10</span><span>100</span></span> = <span class="ans">0,5 A</span></p><h4>c. Cấp chính xác</h4><p>CCX = <span class="frac"><span>ΔI<sub>max</sub></span><span>I<sub>max</sub></span></span> · 100% = <span class="frac"><span>0,5</span><span>20</span></span> · 100% = <span class="ans">2,5%</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de3c2">
+      <div class="kh-head"><span class="kh-num">Câu 2 · 3,5 điểm</span><h3 class="kh-ask">Shunt riêng rẽ hai thang</h3></div>
+      <p class="ss-ask">Cho mạch đo như hình vẽ. Biết cơ cấu đo từ điện có giá trị giới hạn đo là 100 µA, nội trở của cơ cấu đo là 1,5 kΩ.</p>
+      <ul class="pa-asks"><li>a. Tính các giá trị điện trở Shunt để có thang đo A là 1 mA</li><li>b. Tính các giá trị điện trở Shunt để có thang đo B là 25 mA</li></ul>
+      <figure>
+        <svg class="il" viewBox="0 0 600 180" role="img" aria-label="Mạch Shunt riêng rẽ: cơ cấu G và Rg ở nhánh trên; khoá S chọn R1 (A) hoặc R2 (B) song song với cơ cấu">
+          <path class="wire" d="M40 90 H120 V40 H180 M220 40 H280 M320 40 H480 V90 H560 M120 90 V150 H178 M248 110 H300 M340 110 H440 M248 150 H300 M340 150 H440 M440 110 V150 M440 110 V90 H480"/>
+          <use href="#rH" x="180" y="32" width="40" height="16"/>
+          <use href="#rH" x="300" y="102" width="40" height="16"/><use href="#rH" x="300" y="142" width="40" height="16"/>
+          <circle class="mtr" cx="300" cy="40" r="20"/><text class="b" x="293" y="45">G</text>
+          <line class="sw" x1="182" y1="150" x2="240" y2="114"/>
+          <circle class="ct" cx="182" cy="150" r="4"/><circle class="ct" cx="244" cy="110" r="4"/><circle class="ct" cx="244" cy="150" r="4"/>
+          <g class="b"><text x="228" y="102">A</text><text x="228" y="172">B</text><text x="170" y="175">S</text>
+          <text x="310" y="98">R<tspan class="sub" dy="3">1</tspan></text><text x="310" y="138">R<tspan class="sub" dy="3">2</tspan></text><text x="188" y="24">R<tspan class="sub" dy="3">g</tspan></text></g>
+          <circle class="node" cx="120" cy="90" r="4"/><circle class="node" cx="480" cy="90" r="4"/>
+        </svg>
+      </figure>
+      <details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+        <p>R<sub>g</sub>·I<sub>gm</sub> = 1500 · 100·10<sup>−6</sup> = 0,15 V</p>
+        <h4>a. Thang A = 1 mA</h4>
+        <p>R<sub>1</sub> = <span class="frac"><span>0,15</span><span>10<sup>−3</sup> − 100·10<sup>−6</sup></span></span> = <span class="ans">166,67 Ω</span></p>
+        <h4>b. Thang B = 25 mA</h4>
+        <p>R<sub>2</sub> = <span class="frac"><span>0,15</span><span>25·10<sup>−3</sup> − 100·10<sup>−6</sup></span></span> = <span class="ans">6,02 Ω</span></p>
+      </div></details>
+    </article>
+<article class="kh-prob pa-prob ss-prob" id="de3c3">
+<div class="kh-head"><span class="kh-num">Câu 3 · 1,5 điểm</span><h3 class="kh-ask">Máy biến dòng 150/5A</h3></div>
+<p class="ss-ask">Cho một máy biến dòng, có thông số CT: 150/5A.</p>
+<ul class="pa-asks"><li>a. Phân tích ý nghĩa thông số ghi trên biến dòng.</li><li>b. Luồn trực tiếp dây dẫn qua lõi biến dòng (N<sub>1</sub> = 1 vòng). Biết dòng điện chạy trong dây dẫn là I<sub>1</sub> = 90 A. Tính dòng điện đầu ra I<sub>2</sub>?</li><li>c. Tính dòng điện đầu vào I<sub>1</sub>. Biết dòng điện đầu ra là I<sub>2</sub> = 2,5 A và cuộn sơ cấp được quấn 3 vòng (N<sub>1</sub> = 3 vòng).</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<h4>a. Ý nghĩa thông số</h4><p class="say-why">CT 150/5A: khi luồn dây 1 vòng, dòng sơ cấp định mức 150 A thì dòng thứ cấp định mức 5 A. Tỉ số biến dòng k<sub>I</sub> = 150/5 = 30: dòng đầu ra nhỏ hơn dòng cần đo 30 lần.</p><h4>b. Sơ cấp 1 vòng</h4><p>I<sub>2</sub> = <span class="frac"><span>I<sub>1</sub></span><span>k<sub>I</sub></span></span> = <span class="frac"><span>90</span><span>30</span></span> = <span class="ans">3 A</span></p><h4>c. Sơ cấp 3 vòng</h4><p>Số vòng sơ cấp tăng 3 lần thì tỉ số biến dòng giảm 3 lần: k'<sub>I</sub> = 30/3 = 10</p><p>I<sub>1</sub> = k'<sub>I</sub>·I<sub>2</sub> = 10 · 2,5 = <span class="ans">25 A</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de3c4">
+      <div class="kh-head"><span class="kh-num">Câu 4 · 2,5 điểm</span><h3 class="kh-ask">Ampe kế mắc gần tải</h3></div>
+      <p class="ss-ask">Đo R<sub>X</sub> bằng vôn-ampe kế, ampe kế mắc gần tải như hình vẽ: U<sub>S</sub> = 24 V, nội trở ampe kế 2 Ω, ampe kế chỉ 0,2 A. Tính R<sub>X</sub> và sai số phép đo.</p>
+      <figure>
+        <svg class="il" viewBox="0 0 560 200" role="img" aria-label="Ampe kế mắc gần tải: nguồn US, vôn kế V mắc ở hai đầu nguồn, ampe kế A nối tiếp RX">
+          <path class="wire" d="M100 92 V30 H230 M270 30 H420 V70 M420 110 V170 H100 V128 M170 30 V80 M170 120 V170"/>
+          <circle class="mtr" cx="100" cy="110" r="18"/><text class="b" x="94" y="107">+</text><text class="b" x="96" y="123">−</text><text class="b" x="52" y="115">U<tspan class="sub" dy="3">S</tspan></text>
+          <circle class="mtr" cx="250" cy="30" r="18"/><text class="b" x="244" y="35">A</text>
+          <circle class="mtr" cx="170" cy="100" r="20"/><text class="b" x="163" y="105">V</text>
+          <use href="#rV" x="412" y="70" width="16" height="40"/><text class="b" x="436" y="95">R<tspan class="sub" dy="3">X</tspan></text>
+          <circle class="node" cx="170" cy="30" r="4"/><circle class="node" cx="170" cy="170" r="4"/>
+        </svg>
+      </figure>
+      <details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+        <h4>Điện trở R<sub>X</sub></h4>
+        <p>R<sub>A</sub> + R<sub>X</sub> = <span class="frac"><span>U</span><span>I</span></span> → R<sub>X</sub> = <span class="frac"><span>24</span><span>0,2</span></span> − 2 = <span class="ans">118 Ω</span></p>
+        <h4>Sai số</h4>
+        <p>δ<sub>R</sub> = <span class="frac"><span>2</span><span>118</span></span> · 100 = <span class="ans">1,69%</span></p>
+      </div></details>
+    </article>
+</section>
+<section class="ss-list" id="de4" aria-labelledby="de4h">
+<h2 class="ss-part" id="de4h">Đề 4</h2>
+<article class="kh-prob pa-prob ss-prob" id="de4c1">
+<div class="kh-head"><span class="kh-num">Câu 1 · 2,5 điểm</span><h3 class="kh-ask">Vôn kế đo điện áp dây 380 V</h3></div>
+<p class="ss-ask">Nguồn điện xoay chiều 3 pha có điện áp dây U<sub>đm</sub> = 380 V, sử dụng vôn kế có tầm đo 1000 V thì đo được điện áp là U = 415 V.</p>
+<ul class="pa-asks"><li>a. Tính sai số tuyệt đối, sai số tương đối của phép đo.</li><li>b. Tính cấp chính xác của vôn kế, giả sử sai số câu a xem như là sai số tuyệt đối lớn nhất.</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<p class="say-why">Giá trị thực lấy theo định mức: U<sub>T</sub> = 380 V, U<sub>Đ</sub> = 415 V.</p><h4>a. Sai số</h4><p>ΔU = |415 − 380| = <span class="ans">35 V</span></p><p>δ<sub>U</sub> = <span class="frac"><span>35</span><span>380</span></span> · 100% = <span class="ans">9,21%</span></p><h4>b. Cấp chính xác</h4><p>CCX = <span class="frac"><span>35</span><span>1000</span></span> · 100% = <span class="ans">3,5%</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de4c2">
+      <div class="kh-head"><span class="kh-num">Câu 2 · 3,5 điểm</span><h3 class="kh-ask">Điện trở phụ riêng rẽ ba thang</h3></div>
+      <p class="ss-ask">Cho mạch điện trở phụ riêng rẽ như hình vẽ. Biết cơ cấu đo từ điện có giá trị giới hạn đo là 250 µA, nội trở của cơ cấu đo là 200 Ω. Tính các giá trị điện trở phụ để có ba thang đo A, B và C tương ứng với điện áp 10 V; 50 V và 100 V.</p>
+      <figure>
+        <svg class="il" viewBox="0 0 600 220" role="img" aria-label="Mạch điện trở phụ riêng rẽ: Rg và G nối tiếp tới một nút, từ đó R1, R2, R3 rẽ ra các điểm A, B, C, khoá S chọn thang">
+          <path class="wire" d="M40 190 V80 H80 M120 80 H180 M220 80 H280 M280 40 V120 M280 40 H320 M360 40 H396 M280 80 H320 M360 80 H396 M280 120 H320 M360 120 H396 M474 80 H520 V190"/>
+          <use href="#rH" x="80" y="72" width="40" height="16"/>
+          <use href="#rH" x="320" y="32" width="40" height="16"/><use href="#rH" x="320" y="72" width="40" height="16"/><use href="#rH" x="320" y="112" width="40" height="16"/>
+          <circle class="mtr" cx="200" cy="80" r="20"/><text class="b" x="193" y="85">G</text><circle class="node" cx="280" cy="80" r="4"/>
+          <line class="sw" x1="470" y1="80" x2="408" y2="44"/>
+          <circle class="ct" cx="400" cy="40" r="4"/><circle class="ct" cx="400" cy="80" r="4"/><circle class="ct" cx="400" cy="120" r="4"/><circle class="ct" cx="470" cy="80" r="4"/>
+          <circle class="ct" cx="40" cy="190" r="5"/><circle class="ct" cx="520" cy="190" r="5"/><line class="dash" x1="52" y1="190" x2="508" y2="190"/><text class="b" x="275" y="184">U</text>
+          <g class="b"><text x="408" y="32">A</text><text x="408" y="100">B</text><text x="408" y="140">C</text><text x="478" y="70">S</text>
+          <text x="88" y="62">R<tspan class="sub" dy="3">g</tspan></text><text x="328" y="24">R<tspan class="sub" dy="3">1</tspan></text><text x="328" y="66">R<tspan class="sub" dy="3">2</tspan></text><text x="328" y="146">R<tspan class="sub" dy="3">3</tspan></text></g>
+        </svg>
+      </figure>
+      <details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+        <p>R<sub>1</sub> = <span class="frac"><span>10 V</span><span>250 µA</span></span> − 200 Ω = 40 kΩ − 0,2 kΩ = <span class="ans">39,8 kΩ</span></p>
+        <p>R<sub>2</sub> = <span class="frac"><span>50 V</span><span>250 µA</span></span> − 200 Ω = 200 kΩ − 0,2 kΩ = <span class="ans">199,8 kΩ</span></p>
+        <p>R<sub>3</sub> = <span class="frac"><span>100 V</span><span>250 µA</span></span> − 200 Ω = 400 kΩ − 0,2 kΩ = <span class="ans">399,8 kΩ</span></p>
+      </div></details>
+    </article>
+<article class="kh-prob pa-prob ss-prob" id="de4c3">
+<div class="kh-head"><span class="kh-num">Câu 3 · 1,5 điểm</span><h3 class="kh-ask">Máy biến dòng 200/5A</h3></div>
+<p class="ss-ask">Cho một máy biến dòng, có thông số CT: 200/5A.</p>
+<ul class="pa-asks"><li>a. Phân tích ý nghĩa thông số ghi trên biến dòng.</li><li>b. Luồn trực tiếp dây dẫn qua lõi biến dòng (N<sub>1</sub> = 1 vòng). Biết dòng điện chạy trong dây dẫn là I<sub>1</sub> = 120 A. Tính dòng điện đầu ra I<sub>2</sub>?</li><li>c. Tính dòng điện đầu vào I<sub>1</sub>. Biết dòng điện đầu ra là I<sub>2</sub> = 3 A và cuộn sơ cấp được quấn 4 vòng (N<sub>1</sub> = 4 vòng).</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<h4>a. Ý nghĩa thông số</h4><p class="say-why">CT 200/5A: khi luồn dây 1 vòng, dòng sơ cấp định mức 200 A thì dòng thứ cấp định mức 5 A. Tỉ số biến dòng k<sub>I</sub> = 200/5 = 40: dòng đầu ra nhỏ hơn dòng cần đo 40 lần.</p><h4>b. Sơ cấp 1 vòng</h4><p>I<sub>2</sub> = <span class="frac"><span>I<sub>1</sub></span><span>k<sub>I</sub></span></span> = <span class="frac"><span>120</span><span>40</span></span> = <span class="ans">3 A</span></p><h4>c. Sơ cấp 4 vòng</h4><p>Số vòng sơ cấp tăng 4 lần thì tỉ số biến dòng giảm 4 lần: k'<sub>I</sub> = 40/4 = 10</p><p>I<sub>1</sub> = k'<sub>I</sub>·I<sub>2</sub> = 10 · 3 = <span class="ans">30 A</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de4c4">
+      <div class="kh-head"><span class="kh-num">Câu 4 · 2,5 điểm</span><h3 class="kh-ask">Vôn kế mắc gần tải</h3></div>
+      <p class="ss-ask">Đo R<sub>X</sub> bằng vôn-ampe kế, vôn kế mắc gần tải như hình vẽ: U<sub>S</sub> = 24 V, độ nhạy vôn kế 20 kΩ/V, ampe kế chỉ 0,2 A, vôn kế chỉ 23,6 V. Tính a. nội trở ampe kế; b. R<sub>X</sub>; c. sai số.</p>
+      <figure>
+        <svg class="il" viewBox="0 0 560 200" role="img" aria-label="Vôn kế mắc gần tải: nguồn US nối tiếp ampe kế A, vôn kế V mắc song song RX">
+          <path class="wire" d="M100 92 V30 H180 M220 30 H420 V70 M420 110 V170 H100 V128 M320 30 V80 M320 120 V170"/>
+          <circle class="mtr" cx="100" cy="110" r="18"/><text class="b" x="94" y="107">+</text><text class="b" x="96" y="123">−</text><text class="b" x="52" y="115">U<tspan class="sub" dy="3">S</tspan></text>
+          <circle class="mtr" cx="200" cy="30" r="18"/><text class="b" x="194" y="35">A</text>
+          <circle class="mtr" cx="320" cy="100" r="20"/><text class="b" x="313" y="105">V</text>
+          <use href="#rV" x="412" y="70" width="16" height="40"/><text class="b" x="436" y="95">R<tspan class="sub" dy="3">X</tspan></text>
+          <circle class="node" cx="320" cy="30" r="4"/><circle class="node" cx="320" cy="170" r="4"/>
+        </svg>
+      </figure>
+      <details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+        <h4>a. Nội trở ampe kế</h4>
+        <p>R<sub>A</sub> = <span class="frac"><span>U<sub>S</sub> − U</span><span>I</span></span> = <span class="frac"><span>24 − 23,6</span><span>0,2</span></span> = <span class="ans">2 Ω</span></p>
+        <h4>b. Điện trở R<sub>X</sub></h4>
+        <p>R<sub>V</sub> = 23,6 V × 20 kΩ/V = 472 kΩ</p>
+        <p>I<sub>V</sub> = <span class="frac"><span>23,6 V</span><span>472 kΩ</span></span> = 0,05 mA</p>
+        <p>R<sub>X</sub> = <span class="frac"><span>U</span><span>I − I<sub>V</sub></span></span> = <span class="frac"><span>23,6</span><span>0,2 − 0,00005</span></span> <span class="ans">≈ 118 Ω</span></p>
+        <h4>c. Sai số</h4>
+        <p>δ<sub>R</sub> = (1 − <span class="frac"><span>472·10³</span><span>472·10³ + 118</span></span>) · 100 = <span class="ans">0,025%</span></p>
+        <p class="say-why">R<sub>X</sub> rất nhỏ so với R<sub>V</sub> nên mắc vôn kế gần tải cho sai số rất nhỏ.</p>
+      </div></details>
+    </article>
+</section>
+</main>
+</div>
+<script src="/assets/posts.js?v=20261108d"></script>
+<script src="/assets/site.js?v=20261108d"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
