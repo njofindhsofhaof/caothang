@@ -354,6 +354,16 @@ window.CT_POSTS = [
     order: 1
   },
   {
+    section: "hoctap",
+    parent: "/namnhat-doluongdien",
+    title: "Chương 2: Cơ cấu chỉ thị của thiết bị đo lường",
+    desc: "Ba loại cơ cấu chỉ thị (cơ điện, tự ghi, số), ký hiệu trên dụng cụ đo, cấu tạo và nguyên lý cơ cấu từ điện, phương trình thang đo α = K·I, ưu khuyết điểm, cơ cấu điện từ loại hút và cản dịu; có mô phỏng và trắc nghiệm.",
+    short: "Cơ cấu chỉ thị, ký hiệu dụng cụ đo, cơ cấu từ điện và điện từ.",
+    date: "2026-12-13",
+    href: "/doluongdien-chuong2",
+    order: 2
+  },
+  {
     section: "ontap",
     title: "Bài tập Kirchhoff Law 1,2 môn Lý thuyết Mạch",
     desc: "Bài tập tự chấm định luật Kirchhoff K1, K2: chọn đề, nhập dòng nhánh rồi kiểm tra. Có bài nâng cao giải chi tiết kèm công suất.",

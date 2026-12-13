@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 2: Cơ cấu chỉ thị của thiết bị đo lường · Đo lường điện · Thông tin học tập - Ôn tập ngành Điện Điện Tử</title>
+<meta name="description" content="Đo lường điện Chương 2 tóm tắt: ba loại cơ cấu chỉ thị, ký hiệu trên dụng cụ đo, cấu tạo, nguyên lý, phương trình thang đo α = K·I của cơ cấu từ điện, cơ cấu điện từ loại hút và cản dịu.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DDT26C Cao Thắng">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Chương 2: Cơ cấu chỉ thị của thiết bị đo lường · Đo lường điện">
+<meta property="og:description" content="Đo lường điện Chương 2 tóm tắt: ba loại cơ cấu chỉ thị, ký hiệu trên dụng cụ đo, cấu tạo, nguyên lý, phương trình thang đo α = K·I của cơ cấu từ điện, cơ cấu điện từ loại hút và cản dịu.">
+<meta property="og:url" content="https://caothang-gray.vercel.app/doluongdien-chuong2">
+<link rel="canonical" href="https://caothang-gray.vercel.app/doluongdien-chuong2">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://caothang-gray.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261108d">
+<link rel="stylesheet" href="/assets/quiz.css?v=1">
+<style>
+.post{max-width:760px;font-size:16px;line-height:1.65;}
+.post .byline{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);margin:0 0 22px;}
+.post h2{font-family:var(--serif);font-size:24px;font-weight:600;margin:40px 0 10px;scroll-margin-top:16px;}
+.post h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:24px 0 6px;}
+.post p{margin:0 0 12px;}
+.post ol,.post ul{margin:0 0 16px;padding-left:22px;}
+.post li{margin-bottom:6px;}
+.post .num{font-family:var(--mono);font-size:13px;color:var(--accent-warm);margin-right:8px;}
+.post .toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 8px;}
+.post .toc p{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 6px;}
+.post .toc ol{columns:2;column-gap:28px;margin:0;font-size:14.5px;}
+.post .toc li{margin-bottom:4px;break-inside:avoid;}
+.post .toc a{color:var(--ink);text-decoration:none;}
+.post .toc a:hover{color:var(--accent);}
+.post .def{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;margin:8px 0 14px;}
+.post .def strong:first-child{color:var(--accent);}
+.post .note{background:var(--surface-2);border:1px dashed var(--line);border-radius:10px;padding:10px 16px;margin:8px 0 14px;font-size:15px;color:var(--ink-soft);}
+.post .note strong{color:var(--accent-warm);}
+.post .formula{font-family:var(--serif);font-size:20px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:6px 0 12px;}
+.post .formula small{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-soft);margin-top:4px;}
+.post .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;}
+.post .frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px;}
+.post .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:12px 0 8px;}
+.post table{width:100%;min-width:600px;border-collapse:collapse;font-size:14px;line-height:1.5;}
+.post th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);text-align:left;padding:10px 12px 8px;border-bottom:1px solid var(--line);}
+.post td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+.post tr:last-child td{border-bottom:none;}
+.post td:first-child{font-weight:600;}
+.post figure{margin:10px 0 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;}
+.post figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-soft);text-align:center;margin-top:6px;}
+.post .steps{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 18px 10px;margin:8px 0 14px;}
+.post .steps h4{font-family:var(--sans);font-size:14.5px;font-weight:600;margin:12px 0 4px;}
+.post .steps p{font-family:var(--mono);font-size:13.5px;margin:0 0 4px;}
+.post .steps .ans{color:var(--accent);font-weight:500;}
+.hero{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent-warm);border-radius:10px;padding:16px 20px 6px;margin:0 0 18px;}
+.post figure.photo{background:var(--surface);padding:12px;display:flex;gap:16px;align-items:center;}
+.post figure.photo img{flex:0 0 auto;width:42%;max-height:240px;object-fit:contain;border-radius:8px;background:#fff;height:auto;}
+.post figure.photo figcaption{flex:1;font-family:var(--sans);font-size:14.5px;color:var(--ink);text-align:left;margin:0;}
+.post figure.photo figcaption strong:first-child{color:var(--accent);}
+.post figure.photo .credit{display:block;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:8px;}
+.post figure.photo a{color:var(--accent);}
+@media (max-width:600px){.post figure.photo{flex-direction:column;align-items:stretch;}.post figure.photo img{width:100%;max-height:260px;}}
+.post .goals{margin:0 0 8px;padding-left:22px;font-size:15.5px;}
+.post .goals li{margin-bottom:5px;}
+.post .goals a{color:var(--accent);text-decoration:none;border-bottom:1px dotted currentColor;}
+.hero-k{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-warm);margin:0 0 8px !important;}
+.post .tag{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--accent-ink);background:var(--accent-warm);border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:1px;}
+.post .easy{font-size:16.5px;margin:4px 0 10px;}
+.post figure.ill{padding:14px 12px 10px;}
+.il{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.il .water{fill:#5B9BD5;opacity:.8;}
+.il .tank,.il .wire,.il .plate{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;}
+.il .plate{stroke-width:4;}
+.il .loop{fill:none;stroke:#5B9BD5;stroke-opacity:.8;stroke-width:16;}
+.il .dot circle{fill:#fff;opacity:.95;}
+.il .qdot circle{fill:var(--accent-warm);}
+.il .ruler,.il .tk line,.il .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.6;}
+.il .ground{stroke:var(--ink);stroke-width:2;stroke-dasharray:8 5;}
+.il .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.il .cut{stroke:var(--accent-warm);stroke-width:1.6;stroke-dasharray:4 4;}
+.il .field{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 5;opacity:.8;}
+.il .arr{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .arr-ac{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .curve-ac{fill:none;stroke:var(--accent);stroke-width:2.6;}
+.il .curve-warm{fill:none;stroke:var(--accent-warm);stroke-width:2.6;}
+.il .heat{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-linecap:round;}
+.il .pump{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .blade{stroke:var(--accent-warm);stroke-width:5;stroke-linecap:round;}
+.il .load{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .bulb{fill:var(--accent-warm);fill-opacity:.25;stroke:var(--ink);stroke-width:2.2;}
+.il .base{fill:var(--surface-2);stroke:var(--ink);stroke-width:2;}
+.il .ray line{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.il .bar-warm{fill:var(--accent-warm);}
+.il .bar-ac{fill:var(--accent);}
+.il text{fill:var(--ink);}
+.il .s{fill:var(--ink-soft);font-size:12.5px;}
+.il .b{font-weight:600;font-size:14px;}
+.il .big{font-size:17px;}
+.il .ac{fill:var(--accent);}
+.il .warm{fill:var(--accent-warm);}
+.il .sub{font-size:10px;}
+.post table.small{min-width:0;}
+.units{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px 4px;margin:6px 0 14px;}
+.units-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 6px !important;}
+.units .tablewrap{border:none;margin:0;background:none;}
+.post table.small td{padding:7px 10px;}
+.post table.small th{padding:8px 10px 6px;}
+.post tr.base td{background:var(--surface-2);color:var(--accent);}
+.units-ex{font-size:14px;margin:8px 0 6px !important;}
+.units-ex li{margin-bottom:2px !important;}
+
+.il .mask{fill:var(--surface-2);}
+.il .srcc{fill:var(--surface-2);stroke:var(--ink);stroke-width:2.2;}
+.il .br1,.il .br2,.il .br3{fill:none;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;}
+.il .br1{stroke:var(--accent-warm);} .il .c1{fill:var(--accent-warm);}
+.il .br2{stroke:var(--accent);} .il .c2{fill:var(--accent);}
+.il .br3{stroke:#3E9E6B;} .il .c3{fill:#3E9E6B;}
+.il .node{fill:var(--ink);stroke:var(--surface-2);stroke-width:2;}
+.il .outer{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-dasharray:7 5;}
+.il .loopv{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .pm{font-size:16px;font-weight:700;}
+.sym{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;font-family:var(--mono);font-size:12.5px;}
+.sym .w,.kh-svg .kh-w{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;}
+.sym .src,.kh-svg .kh-src{fill:var(--surface-2);stroke:var(--ink);stroke-width:1.8;}
+.sym .t,.kh-svg .kh-t{fill:var(--ink);}
+.sym .lbl{fill:var(--ink-soft);}
+.sym .pm,.kh-svg .kh-pm{fill:var(--ink);font-size:14px;font-weight:600;}
+.sym .ac{fill:var(--accent);}
+.kh-svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:var(--mono);font-size:13px;}
+.kh-svg .kh-mask{fill:var(--surface-2);}
+.kh-svg .kh-arrow,.kh-svg .kh-dot{fill:var(--accent);}
+.kh-svg .kh-cur{fill:var(--accent);font-weight:600;}
+.kh-svg .kh-node{fill:var(--accent);font-weight:600;}
+.kh-svg .kh-loop{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
+.kh-svg .kh-loop-t{fill:var(--ink-soft);font-size:12px;}
+.vidone{max-width:340px;margin:14px auto 18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.vidone iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#000;}
+.vidone p{font-family:var(--mono);font-size:12px;color:var(--ink-soft);padding:8px 12px;margin:0;}
+.vidone a{color:var(--accent);text-decoration:none;}
+.exlist a.card h2{font-size:18px;margin:0 0 6px;}
+.exlist{display:flex;flex-direction:column;gap:12px;margin:10px 0;}
+.exlist a.card .go{font-family:var(--mono);font-size:11px;color:var(--accent-warm);margin-top:8px;display:block;}
+.post .back{display:block;width:fit-content;margin:30px 0 0 auto;font-family:var(--mono);font-size:13px;color:var(--ink-soft);}
+.post .back-top{display:flex;width:fit-content;align-items:center;gap:6px;margin:0 0 10px auto;padding:6px 12px;font-family:var(--mono);font-size:13px;color:var(--accent);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:6px;transition:border-color .15s;}
+.post .back-top:hover{border-color:var(--accent);}
+.post .back-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (max-width:600px){.post h2{font-size:21px;}.post .toc ol{columns:1;}.post .formula{font-size:18px;}}
+
+/* Mô phỏng tương tác (.sim) */
+.sim{--flow-g:#2E8B57;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sim{--flow-g:#5CC08A;}}
+:root[data-theme="dark"] .sim{--flow-g:#5CC08A;}
+.post figure.sim{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:14px 14px 16px;margin:16px 0 18px;}
+.sim .sim-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 8px;}
+.sim .simbox{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px;background:var(--surface-2);padding:6px 0;}
+.sim svg{display:block;width:100%;min-width:500px;max-width:620px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.sim svg text{fill:var(--ink);}
+.sim .s{fill:var(--ink-soft);font-size:12.5px;}
+.sim .b{font-weight:600;font-size:14px;}
+.sim .sub{font-size:10px;}
+.sim .ac{fill:var(--accent);}
+.sim .warm{fill:var(--accent-warm);}
+.sim .grn{fill:var(--flow-g);}
+.sim .w{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.sim .thin{fill:none;stroke:var(--ink-soft);stroke-width:1.6;}
+.sim .water{fill:#5B9BD5;opacity:.8;}
+.sim .src,.sim .part{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.sim .node{fill:var(--ink);}
+.sim .ring{fill:none;stroke:var(--accent-warm);stroke-width:2.5;}
+.sim .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.sim .ref{stroke:var(--accent-warm);stroke-width:2;stroke-dasharray:8 5;}
+.sim .uarr{stroke:var(--accent-warm);stroke-width:2.4;}
+.sim .mk{fill:var(--accent-warm);}
+.sim .loopv{fill:none;stroke:var(--accent-warm);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.sim .heat{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-linecap:round;}
+.sim .bulb{fill:var(--accent-warm);stroke:var(--ink);stroke-width:2.2;}
+.sim .ray line{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.sim .track{fill:var(--surface);stroke:var(--line);}
+.sim .fillU{fill:var(--accent-warm);}
+.sim .fillI{fill:var(--accent);}
+.sim .fillP{fill:var(--flow-g);}
+.sim .ov{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s;}
+.sim .ov.c-w{stroke:var(--accent-warm);}
+.sim .ov.c-g{stroke:var(--flow-g);}
+.sim .ov.lane{stroke:#fff;stroke-width:3;stroke-dasharray:2 14;}
+.sim .ov.off,.sim .hide{opacity:0;}
+.sim g,.sim .ring,.sim .uarr,.sim text{transition:opacity .3s;}
+@media (prefers-reduced-motion:no-preference){
+  .sim .ov{stroke-dasharray:8 8;animation:simflow var(--dur,1s) linear infinite;}
+  .sim .ov.lane{stroke-dasharray:2 14;}
+  .sim .ov.rev{animation-direction:reverse;}
+}
+@keyframes simflow{to{stroke-dashoffset:-16;}}
+.sim .controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px;}
+.sim button{font-family:var(--mono);font-size:12.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;transition:border-color .15s,color .15s;}
+.sim button:hover,.sim button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);}
+.sim button[aria-pressed="true"]{background:var(--surface);box-shadow:inset 0 -2px 0 var(--accent);}
+.sim button:focus-visible,.sim input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.sim .sl{display:grid;grid-template-columns:150px minmax(0,1fr) 76px;gap:10px;align-items:center;font-size:14px;margin:6px 0;}
+.sim .sl input{width:100%;margin:0;accent-color:var(--accent);}
+.sim .sl input:disabled{opacity:.5;}
+.sim .sl output{font-family:var(--mono);font-size:13px;text-align:right;color:var(--ink);}
+.sim .live{font-size:14.5px;line-height:1.6;margin:10px 0 0;background:var(--surface-2);border-radius:8px;padding:10px 12px;}
+.sim .live b{color:var(--accent);}
+.sim .live .ok{color:var(--flow-g);font-weight:600;}
+.sim .live .neg{color:var(--accent-warm);font-weight:600;}
+.sim .plate{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;}
+.sim .gap{fill:var(--surface-2);}
+.sim .cu{fill:none;stroke:var(--accent-warm);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
+.sim .ci{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
+.sim .k-u{color:var(--accent-warm);font-weight:600;}
+.sim .k-i{color:var(--accent);font-weight:600;}
+.sim .iarr path{fill:var(--accent);stroke:var(--surface-2);stroke-width:1.5;stroke-linejoin:round;transition:fill .2s;}
+.sim .iarr.neg path{fill:var(--accent-warm);}
+.post figure.sim figcaption{font-family:var(--sans);font-size:13.5px;text-align:left;margin-top:8px;}
+@media (max-width:600px){.sim .sl{grid-template-columns:96px minmax(0,1fr) 64px;gap:8px;font-size:13px;}.post figure.sim{padding:12px 10px 14px;}}
+</style>
+<style>
+.il .nuc{fill:var(--accent-warm);fill-opacity:.25;stroke:var(--accent-warm);stroke-width:2;}
+.il .orb{fill:none;stroke:var(--ink-faint);stroke-width:1.4;}
+.il .el{fill:var(--accent);}
+.il .el-t{fill:#fff;font-size:12px;font-weight:700;}
+.il .cell{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.il .cap{fill:var(--ink);}
+.sim .cell{fill:var(--surface);stroke:var(--ink);stroke-width:1.8;}
+.sim .cellfill{fill:var(--flow-g);opacity:.35;}
+.sim .warnt{fill:var(--accent-warm);font-weight:600;}
+.post ol.ans{margin-top:4px;}
+.post .gallery{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px 14px;margin:6px 0 16px;}
+.post .gallery-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 10px;}
+.post .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.post figure.gcard{margin:0;padding:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;}
+.post figure.gcard img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:6px;}
+.post figure.gcard figcaption{font-family:var(--sans);font-size:13.5px;color:var(--ink);text-align:left;margin-top:8px;}
+.post figure.gcard figcaption strong:first-child{color:var(--accent);}
+.post figure.gcard .credit{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-top:6px;}
+.post figure.gcard a{color:var(--accent);}
+.sim .cursor{stroke:var(--accent-warm);}
+@media (max-width:560px){.sim svg{min-width:0;font-size:18px;}.sim svg .s{font-size:17px;}.sim svg .b{font-size:19px;}}
+</style>
+<style>
+/* Chương 2: ký hiệu trên mặt dụng cụ đo, hình cơ cấu chỉ thị */
+.ks{display:block;width:64px;height:40px;}
+.ks path,.ks line,.ks circle,.ks rect,.ks polyline,.ks polygon{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ks .f{fill:var(--ink);}
+.ks text{fill:var(--ink);stroke:none;font-family:var(--sans);font-weight:600;font-size:13px;}
+.ks text.sm{font-size:9px;}
+.post table.sym-t{min-width:0;}
+.post table.sym-t td{vertical-align:middle;}
+.post table.sym-t td:first-child{width:84px;}
+.post table.sym-t tr.grp td{background:var(--surface-2);font-family:var(--sans);font-weight:600;color:var(--accent);}
+.il .mag{fill:#C0504D;fill-opacity:.18;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;}
+.il .pole{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;}
+.il .core{fill:var(--ink-faint);fill-opacity:.35;stroke:var(--ink);stroke-width:2;}
+.il .coil{fill:none;stroke:var(--accent-warm);stroke-width:5;stroke-linejoin:round;}
+.il .coilf{fill:var(--accent-warm);fill-opacity:.18;stroke:var(--accent-warm);stroke-width:2.2;}
+.il .turn{stroke:var(--accent-warm);stroke-width:1.4;}
+.il .needle{stroke:var(--accent);stroke-width:3;stroke-linecap:round;}
+.il .spring{fill:none;stroke:var(--ink);stroke-width:1.5;}
+.il .vane{fill:var(--ink-faint);fill-opacity:.55;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;}
+.il .alu{fill:#9DB4C0;fill-opacity:.65;stroke:var(--ink);stroke-width:1.8;}
+.il .call{fill:none;stroke:var(--ink-faint);stroke-width:1.2;}
+.il .nb{fill:var(--accent-warm);}
+.il .nbt{fill:#fff;font-weight:700;font-size:12px;}
+.il .farr{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
+.il .barr{fill:none;stroke:#C0504D;stroke-width:1.8;stroke-dasharray:6 4;}
+.il .red{fill:#C0504D;}
+.il .dotc{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.il .scr{fill:#1F3B4D;stroke:var(--ink);stroke-width:2;}
+.il .lcd{fill:#C9D8B6;stroke:var(--ink);stroke-width:2;}
+.il .wave{fill:none;stroke:#5CC08A;stroke-width:2.4;}
+.il .seg{fill:#1F2A1A;font-family:var(--mono);font-size:26px;font-weight:600;}
+.sim .face{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.sim .stop{fill:var(--accent-warm);}
+.sim .ndl{stroke:var(--accent);stroke-width:5;stroke-linecap:round;}
+.post .parts{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:6px 0 14px;}
+.post .parts > div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;}
+.post .parts h4{font-family:var(--sans);font-size:14.5px;color:var(--accent);margin:0 0 6px;}
+.post .parts ul{margin:0;padding-left:18px;font-size:15px;}
+.post .pros{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 14px;}
+.post .pros > div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;}
+.post .pros h4{font-family:var(--sans);font-size:14.5px;margin:0 0 6px;}
+.post .pros .good h4{color:var(--accent);}
+.post .pros .bad h4{color:var(--accent-warm);}
+.post .pros ul{margin:0;padding-left:18px;font-size:15px;}
+@media (max-width:600px){.post .parts,.post .pros{grid-template-columns:1fr;}}
+</style>
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Đo lường điện – Chương 2: Cơ cấu chỉ thị của thiết bị đo lường</h1>
+    <div class="headright">
+      <a href="mailto:caothang.cdddt26c@gmail.com" class="feedbacklink">Contact: caothang.cdddt26c@gmail.com</a>
+      <a href="https://www.tiktok.com/@ckcddt26c" class="feedbacklink" target="_blank" rel="noopener">Tiktok: @ckcddt26c</a>
+    </div>
+  </header>
+  <nav class="menu" id="siteNav" aria-label="Menu chính">
+    <a href="/">Trang chủ</a>
+    <a href="/hoctap">Học tập</a>
+    <a href="/ontap">Ôn tập</a>
+    <a href="/duan">Dự án</a>
+    <a href="/hoatdong">Hoạt động</a>
+    <a href="/event">Bài viết</a>
+    <a href="/diemdanh">Điểm danh</a>
+  </nav>
+
+  <article class="post">
+    <a class="back-top" href="/namnhat-doluongdien">← Đo lường điện (Năm nhất)</a>
+    <p class="byline">13/12/2026 · Học tập · Năm nhất · Đo lường điện · Chương 2</p>
+
+    <div class="hero">
+      <p class="hero-k">Sau khi học Chương 2, bạn cần nắm</p>
+      <ol class="goals">
+        <li>Phân biệt <a href="#khai-niem">3 loại cơ cấu chỉ thị</a>: cơ điện, tự ghi, số.</li>
+        <li>Đọc được <a href="#ky-hieu">ký hiệu trên mặt dụng cụ đo</a>: loại cơ cấu, cách đặt, độ cách điện, loại dụng cụ.</li>
+        <li>Kể tên các bộ phận của <a href="#tu-dien">cơ cấu từ điện</a> và vai trò của từng bộ phận.</li>
+        <li>Viết được <a href="#nguyen-ly">phương trình thang đo α = K<sub>I</sub>·I</a>, tính được F, M<sub>q</sub>, α.</li>
+        <li>Nêu <a href="#dac-diem">ưu điểm, khuyết điểm, ứng dụng</a> của cơ cấu từ điện.</li>
+        <li>Mô tả <a href="#dien-tu">cơ cấu điện từ loại hút</a> và cách lá đệm cản dịu kim.</li>
+      </ol>
+    </div>
+    <nav class="toc" aria-label="Mục lục">
+      <p>Nội dung</p>
+      <ol>
+        <li><a href="#khai-niem">Ba loại cơ cấu chỉ thị</a></li>
+        <li><a href="#ky-hieu">Ký hiệu trên dụng cụ đo</a></li>
+        <li><a href="#tu-dien">Cơ cấu từ điện: cấu tạo</a></li>
+        <li><a href="#nguyen-ly">Nguyên lý, phương trình thang đo</a></li>
+        <li><a href="#dac-diem">Đặc điểm, ứng dụng từ điện</a></li>
+        <li><a href="#dien-tu">Cơ cấu điện từ</a></li>
+        <li><a href="#vi-du">Ví dụ giải mẫu</a></li>
+        <li><a href="#tom-tat">Bảng tóm tắt</a></li>
+        <li><a href="#trac-nghiem">Trắc nghiệm ôn tập</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1 -->
+    <h2 id="khai-niem"><span class="num">01</span>Ba loại cơ cấu chỉ thị</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Cơ cấu chỉ thị là <strong>"mặt" của đồng hồ</strong>: chỗ cho ta nhìn thấy kết quả, bằng kim, bằng hình sóng hoặc bằng con số.</p>
+    <div class="def"><strong>Cơ cấu chỉ thị</strong> là phần của thiết bị đo dùng để hiển thị kết quả đo. Có 3 loại: <strong>cơ điện</strong>, <strong>tự ghi</strong> và <strong>số</strong>.</div>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 600 176" role="img" aria-label="Ba kiểu hiển thị: mặt kim quay của chỉ thị cơ điện, màn hình dạng sóng của chỉ thị tự ghi, màn LCD hiện số của chỉ thị số">
+        <rect class="base" x="20" y="10" width="160" height="110" rx="8"/>
+        <path class="arr" d="M45 92 A62 62 0 0 1 155 92"/>
+        <g class="tk"><line x1="49" y1="80" x2="44" y2="76"/><line x1="72" y1="52" x2="68" y2="46"/><line x1="100" y1="40" x2="100" y2="33"/><line x1="128" y1="52" x2="132" y2="46"/><line x1="151" y1="80" x2="156" y2="76"/></g>
+        <line class="needle" x1="100" y1="108" x2="126" y2="50"/>
+        <circle class="node" cx="100" cy="108" r="5"/>
+        <rect class="base" x="220" y="10" width="160" height="110" rx="8"/>
+        <rect class="scr" x="234" y="22" width="132" height="86" rx="6"/>
+        <path class="wave" d="M240 65 C255 30 265 30 280 65 S305 100 320 65 S345 30 360 65"/>
+        <rect class="base" x="420" y="10" width="160" height="110" rx="8"/>
+        <rect class="lcd" x="434" y="26" width="132" height="56" rx="4"/>
+        <text class="seg" x="444" y="66">12.34</text>
+        <text class="b" x="546" y="66">V</text>
+        <circle class="dotc" cx="500" cy="102" r="10"/>
+        <g class="b" text-anchor="middle"><text x="100" y="146">Cơ điện</text><text x="300" y="146">Tự ghi</text><text x="500" y="146">Số</text></g>
+        <g class="s" text-anchor="middle"><text x="100" y="166">góc quay của kim</text><text x="300" y="166">dạng sóng trên màn</text><text x="500" y="166">con số trên LCD, LED</text></g>
+      </svg>
+      <figcaption>Cùng là kết quả đo, ba cách hiển thị khác nhau</figcaption>
+    </figure>
+    <div class="tablewrap">
+      <table class="small">
+        <thead><tr><th>Loại</th><th>Đặc điểm</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td>Cơ điện</td><td>Tín hiệu vào là điện áp hay dòng điện, tín hiệu ra là <strong>góc quay của kim</strong>. Năng lượng điện từ đổi thành năng lượng cơ học</td><td>Đồng hồ vạn năng kim, vôn kế, ampe kế gắn bảng</td></tr>
+          <tr><td>Tự ghi</td><td>Dùng ống chân không đặc biệt gọi là <strong>CRT</strong> (Cathode Ray Tube), đèn hình dùng sợi đốt, hiện dạng tín hiệu trên màn hình một cách trực quan</td><td>Dao động ký tương tự (analog)</td></tr>
+          <tr><td>Số</td><td>Dùng thiết bị điện tử như màn hình <strong>LCD, LED</strong>; gọn nhẹ, hiện đại, giao tiếp được máy tính, in ra dạng sóng; cho kết quả nhanh và đầy đủ</td><td>Đồng hồ vạn năng số, ampe kìm số, dao động ký số, đồng hồ tủ điện</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gallery">
+      <p class="gallery-h">Thiết bị thực tế</p>
+      <div class="ggrid">
+        <figure class="gcard">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Clamp-on_ammeter.jpg" alt="Ampe kìm kim, mặt đồng hồ có kim chỉ thị và nhiều thang đo" width="900" height="600" loading="lazy">
+          <figcaption><strong>Cơ điện · Ampe kìm kim.</strong> Đọc kết quả theo vị trí kim trên thang chia.<span class="credit">Ảnh: K. Krallis SV1XV · CC0 · <a href="https://commons.wikimedia.org/w/index.php?curid=11212162" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+        </figure>
+        <figure class="gcard">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Esselte_oscilloscope.jpg/960px-Esselte_oscilloscope.jpg" alt="Dao động ký tương tự màn hình CRT đang hiện một dạng sóng" width="960" height="537" loading="lazy">
+          <figcaption><strong>Tự ghi · Dao động ký CRT.</strong> Tia điện tử vẽ dạng sóng lên màn hình.<span class="credit">Ảnh: Unnerving duck · CC0 · <a href="https://commons.wikimedia.org/w/index.php?curid=142512832" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+        </figure>
+        <figure class="gcard">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/SE_MM2003_Digital_Multimeter_VoltandAmp.jpg/960px-SE_MM2003_Digital_Multimeter_VoltandAmp.jpg" alt="Hai đồng hồ vạn năng số màn hình LCD, một cái đo điện áp, một cái đo dòng điện" width="960" height="986" loading="lazy">
+          <figcaption><strong>Số · Đồng hồ vạn năng số.</strong> Kết quả hiện bằng con số trên màn LCD.<span class="credit">Ảnh: Emspangler · Public domain · <a href="https://commons.wikimedia.org/w/index.php?curid=19701686" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <h2 id="ky-hieu"><span class="num">02</span><span class="tag">Trọng tâm</span>Ký hiệu trên dụng cụ đo</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Góc mặt đồng hồ kim luôn có vài ký hiệu nhỏ: đọc chúng là biết <strong>bên trong là cơ cấu gì, đặt máy thế nào, vỏ chịu bao nhiêu volt</strong>.</p>
+    <div class="tablewrap">
+      <table class="small sym-t">
+        <thead><tr><th>Ký hiệu</th><th>Ý nghĩa</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="2">1. Loại cơ cấu đo</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><path d="M20 36 V18 A12 12 0 0 1 44 18 V36"/><rect class="f" x="26" y="26" width="12" height="4"/></svg></td><td>Từ điện, khung dây ở phần động</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><polygon points="10,20 30,12 30,28"/><polygon class="f" points="54,20 34,12 34,28"/></svg></td><td>Từ điện, nam châm ở phần động</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><path d="M22 24 V12 A10 10 0 0 1 42 12 V24"/><rect class="f" x="27" y="18" width="10" height="3"/><line x1="18" y1="33" x2="46" y2="33"/><polygon class="f" points="28,28 28,38 36,33"/><line x1="36" y1="28" x2="36" y2="38"/></svg></td><td>Từ điện dùng diode chỉnh lưu</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><polyline points="24,4 18,10 28,15 18,20 28,25 18,30 24,36"/><polyline points="44,4 38,10 48,15 38,20 48,25 38,30 44,36"/><line x1="14" y1="24" x2="30" y2="16"/></svg></td><td>Điện từ</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><rect x="16" y="15" width="32" height="10"/><rect x="27" y="6" width="10" height="28"/></svg></td><td>Điện động</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><circle cx="32" cy="20" r="18"/><rect x="19" y="16" width="26" height="8"/><rect x="28" y="8" width="8" height="24"/></svg></td><td>Sắt điện động</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><path d="M38 4 A16 16 0 1 0 38 36"/><circle class="f" cx="28" cy="20" r="2.5"/><line x1="40" y1="2" x2="40" y2="38" style="stroke-width:4"/></svg></td><td>Cảm ứng</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><circle cx="34" cy="20" r="17"/><line x1="8" y1="20" x2="28" y2="20"/><line x1="28" y1="10" x2="28" y2="30"/><line x1="28" y1="15" x2="42" y2="6"/><line x1="28" y1="25" x2="42" y2="34"/><polygon class="f" points="42,34 34,32 38,27"/></svg></td><td>Điện tử</td></tr>
+          <tr class="grp"><td colspan="2">2. Trạng thái đặt dụng cụ đo</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><line x1="14" y1="36" x2="14" y2="6"/><polyline points="9,12 14,6 19,12"/><line x1="44" y1="8" x2="44" y2="34"/><line x1="32" y1="34" x2="56" y2="34"/></svg></td><td>Đặt thẳng đứng</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><line x1="6" y1="20" x2="28" y2="20"/><polyline points="22,15 28,20 22,25"/><polyline points="38,30 38,14 58,14 58,30"/></svg></td><td>Đặt nằm ngang</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><polyline points="34,4 8,34 58,34"/><text class="sm" x="28" y="30">60°</text></svg></td><td>Đặt nghiêng 60° so với phương nằm ngang</td></tr>
+          <tr class="grp"><td colspan="2">3. Độ cách điện của vỏ dụng cụ đo</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><polygon points="32,3 36.5,15 49,15 39,23 43,36 32,28 21,36 25,23 15,15 27.5,15"/></svg></td><td>Cách điện từ 0 V đến 500 V</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><polygon points="32,3 36.5,15 49,15 39,23 43,36 32,28 21,36 25,23 15,15 27.5,15"/><text class="sm" x="29" y="26">2</text></svg></td><td>Cách điện từ 500 V đến 2 kV</td></tr>
+          <tr class="grp"><td colspan="2">4. Loại dụng cụ đo</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><line x1="2" y1="20" x2="16" y2="20"/><line x1="48" y1="20" x2="62" y2="20"/><circle cx="32" cy="20" r="16"/><text x="27" y="24">A</text><line x1="26" y1="28" x2="38" y2="28"/></svg></td><td>Ampe kế một chiều</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><line x1="2" y1="20" x2="16" y2="20"/><line x1="48" y1="20" x2="62" y2="20"/><circle cx="32" cy="20" r="16"/><text x="27" y="24">V</text><line x1="26" y1="28" x2="38" y2="28"/></svg></td><td>Vôn kế một chiều</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><line x1="2" y1="20" x2="16" y2="20"/><line x1="48" y1="20" x2="62" y2="20"/><circle cx="32" cy="20" r="16"/><text x="27" y="22">A</text><path d="M26 28 q3 -4 6 0 t6 0"/></svg></td><td>Ampe kế xoay chiều</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><line x1="2" y1="20" x2="16" y2="20"/><line x1="48" y1="20" x2="62" y2="20"/><circle cx="32" cy="20" r="16"/><text x="27" y="22">V</text><path d="M26 28 q3 -4 6 0 t6 0"/></svg></td><td>Vôn kế xoay chiều</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><line x1="2" y1="20" x2="16" y2="20"/><line x1="48" y1="20" x2="62" y2="20"/><circle cx="32" cy="20" r="16"/><text x="26" y="25">Ω</text></svg></td><td>Ohm kế</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><line x1="2" y1="20" x2="16" y2="20"/><line x1="48" y1="20" x2="62" y2="20"/><circle cx="32" cy="20" r="16"/><polyline points="23,27 27,12 32,24 37,12 41,27"/></svg></td><td>Dao động ký</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><line x1="2" y1="22" x2="18" y2="22"/><line x1="46" y1="22" x2="62" y2="22"/><circle cx="32" cy="22" r="14"/><text x="25" y="27">W</text><polyline points="12,22 12,4 36,4 36,8"/><circle class="f" cx="12" cy="22" r="2"/></svg></td><td>Watt kế</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><line x1="2" y1="22" x2="18" y2="22"/><line x1="46" y1="22" x2="62" y2="22"/><circle cx="32" cy="22" r="14"/><text class="sm" x="22" y="26">VAr</text><polyline points="12,22 12,4 36,4 36,8"/><circle class="f" cx="12" cy="22" r="2"/></svg></td><td>VAr kế</td></tr>
+          <tr><td><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><line x1="2" y1="20" x2="16" y2="20"/><line x1="48" y1="20" x2="62" y2="20"/><circle cx="32" cy="20" r="16"/><text x="23" y="25">Hz</text></svg></td><td>Tần số kế</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>Mẹo:</strong> gạch ngang dưới chữ (<u>A</u>, <u>V</u>) là <strong>một chiều</strong>, dấu sóng ~ là <strong>xoay chiều</strong>. Đơn vị: ampere <span class="say" title="Cách đọc">am-pe</span> (A), volt <span class="say" title="Cách đọc">vôn</span> (V), ohm <span class="say" title="Cách đọc">ôm</span> (Ω), watt <span class="say" title="Cách đọc">oát</span> (W), hertz <span class="say" title="Cách đọc">héc</span> (Hz).</div>
+
+    <!-- 3 -->
+    <h2 id="tu-dien"><span class="num">03</span><span class="tag">Trọng tâm</span>Cơ cấu từ điện: cấu tạo</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Một <strong>động cơ điện mini bị lò xo giữ lại</strong>: có dòng thì khung dây muốn quay, lò xo kéo ngược, kim dừng ở chỗ hai bên cân bằng.</p>
+    <p>Gồm hai phần: <strong>phần tĩnh</strong> (đứng yên) và <strong>phần động</strong> (quay được).</p>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 640 310" role="img" aria-label="Cơ cấu từ điện: nam châm vĩnh cửu hình móng ngựa, hai cực từ ôm quanh lõi sắt tròn, khung dây quấn quanh lõi, kim chỉ thị gắn trên trục và lò xo xoắn ốc">
+        <path class="mag" d="M110 285 V110 Q110 28 200 28 H320 Q410 28 410 110 V285 H360 V118 Q360 80 320 80 H200 Q160 80 160 118 V285 Z"/>
+        <path class="pole" d="M160 165 H213 V175 A62 62 0 0 0 213 255 V265 H160 Z"/>
+        <path class="pole" d="M360 165 H307 V175 A62 62 0 0 1 307 255 V265 H360 Z"/>
+        <text class="b big red" x="174" y="222">N</text>
+        <text class="b big red" x="334" y="222">S</text>
+        <circle class="core" cx="260" cy="215" r="40"/>
+        <rect class="coil" x="209" y="168" width="102" height="94" rx="4"/>
+        <line class="needle" x1="260" y1="215" x2="292" y2="92"/>
+        <path class="spring" d="M260 215 m0 -4 a4 4 0 1 1 -4 4 a7 7 0 1 1 7 7 a10 10 0 1 1 -10 -10 a13 13 0 1 1 13 13"/>
+        <circle class="node" cx="260" cy="215" r="3.5"/>
+        <g class="call"><path d="M440 46 H395 L380 60"/><path d="M440 96 H370 L345 175"/><path d="M440 146 H300 L285 230"/><path d="M440 196 H300 L289 104"/><path d="M440 246 H330 L311 250"/><path d="M440 286 H290 L272 222"/></g>
+        <g class="nb"><circle cx="450" cy="46" r="10"/><circle cx="450" cy="96" r="10"/><circle cx="450" cy="146" r="10"/><circle cx="450" cy="196" r="10"/><circle cx="450" cy="246" r="10"/><circle cx="450" cy="286" r="10"/></g>
+        <g class="nbt" text-anchor="middle"><text x="450" y="50">1</text><text x="450" y="100">2</text><text x="450" y="150">3</text><text x="450" y="200">4</text><text x="450" y="250">5</text><text x="450" y="290">6</text></g>
+        <g class="s"><text x="466" y="51">Nam châm vĩnh cửu</text><text x="466" y="101">Cực từ</text><text x="466" y="151">Lõi sắt</text><text x="466" y="201">Kim chỉ thị</text><text x="466" y="251">Khung dây</text><text x="466" y="291">Lò xo xoắn ốc</text></g>
+      </svg>
+      <figcaption>1, 2, 3: phần tĩnh · 4, 5, 6: phần động</figcaption>
+    </figure>
+    <div class="tablewrap">
+      <table class="small">
+        <thead><tr><th>Bộ phận</th><th>Cấu tạo và nhiệm vụ</th></tr></thead>
+        <tbody>
+          <tr><td>Nam châm vĩnh cửu</td><td>Hai cực N, S bo tròn theo lõi sắt để khe hở giữa phần tĩnh và phần động đủ nhỏ, tạo <strong>từ trường đều</strong></td></tr>
+          <tr><td>Lõi sắt</td><td>Hình trụ tròn đặt giữa hai cực, cách đều các cực từ. Giảm từ trở nên <strong>tăng mật độ từ thông</strong> qua khe hở không khí</td></tr>
+          <tr><td>Khung dây</td><td>Nhiều vòng dây đồng tiết diện nhỏ (0,02 ÷ 0,05 mm) phủ cách điện, quấn trên khuôn nhôm chữ nhật, đặt trên trục quay. Khối lượng càng nhỏ càng tốt để mômen quán tính không ảnh hưởng chuyển động quay</td></tr>
+          <tr><td>Lò xo xoắn ốc</td><td>Hai lò xo ở hai đầu khung, quấn ngược chiều nhau. Tạo <strong>mômen cản M<sub>c</sub></strong> cân bằng lực điện từ, dẫn dòng vào và ra khung dây, đưa kim về vị trí ban đầu khi hết dòng</td></tr>
+          <tr><td>Kim chỉ thị</td><td>Gắn liền khung dây, thường bằng nhôm mỏng; đuôi kim có đối trọng để trọng tâm nằm trên trục. Đầu kim dẹt, mỏng hơn khoảng cách các vạch chia</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="photo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Galvanometer_mechanism_details.jpg/960px-Galvanometer_mechanism_details.jpg" alt="Cơ cấu từ điện tháo khỏi vỏ: lò xo xoắn ốc màu đồng ở giữa, khung dây quấn đồng bên dưới, kim chỉ thị dài sang phải" width="960" height="604" loading="lazy">
+      <figcaption><strong>Thiết bị thực tế · Cơ cấu từ điện tháo vỏ.</strong> Thấy rõ lò xo xoắn ốc trên trục, khung dây quấn đồng bên dưới và kim chỉ thị dài sang phải.<span class="credit">Ảnh: Mister rf · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/w/index.php?curid=125885867" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+    </figure>
+
+    <!-- 4 -->
+    <h2 id="nguyen-ly"><span class="num">04</span><span class="tag">Trọng tâm</span>Nguyên lý và phương trình thang đo</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Dòng càng lớn, khung bị đẩy càng mạnh, lò xo phải xoắn càng nhiều mới giữ được: <strong>góc quay tỉ lệ với dòng điện</strong>.</p>
+    <p>Dòng điện qua khung dây tạo từ trường, tác dụng với từ trường nam châm. Lực tương tác lên hai cạnh khung bằng nhau, ngược chiều, tạo <strong>mômen quay</strong>; chiều lực theo <strong>quy tắc bàn tay trái</strong>.</p>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 600 260" role="img" aria-label="Nhìn từ trên xuống: từ trường B đi từ cực N sang cực S, hai cạnh khung dây mang dòng ngược chiều chịu hai lực F ngược chiều, tạo mômen quay làm khung quay">
+        <rect class="pole" x="40" y="55" width="90" height="150" rx="6"/>
+        <rect class="pole" x="470" y="55" width="90" height="150" rx="6"/>
+        <text class="b big red" x="78" y="137">N</text>
+        <text class="b big red" x="508" y="137">S</text>
+        <path class="barr" d="M130 80 H470 M130 180 H470"/>
+        <text class="b red" x="440" y="72">B</text>
+        <circle class="core" cx="300" cy="130" r="58"/>
+        <line class="dash" x1="215" y1="130" x2="385" y2="130"/>
+        <circle class="dotc" cx="215" cy="130" r="13"/><circle class="node" cx="215" cy="130" r="4"/>
+        <circle class="dotc" cx="385" cy="130" r="13"/><path class="arr" d="M377 122 L393 138 M393 122 L377 138"/>
+        <path class="farr" d="M215 112 V40 M207 50 L215 40 L223 50"/>
+        <path class="farr" d="M385 148 V220 M377 210 L385 220 L393 210"/>
+        <text class="b ac" x="226" y="56">F</text>
+        <text class="b ac" x="396" y="214">F</text>
+        <path class="arr-ac" d="M262 70 A70 70 0 0 1 338 70" />
+        <path class="arr-ac" d="M330 62 L339 71 L327 75"/>
+        <text class="b ac" x="290" y="54">M<tspan class="sub" dy="3">q</tspan></text>
+        <text class="s" x="300" y="150" text-anchor="middle">W</text>
+        <text class="s" x="150" y="250">⊙ dòng đi ra · ⊗ dòng đi vào mặt giấy</text>
+      </svg>
+      <figcaption>Hai lực F bằng nhau, ngược chiều, cách nhau W (bề rộng khung) nên tạo mômen quay</figcaption>
+    </figure>
+    <div class="formula">F = N · B · I · L<small>F: lực điện từ lên một cạnh khung, newton (N) · N: số vòng dây · B: cảm ứng từ trong khe hở, tesla (T) · I: dòng qua khung, ampere <span class="say" title="Cách đọc">am-pe</span> (A) · L: chiều dài tác dụng của khung (m)</small></div>
+    <div class="formula">M<sub>q</sub> = F · W = N · B · I · L · W = N · B · I · S<small>W: bề rộng khung (m) · S = L·W: diện tích khung (m²)</small></div>
+    <div class="formula">M<sub>c</sub> = K<sub>c</sub> · α<small>K<sub>c</sub>: hệ số cản của lò xo (phụ thuộc vật liệu và kích thước lò xo) · α: góc quay của kim</small></div>
+    <p>Kim đứng yên khi hai mômen cân bằng:</p>
+    <div class="formula">M<sub>q</sub> = M<sub>c</sub> ⇔ N·B·I·S = K<sub>c</sub>·α ⇔ α = <span class="frac"><span>N·B·S</span><span>K<sub>c</sub></span></span> · I</div>
+    <div class="def"><strong>Phương trình đặc tính thang đo:</strong> đặt K<sub>I</sub> = <span class="frac"><span>N·B·S</span><span>K<sub>c</sub></span></span> (hệ số tỉ lệ dòng điện), ta có <strong>α = K<sub>I</sub> · I</strong>. Góc lệch tỉ lệ thuận với dòng điện, nên thang đo <strong>chia đều</strong>.</div>
+    <div class="note"><strong>Tăng độ nhạy:</strong> tăng cảm ứng từ B trong khe hở không khí, hoặc tăng số vòng dây N của khung.</div>
+    <figure class="sim" id="simC">
+      <p class="sim-h">Thử ngay · Kim của cơ cấu từ điện</p>
+      <div class="simbox">
+        <svg viewBox="0 0 600 230" role="img" aria-labelledby="cTitle">
+          <title id="cTitle">Mặt đồng hồ kim thang chia đều; kim quay một góc bằng K I nhân I.</title>
+          <rect class="face" x="150" y="12" width="300" height="208" rx="12"/>
+          <g id="cTicks"></g>
+          <circle class="stop" id="cStopL" cx="0" cy="0" r="4"/>
+          <circle class="stop" id="cStopR" cx="0" cy="0" r="4"/>
+          <line class="ndl" id="cNeedle" x1="300" y1="200" x2="300" y2="80"/>
+          <circle class="node" cx="300" cy="200" r="8"/>
+          <text class="b" x="300" y="170" text-anchor="middle">mA</text>
+          <text class="b warm" id="cAng" x="462" y="70"></text>
+          <text class="s" id="cState" x="462" y="94"></text>
+        </svg>
+      </div>
+      <div class="controls" id="cModes" role="group" aria-label="Loại dòng điện">
+        <button type="button" data-m="dc" aria-pressed="true">Một chiều</button>
+        <button type="button" data-m="ac" aria-pressed="false">Xoay chiều</button>
+        <button type="button" data-m="rect" aria-pressed="false">Xoay chiều + chỉnh lưu</button>
+      </div>
+      <div class="sl"><label for="cI" id="cIl">Dòng điện I</label><input type="range" id="cI" min="0" max="2" step="0.05" value="1"><output id="cIo" for="cI">1 mA</output></div>
+      <div class="sl"><label for="cN">Số vòng N</label><input type="range" id="cN" min="100" max="400" step="50" value="200"><output id="cNo" for="cN">200</output></div>
+      <div class="sl"><label for="cB">Cảm ứng từ B</label><input type="range" id="cB" min="0.1" max="0.4" step="0.05" value="0.25"><output id="cBo" for="cB">0,25 T</output></div>
+      <p class="live" id="cLive" aria-live="polite"></p>
+      <figcaption>Khung S = 2 cm², lò xo K<sub>c</sub> = 2·10<sup>−7</sup> N·m/độ. Tăng N hoặc B: cùng dòng mà kim quay nhiều hơn (nhạy hơn). Đổi sang xoay chiều: kim chỉ rung quanh 0.</figcaption>
+    </figure>
+
+    <!-- 5 -->
+    <h2 id="dac-diem"><span class="num">05</span>Đặc điểm và ứng dụng của cơ cấu từ điện</h2>
+    <div class="pros">
+      <div class="good">
+        <h4>Ưu điểm</h4>
+        <ul>
+          <li>Từ trường nam châm vĩnh cửu mạnh, ít bị từ trường ngoài ảnh hưởng.</li>
+          <li>Công suất tiêu thụ của khung dây rất nhỏ (25 µW đến 200 µW).</li>
+          <li><strong>Độ chính xác rất cao</strong>, có thể đạt cấp 0,5.</li>
+          <li>Góc quay tuyến tính theo dòng nên <strong>thang đo chia đều</strong>: ưu điểm quan trọng nhất.</li>
+        </ul>
+      </div>
+      <div class="bad">
+        <h4>Khuyết điểm</h4>
+        <ul>
+          <li>Dây quấn tiết diện bé nên <strong>chịu quá tải kém</strong>, dễ đứt khi dòng quá mức.</li>
+          <li><strong>Không đo trực tiếp được dòng xoay chiều</strong> (AC) vì kim bị đảo chiều quay liên tục.</li>
+          <li>Khung dây và lò xo dễ hỏng khi chấn động mạnh hoặc di chuyển quá mức cho phép.</li>
+        </ul>
+      </div>
+    </div>
+    <p><strong>Ứng dụng:</strong> chế tạo vôn kế, ampe kế, ohm kế nhiều thang đo, dải đo rộng, độ chính xác cao. Ghép thêm bộ biến đổi như <strong>chỉnh lưu</strong> thì đo được dòng, áp xoay chiều (nút "Xoay chiều + chỉnh lưu" trong mô phỏng ở trên).</p>
+    <figure class="photo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Analog_panel_%28switch%29_voltmeter_M_364.jpg/960px-Analog_panel_%28switch%29_voltmeter_M_364.jpg" alt="Vôn kế kim gắn bảng dùng cơ cấu từ điện, thang chia đều từ 0 đến 6 V" width="960" height="854" loading="lazy">
+      <figcaption><strong>Thiết bị thực tế · Vôn kế kim gắn bảng.</strong> Thang 0 – 6 V có các vạch <strong>cách đều nhau</strong>: dấu hiệu của cơ cấu từ điện.<span class="credit">Ảnh: Andrey Shtanko · CC BY 4.0 · <a href="https://commons.wikimedia.org/w/index.php?curid=79201779" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+    </figure>
+
+    <!-- 6 -->
+    <h2 id="dien-tu"><span class="num">06</span>Cơ cấu điện từ</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Cuộn dây có dòng thành <strong>nam châm điện</strong>, hút miếng sắt vào khe; miếng sắt kéo trục quay theo, kim quay.</p>
+    <p>Gồm hai loại chính: <strong>loại hút</strong> (kiểu cuộn dây dẹt) và <strong>loại đẩy</strong> (kiểu cuộn dây tròn).</p>
+    <h3>Cơ cấu điện từ loại hút</h3>
+    <figure class="ill">
+      <svg class="il" viewBox="0 0 640 300" role="img" aria-label="Cơ cấu điện từ loại hút: cuộn dây dẹt có khe hở, miếng sắt lệch tâm gắn trên trục bị hút vào khe, kim chỉ thị, lò xo xoắn ốc và lá đệm nhôm chuyển động giữa hai cực nam châm để cản dịu">
+        <rect class="coilf" x="60" y="40" width="150" height="80" rx="6"/>
+        <rect class="coilf" x="60" y="152" width="150" height="80" rx="6"/>
+        <g class="turn"><line x1="80" y1="40" x2="80" y2="120"/><line x1="100" y1="40" x2="100" y2="120"/><line x1="120" y1="40" x2="120" y2="120"/><line x1="140" y1="40" x2="140" y2="120"/><line x1="160" y1="40" x2="160" y2="120"/><line x1="180" y1="40" x2="180" y2="120"/><line x1="80" y1="152" x2="80" y2="232"/><line x1="100" y1="152" x2="100" y2="232"/><line x1="120" y1="152" x2="120" y2="232"/><line x1="140" y1="152" x2="140" y2="232"/><line x1="160" y1="152" x2="160" y2="232"/><line x1="180" y1="152" x2="180" y2="232"/></g>
+        <text class="s" x="66" y="141">khe hở</text>
+        <path class="vane" d="M180 128 L300 132 L300 146 L180 146 Z"/>
+        <path class="arr-ac" d="M172 260 H120 M130 254 L120 260 L130 266"/>
+        <text class="s ac" x="60" y="285">miếng sắt bị hút vào khe</text>
+        <line class="needle" x1="300" y1="140" x2="380" y2="30"/>
+        <path class="spring" d="M300 140 m0 -4 a4 4 0 1 1 -4 4 a7 7 0 1 1 7 7 a10 10 0 1 1 -10 -10"/>
+        <line class="arr" x1="300" y1="140" x2="330" y2="230"/>
+        <path class="alu" d="M318 214 L352 204 L364 246 L330 256 Z"/>
+        <path class="mag" d="M316 268 H378 V250 H366 V262 H328 V250 H316 Z"/>
+        <circle class="node" cx="300" cy="140" r="4"/>
+        <g class="call"><path d="M440 30 H200 L190 46"/><path d="M440 70 H390 L372 252"/><path d="M440 110 H380 L364 50"/><path d="M440 150 H306"/><path d="M440 190 H318 L308 148"/><path d="M440 230 H260 L250 142"/><path d="M440 270 H360 L350 232"/></g>
+        <g class="nb"><circle cx="450" cy="30" r="10"/><circle cx="450" cy="70" r="10"/><circle cx="450" cy="110" r="10"/><circle cx="450" cy="150" r="10"/><circle cx="450" cy="190" r="10"/><circle cx="450" cy="230" r="10"/><circle cx="450" cy="270" r="10"/></g>
+        <g class="nbt" text-anchor="middle"><text x="450" y="34">1</text><text x="450" y="74">2</text><text x="450" y="114">3</text><text x="450" y="154">4</text><text x="450" y="194">5</text><text x="450" y="234">6</text><text x="450" y="274">7</text></g>
+        <g class="s"><text x="466" y="35">Cuộn dây dẹt</text><text x="466" y="75">Nam châm</text><text x="466" y="115">Kim chỉ thị</text><text x="466" y="155">Trục quay</text><text x="466" y="195">Lò xo xoắn ốc</text><text x="466" y="235">Miếng sắt động</text><text x="466" y="275">Lá đệm (nhôm)</text></g>
+      </svg>
+      <figcaption>1, 2: phần tĩnh · 3 đến 7: phần động</figcaption>
+    </figure>
+    <div class="parts">
+      <div><h4>Phần tĩnh</h4><ul><li><strong>Cuộn dây dẹt</strong> có khe hở ở giữa</li><li><strong>Nam châm</strong> (dùng cho bộ cản dịu)</li></ul></div>
+      <div><h4>Phần động</h4><ul><li><strong>Miếng sắt động</strong> đặt lệch tâm, quay được trong khe hở của cuộn dây</li><li>Kim chỉ thị, trục quay, lò xo xoắn ốc</li><li><strong>Lá đệm</strong> gắn trên trục</li></ul></div>
+    </div>
+    <div class="def"><strong>Bộ phận cản dịu</strong> = lá đệm + nam châm: giúp kim <strong>nhanh chóng ổn định</strong> để người đo đọc được kết quả. Lá đệm bằng nhôm, xem như một vòng ngắn mạch: khi lá đệm chuyển động, từ thông qua nó biến thiên sinh ra <strong>dòng điện cảm ứng</strong>; dòng này có chiều sao cho từ thông nó sinh ra chống lại sự biến thiên đã sinh ra nó, nên ngăn cản dao động của lá đệm. Cản dịu dựa trên cảm ứng điện từ cho lực cản khá mạnh nên được dùng phổ biến.</div>
+    <figure class="sim" id="simD">
+      <p class="sim-h">Thử ngay · Cản dịu bằng lá đệm</p>
+      <div class="simbox">
+        <svg viewBox="0 0 600 230" role="img" aria-labelledby="dTitle">
+          <title id="dTitle">Mặt đồng hồ kim; khi đóng dòng, kim dao động quanh vị trí cân bằng rồi dừng lại.</title>
+          <rect class="face" x="150" y="12" width="300" height="208" rx="12"/>
+          <g id="dTicks"></g>
+          <line class="ref" id="dTarget" x1="300" y1="200" x2="300" y2="70" style="opacity:.6"/>
+          <line class="ndl" id="dNeedle" x1="300" y1="200" x2="300" y2="80"/>
+          <circle class="node" cx="300" cy="200" r="8"/>
+          <text class="b warm" id="dAng" x="462" y="70"></text>
+          <text class="s" id="dState" x="462" y="94"></text>
+        </svg>
+      </div>
+      <div class="controls">
+        <button type="button" id="dRun" aria-pressed="false">Đóng dòng</button>
+        <button type="button" id="dDamp" aria-pressed="true">Có lá đệm</button>
+      </div>
+      <p class="live" id="dLive" aria-live="polite"></p>
+      <figcaption>Vạch đứt là vị trí cân bằng. Tắt lá đệm rồi đóng dòng: kim lắc qua lắc lại lâu mới dừng, khó đọc. Bật lá đệm: kim tới vị trí gần như ngay.</figcaption>
+    </figure>
+
+    <!-- 7 -->
+    <h2 id="vi-du"><span class="num">07</span>Ví dụ giải mẫu</h2>
+    <h3>Ví dụ 1: tính lực, mômen quay và góc quay</h3>
+    <p>Cơ cấu từ điện có khung N = 200 vòng, dài L = 2 cm, rộng W = 1 cm, đặt trong khe hở có B = 0,25 T. Lò xo có K<sub>c</sub> = 2·10<sup>−7</sup> N·m/độ. Cho dòng <strong>I = 1 mA</strong> chạy qua khung. Tính F, M<sub>q</sub>, α và K<sub>I</sub>.</p>
+    <div class="steps">
+      <h4>a. Lực điện từ lên một cạnh khung</h4>
+      <p>F = N·B·I·L = 200 · 0,25 · 10<sup>−3</sup> · 0,02 = <span class="ans">10<sup>−3</sup> N</span></p>
+      <h4>b. Mômen quay</h4>
+      <p>S = L·W = 0,02 · 0,01 = 2·10<sup>−4</sup> m²</p>
+      <p>M<sub>q</sub> = F·W = 10<sup>−3</sup> · 0,01 = <span class="ans">10<sup>−5</sup> N·m</span></p>
+      <p>Kiểm tra: N·B·I·S = 200 · 0,25 · 10<sup>−3</sup> · 2·10<sup>−4</sup> = 10<sup>−5</sup> N·m ✓</p>
+      <h4>c. Góc quay và hệ số K<sub>I</sub></h4>
+      <p>α = <span class="frac"><span>M<sub>q</sub></span><span>K<sub>c</sub></span></span> = <span class="frac"><span>10<sup>−5</sup></span><span>2·10<sup>−7</sup></span></span> = <span class="ans">50°</span></p>
+      <p>K<sub>I</sub> = <span class="frac"><span>N·B·S</span><span>K<sub>c</sub></span></span> = <span class="frac"><span>200 · 0,25 · 2·10<sup>−4</sup></span><span>2·10<sup>−7</sup></span></span> = 5·10<sup>4</sup> °/A = <span class="ans">50 °/mA</span></p>
+    </div>
+    <h3>Ví dụ 2: đọc dòng từ góc quay</h3>
+    <p>Vẫn cơ cấu trên, thang đo có góc lệch tối đa 90°. Tìm dòng lớn nhất đo được, và dòng khi kim lệch 36°.</p>
+    <div class="steps">
+      <h4>a. Dòng lớn nhất</h4>
+      <p>I<sub>max</sub> = <span class="frac"><span>α<sub>max</sub></span><span>K<sub>I</sub></span></span> = <span class="frac"><span>90</span><span>50</span></span> = <span class="ans">1,8 mA</span></p>
+      <h4>b. Kim lệch 36°</h4>
+      <p>I = <span class="frac"><span>36</span><span>50</span></span> = <span class="ans">0,72 mA</span> &nbsp;(kiểm tra: 50 · 0,72 = 36° ✓)</p>
+    </div>
+    <h3>Ví dụ 3: tăng số vòng dây</h3>
+    <p>Quấn lại khung với N = 300 vòng, giữ nguyên các thông số khác. Độ nhạy thay đổi thế nào?</p>
+    <div class="steps">
+      <p>K<sub>I</sub> = <span class="frac"><span>300 · 0,25 · 2·10<sup>−4</sup></span><span>2·10<sup>−7</sup></span></span> = <span class="ans">75 °/mA</span>, gấp 1,5 lần trước</p>
+      <p>I<sub>max</sub> = <span class="frac"><span>90</span><span>75</span></span> = <span class="ans">1,2 mA</span>: dòng nhỏ hơn đã đủ lệch hết thang, cơ cấu <strong>nhạy hơn</strong>.</p>
+    </div>
+    <div class="note"><strong>Hay nhầm:</strong> M<sub>q</sub> tỉ lệ <strong>bậc nhất</strong> với từng đại lượng N, B, I, S. Tăng diện tích khung 1,5 lần thì M<sub>q</sub> cũng chỉ tăng 1,5 lần, không phải 2,25 lần.</div>
+
+    <!-- 8 -->
+    <h2 id="tom-tat"><span class="num">08</span>Bảng tóm tắt</h2>
+    <div class="tablewrap">
+      <table class="small">
+        <thead><tr><th>Nội dung</th><th>Cần nhớ</th></tr></thead>
+        <tbody>
+          <tr><td>3 loại chỉ thị</td><td>Cơ điện (góc quay kim) · tự ghi (CRT, dạng sóng) · số (LCD, LED)</td></tr>
+          <tr><td>Ký hiệu</td><td>Loại cơ cấu · cách đặt (đứng, ngang, 60°) · cách điện (★: 500 V, ★ số 2: 2 kV) · loại dụng cụ (gạch ngang: DC, ~: AC)</td></tr>
+          <tr><td>Từ điện: phần tĩnh</td><td>Nam châm vĩnh cửu, cực từ, lõi sắt</td></tr>
+          <tr><td>Từ điện: phần động</td><td>Khung dây, kim chỉ thị, lò xo xoắn ốc</td></tr>
+          <tr><td>Lực, mômen</td><td>F = N·B·I·L · M<sub>q</sub> = N·B·I·S · M<sub>c</sub> = K<sub>c</sub>·α</td></tr>
+          <tr><td>Thang đo</td><td>α = K<sub>I</sub>·I, K<sub>I</sub> = <span class="frac"><span>N·B·S</span><span>K<sub>c</sub></span></span>: chia đều</td></tr>
+          <tr><td>Tăng độ nhạy</td><td>Tăng B hoặc tăng N</td></tr>
+          <tr><td>Từ điện: ưu</td><td>Ít ảnh hưởng từ trường ngoài, tiêu thụ 25 – 200 µW, cấp 0,5, thang chia đều</td></tr>
+          <tr><td>Từ điện: khuyết</td><td>Chịu quá tải kém, không đo trực tiếp AC, dễ hỏng khi chấn động</td></tr>
+          <tr><td>Điện từ loại hút</td><td>Cuộn dây dẹt hút miếng sắt lệch tâm; lá đệm nhôm + nam châm cản dịu bằng dòng cảm ứng</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 9 -->
+    <h2 id="trac-nghiem"><span class="num">09</span>Trắc nghiệm ôn tập</h2>
+    <p>13 câu, chọn đáp án để xem giải thích.</p>
+    <div class="quiz" id="quiz"></div>
+
+    <a class="back" href="/namnhat-doluongdien">← Về Đo lường điện (Năm nhất)</a>
+  </article>
+</div>
+<script src="/assets/posts.js?v=20261108d"></script>
+<script src="/assets/site.js?v=20261108d"></script>
+<script>
+/* Mô phỏng Chương 2 Đo lường điện: kim cơ cấu từ điện (α = K_I·I), cản dịu bằng lá đệm */
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var FULL = 90, CX = 300, CY = 200;
+  var isReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function fmt(x, d) {
+    var p = Math.pow(10, d == null ? 2 : d);
+    return String(Math.round(x * p) / p).replace(".", ",");
+  }
+  function sci(x) {
+    if (x === 0) return "0";
+    var e = Math.floor(Math.log10(Math.abs(x))), ms = fmt(x / Math.pow(10, e), 2);
+    return (ms === "1" ? "" : ms + "·") + "10<sup>" + (e < 0 ? "−" + -e : e) + "</sup>";
+  }
+  function svgEl(tag, attrs, text) {
+    var el = document.createElementNS(NS, tag);
+    Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  /* Góc kim 0..90° vẽ trải từ −45° đến +45° quanh phương thẳng đứng */
+  function polar(deg, r) {
+    var a = (deg - FULL / 2) * Math.PI / 180;
+    return { x: CX + r * Math.sin(a), y: CY - r * Math.cos(a) };
+  }
+  function drawScale(g, labelOf) {
+    g.textContent = "";
+    for (var d = 0; d <= FULL; d += 10) {
+      var isMajor = d % 30 === 0, p = polar(d, 122), q = polar(d, isMajor ? 136 : 131), t = polar(d, 150);
+      g.appendChild(svgEl("line", { "class": "thin", x1: p.x, y1: p.y, x2: q.x, y2: q.y }));
+      if (isMajor) g.appendChild(svgEl("text", { "class": "s", x: t.x, y: t.y + 4, "text-anchor": "middle" }, labelOf(d)));
+    }
+  }
+  function setNeedle(el, deg) {
+    var tip = polar(deg, 118);
+    el.setAttribute("x2", tip.x);
+    el.setAttribute("y2", tip.y);
+  }
+
+  /* 1. Cơ cấu từ điện: α = N·B·S·I / K_c, kim chạm chốt khi quá 90° */
+  function initCoil() {
+    var S = 2e-4, KC = 2e-7, MAX_STOP = FULL + 4, mode = "dc", raf = 0;
+    var buttons = Array.prototype.slice.call(document.querySelectorAll("#cModes button"));
+    var stopL = polar(-4, 118), stopR = polar(MAX_STOP, 118);
+    $("cStopL").setAttribute("cx", stopL.x); $("cStopL").setAttribute("cy", stopL.y);
+    $("cStopR").setAttribute("cx", stopR.x); $("cStopR").setAttribute("cy", stopR.y);
+    function stopAnim() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    function vibrate() {
+      /* Dòng 50 Hz đổi chiều quá nhanh, khung không theo kịp: kim chỉ rung nhẹ quanh 0 */
+      stopAnim();
+      if (isReduced || +$("cI").value === 0) { setNeedle($("cNeedle"), 0); return; }
+      var t0 = performance.now();
+      function step(now) {
+        setNeedle($("cNeedle"), 2.5 * Math.sin((now - t0) / 1000 * 2 * Math.PI * 7));
+        raf = requestAnimationFrame(step);
+      }
+      raf = requestAnimationFrame(step);
+    }
+    function draw() {
+      var iMa = +$("cI").value, n = +$("cN").value, b = +$("cB").value;
+      var kI = n * b * S / KC / 1000; /* °/mA */
+      var iUse = mode === "rect" ? iMa / Math.PI : iMa;
+      var a = kI * iUse, isOver = a > FULL, mq = n * b * (iUse / 1000) * S;
+      $("cIl").innerHTML = mode === "dc" ? "Dòng điện I" : "Biên độ I<sub>m</sub>";
+      $("cIo").textContent = fmt(iMa, 2) + " mA";
+      $("cNo").textContent = String(n);
+      $("cBo").textContent = fmt(b, 2) + " T";
+      buttons.forEach(function (btn) { btn.setAttribute("aria-pressed", String(btn.dataset.m === mode)); });
+      /* Nhãn thang (mA) đổi theo K_I: vạch vẫn cách đều nhau */
+      drawScale($("cTicks"), function (d) { return fmt(d / kI, 2); });
+      if (mode === "ac") {
+        vibrate();
+        $("cAng").textContent = "α ≈ 0°";
+        $("cState").textContent = "rung quanh 0";
+        $("cLive").innerHTML = "Dòng xoay chiều đổi chiều liên tục nên mômen quay cũng đổi chiều: <span class=\"neg\">kim bị đảo chiều quay liên tục</span>, trung bình bằng 0. Cơ cấu từ điện <b>không đo trực tiếp được AC</b>.";
+        return;
+      }
+      stopAnim();
+      setNeedle($("cNeedle"), isOver ? MAX_STOP : a);
+      $("cAng").textContent = "α = " + (isOver ? "> 90" : fmt(a, 1)) + "°";
+      $("cState").textContent = isOver ? "đập vào chốt!" : (a === 0 ? "ở vạch 0" : "đứng yên");
+      var head = mode === "rect"
+        ? "Sau chỉnh lưu nửa chu kỳ, dòng chỉ đi một chiều, kim chỉ trị trung bình I<sub>tb</sub> = I<sub>m</sub>/π = " + fmt(iUse, 3) + " mA. "
+        : "";
+      $("cLive").innerHTML = head + "K<sub>I</sub> = N·B·S/K<sub>c</sub> = <b>" + fmt(kI, 1) + " °/mA</b> · M<sub>q</sub> = N·B·I·S = " + sci(mq) + " N·m · " +
+        (isOver
+          ? "<span class=\"neg\">α = " + fmt(a, 1) + "° vượt thang 90°</span>: quá tải, khung dây dễ đứt."
+          : "α = K<sub>I</sub>·I = " + fmt(kI, 1) + " × " + fmt(iUse, 3) + " = <b>" + fmt(a, 1) + "°</b>.");
+    }
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () { mode = btn.dataset.m; draw(); });
+    });
+    ["cI", "cN", "cB"].forEach(function (id) { $(id).addEventListener("input", draw); });
+    draw();
+  }
+
+  /* 2. Cản dịu: kim là hệ dao động bậc hai, lá đệm tăng hệ số tắt dần ζ */
+  function initDamping() {
+    var TARGET = 60, W0 = 2 * Math.PI * 1.1, ZETA_ON = 0.75, ZETA_OFF = 0.06, BAND = 0.6;
+    var theta = 0, omega = 0, goal = 0, isDamped = true, raf = 0, tSwitch = 0, last = 0, settled = null;
+    drawScale($("dTicks"), function (d) { return d + "°"; });
+    setNeedle($("dTarget"), 0);
+    function show() {
+      setNeedle($("dNeedle"), clamp(theta, -4, FULL + 4));
+      $("dAng").textContent = "α = " + fmt(theta, 1) + "°";
+    }
+    function report() {
+      var zeta = isDamped ? ZETA_ON : ZETA_OFF;
+      $("dState").textContent = settled == null ? "đang dao động" : "đã ổn định";
+      $("dLive").innerHTML = (isDamped
+        ? "Có lá đệm (ζ = " + fmt(zeta, 2) + "): dòng cảm ứng trong lá nhôm cản chuyển động. "
+        : "Không có lá đệm (ζ = " + fmt(zeta, 2) + "): chỉ còn ma sát nhỏ. ") +
+        (settled == null ? "Đang chờ kim dừng…" : "Kim dừng trong ±" + fmt(BAND, 1) + "° sau <b>" + fmt(settled, 1) + " s</b>.");
+    }
+    function step(now) {
+      var dt = Math.min(0.033, (now - last) / 1000), zeta = isDamped ? ZETA_ON : ZETA_OFF;
+      last = now;
+      for (var k = 0; k < 8; k++) {
+        var h = dt / 8, acc = -2 * zeta * W0 * omega - W0 * W0 * (theta - goal);
+        omega += acc * h;
+        theta += omega * h;
+      }
+      show();
+      if (Math.abs(theta - goal) < BAND && Math.abs(omega) < 2) {
+        if (settled == null) settled = (now - tSwitch) / 1000;
+        if (Math.abs(theta - goal) < 0.05 && Math.abs(omega) < 0.05) { theta = goal; omega = 0; show(); raf = 0; report(); return; }
+      } else {
+        settled = null;
+      }
+      report();
+      raf = requestAnimationFrame(step);
+    }
+    function start() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      settled = null;
+      if (isReduced) {
+        /* Không chạy hoạt hình: nhảy thẳng tới vị trí cân bằng, thời gian ổn định ước tính 4/(ζ·ω0) */
+        theta = goal; omega = 0; show();
+        settled = 4 / ((isDamped ? ZETA_ON : ZETA_OFF) * W0);
+        report();
+        return;
+      }
+      tSwitch = last = performance.now();
+      raf = requestAnimationFrame(step);
+    }
+    $("dRun").addEventListener("click", function () {
+      goal = goal === 0 ? TARGET : 0;
+      $("dRun").textContent = goal === 0 ? "Đóng dòng" : "Ngắt dòng";
+      $("dRun").setAttribute("aria-pressed", String(goal !== 0));
+      setNeedle($("dTarget"), goal);
+      start();
+    });
+    $("dDamp").addEventListener("click", function () {
+      isDamped = !isDamped;
+      $("dDamp").textContent = isDamped ? "Có lá đệm" : "Không lá đệm";
+      $("dDamp").setAttribute("aria-pressed", String(isDamped));
+      if (raf) report();
+    });
+    show();
+    $("dState").textContent = "chưa có dòng";
+    $("dLive").innerHTML = "Bấm <b>Đóng dòng</b> để kim quay tới 60°, thử lần có và lần không có lá đệm.";
+  }
+
+  initCoil();
+  initDamping();
+})();
+</script>
+<script>
+window.CT_QUIZ = [
+  { q: "Cơ cấu chỉ thị từ điện hoạt động đối với dòng:",
+    opts: ["Một chiều", "Xoay chiều", "Dạng bất kỳ", "Tất cả đều đúng"], a: 0,
+    why: "Chiều quay của khung phụ thuộc chiều dòng điện (α = K<sub>I</sub>·I). Dòng xoay chiều đổi chiều liên tục nên kim bị đảo chiều, trung bình bằng 0; muốn đo AC phải thêm chỉnh lưu." },
+  { q: "Cơ cấu chỉ thị điện từ hoạt động đối với dòng:",
+    opts: ["Một chiều", "Xoay chiều", "Không đổi", "Cả một chiều và xoay chiều"], a: 3,
+    why: "Cuộn dây hút miếng sắt bất kể dòng đi chiều nào: đổi chiều dòng thì từ trường và độ từ hoá miếng sắt cùng đổi chiều, lực vẫn là lực hút. Vì vậy đo được cả DC và AC." },
+  { q: "Cơ cấu chỉ thị điện động hoạt động đối với dòng:",
+    opts: ["Một chiều", "Xoay chiều", "Thay đổi", "Cả một chiều và xoay chiều"], a: 3,
+    why: "Cơ cấu điện động có cuộn dây cố định và cuộn dây di động. Khi dòng đổi chiều, dòng trong cả hai cuộn cùng đổi chiều nên mômen quay giữ nguyên chiều: dùng được cả DC và AC." },
+  { q: "Cơ cấu chỉ thị nào hoạt động đối với dòng xoay chiều?",
+    opts: ["Từ điện, điện từ", "Từ điện, điện động", "Điện từ, điện động", "Tất cả đều đúng"], a: 2,
+    why: "Điện từ và điện động đều đo được AC. Từ điện thì không đo trực tiếp được AC, nên các phương án có từ điện (A, B, D) đều sai." },
+  { q: "Đối với cơ cấu từ điện, khi dòng điện ngõ vào tăng gấp đôi thì góc quay:",
+    opts: ["Giảm một nửa", "Tăng gấp đôi", "Tăng 4 lần", "Giảm 4 lần"], a: 1,
+    why: "α = K<sub>I</sub>·I: góc quay tỉ lệ bậc nhất với dòng, I gấp đôi thì α gấp đôi. Tăng 4 lần là của cơ cấu điện từ (α tỉ lệ I²)." },
+  { q: "Đối với cơ cấu điện từ, khi dòng điện ngõ vào tăng gấp đôi thì góc quay:",
+    opts: ["Giảm một nửa", "Tăng gấp đôi", "Tăng 4 lần", "Giảm 4 lần"], a: 2,
+    why: "Ở cơ cấu điện từ, từ trường cuộn dây và độ từ hoá miếng sắt đều tăng theo I nên lực hút tỉ lệ I²: α = K·I². I gấp đôi thì α tăng 2² = 4 lần." },
+  { q: "Bộ phận chính tạo ra từ trường ở cơ cấu đo từ điện là:",
+    opts: ["Nam châm điện", "Nam châm vĩnh cửu", "Cuộn dây cố định", "Cuộn dây di động"], a: 1,
+    why: "Phần tĩnh của cơ cấu từ điện là nam châm vĩnh cửu (kèm cực từ, lõi sắt), tạo từ trường đều trong khe hở. Cuộn dây cố định là của cơ cấu điện từ, điện động; cuộn dây di động (khung dây) là phần động." },
+  { q: "Cấu tạo chính của cơ cấu đo điện động bao gồm:",
+    opts: ["Nam châm vĩnh cửu và khung dây quay", "Cuộn dây cố định và cuộn dây di động", "Nam châm vĩnh cửu và cuộn dây động", "Cuộn dây cố định và nam châm vĩnh cửu"], a: 1,
+    why: "Điện động dùng hai cuộn dây: cuộn cố định tạo từ trường thay cho nam châm, cuộn di động gắn kim. Nam châm vĩnh cửu và khung dây quay (A, C) là cơ cấu từ điện." },
+  { q: "Quan hệ giữa đại lượng ngõ vào và đại lượng ngõ ra của cơ cấu đo điện từ có dạng:",
+    opts: ["α = K<sub>I</sub>·I", "α = K<sub>I</sub>·I²", "α = K<sub>I</sub>·I<sub>1</sub>·I<sub>2</sub>·cosφ", "α = K<sub>I</sub>·U·I·cosφ"], a: 1,
+    why: "Lực hút miếng sắt tỉ lệ bình phương dòng nên α tỉ lệ I²; vì vậy thang đo điện từ không chia đều. α = K<sub>I</sub>·I là từ điện; I<sub>1</sub>·I<sub>2</sub>·cosφ là điện động." },
+  { q: "Quan hệ giữa đại lượng ngõ vào và đại lượng ngõ ra của cơ cấu đo điện động có dạng:",
+    opts: ["α = K<sub>I</sub>·I", "α = K<sub>I</sub>·I²", "α = K<sub>I</sub>·I<sub>1</sub>·I<sub>2</sub>·cosφ", "α = K<sub>I</sub>·U·I·cosφ"], a: 2,
+    why: "Mômen quay sinh ra từ tác dụng giữa dòng I<sub>1</sub> trong cuộn cố định và I<sub>2</sub> trong cuộn động, φ là góc lệch pha giữa hai dòng: α = K·I<sub>1</sub>·I<sub>2</sub>·cosφ. Đây là lý do cơ cấu điện động dùng làm watt kế." },
+  { q: "Đối với cơ cấu đo từ điện, khi diện tích khung quay tăng 1,5 lần thì mômen quay:",
+    opts: ["Không thay đổi", "Tăng 2,25 lần", "Giảm 1,5 lần", "Tăng 1,5 lần"], a: 3,
+    why: "M<sub>q</sub> = N·B·I·S tỉ lệ bậc nhất với S: S tăng 1,5 lần thì M<sub>q</sub> tăng 1,5 lần. 2,25 = 1,5² là nhầm sang quan hệ bình phương." },
+  { q: "Đối với cơ cấu đo từ điện, khi số vòng dây tăng gấp đôi thì mômen quay:",
+    opts: ["Không thay đổi", "Tăng gấp đôi", "Giảm một nửa", "Tăng gấp 4 lần"], a: 1,
+    why: "M<sub>q</sub> = N·B·I·S tỉ lệ bậc nhất với N: N gấp đôi thì M<sub>q</sub> gấp đôi. Đây cũng là cách tăng độ nhạy của cơ cấu." },
+  { q: "Ưu điểm của cơ cấu chỉ thị từ điện là:",
+    opts: ["Khả năng chịu được quá tải tốt", "Sử dụng được với dòng một chiều và xoay chiều", "Thang đo chia đều", "Chịu được va đập"], a: 2,
+    why: "α = K<sub>I</sub>·I tuyến tính nên thang đo chia đều, ưu điểm quan trọng nhất. A, B, D đều là khuyết điểm ngược lại: chịu quá tải kém, không đo trực tiếp AC, dễ hỏng khi chấn động." }
+];
+</script>
+<script src="/assets/quiz.js?v=3"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
