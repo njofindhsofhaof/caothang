@@ -152,6 +152,15 @@ window.CT_POSTS = [
   },
   {
     section: "ontap",
+    title: "Bài tập đo dòng điện và điện áp (Chương 3)",
+    desc: "15 câu trắc nghiệm và 17 câu tự luận Chương 3: điện trở Shunt, điện trở phụ, độ nhạy vôn kế, ảnh hưởng ampe kế, vôn kế, máy biến dòng BI. Có lời giải từng bước.",
+    short: "15 câu trắc nghiệm, 17 câu tự luận về Shunt, điện trở phụ, BI.",
+    date: "2026-12-13",
+    href: "/baitapampevonke",
+    parent: "/doluongdien"
+  },
+  {
+    section: "ontap",
     title: "Anh Văn",
     desc: "Bài tập và đề thi môn Anh Văn.",
     date: "2026-11-03",
