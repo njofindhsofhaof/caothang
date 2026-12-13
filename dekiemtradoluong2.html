@@ -47,6 +47,10 @@
   <script src="/assets/theme.js"></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rH" viewBox="0 0 40 16"><path d="M0 8 l5 -6 l6 12 l6 -12 l6 12 l6 -12 l6 12 l5 -6" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/></symbol>
+  <symbol id="rV" viewBox="0 0 16 40"><path d="M8 0 l-6 5 l12 6 l-12 6 l12 6 l-12 6 l12 6 l-6 5" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/></symbol>
+</svg>
 <div class="wrap">
   <header>
     <h1>Đề kiểm tra 1 tiết lần 2 môn Đo lường điện</h1>
@@ -68,10 +72,9 @@
     <a class="backlink" href="/doluongdien">&larr; Đo Lường Điện</a>
   </div>
   <p class="kh-intro">Thời gian làm bài <strong>45 phút</strong>, mỗi đề 4 câu tự luận (10 điểm): Câu 1 sai số (2,5 đ), Câu 2 đo dòng điện / điện áp (3,5 đ), Câu 3 máy biến dòng (1,5 đ), Câu 4 đo điện trở (2,5 đ). Làm ra giấy trước, rồi bấm <strong>Xem đáp án</strong> để đối chiếu.</p>
-<div class="backbar"><a class="backlink" href="#de1">Đề 1</a><a class="backlink" href="#de2">Đề 2</a><a class="backlink" href="#de3">Đề 3</a><a class="backlink" href="#de4">Đề 4</a></div>
+<div class="kh-tabs" role="tablist" aria-label="Chọn đề"><button type="button" role="tab" aria-controls="de1">Đề 1</button><button type="button" role="tab" aria-controls="de2">Đề 2</button><button type="button" role="tab" aria-controls="de3">Đề 3</button><button type="button" role="tab" aria-controls="de4">Đề 4</button></div>
 <main>
-<section class="ss-list" id="de1" aria-labelledby="de1h">
-<h2 class="ss-part" id="de1h">Đề 1</h2>
+<section class="ss-list" role="tabpanel" id="de1" aria-label="Đề 1" hidden>
 <article class="kh-prob pa-prob ss-prob" id="de1c1">
 <div class="kh-head"><span class="kh-num">Câu 1 · 2,5 điểm</span><h3 class="kh-ask">Giới hạn sai số và khoảng kết quả đo</h3></div>
 <p class="ss-ask">Một vôn kế có sai số tầm đo ±2% ở tầm đo 400 V. Dùng vôn kế này để đo điện áp 150 V.</p>
@@ -139,8 +142,7 @@
       </div></details>
     </article>
 </section>
-<section class="ss-list" id="de2" aria-labelledby="de2h">
-<h2 class="ss-part" id="de2h">Đề 2</h2>
+<section class="ss-list" role="tabpanel" id="de2" aria-label="Đề 2" hidden>
 <article class="kh-prob pa-prob ss-prob" id="de2c1">
 <div class="kh-head"><span class="kh-num">Câu 1 · 2,5 điểm</span><h3 class="kh-ask">Kiểm tra vôn kế bằng vôn kế mẫu</h3></div>
 <p class="ss-ask">Người ta cần kiểm tra cấp chính xác của một vôn kế, biết vôn kế này có giới hạn đo là 300 V. Dùng một vôn kế mẫu có cấp chính xác là 0,1 và giới hạn đo là 300 V để kiểm tra. Khi đo điện áp, vôn kế mẫu chỉ 152 V và vôn kế cần kiểm tra chỉ 155,7 V.</p>
@@ -219,8 +221,7 @@
       </div></details>
     </article>
 </section>
-<section class="ss-list" id="de3" aria-labelledby="de3h">
-<h2 class="ss-part" id="de3h">Đề 3</h2>
+<section class="ss-list" role="tabpanel" id="de3" aria-label="Đề 3" hidden>
 <article class="kh-prob pa-prob ss-prob" id="de3c1">
 <div class="kh-head"><span class="kh-num">Câu 1 · 2,5 điểm</span><h3 class="kh-ask">Ampe kế đo dòng điện qua tải</h3></div>
 <p class="ss-ask">Một nguồn điện có điện áp định mức là 50 V, dùng để cấp điện cho một tải 5 Ω. Khi đo dòng điện qua tải bằng ampe kế, kết quả đo có sai số là 5% so với kết quả tính toán.</p>
@@ -283,8 +284,7 @@
       </div></details>
     </article>
 </section>
-<section class="ss-list" id="de4" aria-labelledby="de4h">
-<h2 class="ss-part" id="de4h">Đề 4</h2>
+<section class="ss-list" role="tabpanel" id="de4" aria-label="Đề 4" hidden>
 <article class="kh-prob pa-prob ss-prob" id="de4c1">
 <div class="kh-head"><span class="kh-num">Câu 1 · 2,5 điểm</span><h3 class="kh-ask">Vôn kế đo điện áp dây 380 V</h3></div>
 <p class="ss-ask">Nguồn điện xoay chiều 3 pha có điện áp dây U<sub>đm</sub> = 380 V, sử dụng vôn kế có tầm đo 1000 V thì đo được điện áp là U = 415 V.</p>
@@ -351,6 +351,8 @@
 </section>
 </main>
 </div>
+<script>(function(){var t=[].slice.call(document.querySelectorAll('.kh-tabs button'));function sel(id,u){t.forEach(function(b){var on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on?'true':'false');document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});if(u&&history.replaceState)history.replaceState(null,'','#'+id);}
+t.forEach(function(b){b.addEventListener('click',function(){sel(b.getAttribute('aria-controls'),true);});});var h=location.hash.slice(1);sel(/^de[1-4]$/.test(h)?h:'de1',false);})();</script>
 <script src="/assets/posts.js?v=20261108d"></script>
 <script src="/assets/site.js?v=20261108d"></script>
 <script defer src="/_vercel/insights/script.js"></script>
