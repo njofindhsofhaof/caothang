@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nextDuty, lastBefore, isTheory } from '../api/_lib/duty.js';
+import { nextDuty, lastBefore, isDutySession } from '../api/_lib/duty.js';
 import { nameKey } from '../api/_lib/alias.js';
 
 const make = (...names) => names.map((n, i) => ({ stt: i + 1, mssv: String(100000001 + i), ho: n.split(' ').slice(0, -1).join(' '), ten: n.split(' ').at(-1) }));
@@ -42,9 +42,9 @@ test('lastBefore picks the most recent earlier day', () => {
 });
 
 test('only theory subjects make a duty day', () => {
-  assert.equal(isTheory({ label: 'LT mạch' }), true);
-  assert.equal(isTheory({ label: 'Đo lường điện' }), true);
-  assert.equal(isTheory({ label: 'Thực hành điện tử cơ bản' }), false);
-  assert.equal(isTheory({ label: 'Sinh hoạt chủ nhiệm' }), false);
-  assert.equal(isTheory({ label: 'Họp lớp' }), false);
+  assert.equal(isDutySession({ label: 'LT mạch' }), true);
+  assert.equal(isDutySession({ label: 'Đo lường điện' }), true);
+  assert.equal(isDutySession({ label: 'Thực hành điện tử cơ bản' }), false);
+  assert.equal(isDutySession({ label: 'Sinh hoạt chủ nhiệm' }), true);
+  assert.equal(isDutySession({ label: 'Họp lớp' }), false);
 });

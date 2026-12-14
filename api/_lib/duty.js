@@ -1,5 +1,5 @@
-// Trực nhật: mỗi ngày học lý thuyết có 2 bạn trực, đi ngược từ cuối danh sách lớp lên đầu rồi quay vòng.
-// Ngày học lý thuyết = ngày có buổi điểm danh của một môn lý thuyết (tuần thực hành không có buổi nào).
+// Trực nhật: mỗi ngày lớp học trên phòng có 2 bạn trực, đi ngược từ cuối danh sách lớp lên đầu rồi quay vòng.
+// Ngày trực = ngày có buổi điểm danh của một môn lý thuyết hoặc Sinh hoạt chủ nhiệm (tuần thực hành không có buổi nào).
 import { redis, keys } from './redis.js';
 import { getRoster, listSessions } from './store.js';
 import { normalizeMssv } from './checkin-rules.js';
@@ -9,7 +9,6 @@ import '../../assets/subjects.js'; // đặt globalThis.DDSubjects
 
 export const PER_DAY = 2;
 const DAY_MS = 86_400_000;
-const HOMEROOM = 'Sinh hoạt chủ nhiệm';
 const PRACTICE_RE = /thực hành|thuc hanh/i;
 
 // Các bạn không xếp trực: băm hai chữ cuối của họ tên (repo công khai nên không ghi tên thật).
@@ -20,10 +19,8 @@ const fullName = (s) => `${s.ho ?? ''} ${s.ten ?? ''}`.trim();
 const tailKey = (s) => nameKey(fullName(s).split(/\s+/).slice(-2).join(' '));
 const idOf = (s) => normalizeMssv(s.mssv);
 
-export const isTheory = (session) => {
-  const name = subjectName(session);
-  return name !== HOMEROOM && SUBJECTS.includes(name) && !PRACTICE_RE.test(session.label ?? '');
-};
+export const isDutySession = (session) =>
+  SUBJECTS.includes(subjectName(session)) && !PRACTICE_RE.test(session.label ?? '');
 
 /**
  * Hai bạn trực kế tiếp, tiếp sau lượt gần nhất `last`.
@@ -52,7 +49,7 @@ export function lastBefore(table, date) {
 }
 
 /**
- * Trực nhật hôm nay cho một MSSV trong lớp; null nếu hôm nay không học lý thuyết hoặc MSSV không thuộc lớp.
+ * Trực nhật hôm nay cho một MSSV trong lớp; null nếu hôm nay không có buổi cần trực hoặc MSSV không thuộc lớp.
  * Lượt chỉ được ghi lại khi đã có bạn điểm danh, để buổi đặt lịch mà lớp nghỉ không làm mất lượt.
  */
 export async function loadDuty(mssv, now, db = redis()) {
@@ -60,7 +57,7 @@ export async function loadDuty(mssv, now, db = redis()) {
   const from = Date.parse(`${today}T00:00:00+07:00`);
   const [roster, sessions] = await Promise.all([getRoster(), listSessions(from, from + DAY_MS - 1)]);
   const me = normalizeMssv(mssv);
-  const theory = sessions.filter(isTheory);
+  const theory = sessions.filter(isDutySession);
   if (!theory.length || !roster.some((s) => idOf(s) === me)) return null;
 
   const table = (await db.hgetall(keys.duty)) ?? {};
