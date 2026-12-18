@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đề ôn thi Lý thuyết Mạch · Thông tin học tập - Ôn tập ngành Điện Điện Tử</title>
-<meta name="description" content="2 đề ôn thi môn Lý thuyết Mạch, mỗi đề 5 câu (10 điểm): Kirchhoff, mạch xác lập điều hoà, mạch 3 pha hai tải Y và Δ, mạch 3 pha 4 dây, điện thế nút; có sơ đồ và lời giải từng bước.">
+<meta name="description" content="4 đề ôn thi môn Lý thuyết Mạch, mỗi đề 5 câu (10 điểm): Kirchhoff, mạch xác lập điều hoà, mạch 3 pha hai tải Y và Δ, mạch 3 pha tải không cân bằng, điện thế nút; có sơ đồ và lời giải từng bước.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DDT26C Cao Thắng">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Đề ôn thi Lý thuyết Mạch">
-<meta property="og:description" content="2 đề ôn thi, mỗi đề 5 câu: Kirchhoff, xác lập điều hoà, mạch 3 pha, điện thế nút; có lời giải từng bước.">
+<meta property="og:description" content="4 đề ôn thi, mỗi đề 5 câu: Kirchhoff, xác lập điều hoà, mạch 3 pha, điện thế nút; có lời giải từng bước.">
 <meta property="og:url" content="https://caothang-gray.vercel.app/onthilythuyetmach">
 <link rel="canonical" href="https://caothang-gray.vercel.app/onthilythuyetmach">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -72,9 +72,9 @@
   <div class="backbar">
     <a class="backlink" href="/lythuyetmach">&larr; Lý Thuyết Mạch</a>
   </div>
-  <p class="kh-intro">2 đề ôn thi, mỗi đề <strong>5 câu tự luận, mỗi câu 2 điểm</strong> (10 điểm): Câu 1 định luật Kirchhoff, Câu 2 mạch xác lập điều hoà, Câu 3 mạch 3 pha có hai tải nối Y và Δ, Câu 4 mạch 3 pha 4 dây, Câu 5 phương pháp điện thế nút. Làm ra giấy trước, rồi bấm <strong>Xem đáp án</strong> để đối chiếu.</p>
+  <p class="kh-intro">4 đề ôn thi, mỗi đề <strong>5 câu tự luận, mỗi câu 2 điểm</strong> (10 điểm): Câu 1 định luật Kirchhoff, Câu 2 mạch xác lập điều hoà, Câu 3 mạch 3 pha có hai tải nối Y và Δ, Câu 4 mạch 3 pha tải nối Y 4 dây hoặc Δ, Câu 5 phương pháp điện thế nút. Làm ra giấy trước, rồi bấm <strong>Xem đáp án</strong> để đối chiếu.</p>
   <p class="kh-intro">Quy ước Câu 2: giá trị trong đề là <strong>biên độ</strong>; đại lượng có chấm trên đầu (U&#775;<sub>o</sub>, I&#775;<sub>o</sub>) là dạng phức. Công suất dùng giá trị hiệu dụng U = U<sub>o</sub>/√2, I = I<sub>o</sub>/√2. Đơn vị: watt <span class="say" title="Cách đọc">oát</span> (W), volt-ampere phản kháng <span class="say" title="Cách đọc">vôn-am-pe phản kháng</span> (VAr), volt-ampere <span class="say" title="Cách đọc">vôn-am-pe</span> (VA).</p>
-<div class="kh-tabs" role="tablist" aria-label="Chọn đề"><button type="button" role="tab" aria-controls="de1">Đề 1</button><button type="button" role="tab" aria-controls="de2">Đề 2</button></div>
+<div class="kh-tabs" role="tablist" aria-label="Chọn đề"><button type="button" role="tab" aria-controls="de1">Đề 1</button><button type="button" role="tab" aria-controls="de2">Đề 2</button><button type="button" role="tab" aria-controls="de3">Đề 3</button><button type="button" role="tab" aria-controls="de4">Đề 4</button></div>
 <main>
 <section class="ss-list" role="tabpanel" id="de1" aria-label="Đề 1" hidden>
 
@@ -452,11 +452,388 @@
 </div></details>
 </article>
 </section>
+
+<section class="ss-list" role="tabpanel" id="de3" aria-label="Đề 3" hidden>
+
+<article class="kh-prob pa-prob ss-prob" id="de3c1">
+<div class="kh-head"><span class="kh-num">Câu 1 · 2 điểm</span><h3 class="kh-ask">Định luật Kirchhoff: nguồn dòng 3 A và nguồn áp 12 V</h3></div>
+<p class="ss-ask">Cho mạch điện như hình vẽ:</p>
+<figure>
+<svg class="il" viewBox="0 0 520 290" role="img" aria-label="Nguồn dòng 3 A đẩy từ B lên A; nhánh 6 Ω nối tiếp nguồn 12 V từ B lên A; nhánh 6 Ω và nhánh 3 Ω từ A xuống B">
+  <path class="wire" d="M80 50 H440 M80 250 H440 M80 50 V132 M80 168 V250 M200 50 V75 M200 115 V157 M200 193 V250 M320 50 V130 M320 170 V250 M440 50 V130 M440 170 V250"/>
+  <use href="#rV" x="192" y="75" width="16" height="40"/><use href="#rV" x="312" y="130" width="16" height="40"/><use href="#rV" x="432" y="130" width="16" height="40"/>
+  <circle class="src" cx="80" cy="150" r="18"/><path class="arr" d="M80 160 V146"/><path class="ah" d="M80 140 l-5 10 h10 z"/>
+  <circle class="src" cx="200" cy="175" r="18"/><text class="pm" x="200" y="171">+</text><text class="pm" x="200" y="187">−</text>
+  <path class="ah" d="M200 60 l-5 10 h10 z M320 100 l-5 -10 h10 z M440 100 l-5 -10 h10 z"/>
+  <g class="node"><circle cx="200" cy="50" r="4"/><circle cx="320" cy="50" r="4"/><circle cx="200" cy="250" r="4"/><circle cx="320" cy="250" r="4"/></g>
+  <g class="b"><text x="34" y="155">3 A</text><text x="214" y="100">6 Ω</text><text x="224" y="180">12 V</text><text x="334" y="155">6 Ω</text><text x="454" y="155">3 Ω</text>
+  <text x="195" y="36">A</text><text x="195" y="276">B</text>
+  <text class="ac" x="212" y="70">I<tspan class="sub" dy="3">1</tspan></text><text class="ac" x="332" y="98">I<tspan class="sub" dy="3">2</tspan></text><text class="ac" x="452" y="98">I<tspan class="sub" dy="3">3</tspan></text>
+  <text class="ac" x="240" y="230">V<tspan class="sub" dy="3">1</tspan><tspan dy="-3"> ↻</tspan></text><text class="ac" x="360" y="230">V<tspan class="sub" dy="3">2</tspan><tspan dy="-3"> ↻</tspan></text></g>
+</svg>
+</figure>
+<ul class="pa-asks"><li>a. Tìm dòng điện I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub>?</li><li>b. Tìm tổng công suất tiêu thụ của các điện trở?</li><li>c. Tìm U<sub>AB</sub>?</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<h4>a. Dòng điện các nhánh</h4>
+<p>Áp dụng K1 tại nút A (nguồn dòng J = 3 A đổ vào A): I<sub>1</sub> + J − I<sub>2</sub> − I<sub>3</sub> = 0 ⇒ I<sub>1</sub> + 3 = I<sub>2</sub> + I<sub>3</sub>   (1)</p>
+<p>Áp dụng K2 cho vòng V<sub>1</sub>: −12 + U<sub>6Ω</sub> + U<sub>R2</sub> = 0 ⇒ 6I<sub>1</sub> + 6I<sub>2</sub> = 12 ⇒ I<sub>1</sub> + I<sub>2</sub> = 2   (2)</p>
+<p>Áp dụng K2 cho vòng V<sub>2</sub>: −U<sub>R2</sub> + U<sub>R3</sub> = 0 ⇒ −6I<sub>2</sub> + 3I<sub>3</sub> = 0 ⇒ I<sub>3</sub> = 2I<sub>2</sub>   (3)</p>
+<p class="say-why">Không viết K2 cho vòng có nguồn dòng vì chưa biết điện áp trên nguồn dòng; nguồn dòng đã có mặt trong phương trình K1.</p>
+<p>Từ (2): I<sub>1</sub> = 2 − I<sub>2</sub>. Thay cùng (3) vào (1): 2 − I<sub>2</sub> + 3 = I<sub>2</sub> + 2I<sub>2</sub> ⇒ 4I<sub>2</sub> = 5 ⇒ <span class="ans">I<sub>2</sub> = 1,25 A</span></p>
+<p><span class="ans">I<sub>1</sub> = 2 − 1,25 = 0,75 A</span> ; <span class="ans">I<sub>3</sub> = 2 × 1,25 = 2,5 A</span></p>
+<p class="say-why">Kiểm tra K1 tại A: 0,75 + 3 = 1,25 + 2,5 = 3,75 A ✓</p>
+<h4>b. Tổng công suất tiêu thụ của các điện trở</h4>
+<p>P<sub>tải</sub> = 6 × I<sub>1</sub>² + 6 × I<sub>2</sub>² + 3 × I<sub>3</sub>² = 6 × 0,75² + 6 × 1,25² + 3 × 2,5² = 3,375 + 9,375 + 18,75 = <span class="ans">31,5 W</span></p>
+<h4>c. Điện áp U<sub>AB</sub></h4>
+<p>U<sub>AB</sub> = R<sub>2</sub> × I<sub>2</sub> = 6 × 1,25 = <span class="ans">7,5 V</span></p>
+<p class="say-why">Kiểm tra: U<sub>AB</sub> = 3 × I<sub>3</sub> = 3 × 2,5 = 7,5 V ; U<sub>AB</sub> = 12 − 6 × I<sub>1</sub> = 12 − 4,5 = 7,5 V ✓. P<sub>nguồn</sub> = 12 × I<sub>1</sub> + U<sub>AB</sub> × J = 12 × 0,75 + 7,5 × 3 = 9 + 22,5 = 31,5 W = P<sub>tải</sub> ✓</p>
+</div></details>
+</article>
+
+<article class="kh-prob pa-prob ss-prob" id="de3c2">
+<div class="kh-head"><span class="kh-num">Câu 2 · 2 điểm</span><h3 class="kh-ask">Mạch xác lập điều hoà: nguồn 10√2 sin t</h3></div>
+<p class="ss-ask">Cho mạch điện như hình vẽ:</p>
+<figure>
+<svg class="il" viewBox="0 0 600 280" role="img" aria-label="Nguồn 10√2 sin t V tới nút giữa; nhánh 12 Ω xuống; nhánh cuộn cảm 4 H, điện trở 4 Ω, tụ 1/4 F có điện áp uC">
+  <path class="wire" d="M130 122 V50 H340 M380 50 H410 M450 50 H500 V134 M500 146 V240 H130 V158 M300 50 V110 M300 150 V240 M484 134 H516 M484 146 H516"/>
+  <use href="#lH" x="340" y="37" width="40" height="16"/><use href="#rH" x="410" y="42" width="40" height="16"/><use href="#rV" x="292" y="110" width="16" height="40"/>
+  <circle class="src" cx="130" cy="140" r="18"/><path class="thin" d="M121 140 q4.5 -8 9 0 t9 0"/>
+  <path class="ah" d="M225 50 l-10 -5 v10 z M300 88 l-5 -10 h10 z M332 50 l-10 -5 v10 z"/>
+  <g class="node"><circle cx="300" cy="50" r="4"/><circle cx="300" cy="240" r="4"/></g>
+  <g class="b"><text x="348" y="28">4 H</text><text x="418" y="30">4 Ω</text><text x="314" y="135">12 Ω</text><text x="524" y="145">1/4 F</text>
+  <text x="474" y="126">+</text><text x="474" y="166">−</text><text x="446" y="146">u<tspan class="sub" dy="3">C</tspan></text>
+  <text x="112" y="118">+</text><text x="112" y="172">−</text><text x="8" y="138">10√2 sin t</text><text x="46" y="158">(V)</text>
+  <text class="ac" x="212" y="40">I</text><text class="ac" x="312" y="86">I<tspan class="sub" dy="3">2</tspan></text><text class="ac" x="314" y="40">I<tspan class="sub" dy="3">1</tspan></text></g>
+</svg>
+</figure>
+<ul class="pa-asks"><li>a. Viết biểu thức dòng điện i(t), i<sub>1</sub>(t), i<sub>2</sub>(t) và điện áp u<sub>C</sub>(t)?</li><li>b. Tính tổng công suất tiêu tán trên các điện trở?</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<h4>Bước 1. Phức hoá mạch (ω = 1 rad/s)</h4>
+<p>Nguồn: U&#775;<sub>o</sub> = 10√2∠0° V (đề cho dạng sin nên lấy sin làm gốc, kết quả viết theo sin)</p>
+<p>Cuộn cảm 4 H: Z<sub>L</sub> = jωL = j × 1 × 4 = j4 Ω</p>
+<p>Tụ 1/4 F: Z<sub>C</sub> = <span class="frac"><span>1</span><span>jωC</span></span> = <span class="frac"><span>1</span><span>j × 1 × 0,25</span></span> = −j4 Ω</p>
+<h4>Bước 2. Tổng trở từng nhánh</h4>
+<p>Nhánh I<sub>1</sub>: Z<sub>1</sub> = j4 + 4 − j4 = 4 Ω (Z<sub>L</sub> và Z<sub>C</sub> triệt tiêu nhau) ; nhánh I<sub>2</sub>: Z<sub>2</sub> = 12 Ω</p>
+<p>Toàn mạch: Z<sub>tđ</sub> = <span class="frac"><span>4 × 12</span><span>4 + 12</span></span> = 3 Ω (thuần trở, φ = 0°)</p>
+<h4>a. Dòng điện và điện áp tụ</h4>
+<p>Hai nhánh cùng nối thẳng vào nguồn nên cùng chịu U&#775;<sub>o</sub>:</p>
+<p>I&#775;<sub>o1</sub> = <span class="frac"><span>U&#775;<sub>o</sub></span><span>Z<sub>1</sub></span></span> = <span class="frac"><span>10√2∠0°</span><span>4</span></span> = 2,5√2∠0° = 3,54∠0° A ⇒ <span class="ans">i<sub>1</sub>(t) = 3,54 sin t A</span></p>
+<p>I&#775;<sub>o2</sub> = <span class="frac"><span>10√2∠0°</span><span>12</span></span> = 1,18∠0° A ⇒ <span class="ans">i<sub>2</sub>(t) = 1,18 sin t A</span></p>
+<p>K1: I&#775;<sub>o</sub> = I&#775;<sub>o1</sub> + I&#775;<sub>o2</sub> = 3,54 + 1,18 = 4,71∠0° A ⇒ <span class="ans">i(t) = 4,71 sin t A</span></p>
+<p class="say-why">Kiểm tra: I&#775;<sub>o</sub> = <span class="frac"><span>U&#775;<sub>o</sub></span><span>Z<sub>tđ</sub></span></span> = <span class="frac"><span>10√2</span><span>3</span></span> = 4,71 A ✓</p>
+<p>U&#775;<sub>oC</sub> = I&#775;<sub>o1</sub> × Z<sub>C</sub> = 2,5√2∠0° × 4∠−90° = 10√2∠−90° = 14,14∠−90° V ⇒ <span class="ans">u<sub>C</sub>(t) = 14,14 sin(t − 90°) V</span></p>
+<h4>b. Tổng công suất tiêu tán trên các điện trở</h4>
+<p>Hiệu dụng: I<sub>1</sub> = <span class="frac"><span>2,5√2</span><span>√2</span></span> = 2,5 A ; I<sub>2</sub> = <span class="frac"><span>1,18</span><span>√2</span></span> = <span class="frac"><span>5</span><span>6</span></span> ≈ 0,83 A</p>
+<p>P = 4 × I<sub>1</sub>² + 12 × I<sub>2</sub>² = 4 × 2,5² + 12 × (<span class="frac"><span>5</span><span>6</span></span>)² = 25 + 8,33 = <span class="ans">33,33 W</span></p>
+<p class="say-why">Kiểm tra: U = <span class="frac"><span>10√2</span><span>√2</span></span> = 10 V ; I = <span class="frac"><span>4,71</span><span>√2</span></span> = <span class="frac"><span>10</span><span>3</span></span> A ; P = U × I × cosφ = 10 × <span class="frac"><span>10</span><span>3</span></span> × cos0° = 33,33 W ✓</p>
+</div></details>
+</article>
+
+<article class="kh-prob pa-prob ss-prob" id="de3c3">
+<div class="kh-head"><span class="kh-num">Câu 3 · 2 điểm</span><h3 class="kh-ask">Mạch 3 pha: tải Y thuần trở và tải Δ có tụ</h3></div>
+<p class="ss-ask">Cho mạch điện ba pha như hình vẽ. Nguồn đối xứng, điện áp dây U<sub>d</sub> = 100 V. Tải 1 nối Y, mỗi pha 5 Ω. Tải 2 nối Δ, mỗi pha gồm điện trở 8 Ω nối tiếp tụ −j6 Ω (Z<sub>2</sub> = 8 − j6 Ω).</p>
+<figure>
+<svg class="il" viewBox="0 0 520 350" role="img" aria-label="Ba dây A, B, C điện áp dây 100 V cấp cho tải 1 nối sao 5 Ω ở bên phải và tải 2 nối tam giác 8 − j6 Ω ở bên dưới">
+  <path class="wire" d="M44 60 H400 M44 110 H400 M44 160 H400 M440 60 H470 V160 M440 110 H470 M440 160 H470 M150 60 V300 M220 110 V230 M290 160 V300 M150 300 L170.9 279.1 M199.1 250.9 L220 230 L240.9 250.9 M269.1 279.1 L290 300 M150 300 H200 M240 300 H290"/>
+  <use href="#rH" x="400" y="52" width="40" height="16"/><use href="#rH" x="400" y="102" width="40" height="16"/><use href="#rH" x="400" y="152" width="40" height="16"/>
+  <use href="#rH" x="-20" y="-8" width="40" height="16" transform="translate(185 265) rotate(-45)"/><use href="#rH" x="-20" y="-8" width="40" height="16" transform="translate(255 265) rotate(45)"/><use href="#rH" x="200" y="292" width="40" height="16"/>
+  <circle class="src" cx="40" cy="60" r="4"/><circle class="src" cx="40" cy="110" r="4"/><circle class="src" cx="40" cy="160" r="4"/>
+  <g class="node"><circle cx="150" cy="60" r="4"/><circle cx="220" cy="110" r="4"/><circle cx="290" cy="160" r="4"/><circle cx="470" cy="110" r="4"/></g>
+  <path class="arr" d="M70 64 V102"/><path class="ah" d="M110 60 l-10 -5 v10 z M370 60 l-10 -5 v10 z M150 205 l-5 -10 h10 z M70 108 l-5 -10 h10 z"/>
+  <g class="b"><text x="16" y="65">A</text><text x="16" y="115">B</text><text x="16" y="165">C</text><text x="76" y="92">100 V</text>
+  <text x="384" y="40">Tải 1: 5 Ω</text><text x="166" y="334">Tải 2: 8 − j6 Ω</text>
+  <text class="ac" x="88" y="48">I<tspan class="sub" dy="3">d</tspan></text><text class="ac" x="340" y="48">I<tspan class="sub" dy="3">d1</tspan></text><text class="ac" x="114" y="205">I<tspan class="sub" dy="3">d2</tspan></text></g>
+</svg>
+</figure>
+<ul class="pa-asks"><li>a. Tính dòng điện I<sub>d1</sub>, I<sub>d2</sub>?</li><li>b. Tính công suất biểu kiến toàn mạch và dòng điện tổng I<sub>d</sub>?</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<p class="say-why">I<sub>d1</sub> là dòng điện dây đi vào tải 1, I<sub>d2</sub> là dòng điện dây đi vào tải 2, I<sub>d</sub> là dòng điện dây tổng nguồn cấp cho cả hai tải.</p>
+<h4>Bước 1. Điện áp đặt lên từng tải</h4>
+<p>U<sub>d</sub> = 100 V. Tải 1 nối Y: U<sub>p1</sub> = <span class="frac"><span>U<sub>d</sub></span><span>√3</span></span> = <span class="frac"><span>100</span><span>√3</span></span> = 57,74 V ; tải 2 nối Δ: U<sub>p2</sub> = U<sub>d</sub> = 100 V</p>
+<h4>a. Dòng điện I<sub>d1</sub>, I<sub>d2</sub></h4>
+<p>Z<sub>1</sub> = 5 Ω (R = 5 Ω, X = 0) ; I<sub>p1</sub> = <span class="frac"><span>U<sub>p1</sub></span><span>|Z<sub>1</sub>|</span></span> = <span class="frac"><span>57,74</span><span>5</span></span> = 11,55 A ; tải 1 nối Y: <span class="ans">I<sub>d1</sub> = I<sub>p1</sub> = 11,55 A</span></p>
+<p>Z<sub>2</sub> = 8 − j6 Ω ⇒ R = 8 Ω, X = −6 Ω ; |Z<sub>2</sub>| = √(8² + (−6)²) = 10 Ω</p>
+<p>I<sub>p2</sub> = <span class="frac"><span>U<sub>p2</sub></span><span>|Z<sub>2</sub>|</span></span> = <span class="frac"><span>100</span><span>10</span></span> = 10 A ; tải 2 nối Δ: <span class="ans">I<sub>d2</sub> = √3 × I<sub>p2</sub> = √3 × 10 = 17,32 A</span></p>
+<h4>b. Công suất biểu kiến S và dòng điện tổng I<sub>d</sub></h4>
+<p>Tải 1: P<sub>1</sub> = 3 × R × I<sub>p1</sub>² = 3 × 5 × 11,55² = 2000 W ; Q<sub>1</sub> = 0 (thuần trở)</p>
+<p>Tải 2: P<sub>2</sub> = 3 × 8 × 10² = 2400 W ; Q<sub>2</sub> = 3 × (−6) × 10² = −1800 VAr (Q âm: tải có tính dung)</p>
+<p>P = 2000 + 2400 = 4400 W ; Q = 0 + (−1800) = −1800 VAr</p>
+<p>S = √(P² + Q²) = √(4400² + 1800²) = <span class="ans">4753,95 VA</span></p>
+<p>I<sub>d</sub> = <span class="frac"><span>S</span><span>√3 × U<sub>d</sub></span></span> = <span class="frac"><span>4753,95</span><span>√3 × 100</span></span> = <span class="ans">27,45 A</span></p>
+<p class="say-why">I<sub>d1</sub> + I<sub>d2</sub> = 28,87 A lớn hơn I<sub>d</sub> vì dòng tải 2 lệch pha so với dòng tải 1, không cộng thẳng được.</p>
+</div></details>
+</article>
+
+<article class="kh-prob pa-prob ss-prob" id="de3c4">
+<div class="kh-head"><span class="kh-num">Câu 4 · 2 điểm</span><h3 class="kh-ask">Mạch 3 pha: tải Δ không cân bằng</h3></div>
+<p class="ss-ask">Cho mạch điện như hình. Nguồn 3 pha thứ tự thuận, có U&#775;<sub>ab</sub> = 220∠0° V. Tính I&#775;<sub>AB</sub>, I&#775;<sub>BC</sub>, I&#775;<sub>CA</sub>, I&#775;<sub>a</sub>, I&#775;<sub>b</sub>, I&#775;<sub>c</sub>.</p>
+<figure>
+<svg class="il" viewBox="0 0 600 340" role="img" aria-label="Tải tam giác: nhánh AB gồm 4 Ω nối tiếp tụ −j3 Ω, nhánh BC gồm 3 Ω nối tiếp cuộn cảm j4 Ω, nhánh CA là 4 Ω; ba dây a, b, c nối vào A, B, C">
+  <path class="wire" d="M44 40 H330 V110 M44 70 H530 V110 M44 320 H430 V283.2 M330 110 H370 M410 110 H464 M476 110 H530 M530 110 L510 144.6 M490 179.3 L470 213.9 M450 248.6 L430 283.2 M330 110 L370 179.3 M390 213.9 L430 283.2 M464 98 V122 M476 98 V122"/>
+  <use href="#rH" x="370" y="102" width="40" height="16"/>
+  <use href="#rH" x="-20" y="-8" width="40" height="16" transform="translate(500 162) rotate(120)"/><use href="#lH" x="-20" y="-13" width="40" height="16" transform="translate(460 231.2) rotate(120)"/>
+  <use href="#rH" x="-20" y="-8" width="40" height="16" transform="translate(380 196.6) rotate(60)"/>
+  <circle class="src" cx="40" cy="40" r="4"/><circle class="src" cx="40" cy="70" r="4"/><circle class="src" cx="40" cy="320" r="4"/>
+  <g class="node"><circle cx="330" cy="110" r="4"/><circle cx="530" cy="110" r="4"/><circle cx="430" cy="283.2" r="4"/></g>
+  <path class="ah" d="M160 40 l-10 -5 v10 z M160 70 l-10 -5 v10 z M160 320 l-10 -5 v10 z M445 110 l-10 -5 v10 z M477.5 200.9 L486.8 194.7 L478.2 189.7 Z M408 245.2 L417.3 251.4 L408.7 256.4 Z"/>
+  <g class="b"><text x="18" y="45">a</text><text x="18" y="75">b</text><text x="18" y="325">c</text>
+  <text x="312" y="128">A</text><text x="540" y="128">B</text><text x="440" y="304">C</text>
+  <text x="376" y="96">4 Ω</text><text x="448" y="96">−j3 Ω</text><text x="512" y="174">3 Ω</text><text x="468" y="250">j4 Ω</text><text x="334" y="204">4 Ω</text>
+  <text class="ac" x="140" y="30">I<tspan class="sub" dy="3">a</tspan></text><text class="ac" x="140" y="60">I<tspan class="sub" dy="3">b</tspan></text><text class="ac" x="140" y="310">I<tspan class="sub" dy="3">c</tspan></text>
+  <text class="ac" x="424" y="134">I<tspan class="sub" dy="3">AB</tspan></text><text class="ac" x="490" y="210">I<tspan class="sub" dy="3">BC</tspan></text><text class="ac" x="378" y="254">I<tspan class="sub" dy="3">CA</tspan></text></g>
+</svg>
+</figure>
+<p class="say-why">Hình vẽ lại cho gọn: dây a, b, c nối thẳng vào đỉnh A, B, C. Tổng trở mỗi nhánh lấy theo tên dòng điện ghi trên đề: Z<sub>AB</sub> = 4 − j3 Ω, Z<sub>BC</sub> = 3 + j4 Ω, Z<sub>CA</sub> = 4 Ω.</p>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<h4>Bước 1. Điện áp dây nguồn (thứ tự thuận)</h4>
+<p>U&#775;<sub>ab</sub> = 220∠0° V ; U&#775;<sub>bc</sub> = 220∠−120° V ; U&#775;<sub>ca</sub> = 220∠120° V</p>
+<p>Tải nối Δ: mỗi nhánh tải chịu đúng điện áp dây tương ứng.</p>
+<h4>Bước 2. Dòng điện pha của tải</h4>
+<p>Z<sub>AB</sub> = 4 − j3 = 5∠−36,87° Ω ; Z<sub>BC</sub> = 3 + j4 = 5∠53,13° Ω ; Z<sub>CA</sub> = 4∠0° Ω</p>
+<p>I&#775;<sub>AB</sub> = <span class="frac"><span>U&#775;<sub>ab</sub></span><span>Z<sub>AB</sub></span></span> = <span class="frac"><span>220∠0°</span><span>5∠−36,87°</span></span> = <span class="ans">44∠36,87° A</span> = 35,2 + j26,4 A</p>
+<p>I&#775;<sub>BC</sub> = <span class="frac"><span>U&#775;<sub>bc</sub></span><span>Z<sub>BC</sub></span></span> = <span class="frac"><span>220∠−120°</span><span>5∠53,13°</span></span> = <span class="ans">44∠−173,13° A</span> = −43,68 − j5,26 A</p>
+<p>I&#775;<sub>CA</sub> = <span class="frac"><span>U&#775;<sub>ca</sub></span><span>Z<sub>CA</sub></span></span> = <span class="frac"><span>220∠120°</span><span>4∠0°</span></span> = <span class="ans">55∠120° A</span> = −27,5 + j47,63 A</p>
+<h4>Bước 3. Dòng điện dây (K1 tại các đỉnh tam giác)</h4>
+<p>Đỉnh A: I&#775;<sub>a</sub> = I&#775;<sub>AB</sub> − I&#775;<sub>CA</sub> = (35,2 + 27,5) + j(26,4 − 47,63) = 62,7 − j21,23 ⇒ <span class="ans">I&#775;<sub>a</sub> = 66,20∠−18,71° A</span></p>
+<p>Đỉnh B: I&#775;<sub>b</sub> = I&#775;<sub>BC</sub> − I&#775;<sub>AB</sub> = (−43,68 − 35,2) + j(−5,26 − 26,4) = −78,88 − j31,66 ⇒ <span class="ans">I&#775;<sub>b</sub> = 85,00∠−158,13° A</span></p>
+<p>Đỉnh C: I&#775;<sub>c</sub> = I&#775;<sub>CA</sub> − I&#775;<sub>BC</sub> = (−27,5 + 43,68) + j(47,63 + 5,26) = 16,18 + j52,89 ⇒ <span class="ans">I&#775;<sub>c</sub> = 55,32∠72,99° A</span></p>
+<p class="say-why">Kiểm tra: I&#775;<sub>a</sub> + I&#775;<sub>b</sub> + I&#775;<sub>c</sub> = (62,7 − 78,88 + 16,18) + j(−21,23 − 31,66 + 52,89) = 0 ✓ (tải Δ không có dây trung tính nên tổng ba dòng dây luôn bằng 0). Tải không cân bằng nên ba dòng dây khác nhau về độ lớn.</p>
+</div></details>
+</article>
+
+<article class="kh-prob pa-prob ss-prob" id="de3c5">
+<div class="kh-head"><span class="kh-num">Câu 5 · 2 điểm</span><h3 class="kh-ask">Điện thế nút: ba nguồn dòng, tính V<sub>1</sub>, V<sub>2</sub>, V<sub>3</sub></h3></div>
+<p class="ss-ask">Cho mạch điện như hình vẽ. Tính các điện áp V<sub>1</sub>, V<sub>2</sub>, V<sub>3</sub>?</p>
+<figure>
+<svg class="il" viewBox="0 0 540 300" role="img" aria-label="Nút A trên cùng, nút B ở giữa bên trái, nút C dưới cùng. 4 Ω từ A xuống B có điện áp V1; nguồn dòng 5 A đẩy từ B lên A; nguồn dòng 3 A từ B xuống C; 2 Ω từ B xuống C có điện áp V2; nguồn dòng 6 A đẩy từ C lên A; 4 Ω từ A xuống C có điện áp V3">
+  <path class="wire" d="M100 50 H420 M100 260 H420 M100 50 V80 M100 120 V150 H200 M200 50 V82 M200 118 V150 M100 150 V187 M100 223 V260 M200 150 V185 M200 225 V260 M320 50 V137 M320 173 V260 M420 50 V135 M420 175 V260"/>
+  <use href="#rV" x="92" y="80" width="16" height="40"/><use href="#rV" x="192" y="185" width="16" height="40"/><use href="#rV" x="412" y="135" width="16" height="40"/>
+  <circle class="src" cx="200" cy="100" r="18"/><path class="arr" d="M200 110 V95"/><path class="ah" d="M200 89 l-5 10 h10 z"/>
+  <circle class="src" cx="100" cy="205" r="18"/><path class="arr" d="M100 195 V210"/><path class="ah" d="M100 216 l-5 -10 h10 z"/>
+  <circle class="src" cx="320" cy="155" r="18"/><path class="arr" d="M320 165 V150"/><path class="ah" d="M320 144 l-5 10 h10 z"/>
+  <path class="arr" d="M480 55 V246"/><path class="ah" d="M480 254 l-5 -10 h10 z"/>
+  <g class="node"><circle cx="200" cy="50" r="4"/><circle cx="320" cy="50" r="4"/><circle cx="100" cy="150" r="4"/><circle cx="200" cy="150" r="4"/><circle cx="200" cy="260" r="4"/><circle cx="320" cy="260" r="4"/></g>
+  <g class="b"><text x="50" y="105">4 Ω</text><text x="116" y="84">+</text><text x="116" y="124">−</text><text x="126" y="106">V<tspan class="sub" dy="3">1</tspan></text>
+  <text x="224" y="105">5 A</text><text x="48" y="210">3 A</text><text x="214" y="210">2 Ω</text><text x="176" y="190">+</text><text x="176" y="232">−</text><text x="148" y="212">V<tspan class="sub" dy="3">2</tspan></text>
+  <text x="344" y="160">6 A</text><text x="434" y="160">4 Ω</text><text x="490" y="160">V<tspan class="sub" dy="3">3</tspan></text>
+  <text x="195" y="36">A</text><text x="208" y="146">B</text><text x="195" y="284">C</text></g>
+</svg>
+</figure>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<p class="say-why">Đặt tên: nút a, b, 0 trên đề gọi là A, B, C. R<sub>1</sub> = 4 Ω (giữa A và B), R<sub>2</sub> = 2 Ω (từ B xuống C), R<sub>3</sub> = 4 Ω (từ A xuống C); J<sub>1</sub> = 5 A (từ B lên A), J<sub>2</sub> = 3 A (từ B xuống C), J<sub>3</sub> = 6 A (từ C lên A).</p>
+<h4>Bước 1. Gọi điện thế các nút, chọn nút gốc</h4>
+<p>Gọi V<sub>A</sub>, V<sub>B</sub>, V<sub>C</sub> là điện thế tại các nút A, B, C. Chọn nút C làm nút gốc ⇒ V<sub>C</sub> = 0. Ẩn còn lại là V<sub>A</sub>, V<sub>B</sub>.</p>
+<p>Theo dấu +/− trên hình: V<sub>1</sub> = V<sub>A</sub> − V<sub>B</sub> ; V<sub>2</sub> = V<sub>B</sub> − V<sub>C</sub> = V<sub>B</sub> ; V<sub>3</sub> = V<sub>A</sub> − V<sub>C</sub> = V<sub>A</sub>.</p>
+<p>Mạch chỉ có nguồn dòng nên không cần biến đổi nguồn: viết thẳng phương trình nút.</p>
+<h4>Bước 2. Viết phương trình cho nút A và nút B</h4>
+<p>Nút A (J<sub>1</sub>, J<sub>3</sub> đổ vào): (<span class="frac"><span>1</span><span>R<sub>1</sub></span></span> + <span class="frac"><span>1</span><span>R<sub>3</sub></span></span>)V<sub>A</sub> − <span class="frac"><span>1</span><span>R<sub>1</sub></span></span>V<sub>B</sub> = J<sub>1</sub> + J<sub>3</sub> ⇒ (<span class="frac"><span>1</span><span>4</span></span> + <span class="frac"><span>1</span><span>4</span></span>)V<sub>A</sub> − <span class="frac"><span>1</span><span>4</span></span>V<sub>B</sub> = 5 + 6 ⇒ 0,5V<sub>A</sub> − 0,25V<sub>B</sub> = 11   (1)</p>
+<p>Nút B (J<sub>1</sub>, J<sub>2</sub> đi ra): −<span class="frac"><span>1</span><span>R<sub>1</sub></span></span>V<sub>A</sub> + (<span class="frac"><span>1</span><span>R<sub>1</sub></span></span> + <span class="frac"><span>1</span><span>R<sub>2</sub></span></span>)V<sub>B</sub> = −J<sub>1</sub> − J<sub>2</sub> ⇒ −0,25V<sub>A</sub> + 0,75V<sub>B</sub> = −8   (2)</p>
+<h4>Bước 3. Giải hệ phương trình</h4>
+<p>Nhân (1) với 3: 1,5V<sub>A</sub> − 0,75V<sub>B</sub> = 33 ; cộng với (2): 1,25V<sub>A</sub> = 25 ⇒ V<sub>A</sub> = 20 V</p>
+<p>Thay vào (1): 0,25V<sub>B</sub> = 0,5 × 20 − 11 = −1 ⇒ V<sub>B</sub> = −4 V</p>
+<h4>Bước 4. Các điện áp V<sub>1</sub>, V<sub>2</sub>, V<sub>3</sub></h4>
+<p><span class="ans">V<sub>1</sub> = V<sub>A</sub> − V<sub>B</sub> = 20 − (−4) = 24 V</span> ; <span class="ans">V<sub>2</sub> = V<sub>B</sub> = −4 V</span> ; <span class="ans">V<sub>3</sub> = V<sub>A</sub> = 20 V</span></p>
+<h4>Bước 5. Kiểm tra</h4>
+<p>K1 tại nút C: dòng vào C = J<sub>2</sub> + <span class="frac"><span>V<sub>B</sub></span><span>R<sub>2</sub></span></span> + <span class="frac"><span>V<sub>A</sub></span><span>R<sub>3</sub></span></span> = 3 + (−2) + 5 = 6 A = J<sub>3</sub> (dòng ra khỏi C) ✓</p>
+<p>P<sub>nguồn</sub> = (V<sub>A</sub> − V<sub>B</sub>) × J<sub>1</sub> + (V<sub>C</sub> − V<sub>B</sub>) × J<sub>2</sub> + (V<sub>A</sub> − V<sub>C</sub>) × J<sub>3</sub> = 24 × 5 + 4 × 3 + 20 × 6 = 120 + 12 + 120 = 252 W</p>
+<p>P<sub>tải</sub> = <span class="frac"><span>V<sub>1</sub>²</span><span>R<sub>1</sub></span></span> + <span class="frac"><span>V<sub>2</sub>²</span><span>R<sub>2</sub></span></span> + <span class="frac"><span>V<sub>3</sub>²</span><span>R<sub>3</sub></span></span> = <span class="frac"><span>24²</span><span>4</span></span> + <span class="frac"><span>4²</span><span>2</span></span> + <span class="frac"><span>20²</span><span>4</span></span> = 144 + 8 + 100 = 252 W ⇒ P<sub>nguồn</sub> = P<sub>tải</sub> ✓</p>
+</div></details>
+</article>
+</section>
+
+<section class="ss-list" role="tabpanel" id="de4" aria-label="Đề 4" hidden>
+
+<article class="kh-prob pa-prob ss-prob" id="de4c1">
+<div class="kh-head"><span class="kh-num">Câu 1 · 2 điểm</span><h3 class="kh-ask">Định luật Kirchhoff: nguồn 15 V và 10 V, hai vòng</h3></div>
+<p class="ss-ask">Cho mạch điện như hình vẽ:</p>
+<figure>
+<svg class="il" viewBox="0 0 540 290" role="img" aria-label="Nguồn 15 V nối tiếp 5 Ω tới nút giữa; nhánh giữa 10 Ω nối tiếp nguồn 10 V xuống; 6 Ω sang phải rồi 4 Ω xuống">
+  <path class="wire" d="M80 132 V50 H120 M160 50 H360 M400 50 H460 V130 M460 170 V260 H80 V168 M280 50 V80 M280 120 V172 M280 208 V260"/>
+  <use href="#rH" x="120" y="42" width="40" height="16"/><use href="#rH" x="360" y="42" width="40" height="16"/><use href="#rV" x="272" y="80" width="16" height="40"/><use href="#rV" x="452" y="130" width="16" height="40"/>
+  <circle class="src" cx="80" cy="150" r="18"/><text class="pm" x="80" y="146">+</text><text class="pm" x="80" y="162">−</text>
+  <circle class="src" cx="280" cy="190" r="18"/><text class="pm" x="280" y="186">+</text><text class="pm" x="280" y="202">−</text>
+  <path class="ah" d="M200 50 l-10 -5 v10 z M330 50 l-10 -5 v10 z M280 152 l-5 -10 h10 z"/>
+  <g class="node"><circle cx="280" cy="50" r="4"/><circle cx="280" cy="260" r="4"/></g>
+  <g class="b"><text x="128" y="30">5 Ω</text><text x="368" y="30">6 Ω</text><text x="294" y="105">10 Ω</text><text x="474" y="155">4 Ω</text><text x="24" y="155">15 V</text><text x="304" y="195">10 V</text>
+  <text class="ac" x="182" y="40">I<tspan class="sub" dy="3">1</tspan></text><text class="ac" x="312" y="40">I<tspan class="sub" dy="3">2</tspan></text><text class="ac" x="292" y="148">I<tspan class="sub" dy="3">3</tspan></text>
+  <text class="ac" x="160" y="180">V<tspan class="sub" dy="3">1</tspan><tspan dy="-3"> ↻</tspan></text><text class="ac" x="360" y="180">V<tspan class="sub" dy="3">2</tspan><tspan dy="-3"> ↻</tspan></text></g>
+</svg>
+</figure>
+<ul class="pa-asks"><li>a. Tính I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub>?</li><li>b. Tính công suất P của tải?</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<h4>a. Dòng điện các nhánh</h4>
+<p>Áp dụng K1 tại nút giữa phía trên: I<sub>1</sub> − I<sub>2</sub> − I<sub>3</sub> = 0 ⇒ I<sub>1</sub> = I<sub>2</sub> + I<sub>3</sub>   (1)</p>
+<p>Áp dụng K2 cho vòng V<sub>1</sub>: −15 + U<sub>5Ω</sub> + U<sub>10Ω</sub> + 10 = 0 ⇒ 5I<sub>1</sub> + 10I<sub>3</sub> = 5 ⇒ I<sub>1</sub> + 2I<sub>3</sub> = 1   (2)</p>
+<p>Áp dụng K2 cho vòng V<sub>2</sub>: −10 − U<sub>10Ω</sub> + U<sub>6Ω</sub> + U<sub>4Ω</sub> = 0 ⇒ −10I<sub>3</sub> + 6I<sub>2</sub> + 4I<sub>2</sub> = 10 ⇒ I<sub>2</sub> − I<sub>3</sub> = 1   (3)</p>
+<p>Từ (3): I<sub>2</sub> = 1 + I<sub>3</sub> ; thay vào (1): I<sub>1</sub> = 1 + 2I<sub>3</sub> ; thay vào (2): 1 + 2I<sub>3</sub> + 2I<sub>3</sub> = 1 ⇒ <span class="ans">I<sub>3</sub> = 0 A</span></p>
+<p><span class="ans">I<sub>2</sub> = 1 A</span> ; <span class="ans">I<sub>1</sub> = 1 A</span></p>
+<p class="say-why">I<sub>3</sub> = 0 vì điện áp nút giữa so với dây dưới đúng bằng 10 V: U = 15 − 5 × 1 = 10 V = (6 + 4) × 1 V, cân bằng với nguồn 10 V nên nhánh giữa không có dòng.</p>
+<h4>b. Công suất của tải</h4>
+<p>P<sub>tải</sub> = 5 × I<sub>1</sub>² + 10 × I<sub>3</sub>² + 6 × I<sub>2</sub>² + 4 × I<sub>2</sub>² = 5 × 1² + 10 × 0² + 6 × 1² + 4 × 1² = <span class="ans">15 W</span></p>
+<p>Kiểm tra: P<sub>nguồn</sub> = 15 × I<sub>1</sub> + 10 × I<sub>3</sub> = 15 × 1 + 10 × 0 = 15 W ⇒ P<sub>nguồn</sub> = P<sub>tải</sub> ✓</p>
+</div></details>
+</article>
+
+<article class="kh-prob pa-prob ss-prob" id="de4c2">
+<div class="kh-head"><span class="kh-num">Câu 2 · 2 điểm</span><h3 class="kh-ask">Mạch xác lập điều hoà: nguồn 30cos500t</h3></div>
+<p class="ss-ask">Cho mạch điện như hình vẽ:</p>
+<figure>
+<svg class="il" viewBox="0 0 560 280" role="img" aria-label="Nguồn 30cos500t V; cuộn cảm 0,3 H mắc song song nguồn; nhánh tụ 20 µF nối tiếp 200 Ω mắc song song nguồn">
+  <path class="wire" d="M90 132 V50 H344 M356 50 H460 V130 M460 170 V250 H90 V168 M230 50 V130 M230 170 V250 M344 38 V62 M356 38 V62"/>
+  <use href="#lH" x="-20" y="-13" width="40" height="16" transform="translate(230 150) rotate(90)"/><use href="#rV" x="452" y="130" width="16" height="40"/>
+  <circle class="src" cx="90" cy="150" r="18"/><text class="pm" x="90" y="146">+</text><text class="pm" x="90" y="162">−</text>
+  <path class="ah" d="M165 50 l-10 -5 v10 z"/>
+  <g class="node"><circle cx="230" cy="50" r="4"/><circle cx="230" cy="250" r="4"/></g>
+  <g class="b"><text x="250" y="155">0,3 H</text><text x="330" y="28">20 µF</text><text x="474" y="155">200 Ω</text><text x="4" y="120">30cos500t</text><text x="40" y="200">(V)</text>
+  <text class="ac" x="146" y="40">i(t)</text></g>
+</svg>
+</figure>
+<ul class="pa-asks"><li>a. Tính i(t).</li><li>b. Tính P, Q, S toàn mạch?</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<h4>Bước 1. Phức hoá mạch (ω = 500 rad/s)</h4>
+<p>Nguồn: U&#775;<sub>o</sub> = 30∠0° V</p>
+<p>Cuộn cảm 0,3 H: Z<sub>L</sub> = jωL = j × 500 × 0,3 = j150 Ω</p>
+<p>Tụ 20 µF: Z<sub>C</sub> = <span class="frac"><span>1</span><span>jωC</span></span> = <span class="frac"><span>1</span><span>j × 500 × 20 × 10<sup>−6</sup></span></span> = −j100 Ω</p>
+<h4>Bước 2. Dòng điện từng nhánh</h4>
+<p>Hai nhánh cùng nối thẳng vào nguồn nên cùng chịu U&#775;<sub>o</sub>.</p>
+<p>Nhánh cuộn cảm: I&#775;<sub>o1</sub> = <span class="frac"><span>30∠0°</span><span>j150</span></span> = <span class="frac"><span>30∠0°</span><span>150∠90°</span></span> = 0,2∠−90° = −j0,2 A</p>
+<p>Nhánh tụ và điện trở: Z<sub>2</sub> = 200 − j100 = 223,61∠−26,57° Ω ⇒ I&#775;<sub>o2</sub> = <span class="frac"><span>30∠0°</span><span>223,61∠−26,57°</span></span> = 0,134∠26,57° = 0,12 + j0,06 A</p>
+<h4>a. Dòng điện i(t)</h4>
+<p>K1: I&#775;<sub>o</sub> = I&#775;<sub>o1</sub> + I&#775;<sub>o2</sub> = −j0,2 + 0,12 + j0,06 = 0,12 − j0,14 = 0,184∠−49,40° A</p>
+<p>Đề cho dạng cos nên viết theo cos: <span class="ans">i(t) = 0,184cos(500t − 49,40°) A</span></p>
+<p class="say-why">Tổng trở toàn mạch: Z<sub>tđ</sub> = <span class="frac"><span>U&#775;<sub>o</sub></span><span>I&#775;<sub>o</sub></span></span> = <span class="frac"><span>30∠0°</span><span>0,184∠−49,40°</span></span> = 162,70∠49,40° Ω (tính cảm).</p>
+<h4>b. Công suất toàn mạch</h4>
+<p>Hiệu dụng: U = <span class="frac"><span>30</span><span>√2</span></span> = 21,21 V ; I = <span class="frac"><span>0,184</span><span>√2</span></span> = 0,130 A ; φ = φ<sub>u</sub> − φ<sub>i</sub> = 0° − (−49,40°) = 49,40°</p>
+<p>S = U × I = <span class="frac"><span>30 × 0,184</span><span>2</span></span> = <span class="ans">2,77 VA</span></p>
+<p>P = S × cosφ = 2,77 × cos49,40° = 2,77 × 0,651 = <span class="ans">1,8 W</span></p>
+<p>Q = S × sinφ = 2,77 × sin49,40° = 2,77 × 0,759 = <span class="ans">2,1 VAr</span> (Q &gt; 0: mạch mang tính cảm)</p>
+<p class="say-why">Kiểm tra: P chỉ tiêu thụ trên 200 Ω: P = ½ × 200 × 0,134² = 1,8 W ✓ ; Q = ½ × (150 × 0,2² − 100 × 0,134²) = ½ × (6 − 1,8) = 2,1 VAr ✓</p>
+</div></details>
+</article>
+
+<article class="kh-prob pa-prob ss-prob" id="de4c3">
+<div class="kh-head"><span class="kh-num">Câu 3 · 2 điểm</span><h3 class="kh-ask">Mạch 3 pha: tải Y và tải Δ chung nguồn</h3></div>
+<p class="ss-ask">Máy phát điện ba pha đối xứng cung cấp cho hai tải tiêu thụ ba pha cân bằng: tải tiêu thụ 1 nối sao có tổng trở pha Z&#775;<sub>1</sub> = 8 − j8 (Ω), tải tiêu thụ 2 nối tam giác có tổng trở pha Z&#775;<sub>2</sub> = 24 + j24 (Ω). Biết U<sub>d</sub> = 240 V.</p>
+<figure>
+<svg class="il" viewBox="0 0 520 350" role="img" aria-label="Ba dây A, B, C điện áp dây Ud cấp cho tải 1 nối sao Z1 ở bên phải và tải 2 nối tam giác Z2 ở bên dưới">
+  <path class="wire" d="M44 60 H400 M44 110 H400 M44 160 H400 M440 60 H470 V160 M440 110 H470 M440 160 H470 M150 60 V300 M220 110 V230 M290 160 V300 M150 300 L170.9 279.1 M199.1 250.9 L220 230 L240.9 250.9 M269.1 279.1 L290 300 M150 300 H200 M240 300 H290"/>
+  <use href="#rH" x="400" y="52" width="40" height="16"/><use href="#rH" x="400" y="102" width="40" height="16"/><use href="#rH" x="400" y="152" width="40" height="16"/>
+  <use href="#rH" x="-20" y="-8" width="40" height="16" transform="translate(185 265) rotate(-45)"/><use href="#rH" x="-20" y="-8" width="40" height="16" transform="translate(255 265) rotate(45)"/><use href="#rH" x="200" y="292" width="40" height="16"/>
+  <circle class="src" cx="40" cy="60" r="4"/><circle class="src" cx="40" cy="110" r="4"/><circle class="src" cx="40" cy="160" r="4"/>
+  <g class="node"><circle cx="150" cy="60" r="4"/><circle cx="220" cy="110" r="4"/><circle cx="290" cy="160" r="4"/><circle cx="470" cy="110" r="4"/></g>
+  <path class="arr" d="M70 64 V102"/><path class="ah" d="M110 60 l-10 -5 v10 z M370 60 l-10 -5 v10 z M150 205 l-5 -10 h10 z M70 108 l-5 -10 h10 z"/>
+  <g class="b"><text x="16" y="65">A</text><text x="16" y="115">B</text><text x="16" y="165">C</text><text x="76" y="92">U<tspan class="sub" dy="3">d</tspan></text>
+  <text x="410" y="40">Z<tspan class="sub" dy="3">1</tspan></text><text x="210" y="334">Z<tspan class="sub" dy="3">2</tspan></text>
+  <text class="ac" x="88" y="48">I<tspan class="sub" dy="3">d</tspan></text><text class="ac" x="350" y="48">I<tspan class="sub" dy="3">1</tspan></text><text class="ac" x="124" y="205">I<tspan class="sub" dy="3">2</tspan></text></g>
+</svg>
+</figure>
+<ul class="pa-asks"><li>a. Tính dòng điện I<sub>1</sub>, I<sub>2</sub>?</li><li>b. Tính công suất tiêu thụ, công suất phản kháng và công suất biểu kiến (công suất toàn phần) toàn mạch?</li><li>c. Tính I<sub>d</sub>?</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<p class="say-why">I<sub>1</sub> là dòng điện dây đi vào tải 1, I<sub>2</sub> là dòng điện dây đi vào tải 2, I<sub>d</sub> là dòng điện dây tổng nguồn cấp cho cả hai tải.</p>
+<h4>Bước 1. Điện áp đặt lên từng tải</h4>
+<p>Tải 1 nối Y: U<sub>p1</sub> = <span class="frac"><span>U<sub>d</sub></span><span>√3</span></span> = <span class="frac"><span>240</span><span>√3</span></span> = 138,56 V ; tải 2 nối Δ: U<sub>p2</sub> = U<sub>d</sub> = 240 V</p>
+<h4>a. Dòng điện I<sub>1</sub>, I<sub>2</sub></h4>
+<p>Z<sub>1</sub> = 8 − j8 Ω ⇒ R = 8 Ω, X = −8 Ω ; |Z<sub>1</sub>| = √(8² + (−8)²) = 11,31 Ω</p>
+<p>I<sub>p1</sub> = <span class="frac"><span>U<sub>p1</sub></span><span>|Z<sub>1</sub>|</span></span> = <span class="frac"><span>138,56</span><span>11,31</span></span> = 12,25 A ; tải 1 nối Y: <span class="ans">I<sub>1</sub> = I<sub>p1</sub> = 12,25 A</span></p>
+<p>Z<sub>2</sub> = 24 + j24 Ω ⇒ R = 24 Ω, X = 24 Ω ; |Z<sub>2</sub>| = √(24² + 24²) = 33,94 Ω</p>
+<p>I<sub>p2</sub> = <span class="frac"><span>U<sub>p2</sub></span><span>|Z<sub>2</sub>|</span></span> = <span class="frac"><span>240</span><span>33,94</span></span> = 7,07 A ; tải 2 nối Δ: <span class="ans">I<sub>2</sub> = √3 × I<sub>p2</sub> = √3 × 7,07 = 12,25 A</span></p>
+<h4>b. Công suất P, Q, S</h4>
+<p>Tải 1: P<sub>1</sub> = 3 × R × I<sub>p1</sub>² = 3 × 8 × 12,25² = 3600 W ; Q<sub>1</sub> = 3 × X × I<sub>p1</sub>² = 3 × (−8) × 12,25² = −3600 VAr (tính dung)</p>
+<p>Tải 2: P<sub>2</sub> = 3 × 24 × 7,07² = 3600 W ; Q<sub>2</sub> = 3 × 24 × 7,07² = 3600 VAr (tính cảm)</p>
+<p>P = P<sub>1</sub> + P<sub>2</sub> = 3600 + 3600 = <span class="ans">7200 W</span></p>
+<p>Q = Q<sub>1</sub> + Q<sub>2</sub> = −3600 + 3600 = <span class="ans">0 VAr</span> (cộng có dấu)</p>
+<p>S = √(P² + Q²) = √(7200² + 0²) = <span class="ans">7200 VA</span></p>
+<p class="say-why">Tính toán dùng I<sub>p1</sub>² = <span class="frac"><span>138,56²</span><span>128</span></span> = 150 và I<sub>p2</sub>² = <span class="frac"><span>240²</span><span>1152</span></span> = 50 cho chẵn số; làm tròn 12,25² vẫn ra xấp xỉ 3600 W.</p>
+<h4>c. Dòng điện dây tổng I<sub>d</sub></h4>
+<p>I<sub>d</sub> = <span class="frac"><span>S</span><span>√3 × U<sub>d</sub></span></span> = <span class="frac"><span>7200</span><span>√3 × 240</span></span> = <span class="ans">17,32 A</span></p>
+<p class="say-why">Q của hai tải triệt tiêu nhau nên toàn mạch như thuần trở; I<sub>1</sub> + I<sub>2</sub> = 24,5 A lớn hơn I<sub>d</sub> vì hai dòng lệch pha nhau 90°.</p>
+</div></details>
+</article>
+
+<article class="kh-prob pa-prob ss-prob" id="de4c4">
+<div class="kh-head"><span class="kh-num">Câu 4 · 2 điểm</span><h3 class="kh-ask">Mạch 3 pha 4 dây, tải không cân bằng, thứ tự thuận</h3></div>
+<p class="ss-ask">Cho nguồn 3 pha đối xứng thứ tự thuận: U&#775;<sub>an</sub> = 120∠0° V. Tải 3 pha mắc như hình. Cho Z<sub>A</sub> = 20 Ω, Z<sub>B</sub> = j20 Ω, Z<sub>C</sub> = −j20 Ω. Tính dòng trên các dây (I&#775;<sub>A</sub>, I&#775;<sub>B</sub>, I&#775;<sub>C</sub>, I&#775;<sub>N</sub>).</p>
+<figure>
+<svg class="il" viewBox="0 0 600 300" role="img" aria-label="Nguồn nối sao 3 pha 4 dây: Uan, Ubn, Ucn chung điểm n, ba dây tới tải ZA, ZB, ZC chung điểm N, dây trung tính N về n">
+  <path class="wire" d="M60 50 V270 H540 V50 M60 50 H112 M148 50 H440 M480 50 H540 M60 130 H112 M148 130 H440 M480 130 H540 M60 210 H112 M148 210 H440 M480 210 H540"/>
+  <use href="#rH" x="440" y="42" width="40" height="16"/><use href="#rH" x="440" y="122" width="40" height="16"/><use href="#rH" x="440" y="202" width="40" height="16"/>
+  <circle class="src" cx="130" cy="50" r="18"/><circle class="src" cx="130" cy="130" r="18"/><circle class="src" cx="130" cy="210" r="18"/>
+  <text class="pm" x="122" y="55">+</text><text class="pm" x="139" y="55">−</text><text class="pm" x="122" y="135">+</text><text class="pm" x="139" y="135">−</text><text class="pm" x="122" y="215">+</text><text class="pm" x="139" y="215">−</text>
+  <g class="node"><circle cx="60" cy="130" r="4"/><circle cx="540" cy="130" r="4"/><circle cx="190" cy="50" r="4"/><circle cx="190" cy="130" r="4"/><circle cx="190" cy="210" r="4"/><circle cx="400" cy="50" r="4"/><circle cx="400" cy="130" r="4"/><circle cx="400" cy="210" r="4"/></g>
+  <path class="ah" d="M300 50 l-10 -5 v10 z M300 130 l-10 -5 v10 z M300 210 l-10 -5 v10 z M280 270 l10 -5 v10 z"/>
+  <g class="b"><text x="112" y="24">U<tspan class="sub" dy="3">an</tspan></text><text x="112" y="104">U<tspan class="sub" dy="3">bn</tspan></text><text x="112" y="184">U<tspan class="sub" dy="3">cn</tspan></text>
+  <text x="186" y="38">a</text><text x="186" y="118">b</text><text x="186" y="198">c</text><text x="395" y="38">A</text><text x="395" y="118">B</text><text x="395" y="198">C</text>
+  <text x="446" y="32">Z<tspan class="sub" dy="3">A</tspan></text><text x="446" y="112">Z<tspan class="sub" dy="3">B</tspan></text><text x="446" y="192">Z<tspan class="sub" dy="3">C</tspan></text>
+  <text x="40" y="135">n</text><text x="550" y="135">N</text>
+  <text class="ac" x="282" y="40">I<tspan class="sub" dy="3">A</tspan></text><text class="ac" x="282" y="120">I<tspan class="sub" dy="3">B</tspan></text><text class="ac" x="282" y="200">I<tspan class="sub" dy="3">C</tspan></text><text class="ac" x="280" y="294">I<tspan class="sub" dy="3">N</tspan></text></g>
+</svg>
+</figure>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<h4>Bước 1. Điện áp pha nguồn (thứ tự thuận)</h4>
+<p>Thứ tự thuận: pha b chậm sau pha a 120°, pha c vượt trước pha a 120°.</p>
+<p>U&#775;<sub>an</sub> = 120∠0° V ; U&#775;<sub>bn</sub> = 120∠−120° V ; U&#775;<sub>cn</sub> = 120∠120° V</p>
+<h4>Bước 2. Dòng điện các dây pha</h4>
+<p>Có dây trung tính nên mỗi pha tải chịu đúng điện áp pha nguồn, dù tải không cân bằng:</p>
+<p>I&#775;<sub>A</sub> = <span class="frac"><span>U&#775;<sub>an</sub></span><span>Z<sub>A</sub></span></span> = <span class="frac"><span>120∠0°</span><span>20∠0°</span></span> = <span class="ans">6∠0° A</span></p>
+<p>I&#775;<sub>B</sub> = <span class="frac"><span>U&#775;<sub>bn</sub></span><span>Z<sub>B</sub></span></span> = <span class="frac"><span>120∠−120°</span><span>20∠90°</span></span> = 6∠−210° = <span class="ans">6∠150° A</span></p>
+<p>I&#775;<sub>C</sub> = <span class="frac"><span>U&#775;<sub>cn</sub></span><span>Z<sub>C</sub></span></span> = <span class="frac"><span>120∠120°</span><span>20∠−90°</span></span> = 6∠210° = <span class="ans">6∠−150° A</span></p>
+<h4>Bước 3. Dòng điện dây trung tính</h4>
+<p>K1 tại nút N (I&#775;<sub>N</sub> đi từ N về n): I&#775;<sub>N</sub> = I&#775;<sub>A</sub> + I&#775;<sub>B</sub> + I&#775;<sub>C</sub></p>
+<p>Đổi sang dạng đại số: 6∠0° = 6 ; 6∠150° = −5,196 + j3 ; 6∠−150° = −5,196 − j3</p>
+<p>I&#775;<sub>N</sub> = 6 − 5,196 + j3 − 5,196 − j3 = −4,39 ⇒ <span class="ans">I&#775;<sub>N</sub> = 4,39∠180° A</span></p>
+<p class="say-why">Cùng tải với Câu 4 Đề 2 nhưng nguồn thứ tự thuận: I&#775;<sub>B</sub>, I&#775;<sub>C</sub> đổi góc nên I&#775;<sub>N</sub> chỉ còn 4,39 A và ngược chiều mũi tên (dòng thật đi từ n về N).</p>
+</div></details>
+</article>
+
+<article class="kh-prob pa-prob ss-prob" id="de4c5">
+<div class="kh-head"><span class="kh-num">Câu 5 · 2 điểm</span><h3 class="kh-ask">Điện thế nút: hai nguồn áp và một nguồn dòng</h3></div>
+<p class="ss-ask">Tìm dòng điện trên các nhánh bằng phương pháp điện thế nút.</p>
+<figure>
+<svg class="il" viewBox="0 0 640 290" role="img" aria-label="Nguồn 24 V nối tiếp 2 Ω tới nút A; nguồn dòng 4 A và 2 Ω từ A xuống nút C; 1 Ω từ A sang nút B; 2 Ω từ B xuống C; 1 Ω từ B sang nguồn 16 V">
+  <path class="wire" d="M40 132 V60 H90 M130 60 H340 M380 60 H480 M520 60 H570 V132 M570 168 V240 H40 V168 M180 60 V130 M180 170 V240 M290 60 V132 M290 168 V240 M430 60 V130 M430 170 V240"/>
+  <use href="#rH" x="90" y="52" width="40" height="16"/><use href="#rH" x="340" y="52" width="40" height="16"/><use href="#rH" x="480" y="52" width="40" height="16"/>
+  <use href="#rV" x="172" y="130" width="16" height="40"/><use href="#rV" x="422" y="130" width="16" height="40"/>
+  <circle class="src" cx="40" cy="150" r="18"/><text class="pm" x="40" y="146">+</text><text class="pm" x="40" y="162">−</text>
+  <circle class="src" cx="570" cy="150" r="18"/><text class="pm" x="570" y="146">+</text><text class="pm" x="570" y="162">−</text>
+  <circle class="src" cx="290" cy="150" r="18"/><path class="arr" d="M290 160 V145"/><path class="ah" d="M290 139 l-5 10 h10 z"/>
+  <path class="ah" d="M160 60 l-10 -5 v10 z M410 60 l-10 -5 v10 z M538 60 l10 -5 v10 z M180 87 l-5 10 h10 z M430 105 l-5 -10 h10 z"/>
+  <g class="node"><circle cx="180" cy="60" r="4"/><circle cx="290" cy="60" r="4"/><circle cx="430" cy="60" r="4"/><circle cx="180" cy="240" r="4"/><circle cx="290" cy="240" r="4"/><circle cx="430" cy="240" r="4"/></g>
+  <g class="b"><text x="98" y="42">2 Ω</text><text x="348" y="42">1 Ω</text><text x="488" y="42">1 Ω</text><text x="194" y="155">2 Ω</text><text x="444" y="155">2 Ω</text><text x="314" y="155">4 A</text>
+  <text x="62" y="155">24 V</text><text x="512" y="155">16 V</text>
+  <text x="184" y="50">A</text><text x="434" y="50">B</text><text x="285" y="264">C</text>
+  <text class="ac" x="142" y="50">I<tspan class="sub" dy="3">1</tspan></text><text class="ac" x="394" y="50">I<tspan class="sub" dy="3">3</tspan></text><text class="ac" x="540" y="50">I<tspan class="sub" dy="3">2</tspan></text>
+  <text class="ac" x="190" y="98">I<tspan class="sub" dy="3">4</tspan></text><text class="ac" x="440" y="100">I<tspan class="sub" dy="3">5</tspan></text></g>
+</svg>
+</figure>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<p class="say-why">Đặt tên: E<sub>1</sub> = 24 V nối tiếp R<sub>1</sub> = 2 Ω (bên trái), E<sub>2</sub> = 16 V nối tiếp R<sub>2</sub> = 1 Ω (bên phải), R<sub>3</sub> = 1 Ω (giữa A và B), R<sub>4</sub> = 2 Ω (từ A xuống C), R<sub>5</sub> = 2 Ω (từ B xuống C), J = 4 A đổ vào A. Mạch này giống bài 4 trang <a href="/baitapmatluoinut">bài tập điện thế nút</a>, chỉ khác chiều mũi tên I<sub>4</sub>.</p>
+<h4>Bước 1. Gọi điện thế các nút, chọn nút gốc và biến đổi nguồn</h4>
+<p>Gọi V<sub>A</sub>, V<sub>B</sub>, V<sub>C</sub> là điện thế tại các nút A, B, C. Chọn nút C làm nút gốc ⇒ V<sub>C</sub> = 0. Ẩn còn lại là V<sub>A</sub>, V<sub>B</sub>.</p>
+<p>E<sub>1</sub> nối tiếp R<sub>1</sub> ⇒ nguồn dòng J<sub>1</sub> = <span class="frac"><span>E<sub>1</sub></span><span>R<sub>1</sub></span></span> = <span class="frac"><span>24</span><span>2</span></span> = 12 A đổ vào A, song song R<sub>1</sub> = 2 Ω</p>
+<p>E<sub>2</sub> nối tiếp R<sub>2</sub> ⇒ nguồn dòng J<sub>2</sub> = <span class="frac"><span>E<sub>2</sub></span><span>R<sub>2</sub></span></span> = <span class="frac"><span>16</span><span>1</span></span> = 16 A đổ vào B, song song R<sub>2</sub> = 1 Ω</p>
+<h4>Bước 2. Viết phương trình cho nút A và nút B</h4>
+<p>Nút A: (<span class="frac"><span>1</span><span>R<sub>1</sub></span></span> + <span class="frac"><span>1</span><span>R<sub>4</sub></span></span> + <span class="frac"><span>1</span><span>R<sub>3</sub></span></span>)V<sub>A</sub> − <span class="frac"><span>1</span><span>R<sub>3</sub></span></span>V<sub>B</sub> = J<sub>1</sub> + J ⇒ (<span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>2</span></span> + 1)V<sub>A</sub> − V<sub>B</sub> = 12 + 4 ⇒ 2V<sub>A</sub> − V<sub>B</sub> = 16   (1)</p>
+<p>Nút B: −<span class="frac"><span>1</span><span>R<sub>3</sub></span></span>V<sub>A</sub> + (<span class="frac"><span>1</span><span>R<sub>3</sub></span></span> + <span class="frac"><span>1</span><span>R<sub>5</sub></span></span> + <span class="frac"><span>1</span><span>R<sub>2</sub></span></span>)V<sub>B</sub> = J<sub>2</sub> ⇒ −V<sub>A</sub> + (1 + <span class="frac"><span>1</span><span>2</span></span> + 1)V<sub>B</sub> = 16 ⇒ −V<sub>A</sub> + 2,5V<sub>B</sub> = 16   (2)</p>
+<h4>Bước 3. Giải hệ phương trình</h4>
+<p>(1) + 2 × (2): −V<sub>B</sub> + 5V<sub>B</sub> = 16 + 32 ⇒ 4V<sub>B</sub> = 48 ⇒ V<sub>B</sub> = 12 V</p>
+<p>Thay vào (1): 2V<sub>A</sub> = 16 + 12 ⇒ V<sub>A</sub> = 14 V</p>
+<h4>Bước 4. Dòng điện các nhánh</h4>
+<p><span class="ans">I<sub>3</sub> = <span class="frac"><span>V<sub>A</sub> − V<sub>B</sub></span><span>R<sub>3</sub></span></span> = <span class="frac"><span>14 − 12</span><span>1</span></span> = 2 A</span> ; <span class="ans">I<sub>5</sub> = <span class="frac"><span>V<sub>B</sub></span><span>R<sub>5</sub></span></span> = <span class="frac"><span>12</span><span>2</span></span> = 6 A</span></p>
+<p><span class="ans">I<sub>4</sub> = <span class="frac"><span>V<sub>C</sub> − V<sub>A</sub></span><span>R<sub>4</sub></span></span> = <span class="frac"><span>0 − 14</span><span>2</span></span> = −7 A</span> (dòng thật 7 A đi từ A xuống C, ngược chiều mũi tên)</p>
+<p>Nhánh có nguồn áp (I<sub>1</sub>, I<sub>2</sub>) tính bằng K1 trên mạch ban đầu (không lấy dòng qua R<sub>1</sub>, R<sub>2</sub> của mạch đã biến đổi, vì đó không phải dòng thật):</p>
+<p>K1 tại nút A (dòng vào = dòng ra): I<sub>1</sub> + J + I<sub>4</sub> = I<sub>3</sub> ⇒ I<sub>1</sub> = I<sub>3</sub> − J − I<sub>4</sub> = 2 − 4 − (−7) ⇒ <span class="ans">I<sub>1</sub> = 5 A</span></p>
+<p>K1 tại nút B: I<sub>2</sub> + I<sub>3</sub> = I<sub>5</sub> ⇒ <span class="ans">I<sub>2</sub> = 6 − 2 = 4 A</span></p>
+<h4>Bước 5. Kiểm tra cân bằng công suất</h4>
+<p>P<sub>nguồn</sub> = E<sub>1</sub> × I<sub>1</sub> + E<sub>2</sub> × I<sub>2</sub> + V<sub>A</sub> × J = 24 × 5 + 16 × 4 + 14 × 4 = 120 + 64 + 56 = 240 W</p>
+<p>P<sub>tải</sub> = 2 × 5² + 1 × 4² + 1 × 2² + 2 × 7² + 2 × 6² = 50 + 16 + 4 + 98 + 72 = 240 W ⇒ P<sub>nguồn</sub> = P<sub>tải</sub> ✓</p>
+</div></details>
+</article>
+</section>
 </main>
   <p class="kh-intro">Ôn thêm: <a href="/kirchhoff">bài tập Kirchhoff</a> · <a href="/xaclapdieuhoa">mạch xác lập điều hoà</a> · <a href="/baitapmatluoinut">bài tập dòng mắt lưới, điện thế nút</a> · <a href="/baitap3pha">bài tập mạch 3 pha</a>.</p>
 </div>
 <script>(function(){var t=[].slice.call(document.querySelectorAll('.kh-tabs button'));function sel(id,u){t.forEach(function(b){var on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on?'true':'false');document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});if(u&&history.replaceState)history.replaceState(null,'','#'+id);}
-t.forEach(function(b){b.addEventListener('click',function(){sel(b.getAttribute('aria-controls'),true);});});var h=location.hash.slice(1);sel(/^de[1-2]$/.test(h)?h:'de1',false);})();</script>
+t.forEach(function(b){b.addEventListener('click',function(){sel(b.getAttribute('aria-controls'),true);});});var h=location.hash.slice(1);sel(/^de[1-4]$/.test(h)?h:'de1',false);})();</script>
 <script src="/assets/posts.js?v=20261108d"></script>
 <script src="/assets/site.js?v=20261108d"></script>
 <script defer src="/_vercel/insights/script.js"></script>

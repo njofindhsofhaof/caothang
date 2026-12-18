@@ -466,8 +466,8 @@ window.CT_POSTS = [
   {
     section: "ontap",
     title: "Đề ôn thi môn Lý thuyết Mạch",
-    desc: "2 đề ôn thi, mỗi đề 5 câu (10 điểm): Kirchhoff, mạch xác lập điều hoà, mạch 3 pha hai tải Y và Δ, mạch 3 pha 4 dây, điện thế nút. Có sơ đồ và lời giải từng bước.",
-    short: "2 đề ôn thi LTM: Kirchhoff, xác lập điều hoà, 3 pha, điện thế nút.",
+    desc: "4 đề ôn thi, mỗi đề 5 câu (10 điểm): Kirchhoff, mạch xác lập điều hoà, mạch 3 pha hai tải Y và Δ, mạch 3 pha tải không cân bằng, điện thế nút. Có sơ đồ và lời giải từng bước.",
+    short: "4 đề ôn thi LTM: Kirchhoff, xác lập điều hoà, 3 pha, điện thế nút.",
     date: "2026-12-18",
     href: "/onthilythuyetmach",
     parent: "/lythuyetmach"
