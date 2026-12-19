@@ -71,7 +71,7 @@ export function absoluteHref(siteUrl, href) {
   return /^https?:\/\//.test(href) ? href : `${siteUrl}${href.startsWith('/') ? '' : '/'}${href}`;
 }
 
-const escapeHtml = (s) =>
+export const escapeHtml = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 function formatDate(iso) {
@@ -81,7 +81,7 @@ function formatDate(iso) {
 
 const SITE_NAME = 'DDT26C Cao Thắng';
 
-function shell(bodyHtml, footerHtml) {
+export function shell(bodyHtml, footerHtml) {
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0;background:#EDF0F0;font-family:Arial,Helvetica,sans-serif;color:#14202B">
 <div style="max-width:560px;margin:0 auto;padding:24px 16px">
 <div style="background:#fff;border:1px solid #D2DADE;border-radius:10px;padding:22px 22px 8px">

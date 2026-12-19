@@ -31,4 +31,5 @@ export const keys = {
   audit: 'audit', // list: nhật ký thao tác của giáo viên, mới nhất trước
   subscribers: 'subscribers', // set: email đã xác nhận nhận bài mới
   notifySent: 'notify:sent', // set: href bài đã gửi email báo
+  ontapCodes: 'ontap:codes', // hash: sha256(mã ôn tập) -> {course, note, createdAt} (api/_lib/ontap.js)
 };

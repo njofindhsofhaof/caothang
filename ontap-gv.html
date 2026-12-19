@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mã ôn tập · Giáo viên</title>
+<meta name="description" content="Lớp CĐ ĐĐT 26C, Cao đẳng Kỹ thuật Cao Thắng: bài lý thuyết có mô phỏng, bài tập ôn tập và dự án mạch ngành Điện – Điện tử.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DDT26C Cao Thắng">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Mã ôn tập · Giáo viên">
+<meta property="og:description" content="Lớp CĐ ĐĐT 26C, Cao đẳng Kỹ thuật Cao Thắng: bài lý thuyết có mô phỏng, bài tập ôn tập và dự án mạch ngành Điện – Điện tử.">
+<meta property="og:url" content="https://caothang-gray.vercel.app/ontap-gv">
+<link rel="canonical" href="https://caothang-gray.vercel.app/ontap-gv">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://caothang-gray.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261108d">
+<link rel="stylesheet" href="/assets/diemdanh.css?v=add1">
+<style>
+.ot{max-width:760px;}
+.ot-form{display:grid;gap:12px;}
+.ot-form input[type="email"],.ot-form select,.ot-form textarea{font:500 15px var(--sans);color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;width:100%;box-sizing:border-box;}
+.ot-form textarea{font-family:var(--mono);font-size:14px;min-height:96px;resize:vertical;}
+.ot-form input:focus,.ot-form select:focus,.ot-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);}
+.ot-checks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;}
+.ot-checks label{display:flex;align-items:center;gap:6px;cursor:pointer;}
+.ot-ok{font-size:14px;color:var(--ink-soft);margin:8px 0 0;min-height:1em;}
+.ot-result{margin-top:12px;padding:12px 14px;border:1px dashed var(--line);border-radius:var(--radius-sm);font-size:14px;}
+.ot-result[hidden]{display:none;}
+.ot-code{font:600 17px var(--mono);letter-spacing:.06em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:2px 8px;user-select:all;}
+.ot-table{width:100%;border-collapse:collapse;font-size:14px;}
+.ot-table th,.ot-table td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle;}
+.ot-table th{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);}
+.ot-table td:last-child{text-align:right;}
+.ot-revoke{font:600 13px var(--sans);color:var(--bad);background:transparent;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;}
+.ot-revoke:hover{border-color:var(--bad);}
+.ot-revoke:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+</style>
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+<main class="wrap gv ot">
+  <header>
+    <h1>Mã ôn tập · Giáo viên</h1>
+    <span class="feedbacklink">Đo lường điện · Lý thuyết mạch</span>
+  </header>
+
+  <form class="dd-card gv-login" id="loginForm" hidden>
+    <label class="dd-label" for="pinInput">Mã PIN giáo viên</label>
+    <div class="dd-row">
+      <input id="pinInput" type="password" autocomplete="current-password" required>
+      <button class="dd-btn" type="submit">Vào</button>
+    </div>
+    <p class="dd-hint" id="loginMsg" role="status"></p>
+  </form>
+
+  <div id="app" hidden>
+    <section class="dd-card" aria-labelledby="issueTitle">
+      <h2 class="dd-label" id="issueTitle">Cấp mã &amp; gửi email cho người mua</h2>
+      <form class="ot-form" id="issueForm">
+        <label for="issueEmail" class="sr">Email người mua</label>
+        <input id="issueEmail" type="email" placeholder="Email người mua" autocomplete="off" required>
+        <div class="ot-checks" id="issueCourses"></div>
+        <div><button class="dd-btn" type="submit" id="issueBtn">Tạo mã &amp; gửi email</button></div>
+      </form>
+      <p class="dd-hint" id="issueMsg" role="status" aria-live="polite"></p>
+      <div class="ot-result" id="issueResult" hidden></div>
+    </section>
+
+    <section class="dd-card" aria-labelledby="listTitle">
+      <h2 class="dd-label" id="listTitle">Mã đã cấp</h2>
+      <div class="gv-table-wrap"><table class="ot-table" id="codeTable"></table></div>
+      <p class="ot-ok" id="listMsg" role="status"></p>
+    </section>
+
+    <details class="dd-card">
+      <summary class="dd-label">Nhập mã có sẵn (mã cũ trong file .txt)</summary>
+      <form class="ot-form" id="importForm">
+        <label for="importCourse" class="sr">Bài ôn tập</label>
+        <select id="importCourse"></select>
+        <label for="importText" class="sr">Danh sách mã</label>
+        <textarea id="importText" placeholder="Mỗi dòng 1 mã, sau dấu # là ghi chú" required></textarea>
+        <div><button class="dd-btn dd-btn-ghost" type="submit">Nhập mã</button></div>
+      </form>
+      <p class="dd-hint" id="importMsg" role="status" aria-live="polite"></p>
+    </details>
+  </div>
+</main>
+<script src="/assets/ontap-gv.js?v=1"></script>
+</body>
+</html>
