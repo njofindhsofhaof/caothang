@@ -134,6 +134,15 @@ window.CT_POSTS = [
   },
   {
     section: "ontap",
+    title: "Ôn thi: tổng hợp công thức Đo lường điện (có khoá)",
+    desc: "Tóm tắt công thức và lý thuyết 4 chương: sai số, cơ cấu chỉ thị, đo dòng và áp (Shunt, điện trở phụ, biến dòng, biến áp), đo điện trở (vôn-ampe kế, Ohm kế). Cần mã để mở.",
+    short: "Công thức ôn thi 4 chương Đo lường điện, cần mã để mở.",
+    date: "2026-12-19",
+    href: "/doluongdien-ontap",
+    parent: "/doluongdien"
+  },
+  {
+    section: "ontap",
     title: "Đề kiểm tra 1 tiết lần 2 môn Đo lường điện",
     desc: "4 đề 45 phút: sai số (Ch.1), đo dòng điện và điện áp (Ch.3), máy biến dòng, đo điện trở (Ch.4); có lời giải từng bước.",
     short: "4 đề kiểm tra lần 2: Ch.1, Ch.3, biến dòng, Ch.4, có lời giải.",
