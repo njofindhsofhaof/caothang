@@ -67,7 +67,7 @@ const USAGE = 'mở link tương ứng, nhập mã truy cập vào ô yêu cầu
 const WARN = 'mã truy cập chỉ dành riêng cho bạn, vui lòng không chia sẻ cho người khác.';
 const HELP = 'Nếu gặp lỗi khi đăng nhập hoặc có thắc mắc về nội dung ôn tập, bạn cứ trả lời email mình sẽ hỗ trợ sớm nhất.';
 const INTRO = 'Cảm ơn bạn đã đăng ký <b>khoá ôn tập DLD và LTM</b>! Đơn của bạn đã được xác nhận. Dưới đây là thông tin để bạn vào xem tài liệu:';
-const WISH = 'Chúc bạn ôn tập hiệu quả và đạt kết quả cao! 💪';
+const WISH = 'Chúc bạn ôn tập hiệu quả và đạt kết quả cao!';
 
 // items: [{ course, code }]
 export function buildOntapEmail(items, siteUrl) {
