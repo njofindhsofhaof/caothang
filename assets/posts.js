@@ -382,6 +382,16 @@ window.CT_POSTS = [
   },
   {
     section: "hoctap",
+    parent: "/namnhat-lythuyetmach",
+    title: "Ôn thi: tổng hợp công thức Lý thuyết mạch (có khoá)",
+    desc: "Tóm tắt công thức và lý thuyết 4 chương: định luật Kirchhoff, mạch xác lập điều hoà và công suất xoay chiều, dòng mắt lưới và điện thế nút, mạch 3 pha nối Y và Δ, công suất 3 pha, thứ tự pha. Cần mã để mở.",
+    short: "Công thức ôn thi 4 chương Lý thuyết mạch, cần mã để mở.",
+    date: "2026-12-19",
+    href: "/lythuyetmach-ontap",
+    order: 5
+  },
+  {
+    section: "hoctap",
     parent: "/namnhat-doluongdien",
     title: "Chương 1: Tổng quan về đo lường điện",
     desc: "Đại lượng đo, đơn vị SI, độ nhạy, phương pháp đo, sơ đồ cấu trúc, chuẩn hoá, sai số tuyệt đối, sai số tương đối, cấp chính xác và cách viết kết quả đo; có mô phỏng và trắc nghiệm.",
