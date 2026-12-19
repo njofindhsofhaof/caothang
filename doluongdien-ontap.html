@@ -238,7 +238,7 @@
   function u8(b) { return Uint8Array.from(atob(b), function (c) { return c.charCodeAt(0); }); }
   async function unlock(p) {
     p = p.trim().toLowerCase();
-    var res = await fetch("/api/ontap-unlock", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ course: D.course, code: p }) });
+    var res = await fetch("/api/ontap?op=unlock", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ course: D.course, code: p }) });
     var data = await res.json().catch(function () { return {}; });
     if (!res.ok || !data.key) { var err = new Error(data.message || "Mã không đúng, kiểm tra lại."); err.status = res.status; throw err; }
     var cKey = await sub.importKey("raw", u8(data.key), "AES-GCM", false, ["decrypt"]);

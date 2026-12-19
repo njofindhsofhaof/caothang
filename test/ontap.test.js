@@ -2,8 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { webcrypto as crypto } from 'node:crypto';
 import { generateCode, hashCode, parseImport, contentKey, buildOntapEmail, CODE_ALPHABET, CODE_LENGTH, UNLOCK_MAX_FAILS } from '../api/_lib/ontap.js';
-import { unlockCode } from '../api/ontap-unlock.js';
-import { issueCodes, importCodes, listCodes } from '../api/ontap-codes.js';
+import { unlockCode, issueCodes, importCodes, listCodes } from '../api/ontap.js';
 
 const SECRET = 'test-ontap-secret';
 

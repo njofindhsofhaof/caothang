@@ -3,7 +3,7 @@
 
   // Dùng chung PIN với trang điểm danh giáo viên (cùng sessionStorage).
   const PIN_KEY = 'dd.pin';
-  const API = '/api/ontap-codes';
+  const API = '/api/ontap';
   const $ = (id) => document.getElementById(id);
   const pin = {
     get() { try { return sessionStorage.getItem(PIN_KEY) || ''; } catch { return ''; } },
