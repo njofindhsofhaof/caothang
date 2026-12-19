@@ -133,13 +133,14 @@ window.CT_POSTS = [
     order: 3
   },
   {
-    section: "ontap",
+    section: "hoctap",
     title: "Ôn thi: tổng hợp công thức Đo lường điện (có khoá)",
     desc: "Tóm tắt công thức và lý thuyết 4 chương: sai số, cơ cấu chỉ thị, đo dòng và áp (Shunt, điện trở phụ, biến dòng, biến áp), đo điện trở (vôn-ampe kế, Ohm kế). Cần mã để mở.",
     short: "Công thức ôn thi 4 chương Đo lường điện, cần mã để mở.",
     date: "2026-12-19",
     href: "/doluongdien-ontap",
-    parent: "/doluongdien"
+    parent: "/namnhat-doluongdien",
+    order: 5
   },
   {
     section: "ontap",
