@@ -18,7 +18,7 @@ import {
 
 // Kiểm tra mã ôn tập; đúng thì trả khoá nội dung để trang tự giải mã bài.
 // IP nhập sai UNLOCK_MAX_FAILS lần bị khoá UNLOCK_LOCK_S giây (kể cả nhập đúng) để chống dò mã.
-export async function unlockCode({ course, code, ip }, db = redis(), secret = process.env.ONTAP_KEY) {
+export async function unlockCode({ course, code, ip }, db = redis(), secret = process.env.ONTAP_KEY, now = Date.now()) {
   if (!isCourse(course)) return { status: 400, body: { ok: false, message: 'Bài không hợp lệ.' } };
   const failKey = keys.rate(`ontapfail:${ip}`);
   if ((Number(await db.get(failKey)) || 0) >= UNLOCK_MAX_FAILS) {
@@ -30,6 +30,12 @@ export async function unlockCode({ course, code, ip }, db = redis(), secret = pr
     const n = await db.incr(failKey);
     if (n === 1) await db.expire(failKey, UNLOCK_LOCK_S);
     return { status: 401, body: { ok: false, message: 'Mã không đúng, kiểm tra lại.' } };
+  }
+  // Ghi lần mở để giáo viên biết người mua đã nhận mã và vào học; lỗi ghi không chặn việc mở bài.
+  try {
+    await db.hset(keys.ontapCodes, { [hashCode(norm)]: { ...rec, lastUsedAt: now, uses: (Number(rec.uses) || 0) + 1 } });
+  } catch (err) {
+    console.error('[ontap] ghi lần mở lỗi:', err.message);
   }
   return { status: 200, body: { ok: true, key: contentKey(secret, course).toString('base64') } };
 }

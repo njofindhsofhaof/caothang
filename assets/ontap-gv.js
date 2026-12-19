@@ -56,11 +56,12 @@
   }
 
   function renderTable(codes) {
-    const head = h('tr', {}, h('th', {}, 'Ngày cấp'), h('th', {}, 'Bài'), h('th', {}, 'Ghi chú'), h('th', {}, ''));
+    const head = h('tr', {}, h('th', {}, 'Ngày cấp'), h('th', {}, 'Bài'), h('th', {}, 'Ghi chú'), h('th', {}, 'Lần mở gần nhất'), h('th', {}, ''));
     const rows = codes.map((c) => h('tr', {},
       h('td', {}, fmtDate(c.createdAt)),
       h('td', {}, courseName(c.course)),
       h('td', {}, c.note || '—'),
+      h('td', {}, c.lastUsedAt ? `${fmtDate(c.lastUsedAt)} (${c.uses} lần)` : 'Chưa mở'),
       h('td', {}, h('button', { class: 'ot-revoke', type: 'button', onclick: () => revoke(c) }, 'Thu hồi'))));
     $('codeTable').replaceChildren(h('thead', {}, head), h('tbody', {}, rows));
     $('listMsg').textContent = codes.length ? `${codes.length} mã đang dùng được.` : 'Chưa có mã nào.';

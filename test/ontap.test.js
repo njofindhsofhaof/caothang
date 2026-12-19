@@ -93,3 +93,16 @@ test('email lists each course link and code', () => {
   assert.match(mail.text, /Mã truy cập: abcd2345ef/);
   assert.match(mail.text, /Thân mến$/);
 });
+
+test('successful unlock records last open time and count', async () => {
+  const db = fakeDb();
+  await importCodes({ course: 'dld', text: 'abcd2345ef # buyer' }, db);
+  assert.equal((await listCodes(db))[0].lastUsedAt, undefined);
+  await unlockCode({ course: 'dld', code: 'abcd2345ef', ip: '1.1.1.1' }, db, SECRET, 1000);
+  await unlockCode({ course: 'dld', code: 'abcd2345ef', ip: '1.1.1.1' }, db, SECRET, 2000);
+  await unlockCode({ course: 'dld', code: 'wrongcode1', ip: '1.1.1.1' }, db, SECRET, 3000);
+  const [row] = await listCodes(db);
+  assert.equal(row.lastUsedAt, 2000);
+  assert.equal(row.uses, 2);
+  assert.equal(row.note, 'buyer');
+});
