@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
-  // Dùng chung PIN với trang điểm danh giáo viên (cùng sessionStorage).
-  const PIN_KEY = 'dd.pin';
+  // PIN admin riêng, không dùng chung với trang điểm danh giáo viên.
+  const PIN_KEY = 'ontap.pin';
   const API = '/api/ontap';
   const $ = (id) => document.getElementById(id);
   const pin = {
@@ -28,7 +28,7 @@
     try {
       const res = await fetch(API, {
         method,
-        headers: { 'x-teacher-pin': pin.get(), ...(body ? { 'Content-Type': 'application/json' } : {}) },
+        headers: { 'x-ontap-pin': pin.get(), ...(body ? { 'Content-Type': 'application/json' } : {}) },
         body: body ? JSON.stringify(body) : undefined,
       });
       data = await res.json().catch(() => ({ ok: false, message: 'Máy chủ không phản hồi.' }));

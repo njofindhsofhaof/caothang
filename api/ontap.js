@@ -1,5 +1,5 @@
 import { redis, keys } from './_lib/redis.js';
-import { teacherGate } from './_lib/store.js';
+import { timingSafeEqual } from 'node:crypto';
 import { send, handler, clientIp } from './_lib/http.js';
 import { audit } from './_lib/audit.js';
 import { mailer, fromAddress, siteUrl } from './_lib/mailer.js';
@@ -10,7 +10,7 @@ import {
 
 // Gộp 1 function (gói Hobby tối đa 12 function):
 //   POST ?op=unlock {course, code}         → học viên mở bài (không cần PIN)
-// Quản lý mã ôn tập (cần PIN giáo viên):
+// Quản lý mã ôn tập (cần PIN admin riêng ONTAP_ADMIN_PIN, khác PIN điểm danh):
 //   GET                                   → danh sách mã đã cấp (chỉ có bản băm + ghi chú, không có mã gốc)
 //   POST {action:'issue', email, courses} → tạo 1 mã mỗi bài, lưu Redis, gửi email cho người mua
 //   POST {action:'import', course, text}  → nhập mã có sẵn (mỗi dòng 1 mã, sau # là ghi chú)
@@ -38,6 +38,25 @@ export async function unlockCode({ course, code, ip }, db = redis(), secret = pr
     console.error('[ontap] ghi lần mở lỗi:', err.message);
   }
   return { status: 200, body: { ok: true, key: contentKey(secret, course).toString('base64') } };
+}
+
+// PIN admin trang /ontap-admin: biến ONTAP_ADMIN_PIN trên Vercel, gửi trong header x-ontap-pin.
+// IP sai ADMIN_MAX_FAILS lần bị khoá ADMIN_LOCK_S giây (kể cả nhập đúng). Chưa đặt biến thì không ai vào được.
+const ADMIN_MAX_FAILS = 8;
+const ADMIN_LOCK_S = 15 * 60;
+
+export async function ontapAdminGate(req, db = redis(), pin = process.env.ONTAP_ADMIN_PIN) {
+  const failKey = keys.rate(`ontapadminfail:${clientIp(req)}`);
+  if ((Number(await db.get(failKey)) || 0) >= ADMIN_MAX_FAILS) {
+    return { status: 429, message: 'Nhập sai PIN quá nhiều lần. Đợi 15 phút rồi thử lại.' };
+  }
+  const given = req.headers?.['x-ontap-pin'];
+  const a = Buffer.from(String(pin ?? ''));
+  const b = Buffer.from(typeof given === 'string' ? given : '');
+  if (pin && a.length === b.length && timingSafeEqual(a, b)) return null;
+  const n = await db.incr(failKey);
+  if (n === 1) await db.expire(failKey, ADMIN_LOCK_S);
+  return { status: 401, message: pin ? 'Sai mã PIN admin.' : 'Chưa đặt ONTAP_ADMIN_PIN trên Vercel.' };
 }
 
 export async function issueCodes({ email, courses }, db = redis(), now = Date.now()) {
@@ -105,7 +124,7 @@ export default handler(async (req, res) => {
     const { status, body } = await unlockCode({ course, code, ip: clientIp(req) });
     return send(res, status, body);
   }
-  const denied = await teacherGate(req);
+  const denied = await ontapAdminGate(req);
   if (denied) return send(res, denied.status, { ok: false, message: denied.message });
   if (req.method === 'GET') return send(res, 200, { ok: true, courses: COURSES, codes: await listCodes() });
   if (req.method === 'POST') return handlePost(req, res);

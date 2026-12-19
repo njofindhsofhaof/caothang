@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { webcrypto as crypto } from 'node:crypto';
 import { generateCode, hashCode, parseImport, contentKey, buildOntapEmail, CODE_ALPHABET, CODE_LENGTH, UNLOCK_MAX_FAILS } from '../api/_lib/ontap.js';
-import { unlockCode, issueCodes, importCodes, listCodes } from '../api/ontap.js';
+import { unlockCode, issueCodes, importCodes, listCodes, ontapAdminGate } from '../api/ontap.js';
 
 const SECRET = 'test-ontap-secret';
 
@@ -105,4 +105,15 @@ test('successful unlock records last open time and count', async () => {
   assert.equal(row.lastUsedAt, 2000);
   assert.equal(row.uses, 2);
   assert.equal(row.note, 'buyer');
+});
+
+test('admin gate uses its own PIN, not the teacher PIN, and locks after 8 misses', async () => {
+  const db = fakeDb();
+  const req = (pin, ip = '2.2.2.2') => ({ headers: { 'x-ontap-pin': pin, 'x-teacher-pin': 'teacher', 'x-forwarded-for': ip }, socket: {} });
+  assert.equal(await ontapAdminGate(req('admin-pin-1'), db, 'admin-pin-1'), null);
+  assert.equal((await ontapAdminGate(req('teacher'), db, 'admin-pin-1')).status, 401);
+  assert.equal((await ontapAdminGate(req('anything'), fakeDb(), undefined)).status, 401);
+  for (let i = 0; i < 7; i += 1) await ontapAdminGate(req('x' + i), db, 'admin-pin-1');
+  assert.equal((await ontapAdminGate(req('admin-pin-1'), db, 'admin-pin-1')).status, 429);
+  assert.equal(await ontapAdminGate(req('admin-pin-1', '3.3.3.3'), db, 'admin-pin-1'), null);
 });
