@@ -215,6 +215,15 @@ window.CT_POSTS = [
   },
   {
     section: "ontap",
+    title: "Nhập môn CNKT Điện - Điện tử",
+    desc: "126 câu trắc nghiệm: học tập hiệu quả, giao tiếp và cảm xúc nghề nghiệp, chương 7 chương trình đào tạo. Ôn tập chấm ngay từng câu, làm lại câu sai; thi thử lấy câu ngẫu nhiên, nộp bài tính điểm.",
+    short: "126 câu trắc nghiệm Nhập môn ngành, có chế độ thi thử.",
+    date: "2026-12-29",
+    href: "/onnhapmon",
+    order: 6
+  },
+  {
+    section: "ontap",
     title: "Điện Tử Cơ Bản",
     desc: "Bài tập trắc nghiệm môn Điện Tử Cơ Bản.",
     date: "2026-09-11",

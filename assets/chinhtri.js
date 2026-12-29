@@ -1,4 +1,5 @@
-/* Trang on kiem tra Chinh tri: 2 bo cau hoi (Lan 1, Lan 2) tu assets/chinhtri-data.js.
+/* Trang on trac nghiem theo bo cau hoi (window.CTR_SETS): /onchinhtri (chinhtri-data.js), /onnhapmon (nhapmon-data.js).
+   Bo co "groups" { so: ten } thi loc theo ten phan; khong co thi hien "Bai <so>".
    - On tap: lam theo thu tu goc, loc theo bai, cham ngay tung cau; tien do luu localStorage theo tung bo.
      "Lam lai cau sai" xoa lua chon cac cau dang sai va chi hien cac cau do de lam lai.
    - Thi thu: lay ngau nhien N cau, tron thu tu phuong an (phuong an "Ca 03.../Tat ca..." luon de cuoi),
@@ -34,7 +35,7 @@
     }
     return arr;
   }
-  function isTailOpt(text) { return /^(Cả|Tất cả)\b/i.test(text) && /(trên|đúng)\.?$/i.test(text); }
+  function isTailOpt(text) { return /^(Cả|Tất cả)\s/i.test(text) && /(trên|đúng|sai)\.?$/i.test(text); }
 
   /* Tien do on tap: picks[i] = chi so phuong an goc da chon (hoac null). */
   var store = {
@@ -59,6 +60,12 @@
     return seen.sort(function (a, b) { return a - b; });
   }
 
+  function groupName(s, b) { return s.groups ? s.groups[b] : "Bài " + b; }
+  function groupTag(s, b) { return lessons(s).length > 1 ? groupName(s, b) : ""; }
+  function examSizes(s) { return EXAM_SIZES.filter(function (n) { return n < s.qs.length; }); }
+  /* Bo it cau hon co de dang chon thi lay ca bo. */
+  function examSizeFor(s) { return state.examSize < s.qs.length ? state.examSize : 0; }
+
   /* ---------- Khung chung ---------- */
   var tabs = el("div", "ctr-tabs");
   tabs.setAttribute("role", "tablist");
@@ -69,7 +76,8 @@
 
   sets.forEach(function (s) {
     var ls = lessons(s);
-    var label = s.name + " · Bài " + ls[0] + "–" + ls[ls.length - 1] + " (" + s.qs.length + " câu)";
+    var range = s.groups ? "" : " · Bài " + ls[0] + "–" + ls[ls.length - 1];
+    var label = s.name + range + " (" + s.qs.length + " câu)";
     tabs.appendChild(btn("", label, function () { selectSet(s, true); },
       { role: "tab", "data-id": s.id }));
   });
@@ -102,22 +110,23 @@
     });
     modeRow.appendChild(modes);
     panel.appendChild(modeRow);
+    if (state.mode === "learn" && lessons(s).length < 2) return panel;
 
     var row = el("div", "ctr-row");
-    row.appendChild(el("span", "lbl", state.mode === "learn" ? "Bài" : "Số câu"));
+    row.appendChild(el("span", "lbl", state.mode === "exam" ? "Số câu" : s.groups ? "Phần" : "Bài"));
     var chips = el("div", "ctr-chips");
     if (state.mode === "learn") {
       [0].concat(lessons(s)).forEach(function (b) {
         var n = b ? s.qs.filter(function (q) { return q.b === b; }).length : s.qs.length;
-        chips.appendChild(btn("", (b ? "Bài " + b : "Tất cả") + " · " + n, function () {
+        chips.appendChild(btn("", (b ? groupName(s, b) : "Tất cả") + " · " + n, function () {
           state.bai = b; state.retry = null; draw();
         }, { "aria-pressed": state.bai === b ? "true" : "false" }));
       });
     } else {
-      EXAM_SIZES.forEach(function (n) {
+      examSizes(s).forEach(function (n) {
         chips.appendChild(btn("", n ? n + " câu ngẫu nhiên" : "Cả " + s.qs.length + " câu (trộn)", function () {
           state.examSize = n; state.exam = null; draw();
-        }, { "aria-pressed": state.examSize === n ? "true" : "false" }));
+        }, { "aria-pressed": examSizeFor(s) === n ? "true" : "false" }));
       });
     }
     row.appendChild(chips);
@@ -167,7 +176,7 @@
     if (!idx.length) list.appendChild(el("p", "empty", "Không có câu nào."));
     idx.forEach(function (i) {
       var q = s.qs[i];
-      var item = questionBox(i + 1, q, natural, state.bai ? "" : "Bài " + q.b);
+      var item = questionBox(i + 1, q, natural, state.bai ? "" : groupTag(s, q.b));
       item.buttons.forEach(function (b, pos) {
         b.addEventListener("click", function () {
           picks[i] = pos;
@@ -231,7 +240,7 @@
   function newExam() {
     var s = state.set;
     var all = shuffle(s.qs.map(function (q, i) { return i; }));
-    var n = state.examSize && state.examSize < all.length ? state.examSize : all.length;
+    var n = examSizeFor(s) || all.length;
     return {
       items: all.slice(0, n).map(function (i) {
         var q = s.qs[i];
@@ -277,7 +286,7 @@
 
     ex.items.forEach(function (it, k) {
       var q = s.qs[it.i];
-      var item = questionBox(k + 1, q, it.order, "Bài " + q.b);
+      var item = questionBox(k + 1, q, it.order, groupTag(s, q.b));
       if (ex.submitted) {
         markAnswer(item, q, it.order, it.pick);
       } else {
