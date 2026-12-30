@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261230">
+<link rel="stylesheet" href="/assets/site.css?v=20261108d">
 <style>
 :root{--flow-charge:#9E5A25;--flow-cap:#1D9E75;--flow-boost:#D85A30;}
 .post{max-width:760px;font-size:16px;line-height:1.65;}
@@ -249,6 +249,7 @@
       <svg viewBox="0 0 880 460" role="img" aria-labelledby="schT schD">
         <title id="schT">Sơ đồ mạch Boost 12V lên 24V dùng NE555 và IRFZ44N</title>
         <desc id="schD">Nguồn 12V qua cầu chì F1, tụ C1 và C4. NE555 phát xung với R1, R2, C2; chân 3 qua R3 vào cổng Q1, R5 kéo cổng xuống mass. Cuộn cảm L1 từ 12V tới cực máng Q1, diode D1 ra tụ C5 và tải. Zener D2 nối tiếp R6 từ ngõ ra vào cực gốc Q2, R7 kéo gốc xuống mass, cực thu Q2 kéo chân 4 của 555 (có R4 lên nguồn).</desc>
+        <defs><g id="gnd"><path class="w" d="M0 0V8M-10 8H10M-6 13H6M-2 18H2"/></g></defs>
         <path class="w" d="M60 50H80M112 50H560M60 420H830"/>
         <rect class="part" x="80" y="44" width="32" height="12"/>
         <circle class="term" cx="60" cy="50" r="4"/><circle class="term" cx="60" cy="420" r="4"/>
@@ -260,8 +261,8 @@
         <path class="w" d="M195 50V220M195 232V420"/><path class="w" d="M180 220H210M180 232H210" style="stroke-width:2.4"/>
         <text class="t" x="206" y="252">C4</text><text class="t" x="206" y="267">100nF</text>
         <path class="w" d="M270 50V70M270 110V185M270 225V320M270 332V420"/>
-        <rect class="zr-m" style="fill:var(--surface)" x="263" y="70" width="14" height="40"/><path class="zr" d="M270 70 L270 74.8 L276 77.3 L264 82.4 L276 87.5 L264 92.5 L276 97.6 L264 102.7 L270 105.2 L270 110"/><text class="t" x="282" y="94">R1 4,7k</text>
-        <rect class="zr-m" style="fill:var(--surface)" x="263" y="185" width="14" height="40"/><path class="zr" d="M270 185 L270 189.8 L276 192.3 L264 197.4 L276 202.5 L264 207.5 L276 212.6 L264 217.7 L270 220.2 L270 225"/><text class="t" x="282" y="209">R2 10k</text>
+        <rect class="part" x="263" y="70" width="14" height="40"/><text class="t" x="282" y="94">R1 4,7k</text>
+        <rect class="part" x="263" y="185" width="14" height="40"/><text class="t" x="282" y="209">R2 10k</text>
         <path class="w" d="M255 320H285M255 332H285" style="stroke-width:2.4"/><text class="t" x="290" y="331">C2 1,5nF</text>
         <path class="w" d="M270 170H350M270 255H320M320 240V270M320 240H350M320 270H350"/>
         <rect class="ic" x="350" y="140" width="120" height="160" rx="4"/>
@@ -271,24 +272,24 @@
         <text class="tm" x="384" y="294">1</text><text class="tm" x="444" y="294">5</text>
         <text class="tm" x="458" y="224">3</text>
         <path class="w" d="M380 50V140M380 300V420M440 50V58M440 88V140M440 300V350M440 362V420"/>
-        <rect class="zr-m" style="fill:var(--surface)" x="433" y="58" width="14" height="30"/><path class="zr" d="M440 58 L440 61.6 L446 63.5 L434 67.3 L446 71.1 L434 74.9 L446 78.7 L434 82.5 L440 84.4 L440 88"/><text class="t" x="452" y="70">R4 10k</text>
+        <rect class="part" x="433" y="58" width="14" height="30"/><text class="t" x="452" y="70">R4 10k</text>
         <path class="w" d="M425 350H455M425 362H455" style="stroke-width:2.4"/><text class="t" x="460" y="361">C3 10nF</text>
         <path class="w" d="M520 96V124" style="stroke-width:2.6"/>
         <path class="w" d="M520 104L508 100H440M520 116L508 120V132"/>
         <polygon points="508,120 515,113 517,121" style="fill:var(--ink)"/>
-        <path class="w" transform="translate(508 132)" d="M0 0V8M-10 8H10M-6 13H6M-2 18H2"/>
+        <use href="#gnd" x="508" y="132"/>
         <text class="t" x="478" y="184">Q2 BC547</text>
         <path class="w" d="M520 110H570M610 110H652a8 8 0 0 1 16 0H690M710 110H760M545 110V122M545 152V160"/>
-        <rect class="zr-m" style="fill:var(--surface)" x="570" y="103" width="40" height="14"/><path class="zr" d="M570 110 L574.8 110 L577.3 116 L582.4 104 L587.5 116 L592.5 104 L597.6 116 L602.7 104 L605.2 110 L610 110"/><text class="t" x="574" y="96">R6 1k</text>
-        <rect class="zr-m" style="fill:var(--surface)" x="538" y="122" width="14" height="30"/><path class="zr" d="M545 122 L545 125.6 L551 127.5 L539 131.3 L551 135.1 L539 138.9 L551 142.7 L539 146.5 L545 148.4 L545 152"/><text class="t" x="558" y="142">R7 10k</text>
-        <path class="w" transform="translate(545 160)" d="M0 0V8M-10 8H10M-6 13H6M-2 18H2"/>
+        <rect class="part" x="570" y="103" width="40" height="14"/><text class="t" x="574" y="96">R6 1k</text>
+        <rect class="part" x="538" y="122" width="14" height="30"/><text class="t" x="558" y="142">R7 10k</text>
+        <use href="#gnd" x="545" y="160"/>
         <polygon points="690,100 690,120 710,110" style="fill:var(--ink)"/>
         <path class="w" d="M706 98L710 100V120L714 122"/>
         <text class="t" x="684" y="94">D2 24V</text>
         <path class="w" d="M470 220H490M530 220H642M570 220V250M570 290V298"/>
-        <rect class="zr-m" style="fill:var(--surface)" x="490" y="213" width="40" height="14"/><path class="zr" d="M490 220 L494.8 220 L497.3 226 L502.4 214 L507.5 226 L512.5 214 L517.6 226 L522.7 214 L525.2 220 L530 220"/><text class="t" x="492" y="206">R3 22Ω</text>
-        <rect class="zr-m" style="fill:var(--surface)" x="563" y="250" width="14" height="40"/><path class="zr" d="M570 250 L570 254.8 L576 257.3 L564 262.4 L576 267.5 L564 272.5 L576 277.6 L564 282.7 L570 285.2 L570 290"/><text class="t" x="582" y="274">R5 10k</text>
-        <path class="w" transform="translate(570 298)" d="M0 0V8M-10 8H10M-6 13H6M-2 18H2"/>
+        <rect class="part" x="490" y="213" width="40" height="14"/><text class="t" x="492" y="206">R3 22Ω</text>
+        <rect class="part" x="563" y="250" width="14" height="40"/><text class="t" x="582" y="274">R5 10k</text>
+        <use href="#gnd" x="570" y="298"/>
         <path class="w" d="M560 50a10 10 0 0 1 20 0a10 10 0 0 1 20 0a10 10 0 0 1 20 0a10 10 0 0 1 20 0M640 50H690M714 50H830V190M830 260V420"/>
         <text class="t" x="560" y="30">L1 100µH ≥4A</text>
         <polygon points="690,38 690,62 714,50" style="fill:var(--ink)"/><path class="w" d="M714 38V62"/>

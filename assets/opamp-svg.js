@@ -10,20 +10,12 @@
   }
   function tsub(t) { return '<tspan class="op-sub" dy="3">' + t + "</tspan>"; }
   function wire(d, cls) { return '<path class="' + (cls || "op-w") + '" d="' + d + '"/>'; }
-  /** Dien tro zigzag dai len, bat dau tai (x, y); v = true: doc xuong, false: ngang sang phai. */
-  function zigzag(x, y, len, v) {
-    var lead = len * 0.12, step = (len - 2 * lead) / 12, d = "M" + x + " " + y;
-    function to(a, o) { d += "L" + Math.round((v ? x + o : x + a) * 10) / 10 + " " + Math.round((v ? y + a : y + o) * 10) / 10; }
-    to(lead, 0);
-    for (var i = 0; i < 6; i++) to(lead + step * (2 * i + 1), i % 2 ? -8 : 8);
-    to(len - lead, 0); to(len, 0);
-    return d;
-  }
+  function rect(x, y, w, h) { return '<rect class="op-r" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3"/>'; }
   function resH(x, y, sub, k, below) {       // x, y = tam dien tro
-    return wire(zigzag(x - 25, y, 50, false)) + text(x, below ? y + 26 : y - 15, "R", sub, " = " + num(k) + " kΩ", "op-b", "middle");
+    return rect(x - 25, y - 9, 50, 18) + text(x, below ? y + 26 : y - 15, "R", sub, " = " + num(k) + " kΩ", "op-b", "middle");
   }
   function resV(x, y, sub, k, left) {        // y = canh tren
-    return wire(zigzag(x, y, 40, true)) + text(left ? x - 16 : x + 16, y + 25, "R", sub, " = " + num(k) + " kΩ", "op-b", left ? "end" : "start");
+    return rect(x - 9, y, 18, 40) + text(left ? x - 16 : x + 16, y + 25, "R", sub, " = " + num(k) + " kΩ", "op-b", left ? "end" : "start");
   }
   function amp(x, y, n, plusTop) {           // y = ngo ra
     return '<path class="op-r" stroke-linejoin="round" d="M' + x + " " + (y - 36) + "V" + (y + 36) + "L" + (x + 60) + " " + y + 'Z"/>' +

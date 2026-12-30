@@ -20,15 +20,6 @@
   function svgRoot(w, h, aria, cls) {
     return s("svg", { viewBox: "0 0 " + w + " " + h, "class": "dd-svg " + (cls || ""), role: "img", "aria-label": aria });
   }
-  /** Dien tro zigzag dai len, bat dau tai (x, y); v = true: doc xuong, false: ngang sang phai. */
-  function zigzag(x, y, len, v) {
-    var lead = len * 0.12, step = (len - 2 * lead) / 12, d = "M" + x + " " + y;
-    function to(a, o) { d += "L" + Math.round((v ? x + o : x + a) * 10) / 10 + " " + Math.round((v ? y + a : y + o) * 10) / 10; }
-    to(lead, 0);
-    for (var i = 0; i < 6; i++) to(lead + step * (2 * i + 1), i % 2 ? -8 : 8);
-    to(len - lead, 0); to(len, 0);
-    return d;
-  }
   function line(g, x1, y1, x2, y2, cls) { return s("line", { x1: x1, y1: y1, x2: x2, y2: y2, "class": cls || "dd-wire" }, g); }
   function label(g, x, y, main, sub, anchor, cls) {
     var t = s("text", { x: x, y: y, "text-anchor": anchor || "start", "class": cls || "" }, g);
@@ -78,7 +69,7 @@
     line(g, xs, top, xd, top); diodeH(g, xd, top, !neg); line(g, xd + 36, top, xr, top);
     label(g, xd + 18, top - 18, "D", "", "middle");
     // Tai
-    line(g, xr, top, xr, 90); s("path", { d: zigzag(xr, 90, 52, true), "class": "dd-wire", fill: "none" }, g); line(g, xr, 142, xr, bot);
+    line(g, xr, top, xr, 90); s("rect", { x: xr - 9, y: 90, width: 18, height: 52, rx: 1.5, "class": "dd-res" }, g); line(g, xr, 142, xr, bot);
     label(g, xr - 16, 121, "R", "L", "end");
     line(g, xs, bot, xr, bot);
     // V_O

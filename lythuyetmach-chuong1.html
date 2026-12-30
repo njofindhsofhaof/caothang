@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261230">
+<link rel="stylesheet" href="/assets/site.css?v=20261108d">
 <link rel="stylesheet" href="/assets/quiz.css?v=1">
 <style>
 .post{max-width:760px;font-size:16px;line-height:1.65;}
@@ -542,7 +542,7 @@
           <circle class="src" cx="80" cy="120" r="22"/>
           <text class="b" x="80" y="115" text-anchor="middle">+</text>
           <text class="b" x="80" y="136" text-anchor="middle">−</text>
-          <rect class="zr-m" x="427" y="85" width="26" height="70"/><path class="zr" d="M440 85 L440 93.4 L448 97.8 L432 106.7 L448 115.6 L432 124.4 L448 133.3 L432 142.2 L440 146.6 L440 155"/>
+          <rect class="part" x="427" y="85" width="26" height="70" rx="3"/>
           <circle class="src" cx="260" cy="50" r="16"/>
           <text class="b" x="260" y="55" text-anchor="middle">A</text>
           <text class="b warm" id="ohmUt" x="114" y="125">U = 12 V</text>
@@ -571,8 +571,8 @@
           <g id="spSer">
             <path class="w" d="M70 103 L70 50 L490 50 L490 200 L70 200 L70 147"/>
             <path class="ov" id="spSerF" d="M70 103 L70 50 L490 50 L490 200 L70 200 L70 147"/>
-            <rect class="zr-m" x="170" y="38" width="80" height="24"/><path class="zr" d="M170 50 L179.6 50 L184.7 58 L194.8 42 L204.9 58 L215.1 42 L225.2 58 L235.3 42 L240.4 50 L250 50"/>
-            <rect class="zr-m" x="330" y="38" width="80" height="24"/><path class="zr" d="M330 50 L339.6 50 L344.7 58 L354.8 42 L364.9 58 L375.1 42 L385.2 58 L395.3 42 L400.4 50 L410 50"/>
+            <rect class="part" x="170" y="38" width="80" height="24" rx="3"/>
+            <rect class="part" x="330" y="38" width="80" height="24" rx="3"/>
             <text class="b" id="spSR1" x="210" y="28" text-anchor="middle">R₁ = 4 Ω</text>
             <text class="b" id="spSR2" x="370" y="28" text-anchor="middle">R₂ = 12 Ω</text>
             <text class="b warm" id="spSU1" x="210" y="84" text-anchor="middle">U₁ = 3 V</text>
@@ -584,8 +584,8 @@
             <path class="ov" id="spPF" d="M70 103 L70 50 L280 50 M280 200 L70 200 L70 147"/>
             <path class="ov c-w" id="spP1" d="M280 50 L280 200"/>
             <path class="ov c-g" id="spP2" d="M280 50 L450 50 L450 200 L280 200"/>
-            <rect class="zr-m" x="268" y="98" width="24" height="54"/><path class="zr" d="M280 98 L280 104.5 L288 107.9 L272 114.7 L288 121.6 L272 128.4 L288 135.3 L272 142.1 L280 145.5 L280 152"/>
-            <rect class="zr-m" x="438" y="98" width="24" height="54"/><path class="zr" d="M450 98 L450 104.5 L458 107.9 L442 114.7 L458 121.6 L442 128.4 L458 135.3 L442 142.1 L450 145.5 L450 152"/>
+            <rect class="part" x="268" y="98" width="24" height="54" rx="3"/>
+            <rect class="part" x="438" y="98" width="24" height="54" rx="3"/>
             <circle class="node" cx="280" cy="50" r="5"/>
             <circle class="node" cx="280" cy="200" r="5"/>
             <text class="b" id="spPR1" x="300" y="118">R₁ = 4 Ω</text>
@@ -687,7 +687,7 @@
           <text class="b" x="40" y="120" text-anchor="middle">+</text><text class="b" x="40" y="141" text-anchor="middle">−</text>
           <text class="b" x="70" y="130">E</text>
           <text class="s" x="40" y="222" text-anchor="middle">E = 12 V</text>
-          <rect class="zr-m" x="160" y="40" width="50" height="20"/><path class="zr" d="M160 50 L166 50 L169.2 58 L175.5 42 L181.8 58 L188.2 42 L194.5 58 L200.8 42 L204 50 L210 50"/>
+          <rect class="part" x="160" y="40" width="50" height="20" rx="3"/>
           <text class="s" x="185" y="32" text-anchor="middle">R = 4 Ω</text>
           <g class="iarr hide" id="rcArr"><path id="rcA1" d="M-9 -8 L9 0 L-9 8 Z" transform="translate(230 180) rotate(90)"/><path id="rcA2" d="M-9 -8 L9 0 L-9 8 Z" transform="translate(160 200) rotate(180)"/></g>
           <text class="s" id="rcDir" x="112" y="232">i = 0: không có dòng</text>
@@ -760,7 +760,7 @@
           <text class="b" x="40" y="120" text-anchor="middle">+</text><text class="b" x="40" y="141" text-anchor="middle">−</text>
           <text class="b" x="70" y="130">E</text>
           <text class="s" x="40" y="222" text-anchor="middle">E = 12 V</text>
-          <rect class="zr-m" x="160" y="40" width="50" height="20"/><path class="zr" d="M160 50 L166 50 L169.2 58 L175.5 42 L181.8 58 L188.2 42 L194.5 58 L200.8 42 L204 50 L210 50"/>
+          <rect class="part" x="160" y="40" width="50" height="20" rx="3"/>
           <text class="s" x="185" y="32" text-anchor="middle">R = 4 Ω</text>
           <g class="iarr hide" id="rlArr"><path id="rlA1" d="M-9 -8 L9 0 L-9 8 Z" transform="translate(230 180) rotate(90)"/><path id="rlA2" d="M-9 -8 L9 0 L-9 8 Z" transform="translate(160 200) rotate(180)"/></g>
           <text class="s" id="rlDir" x="112" y="232">i = 0: không có dòng</text>
@@ -830,7 +830,7 @@
           <g class="ray" id="powRay"><line x1="140" y1="18" x2="140" y2="6"/><line x1="82" y1="42" x2="72" y2="34"/><line x1="198" y1="42" x2="208" y2="34"/><line x1="72" y1="88" x2="58" y2="90"/><line x1="208" y1="88" x2="222" y2="90"/></g>
           <circle class="bulb" id="powBulb" cx="140" cy="80" r="48"/>
           <path class="w" d="M126 122 L126 94 L134 74 L140 94 L146 74 L154 94 L154 122"/>
-          <rect class="zr-m" x="120" y="128" width="40" height="30"/><path class="zr" d="M120 143 L124.8 143 L127.3 151 L132.4 135 L137.5 151 L142.5 135 L147.6 151 L152.7 135 L155.2 143 L160 143"/>
+          <rect class="part" x="120" y="128" width="40" height="30" rx="4"/>
           <path class="w" d="M120 138 L160 138 M120 148 L160 148"/>
           <text class="b" id="powUt" x="250" y="56">U = 12 V</text>
           <rect class="track" x="350" y="44" width="180" height="14" rx="7"/>
@@ -981,9 +981,9 @@
           <path class="ov c-w" id="khF1" d="M276 230 L60 230 L60 40 L276 40"/>
           <path class="ov c-g" id="khF2" d="M284 230 L500 230 L500 40 L284 40"/>
           <path class="ov" id="khF3" d="M280 46 L280 224"/>
-          <rect class="zr-m" x="140" y="28" width="80" height="24"/><path class="zr" d="M140 40 L149.6 40 L154.7 48 L164.8 32 L174.9 48 L185.1 32 L195.2 48 L205.3 32 L210.4 40 L220 40"/>
-          <rect class="zr-m" x="340" y="28" width="80" height="24"/><path class="zr" d="M340 40 L349.6 40 L354.7 48 L364.8 32 L374.9 48 L385.1 32 L395.2 48 L405.3 32 L410.4 40 L420 40"/>
-          <rect class="zr-m" x="268" y="105" width="24" height="60"/><path class="zr" d="M280 105 L280 112.2 L288 116 L272 123.6 L288 131.2 L272 138.8 L288 146.4 L272 154 L280 157.8 L280 165"/>
+          <rect class="part" x="140" y="28" width="80" height="24" rx="3"/>
+          <rect class="part" x="340" y="28" width="80" height="24" rx="3"/>
+          <rect class="part" x="268" y="105" width="24" height="60" rx="3"/>
           <circle class="src" cx="60" cy="135" r="22"/>
           <text class="b" x="60" y="130" text-anchor="middle">+</text><text class="b" x="60" y="151" text-anchor="middle">−</text>
           <circle class="src" cx="500" cy="135" r="22"/>

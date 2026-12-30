@@ -4,7 +4,7 @@
   "use strict";
 
   var NS = "http://www.w3.org/2000/svg";
-  var CX = 200, GAP = 84, RH = 46, TAP_X = 372;
+  var CX = 200, GAP = 84, RW = 18, RH = 46, TAP_X = 372;
   var RIGHT = TAP_X + 48;
   var C = root.PA_CALC;
 
@@ -44,17 +44,8 @@
     s("path", { d: "M" + (x - 5) + " " + (y - 8) + "L" + (x + 5) + " " + (y - 8) + "L" + x + " " + y + "Z", "class": cls }, g);
   }
 
-  /** Dien tro zigzag dai len, bat dau tai (x, y); v = true: doc xuong, false: ngang sang phai. */
-  function zigzag(x, y, len, v) {
-    var lead = len * 0.12, step = (len - 2 * lead) / 12, d = "M" + x + " " + y;
-    function to(a, o) { d += "L" + Math.round((v ? x + o : x + a) * 10) / 10 + " " + Math.round((v ? y + a : y + o) * 10) / 10; }
-    to(lead, 0);
-    for (var i = 0; i < 6; i++) to(lead + step * (2 * i + 1), i % 2 ? -8 : 8);
-    to(len - lead, 0); to(len, 0);
-    return d;
-  }
   function resistor(g, x, top) {
-    s("path", { d: zigzag(x, top, RH, true), "class": "pa-wire", fill: "none" }, g);
+    s("rect", { x: x - RW / 2, y: top, width: RW, height: RH, rx: 1.5, "class": "pa-res" }, g);
   }
 
   function dot(g, x, y) { s("circle", { cx: x, cy: y, r: 3.2, "class": "pa-dot" }, g); }

@@ -37,7 +37,17 @@ const E12 = [1, 10, 100, 1000].flatMap((m) => [10, 12, 15, 18, 22, 27, 33, 39, 4
 const nearest = (r) => E12.reduce((b, v) => (Math.abs(v - r) < Math.abs(b - r) ? v : b));
 const pt = (p) => `<span class="dt-pt">(${vn(p)} đ)</span>`;
 const step = (title, p, ...lines) => `<h4>${title}${p ? ` ${pt(p)}` : ''}</h4>\n${lines.map((l) => `<p>${l}</p>`).join('\n')}`;
-const fig = (svg, cap) => `<figure>${svg}<figcaption>${cap}</figcaption></figure>`;
+/* De thi thu ve dien tro zigzag nhu trong vo; cac ham ve dung chung van tra ve o chu nhat nen doi lai o day. */
+const WIRE = { 'dd-res': 'dd-wire', 'pa-res': 'pa-wire', 'op-r': 'op-w' };
+const zigzag = (svg) => String(svg).replace(/<rect\b[^>]*class="(dd-res|pa-res|op-r)"[^>]*(?:\/>|><\/rect>)/g, (tag, cls) => {
+  const [x, y, w, h] = ['x', 'y', 'width', 'height'].map((k) => Number(tag.match(new RegExp(` ${k}="([^"]+)"`))[1]));
+  const down = h > w, len = down ? h : w, lead = len * 0.12, step = (len - 2 * lead) / 12;
+  const pts = [[0, 0], [lead, 0], ...[0, 1, 2, 3, 4, 5].map((i) => [lead + step * (2 * i + 1), i % 2 ? -8 : 8]), [len - lead, 0], [len, 0]];
+  const r1 = (n) => Math.round(n * 10) / 10;
+  const d = pts.map(([a, o]) => (down ? `${r1(x + w / 2 + o)} ${r1(y + a)}` : `${r1(x + a)} ${r1(y + h / 2 + o)}`)).join('L');
+  return `<path d="M${d}" class="${WIRE[cls]}" fill="none"></path>`;
+});
+const fig = (svg, cap) => `<figure>${zigzag(svg)}<figcaption>${cap}</figcaption></figure>`;
 /* moi cau: { title, points, minutes, intro, figure, asks: [[noi dung, diem]], solution } */
 
 const part12 = (sym, val) => [identify(sym, { step, ans }), reading(val, { step, ans })];

@@ -19,17 +19,8 @@
     if (sub) { var ts = s("tspan", { dy: 4, "class": "dd-sub" }, t); ts.textContent = sub; }
     return t;
   }
-  /** Dien tro zigzag dai len, bat dau tai (x, y); v = true: doc xuong, false: ngang sang phai. */
-  function zigzag(x, y, len, v) {
-    var lead = len * 0.12, step = (len - 2 * lead) / 12, d = "M" + x + " " + y;
-    function to(a, o) { d += "L" + Math.round((v ? x + o : x + a) * 10) / 10 + " " + Math.round((v ? y + a : y + o) * 10) / 10; }
-    to(lead, 0);
-    for (var i = 0; i < 6; i++) to(lead + step * (2 * i + 1), i % 2 ? -8 : 8);
-    to(len - lead, 0); to(len, 0);
-    return d;
-  }
-  function resV(g, x, y, h) { s("path", { d: zigzag(x, y, h, true), "class": "dd-wire", fill: "none" }, g); }
-  function resH(g, x, y, w) { s("path", { d: zigzag(x, y, w, false), "class": "dd-wire", fill: "none" }, g); }
+  function resV(g, x, y, h) { s("rect", { x: x - 9, y: y, width: 18, height: h, rx: 1.5, "class": "dd-res" }, g); }
+  function resH(g, x, y, w) { s("rect", { x: x, y: y - 9, width: w, height: 18, rx: 1.5, "class": "dd-res" }, g); }
   function dot(g, x, y) { s("circle", { cx: x, cy: y, r: 3.2, "class": "dd-dot" }, g); }
   function arrowDown(g, x, y) { wire(g, "M" + (x - 4) + " " + (y - 7) + "h8l-4 7Z", "dd-cur"); }
   function loopMark(g, x, y, n) {
