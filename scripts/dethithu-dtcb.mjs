@@ -45,7 +45,9 @@ const zigzag = (svg) => String(svg).replace(/<rect\b[^>]*class="(dd-res|pa-res|o
   const pts = [[0, 0], [lead, 0], ...[0, 1, 2, 3, 4, 5].map((i) => [lead + step * (2 * i + 1), i % 2 ? -8 : 8]), [len - lead, 0], [len, 0]];
   const r1 = (n) => Math.round(n * 10) / 10;
   const d = pts.map(([a, o]) => (down ? `${r1(x + w / 2 + o)} ${r1(y + a)}` : `${r1(x + a)} ${r1(y + h / 2 + o)}`)).join('L');
-  return `<path d="M${d}" class="${WIRE[cls]}" fill="none"></path>`;
+  /* nen che day dan chay xuyen qua cho dat dien tro */
+  const cover = `<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:var(--surface-2)"></rect>`;
+  return `${cover}<path d="M${d}" class="${WIRE[cls]}" fill="none"></path>`;
 });
 const fig = (svg, cap) => `<figure>${zigzag(svg)}<figcaption>${cap}</figcaption></figure>`;
 /* moi cau: { title, points, minutes, intro, figure, asks: [[noi dung, diem]], solution } */
