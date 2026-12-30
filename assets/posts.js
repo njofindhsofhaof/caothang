@@ -503,9 +503,9 @@ window.CT_POSTS = [
   },
   {
     section: "ontap",
-    title: "Đề ôn thi môn Đo lường điện",
-    desc: "86 câu trắc nghiệm theo 4 chương có giải thích và 3 câu tự luận: sai số, Shunt vạn năng, điện trở phụ vạn năng, giải từng bước.",
-    short: "Đề ôn thi ĐLĐ: 86 câu trắc nghiệm và 3 câu tự luận có lời giải.",
+    title: "Ôn thi trắc nghiệm môn Đo lường điện",
+    desc: "86 câu trắc nghiệm theo 4 chương: tổng quan và sai số, cơ cấu chỉ thị, đo dòng và áp, đo điện trở. Chọn đáp án là có giải thích ngay.",
+    short: "Ôn thi trắc nghiệm ĐLĐ: 86 câu theo 4 chương, có giải thích.",
     date: "2026-12-29",
     href: "/onthidoluongdien",
     parent: "/doluongdien"

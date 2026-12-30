@@ -115,7 +115,7 @@
 </article>
 <article class="kh-prob pa-prob ss-prob" id="de1c2">
 <div class="kh-head"><span class="kh-num">Câu 2 · 2 điểm · 13 phút</span><h4 class="kh-ask">Ampe kế dùng Shunt vạn năng</h4></div>
-<p class="ss-ask">Cho mạch đo như hình vẽ. Cơ cấu đo từ điện có I<sub>gm</sub> = 50 µA, R<sub>g</sub> = 1,9 kΩ. Ampe kế có 3 tầm đo: I<sub>A</sub> = 1 mA; I<sub>B</sub> = 10 mA; I<sub>C</sub> = 100 mA.</p>
+<p class="ss-ask">Một ampe kế DC dùng cơ cấu đo từ điện có R<sub>g</sub> = 2,7 kΩ; I<sub>gm</sub> = 100 µA, mở rộng tầm đo bằng mạch Shunt vạn năng như hình với 3 tầm đo: tầm A (I<sub>A</sub> = 1 mA), tầm B (I<sub>B</sub> = 10 mA), tầm C (I<sub>C</sub> = 50 mA).</p>
 <figure>
 <svg class="il" viewBox="0 0 600 240" role="img" aria-label="Mạch Shunt vạn năng: R1, R2, R3 nối tiếp, cả chuỗi song song với cơ cấu; các điểm A, B, C lấy ra từ chuỗi, khoá S chọn thang đo">
 <path class="wire" d="M30 140 H140 M180 140 H290 M330 140 H400 M440 140 H480 M100 140 V60 H200 M240 60 H300 M340 60 H480 V140 M480 140 V165 H522 M360 140 V190 H522 M230 140 V215 H522"/>
@@ -128,11 +128,29 @@
 <text x="150" y="124">R<tspan class="sub" dy="3">1</tspan></text><text x="300" y="124">R<tspan class="sub" dy="3">2</tspan></text><text x="410" y="124">R<tspan class="sub" dy="3">3</tspan></text><text x="208" y="44">R<tspan class="sub" dy="3">g</tspan></text></g>
 <path class="arr-ac" d="M246 52 H284 M276 46 L284 52 L276 58"/><text class="b ac" x="258" y="42">I<tspan class="sub" dy="3">g</tspan></text><path class="arr-ac" d="M40 132 H80 M72 126 L80 132 L72 138"/><text class="b ac" x="52" y="122">I</text><path class="arr-ac" d="M104 158 H134 M126 152 L134 158 L126 164"/><text class="b ac" x="112" y="178">I<tspan class="sub" dy="3">s</tspan></text>
 </svg>
-<figcaption>Mạch đo dòng điện dùng Shunt vạn năng</figcaption>
+<figcaption>Mạch đo dòng điện mở rộng tầm đo dùng điện trở Shunt vạn năng</figcaption>
 </figure>
-<ul class="pa-asks"><li>a. Tính tổng điện trở R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>. <span class="dt-pt">(0,5 đ)</span></li><li>b. Tính giá trị từng điện trở R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub>. <span class="dt-pt">(1 đ)</span></li><li>c. Ở tầm B, kim lệch 3/4 thang đo. Tính dòng điện cần đo và dòng điện qua cơ cấu. <span class="dt-pt">(0,5 đ)</span></li></ul>
+<ul class="pa-asks"><li>a. Tính tổng điện trở R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>. <span class="dt-pt">(0,4 đ)</span></li><li>b. Tính giá trị từng điện trở R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub>. <span class="dt-pt">(0,8 đ)</span></li><li>c. Ở tầm đo B, kim lệch 30% FSD (FSD: độ lệch tối đa của kim). Tính dòng điện cần đo và dòng điện qua cơ cấu đo. <span class="dt-pt">(0,4 đ)</span></li><li>d. Giữ nguyên dòng điện cần đo ở câu c, nếu chuyển sang tầm A và tầm C thì kim lệch bao nhiêu phần trăm FSD? Nhận xét và cho biết nên dùng tầm đo nào. <span class="dt-pt">(0,4 đ)</span></li></ul>
 <details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
-<h4>a. Tổng điện trở <span class="dt-pt">(0,5 đ)</span></h4><p>Đổi I<sub>gm</sub> = 50 µA = 0,05 mA. Khóa S ở A: cả ba điện trở làm Shunt, song song với R<sub>g</sub>.</p><p>R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = <span class="frac"><span>I<sub>gm</sub> · R<sub>g</sub></span><span>I<sub>A</sub> − I<sub>gm</sub></span></span> = <span class="frac"><span>0,05 · 1900</span><span>1 − 0,05</span></span> = <span class="ans">100 Ω</span></p><h4>b. Từng điện trở <span class="dt-pt">(1 đ)</span></h4><p>Khóa S ở B: Shunt là R<sub>1</sub> + R<sub>2</sub>, còn R<sub>3</sub> nối tiếp với R<sub>g</sub>:</p><p>(I<sub>B</sub> − I<sub>gm</sub>)(R<sub>1</sub> + R<sub>2</sub>) = I<sub>gm</sub>(R<sub>g</sub> + R<sub>3</sub>)</p><p>⇒ R<sub>1</sub> + R<sub>2</sub> = <span class="frac"><span>I<sub>gm</sub>(R<sub>g</sub> + R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>)</span><span>I<sub>B</sub></span></span> = <span class="frac"><span>0,05 · (1900 + 100)</span><span>10</span></span> = 10 Ω</p><p>Khóa S ở C, tương tự: R<sub>1</sub> = <span class="frac"><span>0,05 · (1900 + 100)</span><span>100</span></span> = <span class="ans">1 Ω</span></p><p>R<sub>2</sub> = 10 − 1 = <span class="ans">9 Ω</span></p><p>R<sub>3</sub> = 100 − 10 = <span class="ans">90 Ω</span></p><p>Kiểm tra tầm C: Shunt 99,95 mA × 1 Ω = 99,95 mV; nhánh cơ cấu 0,05 mA × 1999 Ω = 99,95 mV ✓</p><h4>c. Tầm B, kim lệch 3/4 <span class="dt-pt">(0,5 đ)</span></h4><p>I = 3/4 · 10 = <span class="ans">7,5 mA</span></p><p>I<sub>g</sub> = 3/4 · 50 = <span class="ans">37,5 µA</span></p>
+<h4>a. Tổng điện trở (khóa S ở A) <span class="dt-pt">(0,4 đ)</span></h4>
+<p>Cả ba điện trở làm Shunt, song song với R<sub>g</sub>. Đổi: I<sub>gm</sub> = 100 µA = 0,1 mA.</p>
+<p>R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = <span class="frac"><span>I<sub>gm</sub> · R<sub>g</sub></span><span>I<sub>A</sub> − I<sub>gm</sub></span></span> = <span class="frac"><span>0,1 × 2700</span><span>1 − 0,1</span></span> = <span class="ans">300 Ω</span></p>
+<h4>b. Từng điện trở <span class="dt-pt">(0,8 đ)</span></h4>
+<p>Tầm B: Shunt là R<sub>1</sub> + R<sub>2</sub>, còn R<sub>3</sub> nối tiếp với R<sub>g</sub>. Hai nhánh cùng điện áp:</p>
+<p>(I<sub>B</sub> − I<sub>gm</sub>)(R<sub>1</sub> + R<sub>2</sub>) = I<sub>gm</sub>(R<sub>g</sub> + R<sub>3</sub>)</p>
+<p>Cộng I<sub>gm</sub>(R<sub>1</sub> + R<sub>2</sub>) vào hai vế: I<sub>B</sub> (R<sub>1</sub> + R<sub>2</sub>) = I<sub>gm</sub>(R<sub>g</sub> + R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>) = 0,1 mA × (2700 + 300) Ω = 300 mV</p>
+<p>R<sub>1</sub> + R<sub>2</sub> = <span class="frac"><span>300 mV</span><span>10 mA</span></span> = 30 Ω</p>
+<p>Tầm C, làm tương tự với Shunt là R<sub>1</sub>: R<sub>1</sub> = <span class="frac"><span>300 mV</span><span>50 mA</span></span> = <span class="ans">6 Ω</span></p>
+<p>R<sub>2</sub> = 30 − 6 = <span class="ans">24 Ω</span></p>
+<p>R<sub>3</sub> = 300 − 30 = <span class="ans">270 Ω</span></p>
+<p>Kiểm tra tầm C: Shunt có 49,9 mA × 6 Ω = 299,4 mV; nhánh cơ cấu có 0,1 mA × (2700 + 24 + 270) Ω = 299,4 mV ✓</p>
+<h4>c. Tầm B, kim lệch 30% FSD <span class="dt-pt">(0,4 đ)</span></h4>
+<p>Dòng cần đo: I = 30% × 10 mA = <span class="ans">3 mA</span></p>
+<p>Dòng qua cơ cấu: I<sub>g</sub> = 30% × 100 µA = <span class="ans">30 µA</span></p>
+<h4>d. Chuyển tầm, vẫn đo 3 mA <span class="dt-pt">(0,4 đ)</span></h4>
+<p>Tầm A: <span class="frac"><span>3</span><span>1</span></span> × 100% = <span class="ans">300% FSD</span>, kim vượt quá thang. Dòng qua cơ cấu là 300 µA, gấp 3 lần I<sub>gm</sub>, có thể làm hỏng cơ cấu.</p>
+<p>Tầm C: <span class="frac"><span>3</span><span>50</span></span> × 100% = <span class="ans">6% FSD</span>, kim lệch quá ít nên khó đọc và sai số lớn.</p>
+<p>Nhận xét: <span class="ans">nên dùng tầm B (10 mA)</span>, là tầm nhỏ nhất vẫn lớn hơn 3 mA, kim lệch 30% FSD.</p>
 </div></details>
 </article>
 <article class="kh-prob pa-prob ss-prob" id="de1c3">
@@ -274,10 +292,18 @@
 <h2 class="ss-part">Đề 3 · Phần 2: Tự luận (7 điểm)</h2>
 <p class="ss-ask">Chương 1 và 2: Câu 1 (2 điểm). Chương 3: Câu 2, 3, 4 (5 điểm).</p>
 <article class="kh-prob pa-prob ss-prob" id="de3c1">
-<div class="kh-head"><span class="kh-num">Câu 1 · 2 điểm · 13 phút</span><h4 class="kh-ask">Chuẩn hoá trong đo lường và giới hạn sai số</h4></div>
-<ul class="pa-asks"><li>a. Vì sao phải chuẩn hoá (kiểm định) thiết bị đo? Kể tên các cấp chuẩn hoá từ cao xuống thấp. <span class="dt-pt">(1 đ)</span></li><li>b. Một ampe kế có cấp chính xác 1,5 và tầm đo 10 A, khi đo kim chỉ 6 A. Tính sai số tuyệt đối lớn nhất, sai số tương đối lớn nhất của phép đo và khoảng giá trị của dòng điện cần đo. <span class="dt-pt">(1 đ)</span></li></ul>
+<div class="kh-head"><span class="kh-num">Câu 1 · 2 điểm · 13 phút</span><h4 class="kh-ask">Chuẩn hoá trong đo lường, sai số và chọn tầm đo</h4></div>
+<ul class="pa-asks"><li>a. Vì sao phải chuẩn hoá (kiểm định) thiết bị đo? Kể tên các cấp chuẩn hoá từ cao xuống thấp. <span class="dt-pt">(1 đ)</span></li><li>b. Một vôn kế có cấp chính xác 1,0 với hai tầm đo 50 V và 250 V. Dùng vôn kế này để đo một điện áp khoảng 40 V. Tính sai số tuyệt đối lớn nhất ΔU<sub>max</sub> của vôn kế ở mỗi tầm đo. <span class="dt-pt">(0,4 đ)</span></li><li>c. Tính sai số tương đối lớn nhất δ<sub>U</sub> của kết quả đo 40 V ở mỗi tầm đo. <span class="dt-pt">(0,4 đ)</span></li><li>d. Nên chọn tầm đo nào? Giải thích. <span class="dt-pt">(0,2 đ)</span></li></ul>
 <details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
-<h4>a. Chuẩn hoá <span class="dt-pt">(1 đ)</span></h4><p>Vận chuyển và sử dụng làm thiết bị đo giảm độ chính xác, nên phải định kỳ so với thiết bị chuẩn có cấp cao hơn để bảo đảm kết quả đo tin cậy.</p><p>4 cấp: (1) chuẩn quốc tế; (2) chuẩn quốc gia; (3) chuẩn khu vực; (4) chuẩn phòng thí nghiệm.</p><h4>b. Giới hạn sai số <span class="dt-pt">(1 đ)</span></h4><p>ΔI<sub>max</sub> = <span class="frac"><span>CCX · I<sub>max</sub></span><span>100</span></span> = <span class="frac"><span>1,5 · 10</span><span>100</span></span> = <span class="ans">0,15 A</span></p><p>δ<sub>I</sub> = <span class="frac"><span>0,15</span><span>6</span></span> · 100% = <span class="ans">2,5%</span></p><p>I = 6 ± 0,15 (A) ⇒ <span class="ans">I ∈ [5,85 A; 6,15 A]</span></p>
+<h4>a. Chuẩn hoá <span class="dt-pt">(1 đ)</span></h4><p>Vận chuyển và sử dụng làm thiết bị đo giảm độ chính xác, nên phải định kỳ so với thiết bị chuẩn có cấp cao hơn để bảo đảm kết quả đo tin cậy.</p><p>4 cấp: (1) chuẩn quốc tế; (2) chuẩn quốc gia; (3) chuẩn khu vực; (4) chuẩn phòng thí nghiệm.</p><h4>b. Sai số tuyệt đối lớn nhất <span class="dt-pt">(0,4 đ)</span></h4>
+<p>ΔU<sub>max</sub> = cấp chính xác (%) × tầm đo</p>
+<p>Tầm 50 V: ΔU<sub>max</sub> = 1% × 50 = <span class="ans">0,5 V</span></p>
+<p>Tầm 250 V: ΔU<sub>max</sub> = 1% × 250 = <span class="ans">2,5 V</span></p>
+<h4>c. Sai số tương đối lớn nhất khi đo 40 V <span class="dt-pt">(0,4 đ)</span></h4>
+<p>Tầm 50 V: δ<sub>U</sub> = <span class="frac"><span>ΔU<sub>max</sub></span><span>U</span></span> × 100% = <span class="frac"><span>0,5</span><span>40</span></span> × 100% = <span class="ans">1,25%</span></p>
+<p>Tầm 250 V: δ<sub>U</sub> = <span class="frac"><span>2,5</span><span>40</span></span> × 100% = <span class="ans">6,25%</span></p>
+<h4>d. Chọn tầm đo <span class="dt-pt">(0,2 đ)</span></h4>
+<p><span class="ans">Chọn tầm 50 V</span>: 40 V vẫn nằm trong tầm đo và sai số chỉ 1,25%, nhỏ hơn 5 lần so với tầm 250 V. Ở tầm 50 V kim lệch 40/50 = 80% thang; ở tầm 250 V kim chỉ lệch 40/250 = 16% thang. Nên chọn tầm nhỏ nhất mà vẫn lớn hơn giá trị cần đo.</p>
 </div></details>
 </article>
 <article class="kh-prob pa-prob ss-prob" id="de3c2">
@@ -471,7 +497,7 @@
 </article>
 <article class="kh-prob pa-prob ss-prob" id="de5c3">
 <div class="kh-head"><span class="kh-num">Câu 3 · 1,5 điểm · 10 phút</span><h4 class="kh-ask">Vôn kế dùng điện trở phụ vạn năng</h4></div>
-<p class="ss-ask">Cho mạch đo như hình vẽ. Cơ cấu đo từ điện có I<sub>gm</sub> = 100 µA, R<sub>g</sub> = 1 kΩ. Vôn kế có 3 tầm đo: U<sub>A</sub> = 10 V; U<sub>B</sub> = 100 V; U<sub>C</sub> = 500 V.</p>
+<p class="ss-ask">Một vôn kế DC dùng cơ cấu đo từ điện có I<sub>gm</sub> = 40 µA, R<sub>g</sub> = 2,5 kΩ, mắc mạch điện trở phụ vạn năng như hình với R<sub>1</sub> = 247,5 kΩ; R<sub>2</sub> = 1 MΩ; R<sub>3</sub> = 3,75 MΩ.</p>
 <figure>
 <svg class="il" viewBox="0 0 600 220" role="img" aria-label="Mạch điện trở phụ vạn năng: Rg, G, R1, R2, R3 nối tiếp; điểm A sau R1, B sau R2, C sau R3; khoá S chọn thang">
 <path class="wire" d="M40 190 V80 H70 M110 80 H150 M190 80 H220 M260 80 H290 M330 80 H360 M400 80 H415 M275 80 V110 H452 M345 80 V135 H452 M415 80 V160 H452 M510 135 H540 V190"/>
@@ -485,11 +511,22 @@
 <text x="78" y="62">R<tspan class="sub" dy="3">g</tspan></text><text x="228" y="62">R<tspan class="sub" dy="3">1</tspan></text><text x="298" y="62">R<tspan class="sub" dy="3">2</tspan></text><text x="368" y="62">R<tspan class="sub" dy="3">3</tspan></text></g>
 <path class="arr-ac" d="M114 72 H144 M136 66 L144 72 L136 78"/><text class="b ac" x="122" y="62">I<tspan class="sub" dy="3">g</tspan></text>
 </svg>
-<figcaption>Mạch đo điện áp dùng điện trở phụ vạn năng</figcaption>
+<figcaption>Mạch đo điện áp mở rộng tầm đo dùng điện trở phụ vạn năng</figcaption>
 </figure>
-<ul class="pa-asks"><li>a. Tính R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub>. <span class="dt-pt">(1 đ)</span></li><li>b. Ở tầm C, kim lệch 1/4 thang đo. Tính điện áp cần đo. Có thể chuyển sang tầm B để đọc rõ hơn không? Vì sao? <span class="dt-pt">(0,5 đ)</span></li></ul>
+<ul class="pa-asks"><li>a. Xác định tầm đo U<sub>A</sub> khi khóa S ở vị trí A. <span class="dt-pt">(0,3 đ)</span></li><li>b. Xác định các tầm đo U<sub>B</sub>, U<sub>C</sub> khi khóa S ở vị trí B và C. <span class="dt-pt">(0,5 đ)</span></li><li>c. Chọn tầm đo thích hợp để đo điện áp 36 V. Ở tầm đo đó, kim lệch bao nhiêu phần trăm FSD (FSD: độ lệch tối đa của kim)? <span class="dt-pt">(0,4 đ)</span></li><li>d. Tính độ nhạy của vôn kế (Ω/V) và tổng trở vào của vôn kế ở tầm đo C. <span class="dt-pt">(0,3 đ)</span></li></ul>
 <details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
-<h4>a. Điện trở phụ <span class="dt-pt">(1 đ)</span></h4><p>Tầm A: R<sub>1</sub> = <span class="frac"><span>U<sub>A</sub></span><span>I<sub>gm</sub></span></span> − R<sub>g</sub> = <span class="frac"><span>10 V</span><span>100 µA</span></span> − 1 kΩ = 100 − 1 = <span class="ans">99 kΩ</span></p><p>Tầm B: R<sub>2</sub> = <span class="frac"><span>U<sub>B</sub> − U<sub>A</sub></span><span>I<sub>gm</sub></span></span> = <span class="frac"><span>100 − 10</span><span>100 µA</span></span> = <span class="ans">900 kΩ</span></p><p>Tầm C: R<sub>3</sub> = <span class="frac"><span>U<sub>C</sub> − U<sub>B</sub></span><span>I<sub>gm</sub></span></span> = <span class="frac"><span>500 − 100</span><span>100 µA</span></span> = <span class="ans">4 MΩ</span></p><p>Kiểm tra tầm C: 100 µA × 5000 kΩ = 500 V ✓</p><h4>b. Tầm C, kim lệch 1/4 <span class="dt-pt">(0,5 đ)</span></h4><p>U = 1/4 · 500 = <span class="ans">125 V</span></p><p><span class="ans">Không chuyển sang tầm B</span>: 125 V lớn hơn 100 V nên kim vượt quá thang, có thể hỏng cơ cấu đo.</p>
+<h4>a. Tầm đo A <span class="dt-pt">(0,3 đ)</span></h4>
+<p>U<sub>A</sub> = I<sub>gm</sub>(R<sub>g</sub> + R<sub>1</sub>) = 40 µA × (2,5 + 247,5) kΩ = 40 µA × 250 kΩ = <span class="ans">10 V</span></p>
+<h4>b. Tầm đo B và C <span class="dt-pt">(0,5 đ)</span></h4>
+<p>U<sub>B</sub> = I<sub>gm</sub>(R<sub>g</sub> + R<sub>1</sub> + R<sub>2</sub>) = 40 µA × 1,25 MΩ = <span class="ans">50 V</span></p>
+<p>U<sub>C</sub> = I<sub>gm</sub>(R<sub>g</sub> + R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>) = 40 µA × 5 MΩ = <span class="ans">200 V</span></p>
+<h4>c. Đo điện áp 36 V <span class="dt-pt">(0,4 đ)</span></h4>
+<p><span class="ans">Chọn tầm B (50 V)</span>: tầm A (10 V) nhỏ hơn 36 V nên kim vượt quá thang; tầm C (200 V) kim chỉ lệch 36/200 = 18% FSD.</p>
+<p>Độ lệch ở tầm B: <span class="frac"><span>36</span><span>50</span></span> × 100% = <span class="ans">72% FSD</span></p>
+<h4>d. Độ nhạy và tổng trở vào <span class="dt-pt">(0,3 đ)</span></h4>
+<p>Độ nhạy: S = <span class="frac"><span>1</span><span>I<sub>gm</sub></span></span> = <span class="frac"><span>1</span><span>40 × 10<sup>−6</sup></span></span> = 25 000 Ω/V = <span class="ans">25 kΩ/V</span></p>
+<p>Tổng trở vào ở tầm C: Z<sub>vào</sub> = S × U<sub>C</sub> = 25 kΩ/V × 200 V = <span class="ans">5 MΩ</span></p>
+<p>Kiểm tra: R<sub>g</sub> + R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = 0,0025 + 0,2475 + 1 + 3,75 = 5 MΩ ✓</p>
 </div></details>
 </article>
 <article class="kh-prob pa-prob ss-prob" id="de5c4">
