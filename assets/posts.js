@@ -322,6 +322,16 @@ window.CT_POSTS = [
   {
     section: "hoctap",
     parent: "/namnhat-dientucoban",
+    title: "Chương 6: Mạch khuếch đại thuật toán (Opamp)",
+    desc: "Ký hiệu opamp, TL082, đặc tuyến vào – ra, mạch khuếch đại đảo và không đảo, mạch cộng, mạch trừ vi sai, mạch so sánh, hai ví dụ giải và vẽ dạng sóng; có mô phỏng và trắc nghiệm.",
+    short: "Opamp: khuếch đại đảo, không đảo, cộng, trừ và so sánh.",
+    date: "2026-12-30",
+    href: "/dientucoban-chuong6",
+    order: 6
+  },
+  {
+    section: "hoctap",
+    parent: "/namnhat-dientucoban",
     title: "Chương 4: Transistor lưỡng cực BJT",
     desc: "Cấu tạo PNP, NPN, ký hiệu, nguyên lý hoạt động và I_C = β·I_B, ba vùng ngưng dẫn – khuếch đại – bão hoà, mạch phân cực cố định, đường tải tĩnh DCLL, xác định điểm Q và chọn R_B, R_C, R_E; có mô phỏng và trắc nghiệm.",
     short: "Transistor BJT, ba vùng làm việc, đường tải tĩnh và điểm Q.",

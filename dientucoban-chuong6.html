@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 6: Mạch khuếch đại thuật toán (Opamp) · Điện tử Cơ bản · Thông tin học tập - Ôn tập ngành Điện Điện Tử</title>
+<meta name="description" content="Điện tử cơ bản Chương 6: mạch khuếch đại thuật toán opamp, ký hiệu, TL082, đặc tuyến vào ra, mạch khuếch đại đảo, không đảo, mạch cộng, mạch trừ vi sai, mạch so sánh, ví dụ giải và vẽ dạng sóng.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DDT26C Cao Thắng">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Chương 6: Mạch khuếch đại thuật toán (Opamp) · Điện tử Cơ bản">
+<meta property="og:description" content="Điện tử cơ bản Chương 6: mạch khuếch đại thuật toán opamp, ký hiệu, TL082, đặc tuyến vào ra, mạch khuếch đại đảo, không đảo, mạch cộng, mạch trừ vi sai, mạch so sánh, ví dụ giải và vẽ dạng sóng.">
+<meta property="og:url" content="https://caothang-gray.vercel.app/dientucoban-chuong6">
+<link rel="canonical" href="https://caothang-gray.vercel.app/dientucoban-chuong6">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://caothang-gray.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261108d">
+<link rel="stylesheet" href="/assets/quiz.css?v=1">
+<style>
+.post{max-width:760px;font-size:16px;line-height:1.65;}
+.post .byline{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);margin:0 0 22px;}
+.post h2{font-family:var(--serif);font-size:24px;font-weight:600;margin:40px 0 10px;scroll-margin-top:16px;}
+.post h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:24px 0 6px;}
+.post p{margin:0 0 12px;}
+.post ol,.post ul{margin:0 0 16px;padding-left:22px;}
+.post li{margin-bottom:6px;}
+.post .num{font-family:var(--mono);font-size:13px;color:var(--accent-warm);margin-right:8px;}
+.post .toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 8px;}
+.post .toc p{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 6px;}
+.post .toc ol{columns:2;column-gap:28px;margin:0;font-size:14.5px;}
+.post .toc li{margin-bottom:4px;break-inside:avoid;}
+.post .toc a{color:var(--ink);text-decoration:none;}
+.post .toc a:hover{color:var(--accent);}
+.post .def{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;margin:8px 0 14px;}
+.post .def strong:first-child{color:var(--accent);}
+.post .note{background:var(--surface-2);border:1px dashed var(--line);border-radius:10px;padding:10px 16px;margin:8px 0 14px;font-size:15px;color:var(--ink-soft);}
+.post .note strong{color:var(--accent-warm);}
+.post .formula{font-family:var(--serif);font-size:20px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:6px 0 12px;}
+.post .formula small{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-soft);margin-top:4px;}
+.post .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;}
+.post .frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px;}
+.post .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:12px 0 8px;}
+.post table{width:100%;min-width:600px;border-collapse:collapse;font-size:14px;line-height:1.5;}
+.post th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);text-align:left;padding:10px 12px 8px;border-bottom:1px solid var(--line);}
+.post td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+.post tr:last-child td{border-bottom:none;}
+.post td:first-child{font-weight:600;}
+.post figure{margin:10px 0 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;}
+.post figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-soft);text-align:center;margin-top:6px;}
+.post .steps{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 18px 10px;margin:8px 0 14px;}
+.post .steps h4{font-family:var(--sans);font-size:14.5px;font-weight:600;margin:12px 0 4px;}
+.post .steps p{font-family:var(--mono);font-size:13.5px;margin:0 0 4px;}
+.post .steps .ans{color:var(--accent);font-weight:500;}
+.hero{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent-warm);border-radius:10px;padding:16px 20px 6px;margin:0 0 18px;}
+.post figure.photo{background:var(--surface);padding:12px;display:flex;gap:16px;align-items:center;}
+.post figure.photo img{flex:0 0 auto;width:42%;max-height:240px;object-fit:contain;border-radius:8px;background:#fff;height:auto;}
+.post figure.photo figcaption{flex:1;font-family:var(--sans);font-size:14.5px;color:var(--ink);text-align:left;margin:0;}
+.post figure.photo figcaption strong:first-child{color:var(--accent);}
+.post figure.photo .credit{display:block;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:8px;}
+.post figure.photo a{color:var(--accent);}
+@media (max-width:600px){.post figure.photo{flex-direction:column;align-items:stretch;}.post figure.photo img{width:100%;max-height:260px;}}
+.post .goals{margin:0 0 8px;padding-left:22px;font-size:15.5px;}
+.post .goals li{margin-bottom:5px;}
+.post .goals a{color:var(--accent);text-decoration:none;border-bottom:1px dotted currentColor;}
+.hero-k{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-warm);margin:0 0 8px !important;}
+.post .tag{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--accent-ink);background:var(--accent-warm);border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:1px;}
+.post .easy{font-size:16.5px;margin:4px 0 10px;}
+.post figure.ill{padding:14px 12px 10px;}
+.il{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.il .water{fill:#5B9BD5;opacity:.8;}
+.il .tank,.il .wire,.il .plate{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;}
+.il .plate{stroke-width:4;}
+.il .loop{fill:none;stroke:#5B9BD5;stroke-opacity:.8;stroke-width:16;}
+.il .dot circle{fill:#fff;opacity:.95;}
+.il .qdot circle{fill:var(--accent-warm);}
+.il .ruler,.il .tk line,.il .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.6;}
+.il .ground{stroke:var(--ink);stroke-width:2;stroke-dasharray:8 5;}
+.il .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.il .cut{stroke:var(--accent-warm);stroke-width:1.6;stroke-dasharray:4 4;}
+.il .field{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 5;opacity:.8;}
+.il .arr{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .arr-ac{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .curve-ac{fill:none;stroke:var(--accent);stroke-width:2.6;}
+.il .curve-warm{fill:none;stroke:var(--accent-warm);stroke-width:2.6;}
+.il .heat{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-linecap:round;}
+.il .pump{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .blade{stroke:var(--accent-warm);stroke-width:5;stroke-linecap:round;}
+.il .load{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .bulb{fill:var(--accent-warm);fill-opacity:.25;stroke:var(--ink);stroke-width:2.2;}
+.il .base{fill:var(--surface-2);stroke:var(--ink);stroke-width:2;}
+.il .ray line{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.il .bar-warm{fill:var(--accent-warm);}
+.il .bar-ac{fill:var(--accent);}
+.il text{fill:var(--ink);}
+.il .s{fill:var(--ink-soft);font-size:12.5px;}
+.il .b{font-weight:600;font-size:14px;}
+.il .big{font-size:17px;}
+.il .ac{fill:var(--accent);}
+.il .warm{fill:var(--accent-warm);}
+.il .sub{font-size:10px;}
+.post table.small{min-width:0;}
+.units{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px 4px;margin:6px 0 14px;}
+.units-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 6px !important;}
+.units .tablewrap{border:none;margin:0;background:none;}
+.post table.small td{padding:7px 10px;}
+.post table.small th{padding:8px 10px 6px;}
+.post tr.base td{background:var(--surface-2);color:var(--accent);}
+.units-ex{font-size:14px;margin:8px 0 6px !important;}
+.units-ex li{margin-bottom:2px !important;}
+
+.il .mask{fill:var(--surface-2);}
+.il .srcc{fill:var(--surface-2);stroke:var(--ink);stroke-width:2.2;}
+.il .br1,.il .br2,.il .br3{fill:none;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;}
+.il .br1{stroke:var(--accent-warm);} .il .c1{fill:var(--accent-warm);}
+.il .br2{stroke:var(--accent);} .il .c2{fill:var(--accent);}
+.il .br3{stroke:#3E9E6B;} .il .c3{fill:#3E9E6B;}
+.il .node{fill:var(--ink);stroke:var(--surface-2);stroke-width:2;}
+.il .outer{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-dasharray:7 5;}
+.il .loopv{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .pm{font-size:16px;font-weight:700;}
+.sym{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;font-family:var(--mono);font-size:12.5px;}
+.sym .w,.kh-svg .kh-w{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;}
+.sym .src,.kh-svg .kh-src{fill:var(--surface-2);stroke:var(--ink);stroke-width:1.8;}
+.sym .t,.kh-svg .kh-t{fill:var(--ink);}
+.sym .lbl{fill:var(--ink-soft);}
+.sym .pm,.kh-svg .kh-pm{fill:var(--ink);font-size:14px;font-weight:600;}
+.sym .ac{fill:var(--accent);}
+.kh-svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:var(--mono);font-size:13px;}
+.kh-svg .kh-mask{fill:var(--surface-2);}
+.kh-svg .kh-arrow,.kh-svg .kh-dot{fill:var(--accent);}
+.kh-svg .kh-cur{fill:var(--accent);font-weight:600;}
+.kh-svg .kh-node{fill:var(--accent);font-weight:600;}
+.kh-svg .kh-loop{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
+.kh-svg .kh-loop-t{fill:var(--ink-soft);font-size:12px;}
+.vidone{max-width:340px;margin:14px auto 18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.vidone iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#000;}
+.vidone p{font-family:var(--mono);font-size:12px;color:var(--ink-soft);padding:8px 12px;margin:0;}
+.vidone a{color:var(--accent);text-decoration:none;}
+.exlist a.card h2{font-size:18px;margin:0 0 6px;}
+.exlist{display:flex;flex-direction:column;gap:12px;margin:10px 0;}
+.exlist a.card .go{font-family:var(--mono);font-size:11px;color:var(--accent-warm);margin-top:8px;display:block;}
+.post .back{display:block;width:fit-content;margin:30px 0 0 auto;font-family:var(--mono);font-size:13px;color:var(--ink-soft);}
+.post .back-top{display:flex;width:fit-content;align-items:center;gap:6px;margin:0 0 10px auto;padding:6px 12px;font-family:var(--mono);font-size:13px;color:var(--accent);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:6px;transition:border-color .15s;}
+.post .back-top:hover{border-color:var(--accent);}
+.post .back-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (max-width:600px){.post h2{font-size:21px;}.post .toc ol{columns:1;}.post .formula{font-size:18px;}}
+
+/* Mô phỏng tương tác (.sim) */
+.sim{--flow-g:#2E8B57;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sim{--flow-g:#5CC08A;}}
+:root[data-theme="dark"] .sim{--flow-g:#5CC08A;}
+.post figure.sim{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:14px 14px 16px;margin:16px 0 18px;}
+.sim .sim-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 8px;}
+.sim .simbox{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px;background:var(--surface-2);padding:6px 0;}
+.sim svg{display:block;width:100%;min-width:500px;max-width:620px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.sim svg text{fill:var(--ink);}
+.sim .s{fill:var(--ink-soft);font-size:12.5px;}
+.sim .b{font-weight:600;font-size:14px;}
+.sim .sub{font-size:10px;}
+.sim .ac{fill:var(--accent);}
+.sim .warm{fill:var(--accent-warm);}
+.sim .grn{fill:var(--flow-g);}
+.sim .w{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.sim .thin{fill:none;stroke:var(--ink-soft);stroke-width:1.6;}
+.sim .water{fill:#5B9BD5;opacity:.8;}
+.sim .src,.sim .part{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.sim .node{fill:var(--ink);}
+.sim .ring{fill:none;stroke:var(--accent-warm);stroke-width:2.5;}
+.sim .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.sim .ref{stroke:var(--accent-warm);stroke-width:2;stroke-dasharray:8 5;}
+.sim .uarr{stroke:var(--accent-warm);stroke-width:2.4;}
+.sim .mk{fill:var(--accent-warm);}
+.sim .loopv{fill:none;stroke:var(--accent-warm);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.sim .heat{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-linecap:round;}
+.sim .bulb{fill:var(--accent-warm);stroke:var(--ink);stroke-width:2.2;}
+.sim .ray line{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.sim .track{fill:var(--surface);stroke:var(--line);}
+.sim .fillU{fill:var(--accent-warm);}
+.sim .fillI{fill:var(--accent);}
+.sim .fillP{fill:var(--flow-g);}
+.sim .ov{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s;}
+.sim .ov.c-w{stroke:var(--accent-warm);}
+.sim .ov.c-g{stroke:var(--flow-g);}
+.sim .ov.lane{stroke:#fff;stroke-width:3;stroke-dasharray:2 14;}
+.sim .ov.off,.sim .hide{opacity:0;}
+.sim g,.sim .ring,.sim .uarr,.sim text{transition:opacity .3s;}
+@media (prefers-reduced-motion:no-preference){
+  .sim .ov{stroke-dasharray:8 8;animation:simflow var(--dur,1s) linear infinite;}
+  .sim .ov.lane{stroke-dasharray:2 14;}
+  .sim .ov.rev{animation-direction:reverse;}
+}
+@keyframes simflow{to{stroke-dashoffset:-16;}}
+.sim .controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px;}
+.sim button{font-family:var(--mono);font-size:12.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;transition:border-color .15s,color .15s;}
+.sim button:hover,.sim button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);}
+.sim button[aria-pressed="true"]{background:var(--surface);box-shadow:inset 0 -2px 0 var(--accent);}
+.sim button:focus-visible,.sim input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.sim .sl{display:grid;grid-template-columns:150px minmax(0,1fr) 76px;gap:10px;align-items:center;font-size:14px;margin:6px 0;}
+.sim .sl input{width:100%;margin:0;accent-color:var(--accent);}
+.sim .sl input:disabled{opacity:.5;}
+.sim .sl output{font-family:var(--mono);font-size:13px;text-align:right;color:var(--ink);}
+.sim .live{font-size:14.5px;line-height:1.6;margin:10px 0 0;background:var(--surface-2);border-radius:8px;padding:10px 12px;}
+.sim .live b{color:var(--accent);}
+.sim .live .ok{color:var(--flow-g);font-weight:600;}
+.sim .live .neg{color:var(--accent-warm);font-weight:600;}
+.sim .plate{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;}
+.sim .gap{fill:var(--surface-2);}
+.sim .cu{fill:none;stroke:var(--accent-warm);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
+.sim .ci{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
+.sim .k-u{color:var(--accent-warm);font-weight:600;}
+.sim .k-i{color:var(--accent);font-weight:600;}
+.sim .iarr path{fill:var(--accent);stroke:var(--surface-2);stroke-width:1.5;stroke-linejoin:round;transition:fill .2s;}
+.sim .iarr.neg path{fill:var(--accent-warm);}
+.post figure.sim figcaption{font-family:var(--sans);font-size:13.5px;text-align:left;margin-top:8px;}
+@media (max-width:600px){.sim .sl{grid-template-columns:96px minmax(0,1fr) 64px;gap:8px;font-size:13px;}.post figure.sim{padding:12px 10px 14px;}}
+</style>
+<style>
+.il .nuc{fill:var(--accent-warm);fill-opacity:.25;stroke:var(--accent-warm);stroke-width:2;}
+.il .orb{fill:none;stroke:var(--ink-faint);stroke-width:1.4;}
+.il .el{fill:var(--accent);}
+.il .el-t{fill:#fff;font-size:12px;font-weight:700;}
+.il .cell{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.il .cap{fill:var(--ink);}
+.sim .cell{fill:var(--surface);stroke:var(--ink);stroke-width:1.8;}
+.sim .cellfill{fill:var(--flow-g);opacity:.35;}
+.sim .warnt{fill:var(--accent-warm);font-weight:600;}
+.post ol.ans{margin-top:4px;}
+.post .gallery{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px 14px;margin:6px 0 16px;}
+.post .gallery-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 10px;}
+.post .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.post figure.gcard{margin:0;padding:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;}
+.post figure.gcard img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:6px;}
+.post figure.gcard figcaption{font-family:var(--sans);font-size:13.5px;color:var(--ink);text-align:left;margin-top:8px;}
+.post figure.gcard figcaption strong:first-child{color:var(--accent);}
+.post figure.gcard .credit{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-top:6px;}
+.post figure.gcard a{color:var(--accent);}
+</style>
+<style>
+.il .pzone{fill:var(--accent-warm);fill-opacity:.14;stroke:var(--ink);stroke-width:2;}
+.il .nzone{fill:var(--accent);fill-opacity:.14;stroke:var(--ink);stroke-width:2;}
+.il .dep{fill:var(--surface-2);stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.il .atom{fill:var(--surface);stroke:var(--ink);stroke-width:1.8;}
+.il .atom-n{fill:var(--accent);fill-opacity:.25;stroke:var(--accent);stroke-width:2;}
+.il .atom-p{fill:var(--accent-warm);fill-opacity:.25;stroke:var(--accent-warm);stroke-width:2;}
+.il .bond{stroke:var(--ink-faint);stroke-width:2;}
+.il .hole{fill:var(--surface-2);stroke:var(--accent-warm);stroke-width:2;}
+.il .dsym{fill:var(--ink);}
+.il .dsym-o{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;}
+.il .glow{fill:var(--accent-warm);opacity:.25;}
+.sim .pzone{fill:var(--accent-warm);fill-opacity:.16;stroke:var(--ink);stroke-width:2;}
+.sim .nzone{fill:var(--accent);fill-opacity:.16;stroke:var(--ink);stroke-width:2;}
+.sim .dep{fill:var(--surface);stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.sim .el{fill:var(--accent);}
+.sim .hl{fill:var(--surface);stroke:var(--accent-warm);stroke-width:2;}
+.sim .dsym{fill:var(--ink);transition:fill .2s;}
+.sim .dsym.on{fill:var(--flow-g);}
+.sim .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4;}
+.sim .grid{stroke:var(--line);stroke-width:1;}
+.sim .wave-in{fill:none;stroke:var(--ink-faint);stroke-width:2;stroke-dasharray:6 4;}
+.sim .wave-out{fill:none;stroke:var(--accent);stroke-width:2.8;stroke-linejoin:round;}
+.sim .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;}
+.sim .cursor{stroke:var(--accent-warm);stroke-width:1.6;}
+.sim .opdot{fill:var(--accent-warm);stroke:var(--surface);stroke-width:2;}
+.sim .glow{fill:var(--accent-warm);transition:opacity .2s,fill .2s;}
+.sim .seg{fill:#3a4148;transition:fill .2s;}
+.sim .seg.on{fill:#FF4A3D;}
+.sim .segbox{fill:#1d2328;}
+.sim .pin1{fill:var(--accent-warm);font-weight:600;}
+.sim .pin0{fill:var(--ink-faint);}
+.sim .digits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;}
+.sim .digits button{min-width:38px;font-size:15px;}
+.il .curp{fill:none;stroke:var(--accent-warm);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.35;}
+.il .off{opacity:.38;}
+.il .tap{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 4;}
+.il .term{fill:var(--surface);stroke:var(--accent);stroke-width:2;}
+.il .xmark{stroke:#d64545;stroke-width:3;stroke-linecap:round;}
+.il .red{fill:#d64545;}
+</style>
+<style>
+.il .hatch{stroke:var(--ink-faint);stroke-width:1.4;}
+.il .dot-w circle{fill:var(--accent-warm);stroke:var(--surface-2);stroke-width:2;}
+.il .dot-a circle{fill:var(--accent);stroke:var(--surface-2);stroke-width:2;}
+.il .dot-k{fill:var(--ink);stroke:var(--surface-2);stroke-width:2;}
+.post .def ul{margin:6px 0 2px;}
+.post figcaption sub{font-size:.8em;}
+.il .dash-a{stroke:var(--accent);opacity:.7;}
+</style>
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Điện tử cơ bản – Chương 6: Mạch khuếch đại thuật toán (Opamp)</h1>
+    <div class="headright">
+      <a href="mailto:caothang.cdddt26c@gmail.com" class="feedbacklink">Contact: caothang.cdddt26c@gmail.com</a>
+      <a href="https://www.tiktok.com/@ckcddt26c" class="feedbacklink" target="_blank" rel="noopener">Tiktok: @ckcddt26c</a>
+    </div>
+  </header>
+  <nav class="menu" id="siteNav" aria-label="Menu chính">
+    <a href="/">Trang chủ</a>
+    <a href="/hoctap">Học tập</a>
+    <a href="/ontap">Ôn tập</a>
+    <a href="/duan">Dự án</a>
+    <a href="/hoatdong">Hoạt động</a>
+    <a href="/event">Bài viết</a>
+    <a href="/diemdanh">Điểm danh</a>
+  </nav>
+
+  <article class="post">
+    <a class="back-top" href="/namnhat-dientucoban">← Điện tử Cơ bản (Năm nhất)</a>
+    <p class="byline">30/12/2026 · Học tập · Năm nhất · Điện tử Cơ bản · Chương 6<br>theo giáo trình ThS. Huỳnh Xuân Dũng</p>
+
+    <div class="hero">
+      <p class="hero-k">Sau khi học Chương 6, bạn cần nắm</p>
+      <ol class="goals">
+        <li>Biết <a href="#opamp">opamp</a> là gì, vẽ đúng <a href="#ky-hieu">ký hiệu</a>, phân biệt ngõ vào đảo và không đảo, nguồn đôi và nguồn đơn, đọc được <a href="#tl082">sơ đồ chân TL082</a>.</li>
+        <li>Nhớ hai tính chất của <a href="#ly-tuong">opamp lý tưởng</a>: V<sub>+</sub> = V<sub>−</sub> và I<sub>+</sub> = I<sub>−</sub> = 0.</li>
+        <li>Vẽ và giải thích được <a href="#dac-tuyen">đặc tuyến vào – ra</a>: vùng khuếch đại, bão hoà dương, bão hoà âm.</li>
+        <li>Dùng K1 chứng minh được hệ số khuếch đại của <a href="#dao">mạch khuếch đại đảo</a> và <a href="#khong-dao">không đảo</a>.</li>
+        <li>Tính và vẽ được dạng sóng ngõ ra của <a href="#vi-du-1">mạch nhiều tầng</a>, biết khi nào ngõ ra bị chặn ở ±V<sub>CC</sub>.</li>
+        <li>Viết được công thức <a href="#mach-cong">mạch cộng đảo, cộng không đảo</a> và <a href="#mach-tru">mạch trừ</a>.</li>
+        <li>Giải được <a href="#so-sanh">mạch so sánh</a>: so V<sub>+</sub> với V<sub>−</sub> rồi suy ra V<sub>o</sub> = +V<sub>CC</sub> hay −V<sub>CC</sub>.</li>
+      </ol>
+    </div>
+    <nav class="toc" aria-label="Mục lục">
+      <p>Nội dung</p>
+      <ol>
+        <li><a href="#opamp">Opamp là gì</a></li>
+        <li><a href="#dac-tuyen">Đặc tuyến vào – ra</a></li>
+        <li><a href="#dao">Mạch khuếch đại đảo</a></li>
+        <li><a href="#khong-dao">Mạch khuếch đại không đảo</a></li>
+        <li><a href="#vi-du-1">Ví dụ 1: mạch hai tầng</a></li>
+        <li><a href="#mach-cong">Mạch cộng</a></li>
+        <li><a href="#mach-tru">Mạch trừ (vi sai)</a></li>
+        <li><a href="#so-sanh">Mạch so sánh</a></li>
+        <li><a href="#vi-du-2">Ví dụ 2: khuếch đại rồi so sánh</a></li>
+        <li><a href="#tom-tat">Bảng tóm tắt</a></li>
+        <li><a href="#trac-nghiem">Trắc nghiệm ôn tập</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1 -->
+    <h2 id="opamp"><span class="num">01</span>Opamp là gì</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Opamp giống một <strong>trọng tài kéo co</strong>: nó chỉ nhìn xem bên V<sub>+</sub> hay bên V<sub>−</sub> mạnh hơn, rồi phất cờ thật mạnh về phía đó. Chênh nhau một chút xíu ở ngõ vào cũng thành điện áp rất lớn ở ngõ ra.</p>
+    <h3 id="ky-hieu">Ký hiệu</h3>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 560 190" role="img" aria-label="Ký hiệu opamp: tam giác có ngõ vào không đảo V cộng, ngõ vào đảo V trừ, một ngõ ra V o, hai chân nguồn cộng V CC và trừ V CC">
+<path class="wire" d="M150 77 H250 M150 113 H250 M310 95 H410"/><path class="load" d="M250 59 V131 L310 95 Z" stroke-linejoin="round"/><text class="pm" x="262" y="83" text-anchor="middle">+</text><text class="pm" x="262" y="118" text-anchor="middle">−</text><path class="heat" d="M280 77 V33 m-5 8 l5 -8 l5 8 M280 113 V157 m-5 -8 l5 8 l5 -8"/><text class="b warm" x="292" y="43">+V<tspan class="sub" dy="3">CC</tspan></text><text class="b warm" x="292" y="157">−V<tspan class="sub" dy="3">CC</tspan></text><text class="b ac" x="138" y="74" text-anchor="end">V<tspan class="sub" dy="3">+</tspan></text><text class="s" x="138" y="90" text-anchor="end">ngõ vào không đảo</text><text class="b warm" x="138" y="112" text-anchor="end">V<tspan class="sub" dy="3">−</tspan></text><text class="s" x="138" y="128" text-anchor="end">ngõ vào đảo</text><text class="s" x="196" y="70" text-anchor="middle">I<tspan class="sub" dy="3">+</tspan><tspan dy="-3"> →</tspan></text><text class="s" x="196" y="130" text-anchor="middle">I<tspan class="sub" dy="3">−</tspan><tspan dy="-3"> →</tspan></text><text class="b" x="420" y="92">V<tspan class="sub" dy="3">o</tspan></text><text class="s" x="420" y="110">ngõ ra</text>
+</svg>
+<figcaption>Ký hiệu opamp: 2 ngõ vào bên trái, 1 ngõ ra bên phải, 2 chân nguồn trên và dưới</figcaption>
+</figure>
+    <div class="def"><strong>Opamp</strong> (Operational Amplifier, mạch khuếch đại thuật toán) là vi mạch khuếch đại độ chênh lệch điện áp giữa hai ngõ vào, có hệ số khuếch đại rất lớn. Tên "thuật toán" vì chỉ cần thêm vài điện trở là nó làm được phép nhân, cộng, trừ, so sánh trên điện áp.
+      <ul>
+        <li><strong>V<sub>+</sub></strong>: ngõ vào không đảo (ngõ ra cùng dấu với tín hiệu đưa vào đây).</li>
+        <li><strong>V<sub>−</sub></strong>: ngõ vào đảo (ngõ ra ngược dấu với tín hiệu đưa vào đây).</li>
+        <li><strong>V<sub>o</sub></strong>: ngõ ra, chỉ có một.</li>
+        <li><strong>+V<sub>CC</sub>, −V<sub>CC</sub></strong>: hai chân nguồn cung cấp. Đơn vị đều là volt <span class="say" title="Cách đọc">vôn</span> (V).</li>
+      </ul>
+    </div>
+    <div class="tablewrap">
+      <table class="small">
+        <thead><tr><th>Cách cấp nguồn</th><th>(+V<sub>CC</sub>; −V<sub>CC</sub>)</th><th>Ngõ ra chạy được trong khoảng</th></tr></thead>
+        <tbody>
+          <tr><td>Nguồn đôi</td><td>(+9 V; −9 V)</td><td>Từ −9 V đến +9 V, có cả phần âm</td></tr>
+          <tr><td>Nguồn đơn</td><td>(9 V; 0 V)</td><td>Từ 0 V đến 9 V, không có phần âm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="ly-tuong">Opamp lý tưởng và opamp thực tế</h3>
+    <div class="formula">V<sub>+</sub> = V<sub>−</sub> &nbsp;;&nbsp; I<sub>+</sub> = I<sub>−</sub> = 0<small>Hai tính chất của opamp lý tưởng, dùng để giải mọi mạch khuếch đại trong chương</small></div>
+    <div class="tablewrap">
+      <table class="small">
+        <thead><tr><th>Đại lượng</th><th>Lý tưởng</th><th>Thực tế</th></tr></thead>
+        <tbody>
+          <tr><td>V<sub>+</sub> − V<sub>−</sub></td><td>≈ 0, coi như V<sub>+</sub> = V<sub>−</sub></td><td>Bằng V<sub>γ</sub>, rất nhỏ (cỡ µV đến mV)</td></tr>
+          <tr><td>Dòng ngõ vào</td><td>I<sub>+</sub> = I<sub>−</sub> = 0</td><td>Cực nhỏ, bỏ qua được</td></tr>
+          <tr><td>Tổng trở ngõ vào Z<sub>in</sub></td><td>→ ∞</td><td>Rất lớn (từ MΩ trở lên)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>Dễ nhầm:</strong> V<sub>+</sub> = V<sub>−</sub> chỉ đúng khi mạch có <strong>hồi tiếp âm</strong> (có điện trở nối từ ngõ ra về ngõ V<sub>−</sub>) và ngõ ra chưa bão hoà. Mạch so sánh ở <a href="#so-sanh">mục 08</a> không có hồi tiếp nên V<sub>+</sub> và V<sub>−</sub> khác nhau.</div>
+    <h3 id="tl082">Opamp ngoài thực tế: IC TL082</h3>
+    <figure class="photo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Op-amps.jpg" alt="Tám con opamp vỏ nhựa đen DIP 8 chân cắm, trong đó có LM741, TL062, LF412" width="883" height="494" loading="lazy">
+      <figcaption><strong>Opamp vỏ DIP-8.</strong> Vỏ nhựa 8 chân cắm, vừa board thí nghiệm. Trong ảnh có LM741 (1 opamp mỗi vỏ), TL062 và LF412 (2 opamp mỗi vỏ, cùng thứ tự chân với TL082).<span class="credit">Ảnh: Omegatron · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Op-amps.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+    </figure>
+    <figure class="photo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/OPAMP_Packages.jpg/960px-OPAMP_Packages.jpg" alt="Các kiểu vỏ opamp: vỏ kim loại TO-3, vỏ TO-220 nhiều chân, DIP 8 và 14 chân, và nhiều cỡ vỏ dán" width="960" height="630" loading="lazy">
+      <figcaption><strong>Các kiểu vỏ opamp.</strong> Vỏ kim loại và vỏ có tấm tản nhiệt dành cho opamp công suất; vỏ DIP 8, 14 chân để cắm; các vỏ nhỏ dần là loại dán lên mạch in.<span class="credit">Ảnh: Fabian · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:OPAMP_Packages.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+    </figure>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 560 250" role="img" aria-label="Sơ đồ chân TL082 nhìn từ trên: chân 1 ngõ ra 1, chân 2 vào đảo 1, chân 3 vào không đảo 1, chân 4 trừ V CC, chân 5 vào không đảo 2, chân 6 vào đảo 2, chân 7 ngõ ra 2, chân 8 cộng V CC">
+<rect class="base" x="120" y="65" width="320" height="120" rx="4"/><path class="wire" d="M120 113 A12 12 0 0 1 120 137"/><path class="wire" d="M160 185 V200 M240 185 V200 M320 185 V200 M400 185 V200 M160 65 V50 M240 65 V50 M320 65 V50 M400 65 V50"/><path class="arr-ac" d="M175 148 H160 V185 M215 160 H240 V185 M215 136 H320 V185 M255 98 H240 V65 M295 86 H320 V65 M295 110 H400 V65"/><path class="load" d="M215 124 V172 L175 148 Z"/><path class="load" d="M295 74 V122 L255 98 Z"/><text class="s" x="208" y="141" text-anchor="middle">+</text><text class="s" x="208" y="165" text-anchor="middle">−</text><text class="s" x="288" y="91" text-anchor="middle">−</text><text class="s" x="288" y="115" text-anchor="middle">+</text><text class="b" x="160" y="216" text-anchor="middle">1</text><text class="s" x="160" y="234" text-anchor="middle">ra 1</text><text class="b" x="240" y="216" text-anchor="middle">2</text><text class="s" x="240" y="234" text-anchor="middle">vào − 1</text><text class="b" x="320" y="216" text-anchor="middle">3</text><text class="s" x="320" y="234" text-anchor="middle">vào + 1</text><text class="b" x="400" y="216" text-anchor="middle">4</text><text class="s warm" x="400" y="234" text-anchor="middle">−V<tspan class="sub" dy="3">CC</tspan></text><text class="b" x="160" y="44" text-anchor="middle">8</text><text class="s warm" x="160" y="26" text-anchor="middle">+V<tspan class="sub" dy="3">CC</tspan></text><text class="b" x="240" y="44" text-anchor="middle">7</text><text class="s" x="240" y="26" text-anchor="middle">ra 2</text><text class="b" x="320" y="44" text-anchor="middle">6</text><text class="s" x="320" y="26" text-anchor="middle">vào − 2</text><text class="b" x="400" y="44" text-anchor="middle">5</text><text class="s" x="400" y="26" text-anchor="middle">vào + 2</text>
+</svg>
+<figcaption>TL082 nhìn từ trên: khấc lõm bên trái, chân 1 ở góc dưới trái, đếm ngược chiều kim đồng hồ</figcaption>
+</figure>
+    <p>TL082 chứa <strong>hai opamp độc lập</strong> trong một vỏ, dùng chung nguồn ở chân 8 (+V<sub>CC</sub>) và chân 4 (−V<sub>CC</sub>).</p>
+    <div class="note"><strong>Khi lắp mạch:</strong> cấp ngược chân 4 và chân 8 là hỏng IC. Luôn tìm khấc lõm (hoặc chấm tròn cạnh chân 1) trước khi cắm.</div>
+
+    <!-- 2 -->
+    <h2 id="dac-tuyen"><span class="num">02</span>Đặc tuyến vào – ra của opamp</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Ngõ ra giống <strong>thang máy</strong>: đi lên xuống theo nút bấm, nhưng không thể vượt nóc (+V<sub>CC</sub>) hay xuyên đáy (−V<sub>CC</sub>). Chạm nóc hoặc chạm đáy gọi là <strong>bão hoà</strong>.</p>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 600 290" role="img" aria-label="Đặc tuyến vào ra: đoạn nghiêng ở giữa là vùng khuếch đại, bên phải cộng V gamma là bão hoà dương, bên trái trừ V gamma là bão hoà âm">
+<path class="axis" d="M40 145 H560 m-8 -5 l8 5 l-8 5 M300 275 V15 m-5 8 l5 -8 l5 8"/><path class="dash" d="M300 60 H360 V145 M300 230 H240 V145"/><path class="curve-warm" d="M80 230 H240"/><path class="curve-ac" d="M240 230 L360 60"/><path class="curve-warm" d="M360 60 H520"/><text class="b" x="310" y="24">V<tspan class="sub" dy="3">o</tspan></text><text class="b" x="530" y="170">V<tspan class="sub" dy="3">in</tspan></text><text class="b warm" x="290" y="64" text-anchor="end">+V<tspan class="sub" dy="3">CC</tspan></text><text class="b warm" x="310" y="235">−V<tspan class="sub" dy="3">CC</tspan></text><text class="s" x="360" y="164" text-anchor="middle">+V<tspan class="sub" dy="3">γ</tspan></text><text class="s" x="240" y="138" text-anchor="middle">−V<tspan class="sub" dy="3">γ</tspan></text><text class="s warm" x="440" y="48" text-anchor="middle">bão hoà dương: V<tspan class="sub" dy="3">o</tspan><tspan dy="-3"> = +V</tspan><tspan class="sub" dy="3">CC</tspan></text><text class="s warm" x="150" y="252" text-anchor="middle">bão hoà âm: V<tspan class="sub" dy="3">o</tspan><tspan dy="-3"> = −V</tspan><tspan class="sub" dy="3">CC</tspan></text><text class="s ac" x="370" y="112">vùng khuếch đại: V<tspan class="sub" dy="3">o</tspan><tspan dy="-3"> = A</tspan><tspan class="sub" dy="3">v</tspan><tspan dy="-3"> × V</tspan><tspan class="sub" dy="3">in</tspan></text>
+</svg>
+<figcaption>Đặc tuyến vào – ra: đoạn nghiêng là vùng khuếch đại, hai đoạn nằm ngang là vùng bão hoà</figcaption>
+</figure>
+    <div class="tablewrap">
+      <table class="small">
+        <thead><tr><th>Vùng</th><th>Điều kiện (V<sub>in</sub> = V<sub>+</sub> − V<sub>−</sub>)</th><th>Ngõ ra</th></tr></thead>
+        <tbody>
+          <tr><td>Khuếch đại</td><td>−V<sub>γ</sub> &lt; V<sub>in</sub> &lt; +V<sub>γ</sub></td><td>V<sub>o</sub> = A<sub>v</sub> × V<sub>in</sub></td></tr>
+          <tr><td>Bão hoà dương</td><td>V<sub>in</sub> ≥ +V<sub>γ</sub></td><td>V<sub>o</sub> = +V<sub>CC</sub></td></tr>
+          <tr><td>Bão hoà âm</td><td>V<sub>in</sub> ≤ −V<sub>γ</sub></td><td>V<sub>o</sub> = −V<sub>CC</sub></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="formula">V<sub>o</sub> = A<sub>v</sub> × V<sub>in</sub> &nbsp;;&nbsp; −V<sub>CC</sub> ≤ V<sub>o</sub> ≤ +V<sub>CC</sub><small>A<sub>v</sub>: hệ số khuếch đại điện áp (không có đơn vị)</small></div>
+    <figure class="sim" id="simC">
+      <p class="sim-h">Thử ngay · Vùng khuếch đại hẹp cỡ nào?</p>
+      <div class="simbox">
+        <svg viewBox="0 0 600 270" role="img" aria-labelledby="cTitle">
+          <title id="cTitle">Đặc tuyến vào ra của opamp chưa có hồi tiếp, chấm tròn là điểm làm việc hiện tại.</title>
+          <g id="cGrid"></g>
+          <path class="axis" d="M50 130 H560 M300 250 V16"/>
+          <path class="dash" id="cGam"/><path class="curve" id="cCurve"/><circle class="opdot" id="cDot" r="7"/>
+          <text class="b" x="308" y="20">V<tspan class="sub" dy="3">o</tspan></text><text class="b" x="556" y="122" text-anchor="end">V<tspan class="sub" dy="3">+</tspan><tspan dy="-3"> − V</tspan><tspan class="sub" dy="3">−</tspan></text>
+          <text class="b warm" id="cState" x="60" y="24"></text>
+        </svg>
+      </div>
+      <div class="sl"><label for="cV">V<sub>+</sub> − V<sub>−</sub></label><input type="range" id="cV" min="-300" max="300" step="5" value="40"><output id="cVo" for="cV"></output></div>
+      <div class="sl"><label for="cA">A<sub>v</sub></label><input type="range" id="cA" min="50000" max="200000" step="10000" value="100000"><output id="cAo" for="cA"></output></div>
+      <div class="sl"><label for="cE">±V<sub>CC</sub></label><input type="range" id="cE" min="5" max="15" step="1" value="12"><output id="cEo" for="cE"></output></div>
+      <p class="live" id="cLive" aria-live="polite"></p>
+      <figcaption>Opamp trần (chưa có điện trở hồi tiếp) khuếch đại cỡ 100 000 lần, nên chỉ cần lệch hơn trăm microvolt là đã bão hoà. Muốn khuếch đại vừa phải thì phải thêm hồi tiếp âm.</figcaption>
+    </figure>
+    <div class="note"><strong>Thực tế:</strong> ngõ ra TL082 không chạm hẳn ±V<sub>CC</sub> mà thấp hơn khoảng 1 đến 2 V. Khi giải bài tập, ta lấy tròn V<sub>o</sub> = ±V<sub>CC</sub>.</div>
+
+    <!-- 3 -->
+    <h2 id="dao"><span class="num">03</span>Mạch khuếch đại đảo</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Mạch đảo giống <strong>bập bênh</strong>: V<sub>in</sub> đi lên thì V<sub>o</sub> đi xuống. Chỗ kê bập bênh là nút A đứng yên ở 0 V, hai cánh tay đòn dài R<sub>I</sub> và R<sub>F</sub>; cánh R<sub>F</sub> dài hơn bao nhiêu lần thì đầu kia nhún mạnh hơn bấy nhiêu lần.</p>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 560 265" role="img" aria-label="Mạch khuếch đại đảo: V in qua R I vào ngõ vào đảo, R F nối từ ngõ ra về ngõ vào đảo, ngõ vào không đảo qua R xuống mass">
+<path class="wire" d="M40 113 H280 M210 113 V50 H400 V130 M340 130 H500 M280 147 H240 V235"/><path class="wire" d="M225 235 H255 M231 241 H249 M236 247 H244"/><rect class="load" x="105" y="104" width="50" height="18" rx="3"/><text class="b" x="130" y="98" text-anchor="middle">R<tspan class="sub" dy="3">I</tspan></text><rect class="load" x="280" y="41" width="50" height="18" rx="3"/><text class="b" x="305" y="35" text-anchor="middle">R<tspan class="sub" dy="3">F</tspan></text><rect class="load" x="231" y="170" width="18" height="40" rx="3"/><text class="b" x="256" y="195">R</text><path class="load" d="M280 94 V166 L340 130 Z" stroke-linejoin="round"/><text class="pm" x="292" y="118" text-anchor="middle">−</text><text class="pm" x="292" y="153" text-anchor="middle">+</text><circle class="cap" cx="210" cy="113" r="3.6"/><circle class="cap" cx="400" cy="130" r="3.6"/><text class="b" x="30" y="118" text-anchor="end">V<tspan class="sub" dy="3">in</tspan></text><text class="b" x="508" y="135">V<tspan class="sub" dy="3">o</tspan></text><text class="b warm" x="196" y="104">A</text><text class="s ac" x="50" y="136">I<tspan class="sub" dy="3">I</tspan><tspan dy="-3"> →</tspan></text><text class="s ac" x="214" y="74">I<tspan class="sub" dy="3">F</tspan><tspan dy="-3"> ↑</tspan></text><text class="s ac" x="238" y="106">I<tspan class="sub" dy="3">−</tspan><tspan dy="-3"> →</tspan></text><text class="s" x="232" y="166" text-anchor="end">V<tspan class="sub" dy="3">+</tspan></text><text class="s" x="305" y="84" text-anchor="middle">đường hồi tiếp âm</text>
+</svg>
+<figcaption>Mạch khuếch đại đảo: tín hiệu vào ngõ V<sub>−</sub>, R<sub>F</sub> là đường hồi tiếp âm</figcaption>
+</figure>
+    <h3>Chứng minh công thức</h3>
+    <div class="steps">
+      <h4>B1. K1 tại nút A</h4>
+      <p>I<sub>I</sub> − I<sub>F</sub> − I<sub>−</sub> = 0</p>
+      <p>Opamp lý tưởng: I<sub>+</sub> = I<sub>−</sub> = 0 ⇒ I<sub>I</sub> = I<sub>F</sub></p>
+      <p>⇒ (V<sub>in</sub> − V<sub>−</sub>) / R<sub>I</sub> = (V<sub>−</sub> − V<sub>o</sub>) / R<sub>F</sub> &nbsp; (1)</p>
+      <h4>B2. Tìm V<sub>−</sub></h4>
+      <p>V<sub>+</sub> = 0 (nối mass qua R, không có dòng nên R không sụt áp)</p>
+      <p>Opamp lý tưởng: V<sub>+</sub> = V<sub>−</sub> ⇒ V<sub>−</sub> = 0</p>
+      <h4>B3. Thay V<sub>−</sub> = 0 vào (1)</h4>
+      <p>V<sub>in</sub> / R<sub>I</sub> = −V<sub>o</sub> / R<sub>F</sub> ⇒ V<sub>o</sub> = −(R<sub>F</sub> / R<sub>I</sub>) × V<sub>in</sub></p>
+      <p>⇒ <span class="ans">A<sub>v</sub> = V<sub>o</sub> / V<sub>in</sub> = −R<sub>F</sub> / R<sub>I</sub></span></p>
+    </div>
+    <div class="formula">A<sub>v</sub> = − <span class="frac"><span>R<sub>F</sub></span><span>R<sub>I</sub></span></span><small>Mạch khuếch đại đảo</small></div>
+    <ul>
+      <li><strong>Dấu (−)</strong>: tín hiệu ngõ ra <strong>đảo pha</strong> so với ngõ vào (lệch 180°).</li>
+      <li><strong>Độ lớn</strong> R<sub>F</sub>/R<sub>I</sub>: hệ số khuếch đại chỉ phụ thuộc hai điện trở ngoài, không phụ thuộc con opamp.</li>
+      <li>Thực tế, muốn đổi hệ số khuếch đại người ta thường <strong>giữ nguyên R<sub>I</sub>, thay đổi R<sub>F</sub></strong>.</li>
+    </ul>
+
+    <!-- 4 -->
+    <h2 id="khong-dao"><span class="num">04</span>Mạch khuếch đại không đảo</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Tín hiệu vào ngõ <strong>dấu nào</strong> thì hệ số mang <strong>dấu đó</strong>: vào ngõ (−) là mạch đảo, vào ngõ (+) là mạch không đảo. Còn R<sub>F</sub> thì lúc nào cũng nối về ngõ (−).</p>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 560 275" role="img" aria-label="Mạch khuếch đại không đảo: V in vào ngõ không đảo, R F nối ngõ ra về ngõ vào đảo, R I nối ngõ vào đảo xuống mass">
+<path class="wire" d="M40 73 H280 M340 90 H500 M280 107 H220 V240 M220 160 H400 V90"/><path class="wire" d="M205 240 H235 M211 246 H229 M216 252 H224"/><rect class="load" x="105" y="64" width="50" height="18" rx="3"/><text class="b" x="130" y="58" text-anchor="middle">R</text><rect class="load" x="285" y="151" width="50" height="18" rx="3"/><text class="b" x="310" y="186" text-anchor="middle">R<tspan class="sub" dy="3">F</tspan></text><rect class="load" x="211" y="185" width="18" height="40" rx="3"/><text class="b" x="236" y="210">R<tspan class="sub" dy="3">I</tspan></text><path class="load" d="M280 54 V126 L340 90 Z" stroke-linejoin="round"/><text class="pm" x="292" y="78" text-anchor="middle">+</text><text class="pm" x="292" y="113" text-anchor="middle">−</text><circle class="cap" cx="220" cy="160" r="3.6"/><circle class="cap" cx="400" cy="90" r="3.6"/><text class="b" x="30" y="78" text-anchor="end">V<tspan class="sub" dy="3">in</tspan></text><text class="b" x="508" y="95">V<tspan class="sub" dy="3">o</tspan></text><text class="b warm" x="200" y="164">A</text><text class="s ac" x="180" y="190">I<tspan class="sub" dy="3">I</tspan><tspan dy="-3"> ↓</tspan></text><text class="s ac" x="234" y="152">I<tspan class="sub" dy="3">F</tspan><tspan dy="-3"> →</tspan></text><text class="s ac" x="180" y="130">I<tspan class="sub" dy="3">−</tspan><tspan dy="-3"> ↑</tspan></text><text class="s" x="262" y="66" text-anchor="middle">V<tspan class="sub" dy="3">+</tspan></text><text class="s" x="262" y="124" text-anchor="middle">V<tspan class="sub" dy="3">−</tspan></text>
+</svg>
+<figcaption>Mạch khuếch đại không đảo: tín hiệu vào ngõ V<sub>+</sub>, hồi tiếp vẫn về ngõ V<sub>−</sub></figcaption>
+</figure>
+    <h3>Chứng minh công thức</h3>
+    <div class="steps">
+      <h4>B1. K1 tại nút A (cả ba dòng đều đi ra)</h4>
+      <p>−I<sub>I</sub> − I<sub>F</sub> − I<sub>−</sub> = 0 ⇒ I<sub>F</sub> = −I<sub>I</sub> (do I<sub>−</sub> = 0)</p>
+      <p>⇒ (V<sub>−</sub> − V<sub>o</sub>) / R<sub>F</sub> = −V<sub>−</sub> / R<sub>I</sub></p>
+      <h4>B2. Rút V<sub>o</sub></h4>
+      <p>V<sub>−</sub> / R<sub>F</sub> + V<sub>−</sub> / R<sub>I</sub> = V<sub>o</sub> / R<sub>F</sub></p>
+      <p>⇒ V<sub>o</sub> / R<sub>F</sub> = V<sub>−</sub> × (R<sub>I</sub> + R<sub>F</sub>) / (R<sub>I</sub> × R<sub>F</sub>)</p>
+      <p>⇒ V<sub>o</sub> = V<sub>−</sub> × (1 + R<sub>F</sub> / R<sub>I</sub>) &nbsp; (1)</p>
+      <h4>B3. Tìm V<sub>−</sub></h4>
+      <p>V<sub>+</sub> = V<sub>in</sub> và V<sub>+</sub> = V<sub>−</sub> (opamp lý tưởng) ⇒ V<sub>−</sub> = V<sub>in</sub> &nbsp; (2)</p>
+      <h4>B4. Thay (2) vào (1)</h4>
+      <p>V<sub>o</sub> = V<sub>in</sub> × (1 + R<sub>F</sub> / R<sub>I</sub>) ⇒ <span class="ans">A<sub>v</sub> = 1 + R<sub>F</sub> / R<sub>I</sub></span></p>
+    </div>
+    <div class="formula">A<sub>v</sub> = 1 + <span class="frac"><span>R<sub>F</sub></span><span>R<sub>I</sub></span></span><small>Mạch khuếch đại không đảo</small></div>
+    <h3>So sánh hai mạch</h3>
+    <div class="tablewrap">
+      <table class="small">
+        <thead><tr><th></th><th>Khuếch đại đảo</th><th>Khuếch đại không đảo</th></tr></thead>
+        <tbody>
+          <tr><td>Tín hiệu vào ngõ</td><td>V<sub>−</sub></td><td>V<sub>+</sub></td></tr>
+          <tr><td>Hệ số khuếch đại</td><td>−R<sub>F</sub>/R<sub>I</sub></td><td>1 + R<sub>F</sub>/R<sub>I</sub></td></tr>
+          <tr><td>Pha ngõ ra</td><td>Ngược pha ngõ vào</td><td>Cùng pha ngõ vào</td></tr>
+          <tr><td>Độ lớn nhỏ nhất</td><td>Có thể nhỏ hơn 1 (R<sub>F</sub> &lt; R<sub>I</sub>)</td><td>Không bao giờ nhỏ hơn 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Khi R<sub>F</sub> lớn hơn R<sub>I</sub> nhiều lần, số 1 không đáng kể nên hai mạch có <strong>độ lớn khuếch đại xấp xỉ nhau</strong>. Tuỳ mục đích cần đảo pha hay không mà chọn mạch.</p>
+    <figure class="sim" id="simA">
+      <p class="sim-h">Thử ngay · Khuếch đại sóng sin và hiện tượng cắt đỉnh</p>
+      <div class="simbox">
+        <svg viewBox="0 0 620 320" role="img" aria-labelledby="aTitle">
+          <title id="aTitle">Trên: sóng V in. Dưới: sóng V o sau khi khuếch đại, bị cắt phẳng khi chạm cộng trừ V CC.</title>
+          <g id="aGrid"></g>
+          <path class="axis" d="M70 60 H590 M70 215 H590 M70 12 V108 M70 122 V308"/>
+          <path class="dash" id="aRail"/><path class="wave-in" id="aIdeal"/>
+          <path class="cu" id="aIn"/><path class="wave-out" id="aOut"/>
+          <text class="b warm" x="78" y="20">V<tspan class="sub" dy="3">in</tspan><tspan dy="-3"> (mV)</tspan></text><text class="b ac" x="78" y="130">V<tspan class="sub" dy="3">o</tspan><tspan dy="-3"> (V)</tspan></text>
+          <text class="s" x="62" y="26" text-anchor="end">500</text><text class="s" x="62" y="104" text-anchor="end">−500</text>
+          <text class="s" id="aHi" x="62" text-anchor="end"></text><text class="s" id="aLo" x="62" text-anchor="end"></text>
+          <text class="b warm" id="aState" x="590" y="130" text-anchor="end"></text>
+        </svg>
+      </div>
+      <div class="controls"><button type="button" id="aInv" aria-pressed="true">Mạch đảo</button><button type="button" id="aNon" aria-pressed="false">Mạch không đảo</button></div>
+      <div class="sl"><label for="aRi">R<sub>I</sub></label><input type="range" id="aRi" min="1" max="10" step="1" value="1"><output id="aRio" for="aRi"></output></div>
+      <div class="sl"><label for="aRf">R<sub>F</sub></label><input type="range" id="aRf" min="1" max="100" step="1" value="15"><output id="aRfo" for="aRf"></output></div>
+      <div class="sl"><label for="aVin">Biên độ V<sub>in</sub></label><input type="range" id="aVin" min="10" max="500" step="10" value="300"><output id="aVino" for="aVin"></output></div>
+      <div class="sl"><label for="aE">±V<sub>CC</sub></label><input type="range" id="aE" min="5" max="15" step="1" value="12"><output id="aEo" for="aE"></output></div>
+      <p class="live" id="aLive" aria-live="polite"></p>
+      <figcaption>Kéo R<sub>F</sub> lên cao: sóng ngõ ra lớn dần rồi bị cắt phẳng ở ±V<sub>CC</sub> (nét mờ là phần đáng lẽ phải có). Loa bị "rè" khi mở quá to cũng vì cắt đỉnh như vậy.</figcaption>
+    </figure>
+
+    <!-- 5 -->
+    <h2 id="vi-du-1"><span class="num">05</span>Ví dụ 1: mạch khuếch đại hai tầng</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Nhiều tầng thì làm <strong>từng tầng một, từ trái sang phải</strong>: ngõ ra tầng trước chính là ngõ vào tầng sau. Xong mỗi tầng nhớ kiểm tra có vượt ±V<sub>CC</sub> không.</p>
+    <p>Cho mạch như hình, nguồn (+V<sub>CC</sub>; −V<sub>CC</sub>) = (+15 V; −15 V). Tính và vẽ V<sub>o1</sub>, V<sub>o2</sub> khi:</p>
+    <ol>
+      <li>V<sub>in</sub> = 100 mV</li>
+      <li>V<sub>in</sub> = −50 mV</li>
+      <li>V<sub>in</sub> = 50 sin 100πt (mV)</li>
+    </ol>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 660 270" role="img" aria-label="Mạch hai tầng: tầng 1 khuếch đại đảo R1 1 kilo ohm R2 15 kilo ohm, tầng 2 khuếch đại không đảo R5 1 kilo ohm R6 10 kilo ohm">
+<path class="wire" d="M40 93 H170 M140 93 V35 H262 V110 M230 110 H390 M170 127 H140 V215 M450 127 H570 M390 144 H350 V245 M350 185 H500 V127"/><path class="wire" d="M125 215 H155 M131 221 H149 M136 227 H144"/><path class="wire" d="M335 245 H365 M341 251 H359 M346 257 H354"/><rect class="load" x="63" y="84" width="50" height="18" rx="3"/><text class="b" x="88" y="78" text-anchor="middle">R<tspan class="sub" dy="3">1</tspan></text><text class="s" x="88" y="122" text-anchor="middle">1 kΩ</text><rect class="load" x="175" y="26" width="50" height="18" rx="3"/><text class="b" x="200" y="20" text-anchor="middle">R<tspan class="sub" dy="3">2</tspan><tspan dy="-3"> = 15 kΩ</tspan></text><rect class="load" x="131" y="155" width="18" height="40" rx="3"/><text class="b" x="156" y="180">R<tspan class="sub" dy="3">3</tspan><tspan dy="-3"> = 10 kΩ</tspan></text><rect class="load" x="295" y="101" width="50" height="18" rx="3"/><text class="b" x="320" y="95" text-anchor="middle">R<tspan class="sub" dy="3">4</tspan><tspan dy="-3"> = 10 kΩ</tspan></text><rect class="load" x="400" y="176" width="50" height="18" rx="3"/><text class="b" x="425" y="211" text-anchor="middle">R<tspan class="sub" dy="3">6</tspan><tspan dy="-3"> = 10 kΩ</tspan></text><rect class="load" x="341" y="202" width="18" height="40" rx="3"/><text class="b" x="334" y="227" text-anchor="end">R<tspan class="sub" dy="3">5</tspan><tspan dy="-3"> = 1 kΩ</tspan></text><path class="load" d="M170 74 V146 L230 110 Z" stroke-linejoin="round"/><text class="pm" x="182" y="98" text-anchor="middle">−</text><text class="pm" x="182" y="133" text-anchor="middle">+</text><text class="b warm" x="200" y="115" text-anchor="middle">1</text><path class="load" d="M390 91 V163 L450 127 Z" stroke-linejoin="round"/><text class="pm" x="402" y="115" text-anchor="middle">+</text><text class="pm" x="402" y="150" text-anchor="middle">−</text><text class="b warm" x="420" y="132" text-anchor="middle">2</text><circle class="cap" cx="140" cy="93" r="3.6"/><circle class="cap" cx="262" cy="110" r="3.6"/><circle class="cap" cx="350" cy="185" r="3.6"/><circle class="cap" cx="500" cy="127" r="3.6"/><text class="b" x="32" y="98" text-anchor="end">V<tspan class="sub" dy="3">in</tspan></text><text class="b ac" x="262" y="132" text-anchor="middle">V<tspan class="sub" dy="3">o1</tspan></text><text class="b ac" x="578" y="132">V<tspan class="sub" dy="3">o2</tspan></text>
+</svg>
+<figcaption>Ví dụ 1: tầng 1 khuếch đại đảo, tầng 2 khuếch đại không đảo</figcaption>
+</figure>
+    <div class="steps">
+      <h4>Hệ số khuếch đại từng tầng</h4>
+      <p>Tầng 1, khuếch đại đảo: A<sub>v1</sub> = −R<sub>2</sub>/R<sub>1</sub> = −15/1 = <span class="ans">−15</span></p>
+      <p>Tầng 2, khuếch đại không đảo: A<sub>v2</sub> = 1 + R<sub>6</sub>/R<sub>5</sub> = 1 + 10/1 = <span class="ans">11</span></p>
+      <h4>1) V<sub>in</sub> = 100 mV</h4>
+      <p>V<sub>o1</sub> = A<sub>v1</sub> × V<sub>in</sub> = −15 × 100 = −1500 mV = <span class="ans">−1,5 V</span></p>
+      <p>V<sub>o2</sub> = A<sub>v2</sub> × V<sub>o1</sub> = 11 × (−1,5) = −16,5 V &lt; −15 V</p>
+      <p>⇒ <span class="ans">V<sub>o2</sub> = −15 V</span> (bão hoà âm, ngõ ra không thể vượt quá nguồn ±15 V)</p>
+      <h4>2) V<sub>in</sub> = −50 mV</h4>
+      <p>V<sub>o1</sub> = −15 × (−50) = <span class="ans">750 mV</span></p>
+      <p>V<sub>o2</sub> = 11 × 750 = 8250 mV = <span class="ans">8,25 V</span> (nhỏ hơn 15 V, nhận)</p>
+      <h4>3) V<sub>in</sub> = 50 sin 100πt (mV)</h4>
+      <p>V<sub>o1</sub> = −15 × 50 sin 100πt = <span class="ans">−750 sin 100πt (mV)</span></p>
+      <p>V<sub>o2</sub> = 11 × (−750 sin 100πt) = <span class="ans">−8250 sin 100πt (mV)</span></p>
+      <p>Biên độ 8,25 V &lt; 15 V nên sóng không bị cắt.</p>
+    </div>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 620 270" role="img" aria-label="Dạng sóng V in biên độ 50 milivolt, V o1 biên độ 750 milivolt ngược pha V in, V o2 biên độ 8250 milivolt cùng pha V o1">
+<path class="axis" d="M80 135 H600 m-8 -5 l8 5 l-8 5 M80 260 V12 m-5 8 l5 -8 l5 8"/><path class="dash" d="M80 30 H435 M80 240 H315 M80 85 H435 M80 185 H315"/><path class="arr" d="M80.0 135.0 L84.0 133.5 L88.0 132.1 L92.0 130.7 L96.0 129.3 L100.0 128.0 L104.0 126.8 L108.0 125.6 L112.0 124.6 L116.0 123.7 L120.0 122.9 L124.0 122.2 L128.0 121.7 L132.0 121.3 L136.0 121.1 L140.0 121.0 L144.0 121.1 L148.0 121.3 L152.0 121.7 L156.0 122.2 L160.0 122.9 L164.0 123.7 L168.0 124.6 L172.0 125.6 L176.0 126.8 L180.0 128.0 L184.0 129.3 L188.0 130.7 L192.0 132.1 L196.0 133.5 L200.0 135.0 L204.0 136.5 L208.0 137.9 L212.0 139.3 L216.0 140.7 L220.0 142.0 L224.0 143.2 L228.0 144.4 L232.0 145.4 L236.0 146.3 L240.0 147.1 L244.0 147.8 L248.0 148.3 L252.0 148.7 L256.0 148.9 L260.0 149.0 L264.0 148.9 L268.0 148.7 L272.0 148.3 L276.0 147.8 L280.0 147.1 L284.0 146.3 L288.0 145.4 L292.0 144.4 L296.0 143.2 L300.0 142.0 L304.0 140.7 L308.0 139.3 L312.0 137.9 L316.0 136.5 L320.0 135.0 L324.0 133.5 L328.0 132.1 L332.0 130.7 L336.0 129.3 L340.0 128.0 L344.0 126.8 L348.0 125.6 L352.0 124.6 L356.0 123.7 L360.0 122.9 L364.0 122.2 L368.0 121.7 L372.0 121.3 L376.0 121.1 L380.0 121.0 L384.0 121.1 L388.0 121.3 L392.0 121.7 L396.0 122.2 L400.0 122.9 L404.0 123.7 L408.0 124.6 L412.0 125.6 L416.0 126.8 L420.0 128.0 L424.0 129.3 L428.0 130.7 L432.0 132.1 L436.0 133.5 L440.0 135.0 L444.0 136.5 L448.0 137.9 L452.0 139.3 L456.0 140.7 L460.0 142.0 L464.0 143.2 L468.0 144.4 L472.0 145.4 L476.0 146.3 L480.0 147.1 L484.0 147.8 L488.0 148.3 L492.0 148.7 L496.0 148.9 L500.0 149.0 L504.0 148.9 L508.0 148.7 L512.0 148.3 L516.0 147.8 L520.0 147.1 L524.0 146.3 L528.0 145.4 L532.0 144.4 L536.0 143.2 L540.0 142.0 L544.0 140.7 L548.0 139.3 L552.0 137.9 L556.0 136.5 L560.0 135.0"/><path class="curve-ac" d="M80.0 135.0 L84.0 140.2 L88.0 145.4 L92.0 150.5 L96.0 155.3 L100.0 160.0 L104.0 164.4 L108.0 168.5 L112.0 172.2 L116.0 175.5 L120.0 178.3 L124.0 180.7 L128.0 182.6 L132.0 183.9 L136.0 184.7 L140.0 185.0 L144.0 184.7 L148.0 183.9 L152.0 182.6 L156.0 180.7 L160.0 178.3 L164.0 175.5 L168.0 172.2 L172.0 168.5 L176.0 164.4 L180.0 160.0 L184.0 155.3 L188.0 150.5 L192.0 145.4 L196.0 140.2 L200.0 135.0 L204.0 129.8 L208.0 124.6 L212.0 119.5 L216.0 114.7 L220.0 110.0 L224.0 105.6 L228.0 101.5 L232.0 97.8 L236.0 94.5 L240.0 91.7 L244.0 89.3 L248.0 87.4 L252.0 86.1 L256.0 85.3 L260.0 85.0 L264.0 85.3 L268.0 86.1 L272.0 87.4 L276.0 89.3 L280.0 91.7 L284.0 94.5 L288.0 97.8 L292.0 101.5 L296.0 105.6 L300.0 110.0 L304.0 114.7 L308.0 119.5 L312.0 124.6 L316.0 129.8 L320.0 135.0 L324.0 140.2 L328.0 145.4 L332.0 150.5 L336.0 155.3 L340.0 160.0 L344.0 164.4 L348.0 168.5 L352.0 172.2 L356.0 175.5 L360.0 178.3 L364.0 180.7 L368.0 182.6 L372.0 183.9 L376.0 184.7 L380.0 185.0 L384.0 184.7 L388.0 183.9 L392.0 182.6 L396.0 180.7 L400.0 178.3 L404.0 175.5 L408.0 172.2 L412.0 168.5 L416.0 164.4 L420.0 160.0 L424.0 155.3 L428.0 150.5 L432.0 145.4 L436.0 140.2 L440.0 135.0 L444.0 129.8 L448.0 124.6 L452.0 119.5 L456.0 114.7 L460.0 110.0 L464.0 105.6 L468.0 101.5 L472.0 97.8 L476.0 94.5 L480.0 91.7 L484.0 89.3 L488.0 87.4 L492.0 86.1 L496.0 85.3 L500.0 85.0 L504.0 85.3 L508.0 86.1 L512.0 87.4 L516.0 89.3 L520.0 91.7 L524.0 94.5 L528.0 97.8 L532.0 101.5 L536.0 105.6 L540.0 110.0 L544.0 114.7 L548.0 119.5 L552.0 124.6 L556.0 129.8 L560.0 135.0"/><path class="curve-warm" d="M80.0 135.0 L84.0 146.0 L88.0 156.8 L92.0 167.4 L96.0 177.7 L100.0 187.5 L104.0 196.7 L108.0 205.3 L112.0 213.0 L116.0 219.9 L120.0 225.9 L124.0 230.9 L128.0 234.9 L132.0 237.7 L136.0 239.4 L140.0 240.0 L144.0 239.4 L148.0 237.7 L152.0 234.9 L156.0 230.9 L160.0 225.9 L164.0 219.9 L168.0 213.0 L172.0 205.3 L176.0 196.7 L180.0 187.5 L184.0 177.7 L188.0 167.4 L192.0 156.8 L196.0 146.0 L200.0 135.0 L204.0 124.0 L208.0 113.2 L212.0 102.6 L216.0 92.3 L220.0 82.5 L224.0 73.3 L228.0 64.7 L232.0 57.0 L236.0 50.1 L240.0 44.1 L244.0 39.1 L248.0 35.1 L252.0 32.3 L256.0 30.6 L260.0 30.0 L264.0 30.6 L268.0 32.3 L272.0 35.1 L276.0 39.1 L280.0 44.1 L284.0 50.1 L288.0 57.0 L292.0 64.7 L296.0 73.3 L300.0 82.5 L304.0 92.3 L308.0 102.6 L312.0 113.2 L316.0 124.0 L320.0 135.0 L324.0 146.0 L328.0 156.8 L332.0 167.4 L336.0 177.7 L340.0 187.5 L344.0 196.7 L348.0 205.3 L352.0 213.0 L356.0 219.9 L360.0 225.9 L364.0 230.9 L368.0 234.9 L372.0 237.7 L376.0 239.4 L380.0 240.0 L384.0 239.4 L388.0 237.7 L392.0 234.9 L396.0 230.9 L400.0 225.9 L404.0 219.9 L408.0 213.0 L412.0 205.3 L416.0 196.7 L420.0 187.5 L424.0 177.7 L428.0 167.4 L432.0 156.8 L436.0 146.0 L440.0 135.0 L444.0 124.0 L448.0 113.2 L452.0 102.6 L456.0 92.3 L460.0 82.5 L464.0 73.3 L468.0 64.7 L472.0 57.0 L476.0 50.1 L480.0 44.1 L484.0 39.1 L488.0 35.1 L492.0 32.3 L496.0 30.6 L500.0 30.0 L504.0 30.6 L508.0 32.3 L512.0 35.1 L516.0 39.1 L520.0 44.1 L524.0 50.1 L528.0 57.0 L532.0 64.7 L536.0 73.3 L540.0 82.5 L544.0 92.3 L548.0 102.6 L552.0 113.2 L556.0 124.0 L560.0 135.0"/><text class="s" x="72" y="34" text-anchor="end">8250</text><text class="s" x="72" y="89" text-anchor="end">750</text><text class="s" x="72" y="189" text-anchor="end">−750</text><text class="s" x="72" y="244" text-anchor="end">−8250</text><text class="s" x="92" y="16">mV</text><text class="b" x="598" y="156">t</text><text class="b" x="140" y="112">V<tspan class="sub" dy="3">in</tspan></text><text class="b ac" x="260" y="106" text-anchor="middle">V<tspan class="sub" dy="3">o1</tspan></text><text class="b warm" x="290" y="42">V<tspan class="sub" dy="3">o2</tspan></text><text class="s" x="314" y="152" text-anchor="end">20 ms</text><text class="s" x="554" y="152" text-anchor="end">40 ms</text>
+</svg>
+<figcaption>Trường hợp 3: V<sub>o1</sub> ngược pha V<sub>in</sub>, V<sub>o2</sub> cùng pha V<sub>o1</sub> (trục đứng không theo tỉ lệ)</figcaption>
+</figure>
+    <div class="note"><strong>Kiểm tra nhanh:</strong> hệ số cả mạch A<sub>v</sub> = A<sub>v1</sub> × A<sub>v2</sub> = −15 × 11 = −165. Thử lại câu 2: −165 × (−50 mV) = 8250 mV, khớp. R<sub>3</sub> và R<sub>4</sub> không có trong công thức vì I<sub>+</sub> = 0, không gây sụt áp.</div>
+
+    <!-- 6 -->
+    <h2 id="mach-cong"><span class="num">06</span>Mạch cộng</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Mạch cộng giống <strong>bàn trộn âm thanh</strong>: nhiều micro cùng cắm vào, ngõ ra là tổng của tất cả.</p>
+    <h3 id="cong-dao">Mạch cộng đảo</h3>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 580 290" role="img" aria-label="Mạch cộng đảo: ba tín hiệu qua ba điện trở R I cùng vào ngõ đảo, R F hồi tiếp, ngõ không đảo qua R xuống mass">
+<path class="wire" d="M50 83 H200 V183 H50 M50 133 H320 M240 133 V35 H440 V150 M380 150 H520 M320 167 H280 V255"/><path class="wire" d="M265 255 H295 M271 261 H289 M276 267 H284"/><rect class="load" x="100" y="74" width="50" height="18" rx="3"/><text class="b" x="125" y="68" text-anchor="middle">R<tspan class="sub" dy="3">I</tspan></text><text class="b" x="42" y="88" text-anchor="end">V<tspan class="sub" dy="3">in1</tspan></text><text class="s ac" x="180" y="77" text-anchor="middle">I<tspan class="sub" dy="3">1</tspan><tspan dy="-3"> →</tspan></text><rect class="load" x="100" y="124" width="50" height="18" rx="3"/><text class="b" x="125" y="118" text-anchor="middle">R<tspan class="sub" dy="3">I</tspan></text><text class="b" x="42" y="138" text-anchor="end">V<tspan class="sub" dy="3">in2</tspan></text><text class="s ac" x="180" y="127" text-anchor="middle">I<tspan class="sub" dy="3">2</tspan><tspan dy="-3"> →</tspan></text><rect class="load" x="100" y="174" width="50" height="18" rx="3"/><text class="b" x="125" y="168" text-anchor="middle">R<tspan class="sub" dy="3">I</tspan></text><text class="b" x="42" y="188" text-anchor="end">V<tspan class="sub" dy="3">in3</tspan></text><text class="s ac" x="180" y="177" text-anchor="middle">I<tspan class="sub" dy="3">3</tspan><tspan dy="-3"> →</tspan></text><rect class="load" x="315" y="26" width="50" height="18" rx="3"/><text class="b" x="340" y="20" text-anchor="middle">R<tspan class="sub" dy="3">F</tspan></text><rect class="load" x="271" y="192" width="18" height="40" rx="3"/><text class="b" x="296" y="217">R</text><path class="load" d="M320 114 V186 L380 150 Z" stroke-linejoin="round"/><text class="pm" x="332" y="138" text-anchor="middle">−</text><text class="pm" x="332" y="173" text-anchor="middle">+</text><circle class="cap" cx="200" cy="133" r="3.6"/><circle class="cap" cx="240" cy="133" r="3.6"/><circle class="cap" cx="440" cy="150" r="3.6"/><text class="b warm" x="214" y="152">A</text><text class="s ac" x="246" y="96">I<tspan class="sub" dy="3">F</tspan><tspan dy="-3"> ↑</tspan></text><text class="b" x="528" y="155">V<tspan class="sub" dy="3">o</tspan></text>
+</svg>
+<figcaption>Mạch cộng đảo: ba dòng I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub> gộp lại tại nút A rồi qua R<sub>F</sub></figcaption>
+</figure>
+    <div class="steps">
+      <h4>B1. K1 tại nút A (I<sub>−</sub> = 0)</h4>
+      <p>I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub> − I<sub>F</sub> = 0</p>
+      <p>⇒ (V<sub>in1</sub> − V<sub>−</sub>)/R<sub>I</sub> + (V<sub>in2</sub> − V<sub>−</sub>)/R<sub>I</sub> + (V<sub>in3</sub> − V<sub>−</sub>)/R<sub>I</sub> = (V<sub>−</sub> − V<sub>o</sub>)/R<sub>F</sub> &nbsp; (1)</p>
+      <h4>B2. Tìm V<sub>−</sub></h4>
+      <p>V<sub>+</sub> = 0 và V<sub>+</sub> = V<sub>−</sub> (opamp lý tưởng) ⇒ V<sub>−</sub> = 0 &nbsp; (2)</p>
+      <h4>B3. Thay (2) vào (1)</h4>
+      <p>(V<sub>in1</sub> + V<sub>in2</sub> + V<sub>in3</sub>)/R<sub>I</sub> = −V<sub>o</sub>/R<sub>F</sub></p>
+      <p>⇒ <span class="ans">V<sub>o</sub> = −(R<sub>F</sub>/R<sub>I</sub>) × (V<sub>in1</sub> + V<sub>in2</sub> + V<sub>in3</sub>)</span></p>
+    </div>
+    <div class="formula">V<sub>o</sub> = − <span class="frac"><span>R<sub>F</sub></span><span>R<sub>I</sub></span></span> (V<sub>in1</sub> + V<sub>in2</sub> + V<sub>in3</sub>)<small>= A<sub>v</sub> × (tổng các ngõ vào), với A<sub>v</sub> của mạch khuếch đại đảo</small></div>
+    <h3 id="cong-khong-dao">Mạch cộng không đảo (mạch trung bình cộng)</h3>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 580 300" role="img" aria-label="Mạch cộng không đảo: ba tín hiệu qua ba điện trở R cùng vào ngõ không đảo, R F và R I hồi tiếp về ngõ đảo">
+<path class="wire" d="M50 50 H200 V150 H50 M50 100 H320 M380 117 H520 M320 134 H280 V265 M280 190 H440 V117"/><path class="wire" d="M265 265 H295 M271 271 H289 M276 277 H284"/><rect class="load" x="100" y="41" width="50" height="18" rx="3"/><text class="b" x="125" y="35" text-anchor="middle">R</text><text class="b" x="42" y="55" text-anchor="end">V<tspan class="sub" dy="3">in1</tspan></text><text class="s ac" x="180" y="44" text-anchor="middle">I<tspan class="sub" dy="3">1</tspan><tspan dy="-3"> →</tspan></text><rect class="load" x="100" y="91" width="50" height="18" rx="3"/><text class="b" x="125" y="85" text-anchor="middle">R</text><text class="b" x="42" y="105" text-anchor="end">V<tspan class="sub" dy="3">in2</tspan></text><text class="s ac" x="180" y="94" text-anchor="middle">I<tspan class="sub" dy="3">2</tspan><tspan dy="-3"> →</tspan></text><rect class="load" x="100" y="141" width="50" height="18" rx="3"/><text class="b" x="125" y="135" text-anchor="middle">R</text><text class="b" x="42" y="155" text-anchor="end">V<tspan class="sub" dy="3">in3</tspan></text><text class="s ac" x="180" y="144" text-anchor="middle">I<tspan class="sub" dy="3">3</tspan><tspan dy="-3"> →</tspan></text><rect class="load" x="340" y="181" width="50" height="18" rx="3"/><text class="b" x="365" y="216" text-anchor="middle">R<tspan class="sub" dy="3">F</tspan></text><rect class="load" x="271" y="212" width="18" height="40" rx="3"/><text class="b" x="296" y="237">R<tspan class="sub" dy="3">I</tspan></text><path class="load" d="M320 81 V153 L380 117 Z" stroke-linejoin="round"/><text class="pm" x="332" y="105" text-anchor="middle">+</text><text class="pm" x="332" y="140" text-anchor="middle">−</text><circle class="cap" cx="200" cy="100" r="3.6"/><circle class="cap" cx="280" cy="190" r="3.6"/><circle class="cap" cx="440" cy="117" r="3.6"/><text class="b warm" x="212" y="92">A</text><text class="b warm" x="262" y="194">B</text><text class="s ac" x="296" y="182">I<tspan class="sub" dy="3">F</tspan><tspan dy="-3"> →</tspan></text><text class="s ac" x="240" y="220">I<tspan class="sub" dy="3">I</tspan><tspan dy="-3"> ↓</tspan></text><text class="b" x="528" y="122">V<tspan class="sub" dy="3">o</tspan></text>
+</svg>
+<figcaption>Mạch cộng không đảo: nút A lấy trung bình ba ngõ vào, rồi khuếch đại không đảo</figcaption>
+</figure>
+    <div class="steps">
+      <h4>B1. K1 tại nút A (I<sub>+</sub> = 0)</h4>
+      <p>I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub> = 0</p>
+      <p>⇒ (V<sub>in1</sub> − V<sub>+</sub>)/R + (V<sub>in2</sub> − V<sub>+</sub>)/R + (V<sub>in3</sub> − V<sub>+</sub>)/R = 0</p>
+      <p>⇒ V<sub>in1</sub> + V<sub>in2</sub> + V<sub>in3</sub> = 3V<sub>+</sub> ⇒ V<sub>+</sub> = (V<sub>in1</sub> + V<sub>in2</sub> + V<sub>in3</sub>)/3 &nbsp; (1)</p>
+      <h4>B2. K1 tại nút B (I<sub>−</sub> = 0)</h4>
+      <p>−I<sub>I</sub> − I<sub>F</sub> = 0 ⇒ V<sub>−</sub>/R<sub>I</sub> = −(V<sub>−</sub> − V<sub>o</sub>)/R<sub>F</sub></p>
+      <p>⇒ V<sub>o</sub> = V<sub>−</sub> × (1 + R<sub>F</sub>/R<sub>I</sub>) &nbsp; (2)</p>
+      <h4>B3. Thay V<sub>−</sub> = V<sub>+</sub> và (1) vào (2)</h4>
+      <p>⇒ <span class="ans">V<sub>o</sub> = (1 + R<sub>F</sub>/R<sub>I</sub>) × (V<sub>in1</sub> + V<sub>in2</sub> + V<sub>in3</sub>)/3</span></p>
+    </div>
+    <div class="formula">V<sub>o</sub> = <span style="white-space:nowrap">(1 + <span class="frac"><span>R<sub>F</sub></span><span>R<sub>I</sub></span></span>)</span> × <span class="frac"><span>V<sub>in1</sub> + V<sub>in2</sub> + V<sub>in3</sub></span><span>3</span></span><small>= A<sub>v</sub> × (trung bình cộng các ngõ vào), nên còn gọi là mạch trung bình cộng</small></div>
+    <div class="note"><strong>Mẹo:</strong> chọn R<sub>F</sub> = 2R<sub>I</sub> thì 1 + R<sub>F</sub>/R<sub>I</sub> = 3, triệt tiêu mẫu số 3 và V<sub>o</sub> bằng đúng tổng ba ngõ vào.</div>
+
+    <!-- 7 -->
+    <h2 id="mach-tru"><span class="num">07</span>Mạch trừ (mạch khuếch đại vi sai)</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Mạch trừ là <strong>mạch đảo và mạch không đảo ghép chung một opamp</strong>. V<sub>in1</sub> vào ngõ (−) nên mang dấu trừ, V<sub>in2</sub> vào ngõ (+) nên mang dấu cộng.</p>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 560 265" role="img" aria-label="Mạch trừ: V in1 qua R I vào ngõ đảo, V in2 qua cầu phân áp R1 R2 vào ngõ không đảo, R F hồi tiếp">
+<path class="wire" d="M40 113 H280 M210 113 V50 H400 V130 M340 130 H500 M40 147 H280 M240 147 V235"/><path class="wire" d="M225 235 H255 M231 241 H249 M236 247 H244"/><rect class="load" x="105" y="104" width="50" height="18" rx="3"/><text class="b" x="130" y="98" text-anchor="middle">R<tspan class="sub" dy="3">I</tspan></text><rect class="load" x="105" y="138" width="50" height="18" rx="3"/><text class="b" x="130" y="173" text-anchor="middle">R<tspan class="sub" dy="3">1</tspan></text><rect class="load" x="280" y="41" width="50" height="18" rx="3"/><text class="b" x="305" y="35" text-anchor="middle">R<tspan class="sub" dy="3">F</tspan></text><rect class="load" x="231" y="175" width="18" height="40" rx="3"/><text class="b" x="256" y="200">R<tspan class="sub" dy="3">2</tspan></text><path class="load" d="M280 94 V166 L340 130 Z" stroke-linejoin="round"/><text class="pm" x="292" y="118" text-anchor="middle">−</text><text class="pm" x="292" y="153" text-anchor="middle">+</text><circle class="cap" cx="210" cy="113" r="3.6"/><circle class="cap" cx="240" cy="147" r="3.6"/><circle class="cap" cx="400" cy="130" r="3.6"/><text class="b" x="30" y="116" text-anchor="end">V<tspan class="sub" dy="3">in1</tspan></text><text class="b" x="30" y="153" text-anchor="end">V<tspan class="sub" dy="3">in2</tspan></text><text class="b" x="508" y="135">V<tspan class="sub" dy="3">o</tspan></text>
+</svg>
+<figcaption>Mạch trừ (khuếch đại vi sai): mỗi tín hiệu vào một ngõ của opamp</figcaption>
+</figure>
+    <p>Áp dụng <strong>nguyên lý xếp chồng tín hiệu</strong>: cho từng ngõ vào hoạt động một mình, ngõ còn lại bằng 0, rồi cộng hai kết quả: V<sub>o</sub> = V<sub>o1</sub> + V<sub>o2</sub>.</p>
+    <h3>Trường hợp 1: V<sub>in1</sub> ≠ 0, V<sub>in2</sub> = 0</h3>
+    <p>Ngõ V<sub>+</sub> nối mass qua điện trở nên V<sub>+</sub> = 0: đây đúng là <a href="#dao">mạch khuếch đại đảo</a>.</p>
+    <div class="formula">V<sub>o1</sub> = − <span class="frac"><span>R<sub>F</sub></span><span>R<sub>I</sub></span></span> × V<sub>in1</sub></div>
+    <h3>Trường hợp 2: V<sub>in2</sub> ≠ 0, V<sub>in1</sub> = 0</h3>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 560 280" role="img" aria-label="Trường hợp 2: V in1 bằng 0 nên R I nối mass, V in2 qua cầu phân áp R1 R2 thành V in vào ngõ không đảo">
+<path class="wire" d="M110 25 V180 M110 97 H280 M340 114 H500 M280 131 H235 V245 M235 175 H400 V114"/><path class="wire" d="M95 180 H125 M101 186 H119 M106 192 H114"/><path class="wire" d="M220 245 H250 M226 251 H244 M231 257 H239"/><rect class="load" x="101" y="40" width="18" height="40" rx="3"/><text class="b" x="126" y="65">R<tspan class="sub" dy="3">1</tspan></text><rect class="load" x="101" y="120" width="18" height="40" rx="3"/><text class="b" x="126" y="145">R<tspan class="sub" dy="3">2</tspan></text><rect class="load" x="290" y="166" width="50" height="18" rx="3"/><text class="b" x="315" y="201" text-anchor="middle">R<tspan class="sub" dy="3">F</tspan></text><rect class="load" x="226" y="195" width="18" height="40" rx="3"/><text class="b" x="251" y="220">R<tspan class="sub" dy="3">I</tspan></text><path class="load" d="M280 78 V150 L340 114 Z" stroke-linejoin="round"/><text class="pm" x="292" y="102" text-anchor="middle">+</text><text class="pm" x="292" y="137" text-anchor="middle">−</text><circle class="cap" cx="110" cy="97" r="3.6"/><circle class="cap" cx="235" cy="175" r="3.6"/><circle class="cap" cx="400" cy="114" r="3.6"/><circle class="cap" cx="110" cy="25" r="3.6"/><text class="b" x="122" y="28">V<tspan class="sub" dy="3">in2</tspan></text><text class="b warm" x="98" y="101" text-anchor="end">V<tspan class="sub" dy="3">in</tspan></text><text class="b" x="508" y="119">V<tspan class="sub" dy="3">o2</tspan></text><text class="s" x="275" y="252">(V<tspan class="sub" dy="3">in1</tspan><tspan dy="-3"> = 0)</tspan></text>
+</svg>
+<figcaption>Trường hợp 2: R<sub>I</sub> nối mass, V<sub>in2</sub> qua cầu phân áp R<sub>1</sub>, R<sub>2</sub> còn V<sub>in</sub></figcaption>
+</figure>
+    <p>Đây là <a href="#khong-dao">mạch khuếch đại không đảo</a> với ngõ vào V<sub>in</sub> lấy từ cầu phân áp R<sub>1</sub>, R<sub>2</sub>:</p>
+    <div class="steps">
+      <p>V<sub>o2</sub> = (1 + R<sub>F</sub>/R<sub>I</sub>) × V<sub>in</sub> &nbsp; mà &nbsp; V<sub>in</sub> = V<sub>in2</sub> × R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>)</p>
+      <p>⇒ V<sub>o2</sub> = V<sub>in2</sub> × R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>) × (1 + R<sub>F</sub>/R<sub>I</sub>)</p>
+    </div>
+    <h3>Cộng hai trường hợp</h3>
+    <div class="steps">
+      <p>V<sub>o</sub> = −(R<sub>F</sub>/R<sub>I</sub>) × V<sub>in1</sub> + V<sub>in2</sub> × R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>) × (1 + R<sub>F</sub>/R<sub>I</sub>)</p>
+      <h4>Chọn R<sub>1</sub> = R<sub>I</sub> và R<sub>2</sub> = R<sub>F</sub></h4>
+      <p>V<sub>o</sub> = −(R<sub>F</sub>/R<sub>I</sub>) × V<sub>in1</sub> + V<sub>in2</sub> × R<sub>F</sub>/(R<sub>I</sub> + R<sub>F</sub>) × (R<sub>I</sub> + R<sub>F</sub>)/R<sub>I</sub></p>
+      <p>V<sub>o</sub> = −(R<sub>F</sub>/R<sub>I</sub>) × V<sub>in1</sub> + (R<sub>F</sub>/R<sub>I</sub>) × V<sub>in2</sub></p>
+      <p>⇒ <span class="ans">V<sub>o</sub> = −(R<sub>F</sub>/R<sub>I</sub>) × (V<sub>in1</sub> − V<sub>in2</sub>)</span></p>
+    </div>
+    <div class="formula">V<sub>o</sub> = − <span class="frac"><span>R<sub>F</sub></span><span>R<sub>I</sub></span></span> (V<sub>in1</sub> − V<sub>in2</sub>)<small>Chỉ đúng khi R<sub>1</sub> = R<sub>I</sub> và R<sub>2</sub> = R<sub>F</sub>; nếu không, dùng công thức đầy đủ ở dòng đầu</small></div>
+    <figure class="sim" id="simM">
+      <p class="sim-h">Thử ngay · Máy tính cộng trừ bằng điện áp</p>
+      <div class="simbox">
+        <svg viewBox="0 0 600 270" role="img" aria-labelledby="mTitle">
+          <title id="mTitle">Các cột biểu diễn V in1, V in2, V in3 và ngõ ra V o, phía trên trục là dương, phía dưới là âm.</title>
+          <g id="mGrid"></g><g id="mBars"></g>
+        </svg>
+      </div>
+      <div class="controls"><button type="button" id="mAdd" aria-pressed="true">Cộng đảo</button><button type="button" id="mAvg" aria-pressed="false">Cộng không đảo</button><button type="button" id="mSub" aria-pressed="false">Trừ</button></div>
+      <div class="sl"><label for="m1">V<sub>in1</sub></label><input type="range" id="m1" min="-3" max="3" step="0.1" value="1"><output id="m1o" for="m1"></output></div>
+      <div class="sl"><label for="m2">V<sub>in2</sub></label><input type="range" id="m2" min="-3" max="3" step="0.1" value="2"><output id="m2o" for="m2"></output></div>
+      <div class="sl"><label for="m3">V<sub>in3</sub></label><input type="range" id="m3" min="-3" max="3" step="0.1" value="-0.5"><output id="m3o" for="m3"></output></div>
+      <div class="sl"><label for="mRf">R<sub>F</sub></label><input type="range" id="mRf" min="10" max="50" step="5" value="20"><output id="mRfo" for="mRf"></output></div>
+      <p class="live" id="mLive" aria-live="polite"></p>
+      <figcaption>R<sub>I</sub> = 10 kΩ, nguồn ±12 V. Ở chế độ Trừ, cho V<sub>in1</sub> = V<sub>in2</sub> thì V<sub>o</sub> = 0: mạch chỉ khuếch đại phần chênh lệch.</figcaption>
+    </figure>
+
+    <!-- 8 -->
+    <h2 id="so-sanh"><span class="num">08</span>Mạch so sánh</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Mạch so sánh trả lời câu hỏi có/không: <strong>"V<sub>+</sub> có thắng V<sub>−</sub> không?"</strong> Thắng thì ra +V<sub>CC</sub>, thua thì ra −V<sub>CC</sub>, không có mức ở giữa.</p>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 560 190" role="img" aria-label="Mạch so sánh: V cộng và V trừ vào thẳng hai ngõ opamp, không có hồi tiếp, ngõ ra V o chỉ bằng cộng hoặc trừ V CC">
+<path class="wire" d="M150 77 H250 M150 113 H250 M310 95 H410"/><path class="load" d="M250 59 V131 L310 95 Z" stroke-linejoin="round"/><text class="pm" x="262" y="83" text-anchor="middle">+</text><text class="pm" x="262" y="118" text-anchor="middle">−</text><path class="heat" d="M280 77 V33 m-5 8 l5 -8 l5 8 M280 113 V157 m-5 -8 l5 8 l5 -8"/><text class="b warm" x="292" y="43">+V<tspan class="sub" dy="3">CC</tspan></text><text class="b warm" x="292" y="157">−V<tspan class="sub" dy="3">CC</tspan></text><text class="b ac" x="138" y="82" text-anchor="end">V<tspan class="sub" dy="3">+</tspan></text><text class="b warm" x="138" y="118" text-anchor="end">V<tspan class="sub" dy="3">−</tspan></text><text class="b" x="420" y="92">V<tspan class="sub" dy="3">o</tspan><tspan dy="-3"> = +V</tspan><tspan class="sub" dy="3">CC</tspan></text><text class="b" x="420" y="112">hoặc −V<tspan class="sub" dy="3">CC</tspan></text>
+</svg>
+<figcaption>Mạch so sánh: không có điện trở hồi tiếp, ngõ ra chỉ có hai mức</figcaption>
+</figure>
+    <div class="formula">V<sub>+</sub> ≥ V<sub>−</sub> ⇒ V<sub>o</sub> = +V<sub>CC</sub> (bão hoà dương)<br>V<sub>+</sub> &lt; V<sub>−</sub> ⇒ V<sub>o</sub> = −V<sub>CC</sub> (bão hoà âm)</div>
+    <p>Vì không có hồi tiếp âm, opamp khuếch đại hàng trăm nghìn lần nên lệch một chút là <strong>bão hoà ngay</strong>. Nhận ra mạch so sánh bằng cách nhìn: <strong>không có điện trở nối từ ngõ ra về ngõ V<sub>−</sub></strong>.</p>
+    <p><strong>Ứng dụng:</strong> báo quá nhiệt, tự bật đèn khi trời tối, báo pin yếu, đổi sóng sin thành xung vuông.</p>
+    <a class="practice" href="/ic555"><span class="practice-k">Dự án</span><span class="practice-t">IC 555 phát xung</span><span class="practice-d">Bên trong 555 có hai bộ so sánh canh điện áp trên tụ ở mức 1/3 và 2/3 V<sub>CC</sub>.</span><span class="practice-go" aria-hidden="true">Xem mạch →</span></a>
+
+    <!-- 9 -->
+    <h2 id="vi-du-2"><span class="num">09</span>Ví dụ 2: khuếch đại rồi so sánh</h2>
+    <p>Cho mạch như hình. Tính V<sub>o1</sub>, V<sub>o2</sub>, V<sub>o3</sub> trong các trường hợp:</p>
+    <ol>
+      <li>V<sub>in1</sub> = −100 mV; V<sub>in2</sub> = 50 mV</li>
+      <li>V<sub>in1</sub> = −50 sin 100πt (mV); V<sub>in2</sub> = 100 mV</li>
+      <li>V<sub>in1</sub> = 200 mV; V<sub>in2</sub> = 50 sin 100πt (mV)</li>
+      <li>V<sub>in1</sub> = 200 sin 100πt (mV); V<sub>in2</sub> = 50 mV</li>
+    </ol>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 660 380" role="img" aria-label="Mạch ví dụ 2: opamp 1 khuếch đại đảo ra V o1, opamp 2 khuếch đại không đảo ra V o2, opamp 3 so sánh V o1 ở ngõ cộng với V o2 ở ngõ trừ">
+<path class="wire" d="M50 83 H180 M145 83 V35 H280 V100 M240 100 H370 V148 H440 M180 117 H145 V135 M500 165 H590 M50 223 H180 M240 240 H370 V182 H440 M180 257 H145 V345 M145 288 H280 V240"/><path class="wire" d="M130 135 H160 M136 141 H154 M141 147 H149"/><path class="wire" d="M130 345 H160 M136 351 H154 M141 357 H149"/><rect class="load" x="70" y="74" width="50" height="18" rx="3"/><text class="b" x="95" y="68" text-anchor="middle">R<tspan class="sub" dy="3">1</tspan><tspan dy="-3"> = 1 kΩ</tspan></text><rect class="load" x="187" y="26" width="50" height="18" rx="3"/><text class="b" x="212" y="20" text-anchor="middle">R<tspan class="sub" dy="3">2</tspan><tspan dy="-3"> = 15 kΩ</tspan></text><rect class="load" x="187" y="279" width="50" height="18" rx="3"/><text class="b" x="212" y="314" text-anchor="middle">R<tspan class="sub" dy="3">4</tspan><tspan dy="-3"> = 20 kΩ</tspan></text><rect class="load" x="136" y="302" width="18" height="40" rx="3"/><text class="b" x="129" y="327" text-anchor="end">R<tspan class="sub" dy="3">3</tspan><tspan dy="-3"> = 1 kΩ</tspan></text><path class="load" d="M180 64 V136 L240 100 Z" stroke-linejoin="round"/><text class="pm" x="192" y="88" text-anchor="middle">−</text><text class="pm" x="192" y="123" text-anchor="middle">+</text><text class="b warm" x="210" y="105" text-anchor="middle">1</text><path class="load" d="M180 204 V276 L240 240 Z" stroke-linejoin="round"/><text class="pm" x="192" y="228" text-anchor="middle">+</text><text class="pm" x="192" y="263" text-anchor="middle">−</text><text class="b warm" x="210" y="245" text-anchor="middle">2</text><path class="load" d="M440 129 V201 L500 165 Z" stroke-linejoin="round"/><text class="pm" x="452" y="153" text-anchor="middle">+</text><text class="pm" x="452" y="188" text-anchor="middle">−</text><text class="b warm" x="470" y="170" text-anchor="middle">3</text><path class="heat" d="M470 147 V103 m-5 8 l5 -8 l5 8 M470 183 V227 m-5 -8 l5 8 l5 -8"/><text class="b warm" x="482" y="113">+V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3"> = +12 V</tspan></text><text class="b warm" x="482" y="227">−V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3"> = −12 V</tspan></text><circle class="cap" cx="145" cy="83" r="3.6"/><circle class="cap" cx="280" cy="100" r="3.6"/><circle class="cap" cx="145" cy="288" r="3.6"/><circle class="cap" cx="280" cy="240" r="3.6"/><text class="b" x="42" y="88" text-anchor="end">V<tspan class="sub" dy="3">in1</tspan></text><text class="b" x="42" y="228" text-anchor="end">V<tspan class="sub" dy="3">in2</tspan></text><text class="b ac" x="325" y="92" text-anchor="middle">V<tspan class="sub" dy="3">o1</tspan></text><text class="b warm" x="325" y="260" text-anchor="middle">V<tspan class="sub" dy="3">o2</tspan></text><text class="b" x="598" y="170">V<tspan class="sub" dy="3">o3</tspan></text>
+</svg>
+<figcaption>Ví dụ 2: opamp 1 khuếch đại đảo, opamp 2 khuếch đại không đảo, opamp 3 so sánh</figcaption>
+</figure>
+    <div class="steps">
+      <h4>Cấu trúc bài giải (dùng chung cho cả 4 câu)</h4>
+      <p>Opamp 1 khuếch đại đảo: A<sub>v1</sub> = −R<sub>2</sub>/R<sub>1</sub> = −15/1 = <span class="ans">−15</span></p>
+      <p>Opamp 2 khuếch đại không đảo: A<sub>v2</sub> = 1 + R<sub>4</sub>/R<sub>3</sub> = 1 + 20/1 = <span class="ans">21</span></p>
+      <p>Opamp 3 so sánh: V<sub>+</sub> = V<sub>o1</sub> ; V<sub>−</sub> = V<sub>o2</sub></p>
+      <p>So V<sub>+</sub> với V<sub>−</sub> ⇒ opamp 3 bão hoà dương hoặc âm ⇒ V<sub>o3</sub></p>
+    </div>
+    <h3>Trường hợp 1: hai ngõ vào đều là một chiều</h3>
+    <div class="steps">
+      <p>V<sub>o1</sub> = −15 × (−100) = 1500 mV = <span class="ans">1,5 V</span></p>
+      <p>V<sub>o2</sub> = 21 × 50 = 1050 mV = <span class="ans">1,05 V</span></p>
+      <p>V<sub>+</sub> = 1,5 V &gt; V<sub>−</sub> = 1,05 V ⇒ opamp 3 bão hoà dương ⇒ <span class="ans">V<sub>o3</sub> = +V<sub>CC</sub> = 12 V</span></p>
+    </div>
+    <h3>Trường hợp 2: V<sub>in1</sub> là sóng sin nhỏ</h3>
+    <div class="steps">
+      <p>V<sub>o1</sub> = −15 × (−50 sin 100πt) = <span class="ans">750 sin 100πt (mV)</span></p>
+      <p>V<sub>o2</sub> = 21 × 100 = 2100 mV = <span class="ans">2,1 V</span></p>
+      <p>V<sub>o1</sub> lớn nhất = 750 mV &lt; V<sub>o2</sub> = 2100 mV ⇒ lúc nào V<sub>+</sub> cũng nhỏ hơn V<sub>−</sub></p>
+      <p>⇒ opamp 3 bão hoà âm ⇒ <span class="ans">V<sub>o3</sub> = −V<sub>CC</sub> = −12 V</span></p>
+    </div>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 620 320" role="img" aria-label="Trường hợp 2: V cộng là sóng sin biên độ 0,75 volt luôn nằm dưới V trừ bằng 2,1 volt nên V o3 luôn bằng trừ 12 volt">
+<path class="axis" d="M80 100 H600 m-8 -5 l8 5 l-8 5 M80 185 V12 m-5 8 l5 -8 l5 8 M80 258 H600 m-8 -5 l8 5 l-8 5 M80 312 V204 m-5 8 l5 -8 l5 8"/><path class="dash" d="M80 214 H570 M80 302 H570"/><path class="curve-ac" d="M80.0 100.0 L84.0 98.3 L88.0 96.6 L92.0 94.9 L96.0 93.3 L100.0 91.8 L104.0 90.3 L108.0 89.0 L112.0 87.7 L116.0 86.7 L120.0 85.7 L124.0 84.9 L128.0 84.3 L132.0 83.9 L136.0 83.6 L140.0 83.5 L144.0 83.6 L148.0 83.9 L152.0 84.3 L156.0 84.9 L160.0 85.7 L164.0 86.7 L168.0 87.7 L172.0 89.0 L176.0 90.3 L180.0 91.8 L184.0 93.3 L188.0 94.9 L192.0 96.6 L196.0 98.3 L200.0 100.0 L204.0 101.7 L208.0 103.4 L212.0 105.1 L216.0 106.7 L220.0 108.2 L224.0 109.7 L228.0 111.0 L232.0 112.3 L236.0 113.3 L240.0 114.3 L244.0 115.1 L248.0 115.7 L252.0 116.1 L256.0 116.4 L260.0 116.5 L264.0 116.4 L268.0 116.1 L272.0 115.7 L276.0 115.1 L280.0 114.3 L284.0 113.3 L288.0 112.3 L292.0 111.0 L296.0 109.7 L300.0 108.2 L304.0 106.7 L308.0 105.1 L312.0 103.4 L316.0 101.7 L320.0 100.0 L324.0 98.3 L328.0 96.6 L332.0 94.9 L336.0 93.3 L340.0 91.8 L344.0 90.3 L348.0 89.0 L352.0 87.7 L356.0 86.7 L360.0 85.7 L364.0 84.9 L368.0 84.3 L372.0 83.9 L376.0 83.6 L380.0 83.5 L384.0 83.6 L388.0 83.9 L392.0 84.3 L396.0 84.9 L400.0 85.7 L404.0 86.7 L408.0 87.7 L412.0 89.0 L416.0 90.3 L420.0 91.8 L424.0 93.3 L428.0 94.9 L432.0 96.6 L436.0 98.3 L440.0 100.0 L444.0 101.7 L448.0 103.4 L452.0 105.1 L456.0 106.7 L460.0 108.3 L464.0 109.7 L468.0 111.0 L472.0 112.3 L476.0 113.3 L480.0 114.3 L484.0 115.1 L488.0 115.7 L492.0 116.1 L496.0 116.4 L500.0 116.5 L504.0 116.4 L508.0 116.1 L512.0 115.7 L516.0 115.1 L520.0 114.3 L524.0 113.3 L528.0 112.3 L532.0 111.0 L536.0 109.7 L540.0 108.2 L544.0 106.7 L548.0 105.1 L552.0 103.4 L556.0 101.7 L560.0 100.0"/><path class="curve-warm" d="M80 53.8 H570"/><path class="arr" d="M80 302 H570"/><text class="s" x="92" y="16">V</text><text class="b" x="598" y="120">t</text><text class="b" x="598" y="278">t</text><text class="s" x="72" y="218" text-anchor="end">+12</text><text class="s" x="72" y="306" text-anchor="end">−12</text><text class="s" x="72" y="262" text-anchor="end">0</text><text class="s" x="72" y="104" text-anchor="end">0</text><text class="b" x="92" y="207">V<tspan class="sub" dy="3">o3</tspan><tspan dy="-3"> (V)</tspan></text><text class="s" x="72" y="57.8" text-anchor="end">2,1</text><text class="s" x="72" y="87.5" text-anchor="end">0,75</text><text class="b warm" x="480" y="46">V<tspan class="sub" dy="3">−</tspan><tspan dy="-3"> = V</tspan><tspan class="sub" dy="3">o2</tspan></text><text class="b ac" x="480" y="138">V<tspan class="sub" dy="3">+</tspan><tspan dy="-3"> = V</tspan><tspan class="sub" dy="3">o1</tspan></text>
+</svg>
+<figcaption>Trường hợp 2: đỉnh V<sub>o1</sub> chỉ 0,75 V, không bao giờ chạm 2,1 V nên V<sub>o3</sub> = −12 V suốt</figcaption>
+</figure>
+    <h3>Trường hợp 3: V<sub>in2</sub> là sóng sin</h3>
+    <div class="steps">
+      <p>V<sub>o1</sub> = −15 × 200 = −3000 mV = <span class="ans">−3 V</span></p>
+      <p>V<sub>o2</sub> = 21 × 50 sin 100πt = 1050 sin 100πt (mV) = <span class="ans">1,05 sin 100πt (V)</span></p>
+      <p>V<sub>o2</sub> nhỏ nhất = −1,05 V &gt; V<sub>o1</sub> = −3 V ⇒ lúc nào V<sub>+</sub> cũng nhỏ hơn V<sub>−</sub></p>
+      <p>⇒ opamp 3 bão hoà âm ⇒ <span class="ans">V<sub>o3</sub> = −V<sub>CC</sub> = −12 V</span></p>
+    </div>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 620 320" role="img" aria-label="Trường hợp 3: V cộng bằng trừ 3 volt luôn nằm dưới V trừ là sóng sin biên độ 1,05 volt nên V o3 luôn bằng trừ 12 volt">
+<path class="axis" d="M80 100 H600 m-8 -5 l8 5 l-8 5 M80 185 V12 m-5 8 l5 -8 l5 8 M80 258 H600 m-8 -5 l8 5 l-8 5 M80 312 V204 m-5 8 l5 -8 l5 8"/><path class="dash" d="M80 214 H570 M80 302 H570"/><path class="curve-ac" d="M80 166 H570"/><path class="curve-warm" d="M80.0 100.0 L84.0 97.6 L88.0 95.2 L92.0 92.9 L96.0 90.6 L100.0 88.5 L104.0 86.4 L108.0 84.5 L112.0 82.8 L116.0 81.3 L120.0 80.0 L124.0 78.9 L128.0 78.0 L132.0 77.4 L136.0 77.0 L140.0 76.9 L144.0 77.0 L148.0 77.4 L152.0 78.0 L156.0 78.9 L160.0 80.0 L164.0 81.3 L168.0 82.8 L172.0 84.5 L176.0 86.4 L180.0 88.5 L184.0 90.6 L188.0 92.9 L192.0 95.2 L196.0 97.6 L200.0 100.0 L204.0 102.4 L208.0 104.8 L212.0 107.1 L216.0 109.4 L220.0 111.5 L224.0 113.6 L228.0 115.5 L232.0 117.2 L236.0 118.7 L240.0 120.0 L244.0 121.1 L248.0 122.0 L252.0 122.6 L256.0 123.0 L260.0 123.1 L264.0 123.0 L268.0 122.6 L272.0 122.0 L276.0 121.1 L280.0 120.0 L284.0 118.7 L288.0 117.2 L292.0 115.5 L296.0 113.6 L300.0 111.5 L304.0 109.4 L308.0 107.1 L312.0 104.8 L316.0 102.4 L320.0 100.0 L324.0 97.6 L328.0 95.2 L332.0 92.9 L336.0 90.6 L340.0 88.5 L344.0 86.4 L348.0 84.5 L352.0 82.8 L356.0 81.3 L360.0 80.0 L364.0 78.9 L368.0 78.0 L372.0 77.4 L376.0 77.0 L380.0 76.9 L384.0 77.0 L388.0 77.4 L392.0 78.0 L396.0 78.9 L400.0 80.0 L404.0 81.3 L408.0 82.8 L412.0 84.5 L416.0 86.4 L420.0 88.5 L424.0 90.6 L428.0 92.9 L432.0 95.2 L436.0 97.6 L440.0 100.0 L444.0 102.4 L448.0 104.8 L452.0 107.1 L456.0 109.4 L460.0 111.6 L464.0 113.6 L468.0 115.5 L472.0 117.2 L476.0 118.7 L480.0 120.0 L484.0 121.1 L488.0 122.0 L492.0 122.6 L496.0 123.0 L500.0 123.1 L504.0 123.0 L508.0 122.6 L512.0 122.0 L516.0 121.1 L520.0 120.0 L524.0 118.7 L528.0 117.2 L532.0 115.5 L536.0 113.6 L540.0 111.5 L544.0 109.4 L548.0 107.1 L552.0 104.8 L556.0 102.4 L560.0 100.0"/><path class="arr" d="M80 302 H570"/><text class="s" x="92" y="16">V</text><text class="b" x="598" y="120">t</text><text class="b" x="598" y="278">t</text><text class="s" x="72" y="218" text-anchor="end">+12</text><text class="s" x="72" y="306" text-anchor="end">−12</text><text class="s" x="72" y="262" text-anchor="end">0</text><text class="s" x="72" y="104" text-anchor="end">0</text><text class="b" x="92" y="207">V<tspan class="sub" dy="3">o3</tspan><tspan dy="-3"> (V)</tspan></text><text class="s" x="72" y="170" text-anchor="end">−3</text><text class="s" x="72" y="80.9" text-anchor="end">1,05</text><text class="b warm" x="480" y="70">V<tspan class="sub" dy="3">−</tspan><tspan dy="-3"> = V</tspan><tspan class="sub" dy="3">o2</tspan></text><text class="b ac" x="480" y="158">V<tspan class="sub" dy="3">+</tspan><tspan dy="-3"> = V</tspan><tspan class="sub" dy="3">o1</tspan></text>
+</svg>
+<figcaption>Trường hợp 3: chỗ thấp nhất của V<sub>o2</sub> là −1,05 V, vẫn cao hơn −3 V nên V<sub>o3</sub> = −12 V suốt</figcaption>
+</figure>
+    <h3>Trường hợp 4: sóng sin cắt ngang mức so sánh</h3>
+    <div class="steps">
+      <p>V<sub>o1</sub> = −15 × 200 sin 100πt = −3000 sin 100πt (mV) = <span class="ans">−3 sin 100πt (V)</span></p>
+      <p>V<sub>o2</sub> = 21 × 50 = 1050 mV = <span class="ans">1,05 V</span></p>
+      <p>Đỉnh V<sub>o1</sub> = 3 V &gt; 1,05 V ⇒ hai đường cắt nhau, phải xét từng giai đoạn:</p>
+      <h4>Từ 0 đến t<sub>1</sub></h4>
+      <p>V<sub>+</sub> &lt; V<sub>−</sub> ⇒ bão hoà âm ⇒ V<sub>o3</sub> = <span class="ans">−12 V</span></p>
+      <h4>Từ t<sub>1</sub> đến t<sub>2</sub></h4>
+      <p>V<sub>+</sub> ≥ V<sub>−</sub> ⇒ bão hoà dương ⇒ V<sub>o3</sub> = <span class="ans">+12 V</span></p>
+      <h4>Từ t<sub>2</sub> đến t<sub>3</sub></h4>
+      <p>V<sub>+</sub> &lt; V<sub>−</sub> ⇒ bão hoà âm ⇒ V<sub>o3</sub> = <span class="ans">−12 V</span></p>
+      <h4>Từ t<sub>3</sub> đến t<sub>4</sub></h4>
+      <p>Lặp lại giai đoạn t<sub>1</sub> đến t<sub>2</sub>: V<sub>o3</sub> = <span class="ans">+12 V</span>, và tương tự cho các chu kỳ tiếp theo.</p>
+    </div>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 620 320" role="img" aria-label="Trường hợp 4: V cộng là trừ 3 sin, vượt lên trên V trừ bằng 1,05 volt trong khoảng t1 đến t2 và t3 đến t4, khi đó V o3 bằng cộng 12 volt, còn lại bằng trừ 12 volt">
+<path class="axis" d="M80 100 H600 m-8 -5 l8 5 l-8 5 M80 185 V12 m-5 8 l5 -8 l5 8 M80 258 H600 m-8 -5 l8 5 l-8 5 M80 312 V204 m-5 8 l5 -8 l5 8"/><path class="dash" d="M80 214 H570 M80 302 H570"/><path class="dash" d="M213.7 20 V305"/><text class="s" x="218.7" y="198">t<tspan class="sub" dy="3">1</tspan></text><path class="dash" d="M306.3 20 V305"/><text class="s" x="311.3" y="198">t<tspan class="sub" dy="3">2</tspan></text><path class="dash" d="M453.7 20 V305"/><text class="s" x="458.7" y="198">t<tspan class="sub" dy="3">3</tspan></text><path class="dash" d="M546.3 20 V305"/><text class="s" x="551.3" y="198">t<tspan class="sub" dy="3">4</tspan></text><path class="curve-ac" d="M80.0 100.0 L84.0 106.9 L88.0 113.7 L92.0 120.4 L96.0 126.8 L100.0 133.0 L104.0 138.8 L108.0 144.2 L112.0 149.0 L116.0 153.4 L120.0 157.2 L124.0 160.3 L128.0 162.8 L132.0 164.6 L136.0 165.6 L140.0 166.0 L144.0 165.6 L148.0 164.6 L152.0 162.8 L156.0 160.3 L160.0 157.2 L164.0 153.4 L168.0 149.0 L172.0 144.2 L176.0 138.8 L180.0 133.0 L184.0 126.8 L188.0 120.4 L192.0 113.7 L196.0 106.9 L200.0 100.0 L204.0 93.1 L208.0 86.3 L212.0 79.6 L216.0 73.2 L220.0 67.0 L224.0 61.2 L228.0 55.8 L232.0 51.0 L236.0 46.6 L240.0 42.8 L244.0 39.7 L248.0 37.2 L252.0 35.4 L256.0 34.4 L260.0 34.0 L264.0 34.4 L268.0 35.4 L272.0 37.2 L276.0 39.7 L280.0 42.8 L284.0 46.6 L288.0 51.0 L292.0 55.8 L296.0 61.2 L300.0 67.0 L304.0 73.2 L308.0 79.6 L312.0 86.3 L316.0 93.1 L320.0 100.0 L324.0 106.9 L328.0 113.7 L332.0 120.4 L336.0 126.8 L340.0 133.0 L344.0 138.8 L348.0 144.2 L352.0 149.0 L356.0 153.4 L360.0 157.2 L364.0 160.3 L368.0 162.8 L372.0 164.6 L376.0 165.6 L380.0 166.0 L384.0 165.6 L388.0 164.6 L392.0 162.8 L396.0 160.3 L400.0 157.2 L404.0 153.4 L408.0 149.0 L412.0 144.2 L416.0 138.8 L420.0 133.0 L424.0 126.8 L428.0 120.4 L432.0 113.7 L436.0 106.9 L440.0 100.0 L444.0 93.1 L448.0 86.3 L452.0 79.6 L456.0 73.2 L460.0 67.0 L464.0 61.2 L468.0 55.8 L472.0 51.0 L476.0 46.6 L480.0 42.8 L484.0 39.7 L488.0 37.2 L492.0 35.4 L496.0 34.4 L500.0 34.0 L504.0 34.4 L508.0 35.4 L512.0 37.2 L516.0 39.7 L520.0 42.8 L524.0 46.6 L528.0 51.0 L532.0 55.8 L536.0 61.2 L540.0 67.0 L544.0 73.2 L548.0 79.6 L552.0 86.3 L556.0 93.1 L560.0 100.0"/><path class="curve-warm" d="M80 76.9 H570"/><path class="arr" d="M80 302 H213.7 V214 H306.3 V302 H453.7 V214 H546.3 V302 H570"/><text class="s" x="92" y="16">V</text><text class="b" x="598" y="120">t</text><text class="b" x="598" y="278">t</text><text class="s" x="72" y="218" text-anchor="end">+12</text><text class="s" x="72" y="306" text-anchor="end">−12</text><text class="s" x="72" y="262" text-anchor="end">0</text><text class="s" x="72" y="104" text-anchor="end">0</text><text class="b" x="92" y="207">V<tspan class="sub" dy="3">o3</tspan><tspan dy="-3"> (V)</tspan></text><text class="s" x="72" y="38" text-anchor="end">3</text><text class="s" x="72" y="170" text-anchor="end">−3</text><text class="s" x="72" y="80.9" text-anchor="end">1,05</text><text class="b warm" x="100" y="68">V<tspan class="sub" dy="3">−</tspan><tspan dy="-3"> = V</tspan><tspan class="sub" dy="3">o2</tspan></text><text class="b ac" x="222" y="150">V<tspan class="sub" dy="3">+</tspan><tspan dy="-3"> = V</tspan><tspan class="sub" dy="3">o1</tspan></text>
+</svg>
+<figcaption>Trường hợp 4: V<sub>o3</sub> = +12 V đúng lúc V<sub>o1</sub> nằm trên V<sub>o2</sub>, còn lại là −12 V</figcaption>
+</figure>
+    <div class="note"><strong>Chú ý dấu trừ:</strong> V<sub>o1</sub> = <strong>−</strong>3 sin 100πt nên sóng <strong>đi xuống trước</strong>, nửa chu kỳ sau mới lên dương. Vẽ nhầm thành +3 sin thì các mốc t<sub>1</sub>, t<sub>2</sub> sẽ lệch đi nửa chu kỳ.</div>
+    <div class="note"><strong>Tính mốc thời gian (nếu đề hỏi):</strong> −3 sin 100πt = 1,05 ⇒ sin 100πt = −0,35 ⇒ t<sub>1</sub> ≈ 11,1 ms, t<sub>2</sub> ≈ 18,9 ms (chu kỳ T = 20 ms), t<sub>3</sub> = t<sub>1</sub> + T, t<sub>4</sub> = t<sub>2</sub> + T.</div>
+    <figure class="sim" id="simK">
+      <p class="sim-h">Thử ngay · Bốn trường hợp của Ví dụ 2</p>
+      <div class="simbox">
+        <svg viewBox="0 0 620 320" role="img" aria-labelledby="kTitle">
+          <title id="kTitle">Trên: V cộng và V trừ của opamp 3 theo thời gian. Dưới: ngõ ra V o3 bằng cộng hoặc trừ 12 volt.</title>
+          <g id="kHi"></g><g id="kGrid"></g>
+          <path class="axis" d="M70 95 H590 M70 255 H590 M70 12 V180 M70 200 V308"/>
+          <path class="ci" id="kP"/><path class="cu" id="kM"/><path class="w" id="kO"/>
+          <text class="b ac" x="78" y="22">V<tspan class="sub" dy="3">+</tspan><tspan dy="-3"> = V</tspan><tspan class="sub" dy="3">o1</tspan></text><text class="b warm" x="180" y="22">V<tspan class="sub" dy="3">−</tspan><tspan dy="-3"> = V</tspan><tspan class="sub" dy="3">o2</tspan></text><text class="b" x="78" y="206">V<tspan class="sub" dy="3">o3</tspan></text>
+          <text class="s" x="62" y="219" text-anchor="end">+12 V</text><text class="s" x="62" y="299" text-anchor="end">−12 V</text>
+        </svg>
+      </div>
+      <div class="controls" id="kBtns"><button type="button" aria-pressed="false">TH 1</button><button type="button" aria-pressed="false">TH 2</button><button type="button" aria-pressed="false">TH 3</button><button type="button" aria-pressed="true">TH 4</button></div>
+      <div class="sl"><label for="k1">V<sub>in1</sub> (mV)</label><input type="range" id="k1" min="-200" max="200" step="10" value="200"><output id="k1o" for="k1"></output></div>
+      <div class="sl"><label for="k2">V<sub>in2</sub> (mV)</label><input type="range" id="k2" min="-150" max="150" step="5" value="50"><output id="k2o" for="k2"></output></div>
+      <p class="live" id="kLive" aria-live="polite"></p>
+      <figcaption>Vùng tô màu là lúc V<sub>+</sub> ≥ V<sub>−</sub>. Ở TH 4, tăng V<sub>in2</sub> thì mức so sánh nâng lên, xung dương hẹp lại; vượt 3 V thì mất hẳn xung.</figcaption>
+    </figure>
+
+    <!-- 10 -->
+    <h2 id="tom-tat"><span class="num">10</span>Bảng tóm tắt</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Nội dung</th><th>Ghi nhớ, công thức</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td>Opamp</td><td>2 ngõ vào V<sub>+</sub> (không đảo), V<sub>−</sub> (đảo); 1 ngõ ra V<sub>o</sub>; nguồn ±V<sub>CC</sub></td><td>TL082: 2 opamp, chân 8 là +V<sub>CC</sub>, chân 4 là −V<sub>CC</sub></td></tr>
+          <tr><td>Opamp lý tưởng</td><td>V<sub>+</sub> = V<sub>−</sub> (khi có hồi tiếp âm) · I<sub>+</sub> = I<sub>−</sub> = 0 · Z<sub>in</sub> → ∞</td><td>Thực tế V<sub>+</sub> − V<sub>−</sub> = V<sub>γ</sub></td></tr>
+          <tr><td>Đặc tuyến</td><td>V<sub>o</sub> = A<sub>v</sub> × V<sub>in</sub>, bị chặn trong ±V<sub>CC</sub></td><td>Tính ra −16,5 V, nguồn ±15 V → −15 V</td></tr>
+          <tr><td>Khuếch đại đảo</td><td>A<sub>v</sub> = −R<sub>F</sub>/R<sub>I</sub>, ngược pha</td><td>15 kΩ và 1 kΩ → −15</td></tr>
+          <tr><td>Khuếch đại không đảo</td><td>A<sub>v</sub> = 1 + R<sub>F</sub>/R<sub>I</sub>, cùng pha</td><td>10 kΩ và 1 kΩ → 11</td></tr>
+          <tr><td>Nhiều tầng</td><td>A<sub>v</sub> = A<sub>v1</sub> × A<sub>v2</sub></td><td>−15 × 11 = −165</td></tr>
+          <tr><td>Cộng đảo</td><td>V<sub>o</sub> = −(R<sub>F</sub>/R<sub>I</sub>)(V<sub>in1</sub> + V<sub>in2</sub> + V<sub>in3</sub>)</td><td>3 điện trở vào đều bằng R<sub>I</sub></td></tr>
+          <tr><td>Cộng không đảo</td><td>V<sub>o</sub> = (1 + R<sub>F</sub>/R<sub>I</sub>)(V<sub>in1</sub> + V<sub>in2</sub> + V<sub>in3</sub>)/3</td><td>Mạch trung bình cộng</td></tr>
+          <tr><td>Mạch trừ</td><td>V<sub>o</sub> = −(R<sub>F</sub>/R<sub>I</sub>)(V<sub>in1</sub> − V<sub>in2</sub>)</td><td>Điều kiện R<sub>1</sub> = R<sub>I</sub>, R<sub>2</sub> = R<sub>F</sub></td></tr>
+          <tr><td>So sánh</td><td>V<sub>+</sub> ≥ V<sub>−</sub> → +V<sub>CC</sub> · V<sub>+</sub> &lt; V<sub>−</sub> → −V<sub>CC</sub></td><td>Không có hồi tiếp âm</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 11 -->
+    <h2 id="trac-nghiem"><span class="num">11</span>Trắc nghiệm ôn tập</h2>
+    <p>10 câu hỏi tóm tắt lý thuyết của chương. Chọn một đáp án để xem đúng sai và giải thích.</p>
+    <div class="quiz" id="quiz"></div>
+
+    <a class="back" href="/namnhat-dientucoban">← Về Điện tử Cơ bản (Năm nhất)</a>
+  </article>
+</div>
+<script src="/assets/posts.js?v=20261108d"></script>
+<script src="/assets/site.js?v=20261108d"></script>
+<script>
+/* Mô phỏng Chương 6 Điện tử cơ bản: đặc tuyến opamp, khuếch đại đảo/không đảo, cộng trừ, so sánh. */
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function fmt(x, d) {
+    var p = Math.pow(10, d == null ? 2 : d), r = Math.round(x * p) / p;
+    return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ",");
+  }
+  /* Số âm đứng sau phép tính thì đặt trong ngoặc */
+  function par(x, d) { return x < 0 ? "(" + fmt(x, d) + ")" : fmt(x, d); }
+  function attr(el, o) { Object.keys(o).forEach(function (k) { el.setAttribute(k, o[k]); }); return el; }
+  function add(g, tag, o, text) {
+    var el = attr(document.createElementNS(NS, tag), o);
+    if (text != null) el.textContent = text;
+    g.appendChild(el);
+    return el;
+  }
+  function clear(g) { while (g.firstChild) g.removeChild(g.firstChild); }
+  function live(id, s) { $(id).innerHTML = s.replace(/_\{([^}]+)\}/g, "<sub>$1</sub>"); }
+  function path(pts) {
+    return pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+  }
+  function sample(a, b, n, f) {
+    var out = [];
+    for (var i = 0; i <= n; i++) out.push(f(a + (b - a) * i / n));
+    return out;
+  }
+  function bind(ids, draw) {
+    ids.forEach(function (id) { $(id).addEventListener("input", draw); });
+    draw();
+  }
+  function press(buttons, active) {
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === active)); });
+  }
+  function ok(s) { return "<span class=\"ok\">" + s + "</span>"; }
+  function neg(s) { return "<span class=\"neg\">" + s + "</span>"; }
+
+  /* 1. Đặc tuyến của opamp trần */
+  function initCurve() {
+    function px(uv) { return 300 + uv * 0.8; }
+    function py(v) { return 130 - v * 6.4; }
+    var g = $("cGrid");
+    [-300, -200, -100, 100, 200, 300].forEach(function (u) {
+      add(g, "line", { "class": "grid", x1: px(u), y1: 24, x2: px(u), y2: 240 });
+      add(g, "text", { "class": "s", x: px(u), y: 258, "text-anchor": "middle" }, fmt(u, 0) + " µV");
+    });
+    function draw() {
+      var u = +$("cV").value, A = +$("cA").value, E = +$("cE").value;
+      var gam = E / A * 1e6, raw = A * u / 1e6, v = clamp(raw, -E, E);
+      $("cVo").textContent = fmt(u, 0) + " µV";
+      $("cAo").textContent = A / 1000 + " 000";
+      $("cEo").textContent = "±" + E + " V";
+      $("cCurve").setAttribute("d", path([[px(-310), py(-E)], [px(-gam), py(-E)], [px(gam), py(E)], [px(310), py(E)]]));
+      $("cGam").setAttribute("d", "M" + px(gam) + " " + py(E) + " V130 M" + px(-gam) + " " + py(-E) + " V130");
+      attr($("cDot"), { cx: px(u), cy: py(v) });
+      var sat = Math.abs(raw) >= E;
+      $("cState").textContent = sat ? (u > 0 ? "Bão hoà dương" : "Bão hoà âm") : "Vùng khuếch đại";
+      live("cLive", "V_{γ} = V_{CC}/A_{v} = " + fmt(gam, 0) + " µV. A_{v} × V_{in} = " + fmt(raw) + " V. " +
+        (sat ? neg("Chạm nguồn, bão hoà " + (u > 0 ? "dương" : "âm")) + ": V_{o} = <b>" + fmt(v) + " V</b>."
+             : ok("Trong vùng khuếch đại") + ": V_{o} = <b>" + fmt(v) + " V</b>."));
+    }
+    bind(["cV", "cA", "cE"], draw);
+  }
+
+  /* 2. Khuếch đại đảo / không đảo */
+  function initAmp() {
+    var isInverting = true, X0 = 70, W = 500, YMAX = 18;
+    function yo(v) { return 215 - clamp(v, -YMAX, YMAX) * 4.9; }
+    function draw() {
+      var ri = +$("aRi").value, rf = +$("aRf").value, vin = +$("aVin").value, E = +$("aE").value;
+      var A = isInverting ? -rf / ri : 1 + rf / ri, peak = Math.abs(A) * vin / 1000;
+      $("aRio").textContent = ri + " kΩ";
+      $("aRfo").textContent = rf + " kΩ";
+      $("aVino").textContent = vin + " mV";
+      $("aEo").textContent = "±" + E + " V";
+      function wave(f) { return path(sample(0, 2, 240, function (t) { return [X0 + W * t / 2, f(Math.sin(2 * Math.PI * t))]; })); }
+      $("aIn").setAttribute("d", wave(function (s) { return 60 - s * vin * 0.078; }));
+      $("aIdeal").setAttribute("d", wave(function (s) { return yo(A * vin / 1000 * s); }));
+      $("aOut").setAttribute("d", wave(function (s) { return yo(clamp(A * vin / 1000 * s, -E, E)); }));
+      $("aRail").setAttribute("d", "M70 " + yo(E) + " H590 M70 " + yo(-E) + " H590");
+      attr($("aHi"), { y: yo(E) + 4 }).textContent = "+" + E;
+      attr($("aLo"), { y: yo(-E) + 4 }).textContent = "−" + E;
+      var isClipped = peak > E;
+      $("aState").textContent = isClipped ? "Bị cắt đỉnh" : "";
+      live("aLive", "A_{v} = " + (isInverting ? "−" + rf + "/" + ri : "1 + " + rf + "/" + ri) + " = <b>" + fmt(A) + "</b>, ngõ ra " +
+        (isInverting ? "ngược pha" : "cùng pha") + " ngõ vào. Biên độ V_{o} theo công thức: " + fmt(Math.abs(A)) + " × " + vin + " mV = " + fmt(peak) + " V. " +
+        (isClipped ? neg("Vượt ±" + E + " V") + " nên đỉnh sóng bị cắt phẳng ở ±" + E + " V."
+                   : ok("Không vượt ±" + E + " V") + ", biên độ V_{o} = <b>" + fmt(peak) + " V</b>."));
+    }
+    var both = [$("aInv"), $("aNon")];
+    both.forEach(function (b) {
+      b.addEventListener("click", function () { isInverting = b === both[0]; press(both, b); draw(); });
+    });
+    bind(["aRi", "aRf", "aVin", "aE"], draw);
+  }
+
+  /* 3. Cộng đảo, cộng không đảo, trừ (R_I = 10 kΩ, ±12 V) */
+  function initMath() {
+    var RI = 10, E = 12, mode = "mAdd";
+    function py(v) { return 135 - v * 8.6; }
+    var g = $("mGrid");
+    [12, 6, 0, -6, -12].forEach(function (v) {
+      add(g, "line", { "class": v ? "grid" : "axis", x1: 60, y1: py(v), x2: 580, y2: py(v) });
+      add(g, "text", { "class": "s", x: 52, y: py(v) + 4, "text-anchor": "end" }, (v > 0 ? "+" : "") + fmt(v, 0) + " V");
+    });
+    var bars = [["V", "in1"], ["V", "in2"], ["V", "in3"], ["V", "o"]].map(function (n, i) {
+      var x = i < 3 ? 110 + i * 110 : 470;
+      var rect = add($("mBars"), "rect", { "class": i < 3 ? "fillU" : "fillI", x: x, width: 60, rx: 3 });
+      var val = add($("mBars"), "text", { "class": "b", x: x + 30, "text-anchor": "middle" });
+      var name = add($("mBars"), "text", { "class": "b", x: x + 30, y: 262, "text-anchor": "middle" }, n[0]);
+      add(name, "tspan", { "class": "sub", dy: 3 }, n[1]);
+      return { rect: rect, val: val, name: name };
+    });
+    function setBar(b, v, isShown) {
+      attr(b.rect, { y: Math.min(py(0), py(v)), height: Math.max(1.5, Math.abs(py(v) - py(0))) });
+      attr(b.val, { y: v >= 0 ? py(v) - 6 : py(v) + 16 }).textContent = fmt(v) + " V";
+      [b.rect, b.val, b.name].forEach(function (el) { el.style.opacity = isShown ? 1 : 0; });
+    }
+    function draw() {
+      var a = +$("m1").value, b = +$("m2").value, c = +$("m3").value, rf = +$("mRf").value, k = rf / RI;
+      ["m1", "m2", "m3"].forEach(function (id) { $(id + "o").textContent = fmt(+$(id).value, 1) + " V"; });
+      $("mRfo").textContent = rf + " kΩ";
+      var isSub = mode === "mSub", raw, s;
+      $("m3").disabled = isSub;
+      var sum = fmt(a, 1) + " + " + par(b, 1) + " + " + par(c, 1);
+      if (mode === "mAdd") { raw = -k * (a + b + c); s = "V_{o} = −" + rf + "/10 × (" + sum + ")"; }
+      else if (mode === "mAvg") { raw = (1 + k) * (a + b + c) / 3; s = "V_{o} = (1 + " + rf + "/10) × (" + sum + ")/3"; }
+      else { raw = -k * (a - b); s = "V_{o} = −" + rf + "/10 × (" + fmt(a, 1) + " − " + par(b, 1) + ")"; }
+      var v = clamp(raw, -E, E);
+      setBar(bars[0], a, true); setBar(bars[1], b, true); setBar(bars[2], c, !isSub); setBar(bars[3], v, true);
+      live("mLive", s + " = <b>" + fmt(raw) + " V</b>. " +
+        (Math.abs(raw) > E ? neg("Vượt nguồn ±12 V") + ", ngõ ra bão hoà ở <b>" + fmt(v) + " V</b>." : ok("Trong khoảng ±12 V") + "."));
+    }
+    var btns = [$("mAdd"), $("mAvg"), $("mSub")];
+    btns.forEach(function (b) { b.addEventListener("click", function () { mode = b.id; press(btns, b); draw(); }); });
+    bind(["m1", "m2", "m3", "mRf"], draw);
+  }
+
+  /* 4. Ví dụ 2: A_v1 = −15, A_v2 = 21, opamp 3 so sánh; t tính bằng ms, T = 20 ms */
+  function initCompare() {
+    var A1 = -15, A2 = 21, TMAX = 40;
+    var CASES = [
+      { v1: -100, v2: 50, sin1: false, sin2: false },
+      { v1: -50, v2: 100, sin1: true, sin2: false },
+      { v1: 200, v2: 50, sin1: false, sin2: true },
+      { v1: 200, v2: 50, sin1: true, sin2: false }
+    ];
+    var cur = CASES[3];
+    function px(t) { return 70 + t * 12.5; }
+    function py(v) { return 95 - v * 22; }
+    var g = $("kGrid");
+    [3, -3].forEach(function (v) {
+      add(g, "line", { "class": "grid", x1: 70, y1: py(v), x2: 590, y2: py(v) });
+      add(g, "text", { "class": "s", x: 62, y: py(v) + 4, "text-anchor": "end" }, fmt(v, 0) + " V");
+    });
+    [10, 20, 30, 40].forEach(function (t) {
+      add(g, "line", { "class": "grid", x1: px(t), y1: 30, x2: px(t), y2: 300 });
+      add(g, "text", { "class": "s", x: px(t), y: 192, "text-anchor": "middle" }, t + " ms");
+    });
+    function wave(isSin, amp) {
+      return function (t) { return amp / 1000 * (isSin ? Math.sin(Math.PI * t / 10) : 1); };
+    }
+    /* Các đoạn thời gian có V+ >= V-; mốc cắt tìm bằng chia đôi */
+    function highSpans(p, m) {
+      function isHigh(t) { return p(t) - m(t) >= -1e-9; }
+      function edge(a, b) {
+        var ha = isHigh(a);
+        for (var i = 0; i < 30; i++) { var c = (a + b) / 2; if (isHigh(c) === ha) a = c; else b = c; }
+        return (a + b) / 2;
+      }
+      var spans = [], start = isHigh(0) ? 0 : null, N = 800;
+      for (var i = 1; i <= N; i++) {
+        var a = TMAX * (i - 1) / N, b = TMAX * i / N;
+        if (isHigh(a) === isHigh(b)) continue;
+        var e = edge(a, b);
+        if (start === null) start = e; else { spans.push([start, e]); start = null; }
+      }
+      if (start !== null) spans.push([start, TMAX]);
+      return spans.filter(function (s) { return s[1] - s[0] > 0.01; });
+    }
+    function label(isSin, v) { return fmt(v, 0) + (isSin ? " sin" : ""); }
+    function expr(isSin, v) { return "<b>" + fmt(v) + (isSin ? " sin 100πt" : "") + " V</b>"; }
+    function draw() {
+      var v1 = +$("k1").value, v2 = +$("k2").value;
+      var p = wave(cur.sin1, A1 * v1), m = wave(cur.sin2, A2 * v2), spans = highSpans(p, m);
+      $("k1o").textContent = label(cur.sin1, v1);
+      $("k2o").textContent = label(cur.sin2, v2);
+      $("kP").setAttribute("d", path(sample(0, TMAX, 240, function (t) { return [px(t), py(p(t))]; })));
+      $("kM").setAttribute("d", path(sample(0, TMAX, 240, function (t) { return [px(t), py(m(t))]; })));
+      clear($("kHi"));
+      var isUp = spans.length > 0 && spans[0][0] === 0, d = "M70 " + (isUp ? 215 : 295);
+      spans.forEach(function (s) {
+        add($("kHi"), "rect", { x: px(s[0]), y: 28, width: px(s[1]) - px(s[0]), height: 274, style: "fill:var(--accent);opacity:.12" });
+        if (s[0] > 0) d += " H" + px(s[0]).toFixed(1) + " V215";
+        d += " H" + px(s[1]).toFixed(1);
+        if (s[1] < TMAX) d += " V295";
+      });
+      $("kO").setAttribute("d", d + " H" + px(TMAX));
+      var s = "V_{+} = −15 × V_{in1} = " + expr(cur.sin1, A1 * v1 / 1000) + " ; V_{−} = 21 × V_{in2} = " + expr(cur.sin2, A2 * v2 / 1000) + ". ";
+      var isAlways = spans.length === 1 && spans[0][0] === 0 && spans[0][1] === TMAX;
+      if (!spans.length) s += neg("V_{+} < V_{−} suốt") + ": V_{o3} = <b>−12 V</b>.";
+      else if (isAlways) s += ok("V_{+} ≥ V_{−} suốt") + ": V_{o3} = <b>+12 V</b>.";
+      else s += "V_{o3} = <b>+12 V</b> khi t từ " + spans.map(function (x) { return fmt(x[0], 1) + " đến " + fmt(x[1], 1) + " ms"; }).join(", ") + "; còn lại <b>−12 V</b>.";
+      live("kLive", s.replace(/ < /g, " &lt; "));
+    }
+    var btns = [].slice.call($("kBtns").querySelectorAll("button"));
+    btns.forEach(function (b, i) {
+      b.addEventListener("click", function () {
+        cur = CASES[i];
+        $("k1").value = cur.v1;
+        $("k2").value = cur.v2;
+        press(btns, b);
+        draw();
+      });
+    });
+    bind(["k1", "k2"], draw);
+  }
+
+  initCurve();
+  initAmp();
+  initMath();
+  initCompare();
+})();
+</script>
+<script>
+window.CT_QUIZ = [
+  { q: "Hai tính chất của opamp lý tưởng dùng để giải mạch khuếch đại là:",
+    opts: ["V<sub>+</sub> = V<sub>−</sub> và I<sub>+</sub> = I<sub>−</sub> = 0", "V<sub>+</sub> = +V<sub>CC</sub> và V<sub>−</sub> = −V<sub>CC</sub>", "V<sub>o</sub> = 0 và I<sub>+</sub> = I<sub>−</sub>", "Z<sub>in</sub> = 0 và V<sub>+</sub> = V<sub>−</sub>"], a: 0,
+    why: "Opamp lý tưởng có hai ngõ vào bằng điện áp nhau và không lấy dòng. ±V<sub>CC</sub> là chân nguồn chứ không phải ngõ vào; V<sub>o</sub> tuỳ mạch chứ không phải luôn bằng 0; Z<sub>in</sub> tiến tới vô cùng, không phải bằng 0." },
+  { q: "Opamp dùng nguồn ±12 V, tính theo công thức được V<sub>o</sub> = 18 V. Thực tế ngõ ra bằng:",
+    opts: ["18 V", "0 V", "+12 V", "−12 V"], a: 2,
+    why: "Ngõ ra không thể vượt nguồn cung cấp nên bị chặn ở +V<sub>CC</sub> = 12 V (bão hoà dương). 18 V là quên kiểm tra nguồn; −12 V là bão hoà âm, chỉ xảy ra khi kết quả tính nhỏ hơn −12 V." },
+  { q: "Mạch khuếch đại đảo có R<sub>I</sub> = 2 kΩ, R<sub>F</sub> = 20 kΩ. Hệ số khuếch đại A<sub>v</sub> bằng:",
+    opts: ["11", "−10", "10", "−0,1"], a: 1,
+    why: "A<sub>v</sub> = −R<sub>F</sub>/R<sub>I</sub> = −20/2 = −10. 11 là công thức mạch không đảo; 10 là quên dấu trừ; −0,1 là lấy ngược R<sub>I</sub>/R<sub>F</sub>." },
+  { q: "Dấu (−) trong A<sub>v</sub> = −R<sub>F</sub>/R<sub>I</sub> cho biết điều gì?",
+    opts: ["Tín hiệu bị giảm đi", "Phải dùng nguồn âm", "Opamp bị mắc sai", "Ngõ ra ngược pha với ngõ vào"], a: 3,
+    why: "Dấu trừ chỉ nói về pha: ngõ vào lên thì ngõ ra xuống. Độ lớn vẫn là R<sub>F</sub>/R<sub>I</sub>, có thể lớn hơn 1 rất nhiều; nó không liên quan đến việc mắc sai hay chọn nguồn." },
+  { q: "Trong mạch khuếch đại không đảo, tín hiệu và R<sub>F</sub> được nối vào ngõ nào?",
+    opts: ["Tín hiệu vào V<sub>−</sub>, R<sub>F</sub> về V<sub>+</sub>", "Cả hai vào V<sub>+</sub>", "Tín hiệu vào V<sub>+</sub>, R<sub>F</sub> về V<sub>−</sub>", "Cả hai vào V<sub>−</sub>"], a: 2,
+    why: "Tín hiệu vào V<sub>+</sub> nên ngõ ra cùng pha, còn hồi tiếp luôn về V<sub>−</sub> để là hồi tiếp âm. Cả hai cùng vào V<sub>−</sub> là mạch khuếch đại đảo; nối R<sub>F</sub> về V<sub>+</sub> là hồi tiếp dương, mạch không khuếch đại ổn định được." },
+  { q: "Trong thực tế, muốn thay đổi hệ số khuếch đại của mạch đảo người ta thường:",
+    opts: ["Giữ R<sub>I</sub>, thay đổi R<sub>F</sub>", "Thay con opamp khác", "Tăng nguồn V<sub>CC</sub>", "Thay đổi điện trở R ở ngõ V<sub>+</sub>"], a: 0,
+    why: "Hệ số chỉ phụ thuộc R<sub>F</sub>/R<sub>I</sub>, cách thường dùng là giữ R<sub>I</sub> và đổi R<sub>F</sub>. Đổi opamp hay đổi V<sub>CC</sub> không làm đổi hệ số (V<sub>CC</sub> chỉ đổi mức bão hoà); R ở ngõ V<sub>+</sub> không có dòng chạy qua nên không ảnh hưởng." },
+  { q: "Mạch hai tầng có A<sub>v1</sub> = −5, A<sub>v2</sub> = 4. Hệ số khuếch đại cả mạch là:",
+    opts: ["−1", "−20", "9", "20"], a: 1,
+    why: "Ngõ ra tầng 1 là ngõ vào tầng 2 nên hệ số nhân với nhau: −5 × 4 = −20. −1 và 9 là đem cộng; 20 là quên dấu trừ của tầng đảo." },
+  { q: "Mạch cộng không đảo 3 ngõ vào, các điện trở vào bằng nhau, còn được gọi là:",
+    opts: ["Mạch vi sai", "Mạch so sánh", "Mạch khuếch đại đảo", "Mạch trung bình cộng"], a: 3,
+    why: "Tại ngõ V<sub>+</sub> có V<sub>+</sub> = (V<sub>in1</sub> + V<sub>in2</sub> + V<sub>in3</sub>)/3, đúng là trung bình cộng, rồi nhân với 1 + R<sub>F</sub>/R<sub>I</sub>. Mạch vi sai là mạch trừ; mạch so sánh không có hồi tiếp." },
+  { q: "Mạch trừ có R<sub>1</sub> = R<sub>I</sub> = 10 kΩ, R<sub>2</sub> = R<sub>F</sub> = 20 kΩ, V<sub>in1</sub> = 1 V (ngõ đảo), V<sub>in2</sub> = 3 V (ngõ không đảo). V<sub>o</sub> bằng:",
+    opts: ["+4 V", "−4 V", "+8 V", "+2 V"], a: 0,
+    why: "V<sub>o</sub> = −(20/10) × (1 − 3) = +4 V. −4 V là trừ ngược thứ tự; +8 V là cộng thay vì trừ; +2 V là quên nhân R<sub>F</sub>/R<sub>I</sub>." },
+  { q: "Mạch so sánh dùng nguồn ±12 V có V<sub>+</sub> = −3 V, V<sub>−</sub> = −1 V. Ngõ ra V<sub>o</sub> bằng:",
+    opts: ["+12 V", "−2 V", "−12 V", "0 V"], a: 2,
+    why: "−3 V < −1 V tức V<sub>+</sub> < V<sub>−</sub> nên opamp bão hoà âm, V<sub>o</sub> = −12 V. +12 V là so theo trị số mà quên dấu âm; −2 V là lấy hiệu; mạch so sánh chỉ có hai mức ±V<sub>CC</sub> nên không ra 0 V." }
+];
+</script>
+<script src="/assets/quiz.js?v=3"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
