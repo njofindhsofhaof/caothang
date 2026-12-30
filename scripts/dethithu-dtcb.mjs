@@ -95,11 +95,17 @@ function diode(p) {
   const sol = [];
   sol.push(step('Điều kiện dẫn', 0.2,
     ...p.levels.filter((l) => l.length > 1).map((l) => {
-      const min = Math.min(...l.map((d) => d.vf));
-      const on = l.filter((d) => d.vf === min);
+      const fwd = l.filter((d) => !d.rev);
+      const rev = l.filter((d) => d.rev);
+      const min = Math.min(...fwd.map((d) => d.vf));
+      const on = fwd.filter((d) => d.vf === min);
+      if (rev.length) {
+        if (on.length !== 1 || fwd.length !== 1) throw new Error('Cum co diode nguoc: chi ho tro 1 diode thuan');
+        return `Cụm song song: ${rev.map(dn).join(', ')} phân cực nghịch ⇒ không dẫn, chỉ ${dn(on[0])} dẫn, điện áp cả cụm là ${vn(min)} V`;
+      }
       return on.length === l.length
         ? `${l.map(dn).join(' và ')} cùng loại, mắc song song: cùng dẫn, điện áp cả cụm là ${vn(min)} V, dòng chia đều`
-        : `Cụm song song: ${on.map(dn).join(', ')} có ngưỡng nhỏ hơn nên dẫn trước và giữ điện áp cả cụm là ${vn(min)} V ⇒ ${l.filter((d) => d.vf !== min).map(dn).join(', ')} không dẫn`;
+        : `Cụm song song: ${on.map(dn).join(', ')} có ngưỡng nhỏ hơn nên dẫn trước và giữ điện áp cả cụm là ${vn(min)} V ⇒ ${l.filter((d) => d.vf !== min).map(dn).join(', ')} không dẫn${on.length > 1 ? `, dòng chia đều cho ${on.map(dn).join(' và ')}` : ''}`;
     }),
     `ΣV_{D} = ${st.states.map((s) => vn(s.v)).join(' + ')} = ${ans(`${vn(sum)} V`)}`));
   const parts = p.cases.length + (p.find ? p.find.vcc.length : 0);
@@ -112,7 +118,7 @@ function diode(p) {
         `I = [[V_{CC} − ΣV_{D}|R]] = [[${vn(vcc)} − ${vn(sum)}|${p.r}]] ≈ ${ans(`${vn(r.iR * 1000)} mA`)}`,
         ...(parallel ? p.levels.filter((l) => l.length > 1).flat().map((d) => `I_{D${d.name.slice(1)}} = ${r.id[d.name] ? ans(`${vn(r.id[d.name] * 1000)} mA`) : `${ans('0')} (không dẫn)`}`) : []),
         ...taps.map((t) => `V_{${t.name}} = ${st.states.slice(t.node).map((s) => vn(s.v)).join(' + ')}${t.node < p.levels.length - 1 ? ` = ${vn(r.nodes[t.node])}` : ''} V`.replace(/([\d,]+) V$/, (m) => ans(m)))]
-      : [`V_{CC} = ${vn(vcc)} V &lt; ${vn(sum)} V ⇒ mạch không dẫn`, `I = ${ans('0')} ⇒ U_{R} = 0`, `${taps.map((t) => `V_{${t.name}}`).join(' = ')} = V_{CC} = ${ans(`${vn(vcc)} V`)}`];
+      : [`V_{CC} = ${vn(vcc)} V &lt; ${vn(sum)} V ⇒ mạch không dẫn`, `I = ${ans('0')}${parallel ? ', dòng qua mọi diode bằng 0' : ''} ⇒ U_{R} = 0`, `${taps.map((t) => `V_{${t.name}}`).join(' = ')} = V_{CC} = ${ans(`${vn(vcc)} V`)}`];
     sol.push(step(`Khi V_{CC} = ${vn(vcc)} V`, casePts(vcc), ...lines));
   });
   if (p.cases.length) {
@@ -299,7 +305,7 @@ const EXAMS = [
     ...part12({ show: ['led', 'npn', 'zener', 'opto', 'jn'], draw: ['en', 'jp'] },
       { four: ['Đỏ', 'Đỏ', 'Cam', 'Vàng kim'], five: ['Nâu', 'Xanh lục', 'Đen', 'Nâu', 'Nâu'], value: ['Cam', 'Cam', 'Nâu', 'Vàng kim'], smd: '153', cap: '104K', capWrite: '333J' }),
     resistors({ vcc: 20, stages: [['R1'], ['R2', 'R3'], ['R4']], values: { R1: 600, R2: 1500, R3: 1000, R4: 800 }, taps: [{ name: 'O1', node: 2 }, { name: 'O2', node: 1 }] }),
-    diode({ levels: [[si('D1')], [led('D2')]], r: 330, cases: [2, 12] }),
+    diode({ levels: [[si('D1')], [led('D2'), led('D3', 3), led('D4')]], r: 330, cases: [2, 12] }),
     zener({ vz: 9.1, min: 2, max: 35, rs: 180, rl: 1200, vs: [16] }),
     bjt({ vcc: 12, rb: 47000, rc: 560, re: 120, beta: 100, cases: [{ vbb: 5 }, { vbb: 12 }] }),
     twoStage({ r1: 1, r2: 12, r5: 1, r6: 7, vcc: 12, cases: [{ dc: 100 }, { dc: -150 }, { sin: 50 }] }),
@@ -308,7 +314,7 @@ const EXAMS = [
     ...part12({ show: ['photo', 'pnp', 'capPol', 'opamp', 'ep'], draw: ['jn', 'dn'] },
       { four: ['Nâu', 'Xám', 'Vàng', 'Bạc'], five: ['Vàng', 'Tím', 'Đen', 'Đen', 'Nâu'], value: ['Xanh lục', 'Xanh lam', 'Đỏ', 'Vàng kim'], smd: '2202', cap: '222J', capWrite: '473K' }),
     resistors({ vcc: 30, stages: [['R1'], ['R2', 'R3', 'R4', 'R5'], ['R6']], values: { R1: 750, R2: 2000, R3: 2000, R4: 1000, R5: 500, R6: 500 }, taps: [{ name: 'O1', node: 2 }, { name: 'O2', node: 1 }] }),
-    diode({ levels: [[si('D1')], [led('D2')]], cases: [], find: { mA: 12, vcc: [6, 12] } }),
+    diode({ levels: [[led('D1'), led('D2')], [si('D3'), led('D4')]], r: 390, cases: [12], find: { mA: 20, vcc: [12] } }),
     zener({ vz: 5.1, min: 1, max: 50, rs: 100, rl: 300, vs: [10], range: true }),
     bjt({ vcc: 10, rb: 56000, rc: 470, re: 0, beta: 120, cases: [{ vbb: 0 }, { vbb: 6 }, { vbb: 12 }] }),
     comparator({ r1: 1, r2: 10, r3: 1, r4: 14, vcc: 12, cases: [[{ dc: -80 }, { dc: 60 }], [{ sin: 200 }, { dc: 60 }]] }),
@@ -326,7 +332,7 @@ const EXAMS = [
     ...part12({ show: ['zener', 'pot', 'led', 'npn', 'en'], draw: ['dp', 'jn'] },
       { four: ['Cam', 'Trắng', 'Nâu', 'Vàng kim'], five: ['Đỏ', 'Đỏ', 'Đen', 'Cam', 'Nâu'], value: ['Nâu', 'Xanh lục', 'Đỏ', 'Bạc'], smd: '820', cap: '335M', capWrite: '681J' }),
     resistors({ vcc: 24, stages: [['R1', 'R2'], ['R3'], ['R4', 'R5']], values: { R1: 1800, R2: 900, R3: 1000, R4: 1200, R5: 600 }, taps: [{ name: 'O1', node: 2 }, { name: 'O2', node: 1 }] }),
-    diode({ levels: [[led('D1')], [led('D2')]], r: 390, cases: [3, 12], find: { mA: 10, vcc: [12] } }),
+    diode({ levels: [[led('D1')], [led('D2'), { ...si('D3'), rev: true }]], r: 390, cases: [3, 12], find: { mA: 10, vcc: [12] } }),
     zener({ vz: 12, min: 5, max: 40, rs: 200, rl: 1200, vs: [18], range: true }),
     bjt({ single: true, vcc: 12, rc: 680, beta: 100, cases: [{ rb: 180000, re: 220 }, { rb: 56000, re: 0 }] }),
     twoStage({ r1: 2, r2: 30, r5: 2, r6: 18, vcc: 15, cases: [{ dc: 60 }, { dc: -120 }, { sin: 80 }] }),
