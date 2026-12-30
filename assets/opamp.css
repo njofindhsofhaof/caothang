@@ -1,0 +1,29 @@
+/* Bo sung cho diode.css + bjt.css + fet.css: trang /baitapopamp (mach khuech dai thuat toan). */
+.op-svg{display:block;width:100%;min-width:500px;max-width:600px;height:auto;margin:0 auto;font-family:var(--sans);}
+.op-prob .pa-fig{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.op-svg text{fill:var(--ink);font-size:14px;}
+.op-svg .op-b{font-weight:600;}
+.op-svg .op-s{font-family:var(--mono);font-size:12px;fill:var(--ink-soft);}
+.op-svg .op-pm{font-size:16px;font-weight:700;}
+.op-svg .op-sub{font-size:10px;}
+.op-svg .op-ac{fill:var(--accent);}
+.op-svg .op-warm{fill:var(--accent-warm);}
+.op-w,.op-r{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
+.op-r{fill:var(--surface);}
+.op-dot{fill:var(--ink);}
+.op-src{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.op-axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4;}
+.op-axis-h{fill:var(--ink-soft);}
+.op-dash{fill:none;stroke:var(--ink-faint);stroke-width:1.2;stroke-dasharray:5 4;}
+.op-c{fill:none;stroke-width:2.4;stroke-linejoin:round;}
+.op-c-ink{stroke:var(--ink);}
+.op-c-ac{stroke:var(--accent);}
+.op-c-warm{stroke:var(--accent-warm);}
+.op-ghost{fill:none;stroke:var(--accent-warm);stroke-width:1.6;opacity:.35;}
+.op-prob .pa-group-in + .pa-group-in{border-top:1px dashed var(--line);padding-top:10px;}
+.op-asks{list-style:decimal;}
+.op-prob .op-asks{padding-left:22px;}
+.op-prob .op-lead{font-size:16px;margin:10px 0 0;}
+.op-prob figcaption{text-align:center;font-size:14px;color:var(--ink-soft);}
+/* Vien nen quanh chu de net dut khong cat ngang ten truc. */
+.op-svg .op-b,.op-svg .op-s{paint-order:stroke;stroke:var(--surface-2);stroke-width:3px;stroke-linejoin:round;}
