@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 7: Linh kiện quang điện tử · Điện tử Cơ bản · Thông tin học tập - Ôn tập ngành Điện Điện Tử</title>
+<meta name="description" content="Điện tử cơ bản Chương 7: linh kiện quang điện tử, quang trở LDR, photodiode (LED thu), phototransistor, opto (optocoupler) PC817: ký hiệu, nguyên lý, công thức V_O = V_CC − I_CO·R, cách kích VCC hay mass cho opto dẫn.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DDT26C Cao Thắng">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Chương 7: Linh kiện quang điện tử · Điện tử Cơ bản">
+<meta property="og:description" content="Điện tử cơ bản Chương 7: linh kiện quang điện tử, quang trở LDR, photodiode (LED thu), phototransistor, opto (optocoupler) PC817: ký hiệu, nguyên lý, công thức V_O = V_CC − I_CO·R, cách kích VCC hay mass cho opto dẫn.">
+<meta property="og:url" content="https://caothang-gray.vercel.app/dientucoban-chuong7">
+<link rel="canonical" href="https://caothang-gray.vercel.app/dientucoban-chuong7">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://caothang-gray.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261108d">
+<link rel="stylesheet" href="/assets/quiz.css?v=1">
+<style>
+.post{max-width:760px;font-size:16px;line-height:1.65;}
+.post .byline{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);margin:0 0 22px;}
+.post h2{font-family:var(--serif);font-size:24px;font-weight:600;margin:40px 0 10px;scroll-margin-top:16px;}
+.post h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:24px 0 6px;}
+.post p{margin:0 0 12px;}
+.post ol,.post ul{margin:0 0 16px;padding-left:22px;}
+.post li{margin-bottom:6px;}
+.post .num{font-family:var(--mono);font-size:13px;color:var(--accent-warm);margin-right:8px;}
+.post .toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 8px;}
+.post .toc p{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 6px;}
+.post .toc ol{columns:2;column-gap:28px;margin:0;font-size:14.5px;}
+.post .toc li{margin-bottom:4px;break-inside:avoid;}
+.post .toc a{color:var(--ink);text-decoration:none;}
+.post .toc a:hover{color:var(--accent);}
+.post .def{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;margin:8px 0 14px;}
+.post .def strong:first-child{color:var(--accent);}
+.post .note{background:var(--surface-2);border:1px dashed var(--line);border-radius:10px;padding:10px 16px;margin:8px 0 14px;font-size:15px;color:var(--ink-soft);}
+.post .note strong{color:var(--accent-warm);}
+.post .formula{font-family:var(--serif);font-size:20px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:6px 0 12px;}
+.post .formula small{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-soft);margin-top:4px;}
+.post .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;}
+.post .frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px;}
+.post .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:12px 0 8px;}
+.post table{width:100%;min-width:600px;border-collapse:collapse;font-size:14px;line-height:1.5;}
+.post th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);text-align:left;padding:10px 12px 8px;border-bottom:1px solid var(--line);}
+.post td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+.post tr:last-child td{border-bottom:none;}
+.post td:first-child{font-weight:600;}
+.post figure{margin:10px 0 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;}
+.post figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-soft);text-align:center;margin-top:6px;}
+.post .steps{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 18px 10px;margin:8px 0 14px;}
+.post .steps h4{font-family:var(--sans);font-size:14.5px;font-weight:600;margin:12px 0 4px;}
+.post .steps p{font-family:var(--mono);font-size:13.5px;margin:0 0 4px;}
+.post .steps .ans{color:var(--accent);font-weight:500;}
+.hero{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent-warm);border-radius:10px;padding:16px 20px 6px;margin:0 0 18px;}
+.post figure.photo{background:var(--surface);padding:12px;display:flex;gap:16px;align-items:center;}
+.post figure.photo img{flex:0 0 auto;width:42%;max-height:240px;object-fit:contain;border-radius:8px;background:#fff;height:auto;}
+.post figure.photo figcaption{flex:1;font-family:var(--sans);font-size:14.5px;color:var(--ink);text-align:left;margin:0;}
+.post figure.photo figcaption strong:first-child{color:var(--accent);}
+.post figure.photo .credit{display:block;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:8px;}
+.post figure.photo a{color:var(--accent);}
+@media (max-width:600px){.post figure.photo{flex-direction:column;align-items:stretch;}.post figure.photo img{width:100%;max-height:260px;}}
+.post .goals{margin:0 0 8px;padding-left:22px;font-size:15.5px;}
+.post .goals li{margin-bottom:5px;}
+.post .goals a{color:var(--accent);text-decoration:none;border-bottom:1px dotted currentColor;}
+.hero-k{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-warm);margin:0 0 8px !important;}
+.post .tag{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--accent-ink);background:var(--accent-warm);border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:1px;}
+.post .easy{font-size:16.5px;margin:4px 0 10px;}
+.post figure.ill{padding:14px 12px 10px;}
+.il{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.il .water{fill:#5B9BD5;opacity:.8;}
+.il .tank,.il .wire,.il .plate{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;}
+.il .plate{stroke-width:4;}
+.il .loop{fill:none;stroke:#5B9BD5;stroke-opacity:.8;stroke-width:16;}
+.il .dot circle{fill:#fff;opacity:.95;}
+.il .qdot circle{fill:var(--accent-warm);}
+.il .ruler,.il .tk line,.il .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.6;}
+.il .ground{stroke:var(--ink);stroke-width:2;stroke-dasharray:8 5;}
+.il .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.il .cut{stroke:var(--accent-warm);stroke-width:1.6;stroke-dasharray:4 4;}
+.il .field{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 5;opacity:.8;}
+.il .arr{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .arr-ac{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .curve-ac{fill:none;stroke:var(--accent);stroke-width:2.6;}
+.il .curve-warm{fill:none;stroke:var(--accent-warm);stroke-width:2.6;}
+.il .heat{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-linecap:round;}
+.il .pump{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .blade{stroke:var(--accent-warm);stroke-width:5;stroke-linecap:round;}
+.il .load{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .bulb{fill:var(--accent-warm);fill-opacity:.25;stroke:var(--ink);stroke-width:2.2;}
+.il .base{fill:var(--surface-2);stroke:var(--ink);stroke-width:2;}
+.il .ray line{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.il .bar-warm{fill:var(--accent-warm);}
+.il .bar-ac{fill:var(--accent);}
+.il text{fill:var(--ink);}
+.il .s{fill:var(--ink-soft);font-size:12.5px;}
+.il .b{font-weight:600;font-size:14px;}
+.il .big{font-size:17px;}
+.il .ac{fill:var(--accent);}
+.il .warm{fill:var(--accent-warm);}
+.il .sub{font-size:10px;}
+.post table.small{min-width:0;}
+.units{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px 4px;margin:6px 0 14px;}
+.units-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 6px !important;}
+.units .tablewrap{border:none;margin:0;background:none;}
+.post table.small td{padding:7px 10px;}
+.post table.small th{padding:8px 10px 6px;}
+.post tr.base td{background:var(--surface-2);color:var(--accent);}
+.units-ex{font-size:14px;margin:8px 0 6px !important;}
+.units-ex li{margin-bottom:2px !important;}
+
+.il .mask{fill:var(--surface-2);}
+.il .srcc{fill:var(--surface-2);stroke:var(--ink);stroke-width:2.2;}
+.il .br1,.il .br2,.il .br3{fill:none;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;}
+.il .br1{stroke:var(--accent-warm);} .il .c1{fill:var(--accent-warm);}
+.il .br2{stroke:var(--accent);} .il .c2{fill:var(--accent);}
+.il .br3{stroke:#3E9E6B;} .il .c3{fill:#3E9E6B;}
+.il .node{fill:var(--ink);stroke:var(--surface-2);stroke-width:2;}
+.il .outer{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-dasharray:7 5;}
+.il .loopv{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .pm{font-size:16px;font-weight:700;}
+.sym{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;font-family:var(--mono);font-size:12.5px;}
+.sym .w,.kh-svg .kh-w{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;}
+.sym .src,.kh-svg .kh-src{fill:var(--surface-2);stroke:var(--ink);stroke-width:1.8;}
+.sym .t,.kh-svg .kh-t{fill:var(--ink);}
+.sym .lbl{fill:var(--ink-soft);}
+.sym .pm,.kh-svg .kh-pm{fill:var(--ink);font-size:14px;font-weight:600;}
+.sym .ac{fill:var(--accent);}
+.kh-svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:var(--mono);font-size:13px;}
+.kh-svg .kh-mask{fill:var(--surface-2);}
+.kh-svg .kh-arrow,.kh-svg .kh-dot{fill:var(--accent);}
+.kh-svg .kh-cur{fill:var(--accent);font-weight:600;}
+.kh-svg .kh-node{fill:var(--accent);font-weight:600;}
+.kh-svg .kh-loop{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
+.kh-svg .kh-loop-t{fill:var(--ink-soft);font-size:12px;}
+.vidone{max-width:340px;margin:14px auto 18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.vidone iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#000;}
+.vidone p{font-family:var(--mono);font-size:12px;color:var(--ink-soft);padding:8px 12px;margin:0;}
+.vidone a{color:var(--accent);text-decoration:none;}
+.exlist a.card h2{font-size:18px;margin:0 0 6px;}
+.exlist{display:flex;flex-direction:column;gap:12px;margin:10px 0;}
+.exlist a.card .go{font-family:var(--mono);font-size:11px;color:var(--accent-warm);margin-top:8px;display:block;}
+.post .back{display:block;width:fit-content;margin:30px 0 0 auto;font-family:var(--mono);font-size:13px;color:var(--ink-soft);}
+.post .back-top{display:flex;width:fit-content;align-items:center;gap:6px;margin:0 0 10px auto;padding:6px 12px;font-family:var(--mono);font-size:13px;color:var(--accent);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:6px;transition:border-color .15s;}
+.post .back-top:hover{border-color:var(--accent);}
+.post .back-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (max-width:600px){.post h2{font-size:21px;}.post .toc ol{columns:1;}.post .formula{font-size:18px;}}
+
+/* Mô phỏng tương tác (.sim) */
+.sim{--flow-g:#2E8B57;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sim{--flow-g:#5CC08A;}}
+:root[data-theme="dark"] .sim{--flow-g:#5CC08A;}
+.post figure.sim{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:14px 14px 16px;margin:16px 0 18px;}
+.sim .sim-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 8px;}
+.sim .simbox{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px;background:var(--surface-2);padding:6px 0;}
+.sim svg{display:block;width:100%;min-width:500px;max-width:620px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.sim svg text{fill:var(--ink);}
+.sim .s{fill:var(--ink-soft);font-size:12.5px;}
+.sim .b{font-weight:600;font-size:14px;}
+.sim .sub{font-size:10px;}
+.sim .ac{fill:var(--accent);}
+.sim .warm{fill:var(--accent-warm);}
+.sim .grn{fill:var(--flow-g);}
+.sim .w{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.sim .thin{fill:none;stroke:var(--ink-soft);stroke-width:1.6;}
+.sim .water{fill:#5B9BD5;opacity:.8;}
+.sim .src,.sim .part{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.sim .node{fill:var(--ink);}
+.sim .ring{fill:none;stroke:var(--accent-warm);stroke-width:2.5;}
+.sim .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.sim .ref{stroke:var(--accent-warm);stroke-width:2;stroke-dasharray:8 5;}
+.sim .uarr{stroke:var(--accent-warm);stroke-width:2.4;}
+.sim .mk{fill:var(--accent-warm);}
+.sim .loopv{fill:none;stroke:var(--accent-warm);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.sim .heat{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-linecap:round;}
+.sim .bulb{fill:var(--accent-warm);stroke:var(--ink);stroke-width:2.2;}
+.sim .ray line{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.sim .track{fill:var(--surface);stroke:var(--line);}
+.sim .fillU{fill:var(--accent-warm);}
+.sim .fillI{fill:var(--accent);}
+.sim .fillP{fill:var(--flow-g);}
+.sim .ov{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s;}
+.sim .ov.c-w{stroke:var(--accent-warm);}
+.sim .ov.c-g{stroke:var(--flow-g);}
+.sim .ov.lane{stroke:#fff;stroke-width:3;stroke-dasharray:2 14;}
+.sim .ov.off,.sim .hide{opacity:0;}
+.sim g,.sim .ring,.sim .uarr,.sim text{transition:opacity .3s;}
+@media (prefers-reduced-motion:no-preference){
+  .sim .ov{stroke-dasharray:8 8;animation:simflow var(--dur,1s) linear infinite;}
+  .sim .ov.lane{stroke-dasharray:2 14;}
+  .sim .ov.rev{animation-direction:reverse;}
+}
+@keyframes simflow{to{stroke-dashoffset:-16;}}
+.sim .controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px;}
+.sim button{font-family:var(--mono);font-size:12.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;transition:border-color .15s,color .15s;}
+.sim button:hover,.sim button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);}
+.sim button[aria-pressed="true"]{background:var(--surface);box-shadow:inset 0 -2px 0 var(--accent);}
+.sim button:focus-visible,.sim input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.sim .sl{display:grid;grid-template-columns:150px minmax(0,1fr) 76px;gap:10px;align-items:center;font-size:14px;margin:6px 0;}
+.sim .sl input{width:100%;margin:0;accent-color:var(--accent);}
+.sim .sl input:disabled{opacity:.5;}
+.sim .sl output{font-family:var(--mono);font-size:13px;text-align:right;color:var(--ink);}
+.sim .live{font-size:14.5px;line-height:1.6;margin:10px 0 0;background:var(--surface-2);border-radius:8px;padding:10px 12px;}
+.sim .live b{color:var(--accent);}
+.sim .live .ok{color:var(--flow-g);font-weight:600;}
+.sim .live .neg{color:var(--accent-warm);font-weight:600;}
+.sim .plate{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;}
+.sim .gap{fill:var(--surface-2);}
+.sim .cu{fill:none;stroke:var(--accent-warm);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
+.sim .ci{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
+.sim .k-u{color:var(--accent-warm);font-weight:600;}
+.sim .k-i{color:var(--accent);font-weight:600;}
+.sim .iarr path{fill:var(--accent);stroke:var(--surface-2);stroke-width:1.5;stroke-linejoin:round;transition:fill .2s;}
+.sim .iarr.neg path{fill:var(--accent-warm);}
+.post figure.sim figcaption{font-family:var(--sans);font-size:13.5px;text-align:left;margin-top:8px;}
+@media (max-width:600px){.sim .sl{grid-template-columns:96px minmax(0,1fr) 64px;gap:8px;font-size:13px;}.post figure.sim{padding:12px 10px 14px;}}
+</style>
+<style>
+.il .nuc{fill:var(--accent-warm);fill-opacity:.25;stroke:var(--accent-warm);stroke-width:2;}
+.il .orb{fill:none;stroke:var(--ink-faint);stroke-width:1.4;}
+.il .el{fill:var(--accent);}
+.il .el-t{fill:#fff;font-size:12px;font-weight:700;}
+.il .cell{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.il .cap{fill:var(--ink);}
+.sim .cell{fill:var(--surface);stroke:var(--ink);stroke-width:1.8;}
+.sim .cellfill{fill:var(--flow-g);opacity:.35;}
+.sim .warnt{fill:var(--accent-warm);font-weight:600;}
+.post ol.ans{margin-top:4px;}
+.post .gallery{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px 14px;margin:6px 0 16px;}
+.post .gallery-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 10px;}
+.post .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.post figure.gcard{margin:0;padding:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;}
+.post figure.gcard img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:6px;}
+.post figure.gcard figcaption{font-family:var(--sans);font-size:13.5px;color:var(--ink);text-align:left;margin-top:8px;}
+.post figure.gcard figcaption strong:first-child{color:var(--accent);}
+.post figure.gcard .credit{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-top:6px;}
+.post figure.gcard a{color:var(--accent);}
+</style>
+<style>
+.il .pzone{fill:var(--accent-warm);fill-opacity:.14;stroke:var(--ink);stroke-width:2;}
+.il .nzone{fill:var(--accent);fill-opacity:.14;stroke:var(--ink);stroke-width:2;}
+.il .dep{fill:var(--surface-2);stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.il .atom{fill:var(--surface);stroke:var(--ink);stroke-width:1.8;}
+.il .atom-n{fill:var(--accent);fill-opacity:.25;stroke:var(--accent);stroke-width:2;}
+.il .atom-p{fill:var(--accent-warm);fill-opacity:.25;stroke:var(--accent-warm);stroke-width:2;}
+.il .bond{stroke:var(--ink-faint);stroke-width:2;}
+.il .hole{fill:var(--surface-2);stroke:var(--accent-warm);stroke-width:2;}
+.il .dsym{fill:var(--ink);}
+.il .dsym-o{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;}
+.il .glow{fill:var(--accent-warm);opacity:.25;}
+.sim .pzone{fill:var(--accent-warm);fill-opacity:.16;stroke:var(--ink);stroke-width:2;}
+.sim .nzone{fill:var(--accent);fill-opacity:.16;stroke:var(--ink);stroke-width:2;}
+.sim .dep{fill:var(--surface);stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.sim .el{fill:var(--accent);}
+.sim .hl{fill:var(--surface);stroke:var(--accent-warm);stroke-width:2;}
+.sim .dsym{fill:var(--ink);transition:fill .2s;}
+.sim .dsym.on{fill:var(--flow-g);}
+.sim .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4;}
+.sim .grid{stroke:var(--line);stroke-width:1;}
+.sim .wave-in{fill:none;stroke:var(--ink-faint);stroke-width:2;stroke-dasharray:6 4;}
+.sim .wave-out{fill:none;stroke:var(--accent);stroke-width:2.8;stroke-linejoin:round;}
+.sim .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;}
+.sim .cursor{stroke:var(--accent-warm);stroke-width:1.6;}
+.sim .opdot{fill:var(--accent-warm);stroke:var(--surface);stroke-width:2;}
+.sim .glow{fill:var(--accent-warm);transition:opacity .2s,fill .2s;}
+.sim .seg{fill:#3a4148;transition:fill .2s;}
+.sim .seg.on{fill:#FF4A3D;}
+.sim .segbox{fill:#1d2328;}
+.sim .pin1{fill:var(--accent-warm);font-weight:600;}
+.sim .pin0{fill:var(--ink-faint);}
+.sim .digits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;}
+.sim .digits button{min-width:38px;font-size:15px;}
+.il .curp{fill:none;stroke:var(--accent-warm);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.35;}
+.il .off{opacity:.38;}
+.il .tap{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 4;}
+.il .term{fill:var(--surface);stroke:var(--accent);stroke-width:2;}
+.il .xmark{stroke:#d64545;stroke-width:3;stroke-linecap:round;}
+.il .red{fill:#d64545;}
+</style>
+<style>
+.il .hatch{stroke:var(--ink-faint);stroke-width:1.4;}
+.il .dot-w circle{fill:var(--accent-warm);stroke:var(--surface-2);stroke-width:2;}
+.il .dot-a circle{fill:var(--accent);stroke:var(--surface-2);stroke-width:2;}
+.il .dot-k{fill:var(--ink);stroke:var(--surface-2);stroke-width:2;}
+.il .dash-a{stroke:var(--accent);opacity:.7;}
+.zbg{fill:var(--surface);}
+.il .cut{fill:none;}
+#sLab,#mLab{paint-order:stroke;stroke:var(--surface-2);stroke-width:6px;}
+.il .oxide{fill:var(--ink-faint);fill-opacity:.45;}
+.post .def ul{margin:6px 0 2px;}
+</style>
+<style>
+.pw{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.pr{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.pd{fill:var(--ink);transition:fill .2s;}
+.pd.on{fill:var(--accent-warm);}
+.pl{fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;}
+.lt{fill:none;stroke:var(--accent-warm);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.sunc{fill:var(--accent-warm);}
+.nd{fill:var(--ink);}
+.post .note a{color:var(--accent);}
+</style>
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Điện tử cơ bản – Chương 7: Linh kiện quang điện tử</h1>
+    <div class="headright">
+      <a href="mailto:caothang.cdddt26c@gmail.com" class="feedbacklink">Contact: caothang.cdddt26c@gmail.com</a>
+      <a href="https://www.tiktok.com/@ckcddt26c" class="feedbacklink" target="_blank" rel="noopener">Tiktok: @ckcddt26c</a>
+    </div>
+  </header>
+  <nav class="menu" id="siteNav" aria-label="Menu chính">
+    <a href="/">Trang chủ</a>
+    <a href="/hoctap">Học tập</a>
+    <a href="/ontap">Ôn tập</a>
+    <a href="/duan">Dự án</a>
+    <a href="/hoatdong">Hoạt động</a>
+    <a href="/event">Bài viết</a>
+    <a href="/diemdanh">Điểm danh</a>
+  </nav>
+
+  <article class="post">
+    <a class="back-top" href="/namnhat-dientucoban">← Điện tử Cơ bản (Năm nhất)</a>
+    <p class="byline">30/12/2026 · Học tập · Năm nhất · Điện tử Cơ bản · Chương 7<br>theo giáo trình ThS. Huỳnh Xuân Dũng</p>
+
+<div class="hero">
+<p class="hero-k">Sau khi học Chương 7, bạn cần nắm</p>
+<ol class="goals">
+<li>Phân biệt được <a href="#quang-dien-tu">linh kiện phát sáng và linh kiện thu sáng</a>; nhận ra ký hiệu nhờ chiều mũi tên ánh sáng.</li>
+<li>Nói được điện trở của <a href="#quang-tro">quang trở LDR</a> thay đổi thế nào khi tối và khi sáng.</li>
+<li>Biết <a href="#photodiode">photodiode</a> dẫn khi có đủ hai điều kiện: phân cực nghịch và có ánh sáng thích hợp; tính được V<sub>O</sub> = V<sub>CC</sub> − I<sub>CO</sub>·R.</li>
+<li>Giải thích được vì sao <a href="#phototransistor">phototransistor</a> cho dòng lớn hơn photodiode.</li>
+<li>Vẽ được sơ đồ chân và mô tả cách truyền tín hiệu của <a href="#opto">opto PC817</a>.</li>
+<li>Nhìn sơ đồ biết <a href="#dang-bai">phải kích V<sub>CC</sub> hay mass</a> để opto dẫn.</li>
+</ol>
+</div>
+<nav class="toc" aria-label="Mục lục">
+<p>Nội dung</p>
+<ol>
+<li><a href="#quang-dien-tu">Linh kiện quang điện tử là gì</a></li>
+<li><a href="#quang-tro">Quang trở (photoresistor, LDR)</a></li>
+<li><a href="#photodiode">Photodiode (LED thu)</a></li>
+<li><a href="#phototransistor">Phototransistor</a></li>
+<li><a href="#opto">Opto (optocoupler)</a></li>
+<li><a href="#dang-bai">Dạng bài: kích V<sub>CC</sub> hay mass</a></li>
+<li><a href="#tom-tat">Bảng tóm tắt</a></li>
+<li><a href="#trac-nghiem">Trắc nghiệm ôn tập</a></li>
+</ol>
+</nav>
+
+<!-- 1 -->
+<h2 id="quang-dien-tu"><span class="num">01</span>Linh kiện quang điện tử là gì</h2>
+<p class="easy"><span class="tag">Dễ nhớ</span>Linh kiện quang điện tử là <strong>người phiên dịch giữa ánh sáng và dòng điện</strong>. Loại phát biến điện thành sáng (miệng nói), loại thu biến sáng thành điện (tai nghe). Opto là cả miệng lẫn tai đặt trong một hộp kín.</p>
+<figure class="ill">
+<svg class="il" viewBox="0 0 600 216" role="img" aria-label="Phân loại linh kiện quang điện tử: phần phát gồm LED, laser; phần thu gồm quang trở, photodiode, phototransistor; opto ghép phần phát và phần thu">
+<text class="b warm" x="100" y="26" text-anchor="middle">PHÁT: điện → sáng</text><rect class="pr" x="20" y="40" width="160" height="46" rx="6"/><text class="b" x="100.0" y="60" text-anchor="middle">LED, LED hồng ngoại</text><text class="s" x="100.0" y="77" text-anchor="middle">ánh sáng, tia hồng ngoại</text><rect class="pr" x="20" y="96" width="160" height="46" rx="6"/><text class="b" x="100.0" y="116" text-anchor="middle">Diode laser</text><text class="s" x="100.0" y="133" text-anchor="middle">chùm sáng hẹp</text><text class="b ac" x="436" y="26" text-anchor="middle">THU: sáng → điện</text><rect class="pr" x="290" y="40" width="140" height="46" rx="6"/><text class="b" x="360.0" y="60" text-anchor="middle">Quang trở</text><text class="s" x="360.0" y="77" text-anchor="middle">điện trở đổi</text><rect class="pr" x="442" y="40" width="140" height="46" rx="6"/><text class="b" x="512.0" y="60" text-anchor="middle">Photodiode</text><text class="s" x="512.0" y="77" text-anchor="middle">dòng rất nhỏ</text><rect class="pr" x="290" y="96" width="292" height="46" rx="6"/><text class="b" x="436.0" y="116" text-anchor="middle">Phototransistor</text><text class="s" x="436.0" y="133" text-anchor="middle">dòng lớn hơn nhờ khuếch đại</text><path class="pw" d="M100 144 V164 H200 M436 144 V164 H400"/><rect class="pr" x="200" y="156" width="200" height="46" rx="6"/><text class="b" x="300.0" y="176" text-anchor="middle">Opto (optocoupler)</text><text class="s" x="300.0" y="193" text-anchor="middle">phát + thu trong một vỏ</text>
+</svg>
+<figcaption>Hai nhóm phát và thu; ghép hai nhóm vào một vỏ thì được opto</figcaption>
+</figure>
+<div class="def"><strong>Linh kiện quang điện tử</strong> là linh kiện làm việc dựa trên sự chuyển đổi qua lại giữa <strong>ánh sáng</strong> và <strong>tín hiệu điện</strong>.</div>
+<div class="note"><strong>Mẹo nhìn ký hiệu:</strong> mũi tên ánh sáng <strong>chỉ vào</strong> linh kiện là loại <strong>thu</strong>, <strong>chỉ ra</strong> là loại <strong>phát</strong>. LED và diode laser đã học ở <a href="/dientucoban-chuong3#cac-loai-diode">Chương 3</a>; chương này tập trung vào phía thu và opto.</div>
+
+<!-- 2 -->
+<h2 id="quang-tro"><span class="num">02</span>Quang trở (photoresistor, LDR)</h2>
+<p class="easy"><span class="tag">Dễ nhớ</span>Quang trở như <strong>con đường ban đêm và ban ngày</strong>: trời tối, xe khó đi (điện trở rất lớn); trời càng sáng, xe chạy càng dễ (điện trở càng nhỏ).</p>
+<figure class="ill">
+<svg class="il" viewBox="0 0 520 170" role="img" aria-label="Ký hiệu quang trở: điện trở zigzag nằm trong vòng tròn; cách vẽ thứ hai có thêm hai mũi tên ánh sáng chỉ vào">
+<circle class="pr" cx="130" cy="72" r="24"/><path class="pw" d="M130 32 V56 l7 3 l-14 6 l14 6 l-14 6 l14 6 l-7 3 V112"/><text class="s" x="130" y="140" text-anchor="middle">Zigzag trong vòng tròn</text><circle class="pr" cx="380" cy="72" r="24"/><path class="pw" d="M380 32 V56 l7 3 l-14 6 l14 6 l-14 6 l14 6 l-7 3 V112"/><path class="lt" d="M316 43 L350 58 m-10 0.5 l10 -0.5 l-6 -7.5"/><path class="lt" d="M316 58 L350 73 m-10 0.5 l10 -0.5 l-6 -7.5"/><text class="s" x="380" y="140" text-anchor="middle">Có thêm mũi tên ánh sáng chỉ vào</text><text class="b" x="130" y="20" text-anchor="middle">LDR</text><text class="b" x="380" y="20" text-anchor="middle">LDR</text>
+</svg>
+<figcaption>Hai cách vẽ ký hiệu quang trở, đều dùng được</figcaption>
+</figure>
+<figure class="photo">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Photoresistors_-_three_sizes_-_mm_scale.jpg/960px-Photoresistors_-_three_sizes_-_mm_scale.jpg" width="960" height="540" alt="Ba quang trở kích thước khác nhau, mặt có đường ngoằn ngoèo, đặt trên thước milimét" loading="lazy">
+<figcaption><strong>Thiết bị thực tế · Quang trở.</strong> Đường ngoằn ngoèo trên mặt là lớp vật liệu nhạy sáng. Quang trở có 2 chân, không phân cực nên cắm chiều nào cũng được.<span class="credit">Ảnh: Junkyardsparkle · CC0 · <a href="https://commons.wikimedia.org/w/index.php?curid=35977178" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+</figure>
+<div class="def"><strong>Quang trở</strong> (photoresistor, còn gọi là LDR – Light Dependent Resistor) là linh kiện quang điện tử có <strong>điện trở thay đổi khi có ánh sáng chiếu vào</strong>.</div>
+<ul>
+<li><strong>Không có ánh sáng</strong>: điện trở rất lớn, có thể đến hàng <strong>MΩ</strong> <span class="say">mê-ga ôm</span>.</li>
+<li><strong>Ánh sáng chiếu vào càng mạnh</strong>: điện trở càng giảm, còn khoảng <strong>vài trăm đến vài chục ohm</strong> <span class="say">ôm</span>.</li>
+</ul>
+<figure class="sim">
+<p class="sim-h">Thử ngay: quang trở trong mạch chia áp</p>
+<div class="simbox"><svg viewBox="0 0 600 250" role="img" aria-label="Mạch chia áp: V CC 5 V qua điện trở 10 kilô ôm tới điểm ra V O, quang trở nối từ V O xuống mass">
+<g id="lSun"><circle class="sunc" cx="80" cy="120" r="15"/><path class="lt" d="M100.0 120.0 L107.0 120.0 M94.0 134.0 L98.9 138.9 M80.0 140.0 L80.0 147.0 M66.0 134.0 L61.1 138.9 M60.0 120.0 L53.0 120.0 M66.0 106.0 L61.1 101.1 M80.0 100.0 L80.0 93.0 M94.0 106.0 L98.9 101.1"/></g><path class="pw" d="M210 30 V14 m-6 9 l6 -9 l6 9"/><text class="b" x="222" y="24">V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3">&#8203;</tspan> = 5 V</text><path class="pw" d="M210 30 V43.0 M210 87.0 V100"/><rect class="pr" x="201" y="43.0" width="18" height="44" rx="3"/><text class="b" x="194" y="70.0" text-anchor="end">10 kΩ</text><path class="pw" d="M210 100 V112 M210 190 V204 M210 106 H290"/><circle class="nd" cx="210" cy="106" r="4"/><circle class="pr" cx="210" cy="150" r="24"/><path class="pw" d="M210 110 V134 l7 3 l-14 6 l14 6 l-14 6 l14 6 l-7 3 V190"/><path class="lt" d="M146 123 L180 138 m-10 0.5 l10 -0.5 l-6 -7.5"/><path class="lt" d="M146 138 L180 153 m-10 0.5 l10 -0.5 l-6 -7.5"/><path class="pw" d="M195 204 H225 M201 210 H219 M206 216 H214"/><path class="ov" id="lFlow" d="M210 30 V204"/><text class="b" x="298" y="111">V<tspan class="sub" dy="3">O</tspan><tspan dy="-3">&#8203;</tspan></text><text class="s" x="244" y="156">LDR</text><rect class="track" x="370" y="40" width="26" height="160" rx="4"/><rect class="fillU" id="lBar" x="370" y="40" width="26" height="160" rx="4"/><text class="b" x="383" y="32" text-anchor="middle">V<tspan class="sub" dy="3">O</tspan><tspan dy="-3">&#8203;</tspan></text><text class="s" x="404" y="50">5 V</text><text class="s" x="404" y="200">0 V</text><text class="s" x="500" y="96" text-anchor="middle">Điện trở LDR</text><text class="b warm" id="lR" x="500" y="122" text-anchor="middle" style="font-size:20px"></text>
+</svg></div>
+<div class="sl"><label for="lLux">Độ sáng</label><input type="range" id="lLux" min="-2" max="3" step="0.05" value="1"><output id="lLuxo" for="lLux"></output></div>
+<p class="live" id="lLive" aria-live="polite"></p>
+<figcaption>Kéo từ tối hẳn sang nắng gắt. Số liệu là của một quang trở điển hình; mỗi mã linh kiện có trị số riêng.</figcaption>
+</figure>
+<a class="practice" href="/phanapphandong"><span class="practice-k">Luyện tập</span><span class="practice-t">Bài tập phân áp và phân dòng</span><span class="practice-d">Mạch đọc quang trở chính là một cầu chia áp.</span><span class="practice-go" aria-hidden="true">Làm bài →</span></a>
+<p><strong>Ứng dụng:</strong> đèn đường tự bật khi trời tối, đèn ngủ cảm biến, đo sáng trong máy ảnh, robot dò sáng. Quang trở rẻ và dễ dùng nhưng <strong>phản ứng chậm</strong> (cỡ hàng chục mili giây), không dùng được để nhận tín hiệu nhấp nháy nhanh.</p>
+
+<!-- 3 -->
+<h2 id="photodiode"><span class="num">03</span>Photodiode (LED thu)</h2>
+<p class="easy"><span class="tag">Dễ nhớ</span>Photodiode như <strong>cánh cửa một chiều có khoá bằng ánh sáng</strong>: lắp ngược chiều thì cửa luôn đóng, chỉ khi có đúng loại ánh sáng chiếu vào thì khoá mới mở cho dòng chạy qua.</p>
+<figure class="ill">
+<svg class="il" viewBox="0 0 560 190" role="img" aria-label="Ký hiệu photodiode có mũi tên ánh sáng chỉ vào, so với LED có mũi tên chỉ ra">
+<path class="pw" d="M150 30 V60 M150 84 V120"/><polygon class="pd" points="136,84 164,84 150,60"/><path class="pw" d="M136 59 H164"/><path class="lt" d="M94 51 L128 66 m-10 0.5 l10 -0.5 l-6 -7.5"/><path class="lt" d="M94 66 L128 81 m-10 0.5 l10 -0.5 l-6 -7.5"/><text class="s" x="162" y="40">K</text><text class="s" x="162" y="116">A</text><text class="b" x="150" y="150" text-anchor="middle">Photodiode (LED thu)</text><text class="s" x="150" y="170" text-anchor="middle">mũi tên chỉ vào, mắc K lên dương</text><path class="pw" d="M400 30 V60 M400 84 V120"/><polygon class="pd" points="387,60 413,60 400,83"/><path class="pw" d="M387 84 H413"/><path class="lt" d="M420 66 l30 -16 m-10 0.5 l10 -0.5 l-5 8.5"/><path class="lt" d="M420 80 l30 -16 m-10 0.5 l10 -0.5 l-5 8.5"/><text class="s" x="412" y="40">A</text><text class="s" x="412" y="116">K</text><text class="b" x="400" y="150" text-anchor="middle">LED (phát)</text><text class="s" x="400" y="170" text-anchor="middle">mũi tên chỉ ra, mắc A lên dương</text>
+</svg>
+<figcaption>So sánh LED thu và LED phát</figcaption>
+</figure>
+<div class="ggrid"><figure class="gcard"><img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Photodiode.jpg" width="187" height="946" alt="Photodiode vỏ nhựa trong suốt hai chân, hình dáng giống LED 5 mm" loading="lazy"><figcaption><strong>Vỏ nhựa như LED.</strong> Nhìn ngoài rất giống LED nên phải xem mã hoặc đo thử. Loại vỏ đen chỉ cho tia hồng ngoại lọt qua.<span class="credit">CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/w/index.php?curid=339931" target="_blank" rel="noopener">Wikimedia</a></span></figcaption></figure><figure class="gcard"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e6/Fotodio.jpg" width="403" height="421" alt="Bốn photodiode với kiểu vỏ khác nhau đặt cạnh thước xentimét" loading="lazy"><figcaption><strong>Các kiểu vỏ khác.</strong> Vỏ kim loại có cửa kính, loại dán và tấm lớn. Ô vuông sẫm là mặt hứng sáng.<span class="credit">Ulfbastel · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/w/index.php?curid=9061829" target="_blank" rel="noopener">Wikimedia</a></span></figcaption></figure></div>
+<div class="def"><strong>Photodiode</strong> (diode quang, còn gọi là <strong>LED thu</strong>) là diode hoạt động ở chế độ <strong>phân cực nghịch</strong>. Chỉ phân cực nghịch thôi thì chưa đủ: để LED thu dẫn phải có <strong>ánh sáng thích hợp</strong> chiếu vào.</div>
+<p>"Thích hợp" nghĩa là đúng loại ánh sáng mà linh kiện nhạy. Ví dụ LED thu hồng ngoại cần LED phát hồng ngoại, chiếu ánh sáng khác vào thì gần như không dẫn.</p>
+<h3>Mạch dùng photodiode</h3>
+<figure class="ill">
+<svg class="il" viewBox="0 0 520 270" role="img" aria-label="Mạch photodiode: V CC qua điện trở R tới cathode của photodiode, anode nối mass, lấy V O tại cathode; dòng I CO chạy từ trên xuống; vòng 1 đi từ V CC qua R, photodiode xuống mass">
+<path class="pw" d="M200 30 V14 m-6 9 l6 -9 l6 9"/><text class="b" x="212" y="24">V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3">&#8203;</tspan></text><path class="pw" d="M200 30 V53.0 M200 97.0 V120"/><rect class="pr" x="191" y="53.0" width="18" height="44" rx="3"/><text class="b" x="216" y="80.0">R</text><path class="pw" d="M200 120 V159 M200 183 V230 M200 128 H300"/><circle class="nd" cx="200" cy="128" r="4"/><polygon class="pd" points="186,183 214,183 200,159"/><path class="pw" d="M186 158 H214"/><path class="lt" d="M144 150 L178 165 m-10 0.5 l10 -0.5 l-6 -7.5"/><path class="lt" d="M144 165 L178 180 m-10 0.5 l10 -0.5 l-6 -7.5"/><path class="pw" d="M185 230 H215 M191 236 H209 M196 242 H204"/><text class="b" x="308" y="133">V<tspan class="sub" dy="3">O</tspan><tspan dy="-3">&#8203;</tspan></text><path class="arr-ac" d="M186 104 V124 m-5 -7 l5 7 l5 -7"/><text class="s ac" x="176" y="118" text-anchor="end">I<tspan class="sub" dy="3">CO</tspan><tspan dy="-3">&#8203;</tspan></text><path class="loopv" d="M400 30 V232 m-6 -10 l6 10 l6 -10"/><text class="b warm" x="410" y="136">vòng 1</text><text class="s" x="222" y="166">K</text><text class="s" x="222" y="190">A</text>
+</svg>
+<figcaption>Photodiode mắc nghịch: cathode K hướng về V<sub>CC</sub>, anode A nối mass</figcaption>
+</figure>
+<p>Viết K2 cho vòng 1:</p>
+<div class="formula">−V<sub>CC</sub> + I<sub>CO</sub>·R + V<sub>O</sub> = 0 &nbsp;⇒&nbsp; V<sub>O</sub> = V<sub>CC</sub> − I<sub>CO</sub>·R<small>I<sub>CO</sub> là dòng qua photodiode khi phân cực nghịch, tăng theo cường độ ánh sáng</small></div>
+<div class="tablewrap"><table><thead><tr><th>Ánh sáng thích hợp</th><th>Photodiode</th><th>Dòng I<sub>CO</sub></th><th>Điện áp ra V<sub>O</sub></th></tr></thead><tbody>
+<tr><td>Không có</td><td>Không dẫn</td><td>I<sub>CO</sub> ≈ 0</td><td>V<sub>O</sub> = V<sub>CC</sub> (mức cao)</td></tr>
+<tr><td>Có</td><td>Dẫn</td><td>I<sub>CO</sub> tăng</td><td>V<sub>O</sub> = V<sub>CC</sub> − I<sub>CO</sub>·R, giảm xuống</td></tr>
+</tbody></table></div>
+<figure class="sim">
+<p class="sim-h">Thử ngay: photodiode phân cực nghịch</p>
+<div class="simbox"><svg viewBox="0 0 600 250" role="img" aria-label="Mạch photodiode với V CC 5 V, điện trở R, điện áp ra V O thay đổi theo ánh sáng">
+<g id="pSun"><circle class="sunc" cx="80" cy="140" r="15"/><path class="lt" d="M100.0 140.0 L107.0 140.0 M94.0 154.0 L98.9 158.9 M80.0 160.0 L80.0 167.0 M66.0 154.0 L61.1 158.9 M60.0 140.0 L53.0 140.0 M66.0 126.0 L61.1 121.1 M80.0 120.0 L80.0 113.0 M94.0 126.0 L98.9 121.1"/></g><path class="pw" d="M210 30 V14 m-6 9 l6 -9 l6 9"/><text class="b" x="222" y="24">V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3">&#8203;</tspan> = 5 V</text><path class="pw" d="M210 30 V48.0 M210 92.0 V110"/><rect class="pr" x="201" y="48.0" width="18" height="44" rx="3"/><text class="b" x="194" y="75.0" text-anchor="end">R</text><path class="pw" d="M210 110 V148 M210 172 V210 M210 118 H290"/><circle class="nd" cx="210" cy="118" r="4"/><polygon class="pd" id="pD" points="196,172 224,172 210,148"/><path class="pw" d="M196 147 H224"/><g id="pRay"><path class="lt" d="M154 139 L188 154 m-10 0.5 l10 -0.5 l-6 -7.5"/><path class="lt" d="M154 154 L188 169 m-10 0.5 l10 -0.5 l-6 -7.5"/></g><path class="pw" d="M195 210 H225 M201 216 H219 M206 222 H214"/><path class="ov" id="pFlow" d="M210 30 V210"/><text class="b" x="298" y="123">V<tspan class="sub" dy="3">O</tspan><tspan dy="-3">&#8203;</tspan></text><rect class="track" x="370" y="40" width="26" height="160" rx="4"/><rect class="fillU" id="pBar" x="370" y="40" width="26" height="160" rx="4"/><text class="b" x="383" y="32" text-anchor="middle">V<tspan class="sub" dy="3">O</tspan><tspan dy="-3">&#8203;</tspan></text><text class="s" x="404" y="50">5 V</text><text class="s" x="404" y="200">0 V</text><text class="s" x="500" y="96" text-anchor="middle">Dòng I<tspan class="sub" dy="3">CO</tspan><tspan dy="-3">&#8203;</tspan></text><text class="b ac" id="pI" x="500" y="122" text-anchor="middle" style="font-size:20px"></text>
+</svg></div>
+<div class="controls"><button type="button" id="pOk" aria-pressed="true">Ánh sáng thích hợp</button><button type="button" id="pNo" aria-pressed="false">Ánh sáng không thích hợp</button></div><div class="sl"><label for="pL">Độ sáng</label><input type="range" id="pL" min="0" max="100" step="1" value="60"><output id="pLo" for="pL"></output></div><div class="sl"><label for="pR">Điện trở R</label><input type="range" id="pR" min="10" max="220" step="5" value="100"><output id="pRo" for="pR"></output></div>
+<p class="live" id="pLive" aria-live="polite"></p>
+<figcaption>Độ sáng 100% ứng với I<sub>CO</sub> = 50 µA. R càng lớn thì cùng một lượng ánh sáng, V<sub>O</sub> càng giảm nhiều.</figcaption>
+</figure>
+<h3>Ví dụ 1</h3>
+<p>Mạch photodiode như hình trên có V<sub>CC</sub> = 5 V, R = 100 kΩ. Tính V<sub>O</sub> khi che tối và khi có ánh sáng thích hợp làm I<sub>CO</sub> = 30 µA <span class="say">mi-crô am-pe</span>.</p>
+<div class="steps">
+<h4>Khi che tối</h4>
+<p>I<sub>CO</sub> ≈ 0 ⇒ <span class="ans">V<sub>O</sub> = V<sub>CC</sub> = 5 V</span></p>
+<h4>Khi có ánh sáng</h4>
+<p>V<sub>O</sub> = V<sub>CC</sub> − I<sub>CO</sub>·R = 5 − 30·10⁻⁶ × 100·10³</p>
+<p>V<sub>O</sub> = 5 − 3 = <span class="ans">2 V</span></p>
+<h4>Kiểm tra</h4>
+<p>U<sub>R</sub> + V<sub>O</sub> = 3 + 2 = 5 V = V<sub>CC</sub> ✓</p>
+</div>
+<p><strong>Ứng dụng:</strong> mắt nhận tia hồng ngoại của remote, đầu báo khói, đầu thu cáp quang, đo cường độ sáng. Photodiode <strong>phản ứng rất nhanh</strong> nhưng dòng ra nhỏ, thường phải khuếch đại thêm.</p>
+
+<!-- 4 -->
+<h2 id="phototransistor"><span class="num">04</span>Phototransistor</h2>
+<p class="easy"><span class="tag">Dễ nhớ</span>Phototransistor là <strong>transistor có công tắc bằng ánh sáng</strong>: thay vì bơm dòng vào chân B, ta chiếu đèn vào nó.</p>
+<figure class="photo">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Fototranzystor.jpg/960px-Fototranzystor.jpg" width="960" height="720" alt="Phototransistor vỏ kim loại hình trụ, đầu có cửa sổ kính" loading="lazy">
+<figcaption><strong>Thiết bị thực tế · Phototransistor.</strong> Cửa sổ kính ở đầu để ánh sáng chiếu vào vùng nhạy sáng. Loại vỏ nhựa thường chỉ có 2 chân C và E, vì ánh sáng đã thay cho chân B.<span class="credit">Ảnh: Paweł Wiesław Kaczorowski · CC BY-SA 2.5 · <a href="https://commons.wikimedia.org/w/index.php?curid=1921261" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+</figure>
+<div class="def"><strong>Phototransistor</strong> là loại transistor mà dòng điện của nó được <strong>điều khiển bởi ánh sáng</strong> thay vì bởi dòng điện ở cực điều khiển (base). Về cơ bản, nó là sự kết hợp giữa một transistor lưỡng cực (BJT) hoặc transistor hiệu ứng trường (FET) với một <strong>photodiode</strong>.</div>
+<p>Khi ánh sáng chiếu vào vùng nhạy sáng, các hạt photon tạo ra các <strong>cặp electron – lỗ trống</strong>, làm tăng dòng điện chạy qua transistor.</p>
+<figure class="ill">
+<svg class="il" viewBox="0 0 560 266" role="img" aria-label="Bên trái là ký hiệu phototransistor trong mạch với điện trở R; bên phải là mạch tương đương: photodiode nối từ cực C sang cực B của transistor NPN">
+<path class="pw" d="M144 30 V14 m-6 9 l6 -9 l6 9"/><text class="b" x="156" y="24">V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3">&#8203;</tspan></text><path class="pw" d="M144 30 V45.0 M144 89.0 V104"/><rect class="pr" x="135" y="45.0" width="18" height="44" rx="3"/><text class="b" x="160" y="72.0">R</text><path class="pw" d="M144 104 V126 M144 194 V220"/><path class="pl" d="M110 138 V182"/><path class="pw" d="M110 150 L144 126 M110 170 L144 194"/><polygon class="pd" points="141,192 129.2,189.7 134.9,181.6"/><path class="pw" d="M129 220 H159 M135 226 H153 M140 232 H148"/><path class="lt" d="M68 137 L102 152 m-10 0.5 l10 -0.5 l-6 -7.5"/><path class="lt" d="M68 152 L102 167 m-10 0.5 l10 -0.5 l-6 -7.5"/><text class="s" x="127" y="256" text-anchor="middle">Ký hiệu phototransistor</text><text class="b big" x="262" y="150" text-anchor="middle">⇔</text><path class="pw" d="M454 30 V14 m-6 9 l6 -9 l6 9"/><text class="b" x="466" y="24">V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3">&#8203;</tspan></text><path class="pw" d="M454 30 V45.0 M454 89.0 V104"/><rect class="pr" x="445" y="45.0" width="18" height="44" rx="3"/><text class="b" x="470" y="72.0">R</text><path class="pw" d="M454 104 V126 M454 194 V220"/><path class="pl" d="M420 138 V182"/><path class="pw" d="M420 150 L454 126 M420 170 L454 194"/><polygon class="pd" points="451,192 439.2,189.7 444.9,181.6"/><path class="pw" d="M439 220 H469 M445 226 H463 M450 232 H458"/><path class="pw" d="M454 112 H382 V126 M382 150 V160 H420"/><polygon class="pd" points="368,150 396,150 382,126"/><path class="pw" d="M368 125 H396"/><path class="lt" d="M326 117 L360 132 m-10 0.5 l10 -0.5 l-6 -7.5"/><path class="lt" d="M326 132 L360 147 m-10 0.5 l10 -0.5 l-6 -7.5"/><circle class="nd" cx="454" cy="112" r="4"/><text class="s" x="420" y="256" text-anchor="middle">Mạch tương đương</text><text class="s ac" x="388" y="178">I<tspan class="sub" dy="3">B</tspan><tspan dy="-3">&#8203;</tspan> →</text><text class="s ac" x="462" y="122">↓ I<tspan class="sub" dy="3">C</tspan><tspan dy="-3">&#8203;</tspan></text>
+</svg>
+<figcaption>Phototransistor tương đương một photodiode nối từ C sang B của transistor: dòng quang của photodiode chính là I<sub>B</sub></figcaption>
+</figure>
+<div class="formula">I<sub>C</sub> = β·I<sub>B</sub><small>I<sub>B</sub> do ánh sáng tạo ra (dòng qua photodiode), β là hệ số khuếch đại dòng</small></div>
+<p>Dòng quang nhỏ được <strong>nhân lên β lần</strong>, nên phototransistor nhạy hơn photodiode rất nhiều. Điện áp lấy ở cực C là V<sub>CE</sub> = V<sub>CC</sub> − I<sub>C</sub>·R: có sáng thì V<sub>CE</sub> giảm, tối thì V<sub>CE</sub> = V<sub>CC</sub>, giống mạch photodiode.</p>
+<figure class="sim">
+<p class="sim-h">Thử ngay: ánh sáng thay cho dòng I<sub>B</sub></p>
+<div class="simbox"><svg viewBox="0 0 600 250" role="img" aria-label="Mạch phototransistor với V CC 5 V, điện trở R nối cực C, cực E nối mass">
+<g id="tSun"><circle class="sunc" cx="80" cy="150" r="15"/><path class="lt" d="M100.0 150.0 L107.0 150.0 M94.0 164.0 L98.9 168.9 M80.0 170.0 L80.0 177.0 M66.0 164.0 L61.1 168.9 M60.0 150.0 L53.0 150.0 M66.0 136.0 L61.1 131.1 M80.0 130.0 L80.0 123.0 M94.0 136.0 L98.9 131.1"/></g><path class="pw" d="M220 30 V14 m-6 9 l6 -9 l6 9"/><text class="b" x="232" y="24">V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3">&#8203;</tspan> = 5 V</text><path class="pw" d="M220 30 V45.0 M220 89.0 V104"/><rect class="pr" x="211" y="45.0" width="18" height="44" rx="3"/><text class="b" x="204" y="72.0" text-anchor="end">R</text><path class="pw" d="M220 104 V126 M220 194 V212 M220 112 H296"/><circle class="nd" cx="220" cy="112" r="4"/><path class="pl" d="M186 138 V182"/><path class="pw" d="M186 150 L220 126 M186 170 L220 194"/><polygon class="pd" points="217,192 205.2,189.7 210.9,181.6"/><g id="tRay"><path class="lt" d="M144 137 L178 152 m-10 0.5 l10 -0.5 l-6 -7.5"/><path class="lt" d="M144 152 L178 167 m-10 0.5 l10 -0.5 l-6 -7.5"/></g><path class="pw" d="M205 212 H235 M211 218 H229 M216 224 H224"/><path class="ov" id="tFlow" d="M220 30 V126 L188 150 M188 170 L220 194 V212"/><text class="b" x="303" y="117">V<tspan class="sub" dy="3">CE</tspan><tspan dy="-3">&#8203;</tspan></text><rect class="track" x="370" y="40" width="26" height="160" rx="4"/><rect class="fillU" id="tBar" x="370" y="40" width="26" height="160" rx="4"/><text class="b" x="383" y="32" text-anchor="middle">V<tspan class="sub" dy="3">CE</tspan><tspan dy="-3">&#8203;</tspan></text><text class="s" x="404" y="50">5 V</text><text class="s" x="404" y="200">0 V</text><text class="s" x="510" y="76" text-anchor="middle">I<tspan class="sub" dy="3">B</tspan><tspan dy="-3">&#8203;</tspan> do ánh sáng</text><text class="b warm" id="tIb" x="510" y="98" text-anchor="middle" style="font-size:18px"></text><text class="s" x="510" y="146" text-anchor="middle">I<tspan class="sub" dy="3">C</tspan><tspan dy="-3">&#8203;</tspan></text><text class="b ac" id="tIc" x="510" y="168" text-anchor="middle" style="font-size:18px"></text>
+</svg></div>
+<div class="sl"><label for="tL">Độ sáng</label><input type="range" id="tL" min="0" max="100" step="1" value="30"><output id="tLo" for="tL"></output></div><div class="sl"><label for="tB">Hệ số β</label><input type="range" id="tB" min="50" max="300" step="10" value="100"><output id="tBo" for="tB"></output></div><div class="sl"><label for="tR">Điện trở R</label><input type="range" id="tR" min="0.5" max="10" step="0.5" value="2"><output id="tRo" for="tR"></output></div>
+<p class="live" id="tLive" aria-live="polite"></p>
+<figcaption>Độ sáng 100% ứng với I<sub>B</sub> = 50 µA. Khi β·I<sub>B</sub> vượt quá dòng mạch cho phép, transistor bão hoà, V<sub>CE</sub> còn khoảng 0,2 V.</figcaption>
+</figure>
+<h3>So sánh ba linh kiện thu sáng</h3>
+<div class="tablewrap"><table><thead><tr><th></th><th>Quang trở</th><th>Photodiode</th><th>Phototransistor</th></tr></thead><tbody>
+<tr><td>Khi có sáng</td><td>Điện trở giảm</td><td>Dòng nghịch tăng</td><td>Dòng I<sub>C</sub> tăng</td></tr>
+<tr><td>Cỡ dòng ra</td><td>Tuỳ mạch</td><td>Nhỏ (µA)</td><td>Lớn hơn (mA), nhờ nhân β</td></tr>
+<tr><td>Tốc độ</td><td>Chậm</td><td>Rất nhanh</td><td>Trung bình</td></tr>
+<tr><td>Cực tính</td><td>Không phân cực</td><td>Mắc nghịch: K về dương</td><td>NPN: C về dương, E về mass</td></tr>
+<tr><td>Hay dùng</td><td>Đèn tự động theo trời sáng tối</td><td>Remote, cáp quang</td><td>Đếm sản phẩm, xe dò line, opto</td></tr>
+</tbody></table></div>
+
+<!-- 5 -->
+<h2 id="opto"><span class="num">05</span>Opto (optocoupler)</h2>
+<p class="easy"><span class="tag">Dễ nhớ</span>Opto như <strong>hai người ở hai phòng kín, nói chuyện bằng đèn pin qua cửa kính</strong>: bên này bật đèn, bên kia thấy sáng thì làm theo. Tin nhắn đi qua, nhưng không có sợi dây điện nào nối hai phòng.</p>
+<figure class="photo">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Hewlett-Packard_DeskJet_1220C_-_board_1_-_Sharp_PC817-0005.jpg/960px-Hewlett-Packard_DeskJet_1220C_-_board_1_-_Sharp_PC817-0005.jpg" width="960" height="720" alt="Opto PC817 vỏ đen 4 chân hàn trên bo mạch máy in" loading="lazy">
+<figcaption><strong>Thiết bị thực tế · Opto PC817.</strong> Vỏ nhựa đen 4 chân, chấm tròn đánh dấu chân 1. Rất hay gặp trong bộ nguồn xung và bo điều khiển.<span class="credit">Ảnh: Raimond Spekking · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/w/index.php?curid=186684485" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+</figure>
+<div class="def"><strong>Opto</strong> (optocoupler, bộ ghép quang) là <strong>thiết bị cách ly</strong> truyền tín hiệu bằng ánh sáng, gồm hai phần trong một vỏ kín:<ul><li><strong>Phần phát sáng</strong>: LED hồng ngoại hay laser.</li><li><strong>Phần thu sáng</strong> (photodetector): photodiode hoặc phototransistor.</li></ul></div>
+<p>Hoạt động theo ba bước:</p>
+<ol>
+<li>Tín hiệu điện ở <strong>mạch đầu vào</strong> kích thích phần phát sáng (LED).</li>
+<li>Ánh sáng truyền qua <strong>một khe cách ly</strong> đến phần thu.</li>
+<li>Phần thu <strong>chuyển đổi ánh sáng trở lại thành tín hiệu điện</strong> ở mạch đầu ra.</li>
+</ol>
+<figure class="ill">
+<svg class="il" viewBox="0 0 600 230" role="img" aria-label="Bên trái là sơ đồ bên trong PC817: chân 1 anode, chân 2 cathode của LED; chân 4 cực C, chân 3 cực E của phototransistor. Bên phải là vỏ nhìn từ trên, chấm tròn đánh dấu chân 1">
+<rect class="pr" x="60" y="50" width="170" height="130" rx="4"/><path class="pw" d="M30 81 H105 V104 M105 127 V149 H30"/><polygon class="pd" points="92,103 118,103 105,126"/><path class="pw" d="M92 127 H118"/><path class="pl" d="M165 93 V137"/><path class="pw" d="M165 105 L199 81 M165 125 L199 149"/><polygon class="pd" points="196,147 184.2,144.7 189.9,136.6"/><path class="pw" d="M199 81 H260 M199 149 H260"/><path class="lt" d="M124 97 L158 112 m-10 0.5 l10 -0.5 l-6 -7.5"/><path class="lt" d="M124 112 L158 127 m-10 0.5 l10 -0.5 l-6 -7.5"/><text class="s" x="70" y="74">A</text><text class="s" x="70" y="167">K</text><text class="s" x="212" y="74">C</text><text class="s" x="212" y="167">E</text><text class="b ac" x="46" y="74" text-anchor="middle">1</text><text class="b ac" x="46" y="167" text-anchor="middle">2</text><text class="b ac" x="246" y="167" text-anchor="middle">3</text><text class="b ac" x="246" y="74" text-anchor="middle">4</text><text class="s" x="145" y="32" text-anchor="middle">Sơ đồ bên trong</text><text class="b" x="145" y="208" text-anchor="middle">U1 · PC817</text><rect class="pr" x="420" y="66" width="86" height="104" rx="5"/><circle class="nd" cx="436" cy="82" r="5"/><text class="b" x="463" y="123" text-anchor="middle">PC817</text><rect class="base" x="396" y="82" width="24" height="14"/><text class="b ac" x="390" y="94" text-anchor="end">1 · A</text><rect class="base" x="396" y="142" width="24" height="14"/><text class="b ac" x="390" y="154" text-anchor="end">2 · K</text><rect class="base" x="506" y="82" width="24" height="14"/><text class="b ac" x="536" y="94" text-anchor="start">4 · C</text><rect class="base" x="506" y="142" width="24" height="14"/><text class="b ac" x="536" y="154" text-anchor="start">3 · E</text><text class="s" x="463" y="50" text-anchor="middle">Nhìn từ trên xuống</text><text class="s" x="463" y="208" text-anchor="middle">chấm tròn cạnh chân 1</text>
+</svg>
+<figcaption>Opto PC817 có 4 chân: 1 (A) và 2 (K) là LED phát, 4 (C) và 3 (E) là phototransistor</figcaption>
+</figure>
+<h3>Mạch ứng dụng cơ bản</h3>
+<figure class="ill">
+<svg class="il" viewBox="0 0 520 290" role="img" aria-label="Mạch dùng PC817: V CC qua R3 vào chân 1, chân 2 nối mass; V CC qua R4 và LED D3 vào chân 4, chân 3 nối mass">
+<rect class="pr" x="170" y="120" width="170" height="130" rx="4"/><path class="pw" d="M140 151 H215 V174 M215 197 V219 H140"/><polygon class="pd" points="202,173 228,173 215,196"/><path class="pw" d="M202 197 H228"/><path class="pl" d="M275 163 V207"/><path class="pw" d="M275 175 L309 151 M275 195 L309 219"/><polygon class="pd" points="306,217 294.2,214.7 299.9,206.6"/><path class="pw" d="M309 151 H370 M309 219 H370"/><path class="lt" d="M234 167 L268 182 m-10 0.5 l10 -0.5 l-6 -7.5"/><path class="lt" d="M234 182 L268 197 m-10 0.5 l10 -0.5 l-6 -7.5"/><text class="s" x="180" y="144">A</text><text class="s" x="180" y="237">K</text><text class="s" x="322" y="144">C</text><text class="s" x="322" y="237">E</text><text class="b ac" x="156" y="144" text-anchor="middle">1</text><text class="b ac" x="156" y="237" text-anchor="middle">2</text><text class="b ac" x="356" y="237" text-anchor="middle">3</text><text class="b ac" x="356" y="144" text-anchor="middle">4</text><path class="pw" d="M140 151 V110"/><path class="pw" d="M140 34 V50.0 M140 94.0 V110"/><rect class="pr" x="131" y="50.0" width="18" height="44" rx="3"/><text class="b" x="124" y="77.0" text-anchor="end">R<tspan class="sub" dy="3">3</tspan><tspan dy="-3">&#8203;</tspan></text><path class="pw" d="M140 34 V18 m-6 9 l6 -9 l6 9"/><text class="b" x="152" y="28">V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3">&#8203;</tspan></text><path class="pw" d="M140 219 V262"/><path class="pw" d="M125 262 H155 M131 268 H149 M136 274 H144"/><path class="pw" d="M370 24 V8 m-6 9 l6 -9 l6 9"/><text class="b" x="382" y="18">V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3">&#8203;</tspan></text><path class="pw" d="M370 24 V33.0 M370 77.0 V86"/><rect class="pr" x="361" y="33.0" width="18" height="44" rx="3"/><text class="b" x="386" y="60.0">R<tspan class="sub" dy="3">4</tspan><tspan dy="-3">&#8203;</tspan></text><path class="pw" d="M370 86 V96 M370 120 V151 M370 219 V262"/><polygon class="pd" points="357,96 383,96 370,119"/><path class="pw" d="M357 120 H383"/><path class="lt" d="M388 104 l30 -16 m-10 0.5 l10 -0.5 l-5 8.5"/><path class="lt" d="M388 118 l30 -16 m-10 0.5 l10 -0.5 l-5 8.5"/><text class="b" x="428" y="112">D<tspan class="sub" dy="3">3</tspan><tspan dy="-3">&#8203;</tspan></text><path class="pw" d="M355 262 H385 M361 268 H379 M366 274 H374"/>
+</svg>
+<figcaption>R<sub>3</sub> hạn dòng cho LED trong opto, R<sub>4</sub> hạn dòng cho LED D<sub>3</sub></figcaption>
+</figure>
+<ul>
+<li><strong>Đầu vào có dòng</strong> (chân 1 cao, chân 2 thấp): LED trong opto sáng → phototransistor dẫn → có dòng qua R<sub>4</sub>, D<sub>3</sub> → <strong>D<sub>3</sub> sáng</strong>.</li>
+<li><strong>Đầu vào không có dòng</strong>: LED trong opto tắt → phototransistor ngưng → <strong>D<sub>3</sub> tắt</strong>.</li>
+</ul>
+<div class="note"><strong>Muốn cách ly thật sự</strong> thì hai bên phải dùng <strong>hai nguồn riêng và hai mass riêng</strong>. Nếu nối chung nguồn, chung mass thì opto vẫn chạy nhưng không còn cách ly điện.</div>
+<p><strong>Ứng dụng:</strong> bảo vệ vi điều khiển khỏi phía điện áp cao, ngõ vào/ra của PLC, hồi tiếp điện áp trong bộ nguồn xung, kích triac đóng cắt tải 220 V.</p>
+
+<!-- 6 -->
+<h2 id="dang-bai"><span class="num">06</span>Dạng bài: kích V<sub>CC</sub> hay mass</h2>
+<p>Đề cho sơ đồ mạch, hỏi phải đưa <strong>V<sub>CC</sub> hay mass</strong> vào ngõ kích để opto dẫn. Chỉ cần nhớ một điều: <strong>LED trong opto sáng khi dòng chạy từ A (chân 1) sang K (chân 2)</strong>, tức là A nối về dương, K nối về mass.</p>
+<div class="steps">
+<h4>Cách làm</h4>
+<p>B1. Xem chân nào của LED (1 hay 2) đã được nối cố định, nối vào đâu.</p>
+<p>B2. Chân còn lại là ngõ kích, phải nhận mức ngược lại để có dòng A → K.</p>
+<p>B3. Kiểm tra ngõ ra: C về phía V<sub>CC</sub>, E về phía mass thì tải mới có dòng.</p>
+</div>
+<figure class="ill">
+<svg class="il" viewBox="0 0 600 220" role="img" aria-label="Trường hợp a: chân 1 nối V CC qua R3, kích vào chân 2 bằng mass thì opto dẫn. Trường hợp b: chân 2 nối mass, kích vào chân 1 qua R3 bằng V CC thì opto dẫn">
+<rect class="pr" x="150" y="50" width="96" height="130" rx="4"/><path class="pw" d="M110 81 H210 V104 M210 127 V149 H110"/><polygon class="pd" points="197,103 223,103 210,126"/><path class="pw" d="M197 127 H223"/><text class="s" x="158" y="74">1 A</text><text class="s" x="158" y="168">2 K</text><path class="pw" d="M110 22 V6 m-6 9 l6 -9 l6 9"/><text class="b" x="122" y="16">V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3">&#8203;</tspan></text><path class="pw" d="M110 22 V29.5 M110 73.5 V81"/><rect class="pr" x="101" y="29.5" width="18" height="44" rx="3"/><text class="b" x="94" y="56.5" text-anchor="end">R<tspan class="sub" dy="3">3</tspan><tspan dy="-3">&#8203;</tspan></text><circle class="term" cx="106" cy="149" r="5"/><text class="b ac" x="96" y="154" text-anchor="end">Kích</text><text class="b warm" x="180" y="206" text-anchor="middle">Kích mass → dẫn</text><text class="b" x="20" y="24">a)</text><rect class="pr" x="450" y="50" width="96" height="130" rx="4"/><path class="pw" d="M410 81 H510 V104 M510 127 V149 H410"/><polygon class="pd" points="497,103 523,103 510,126"/><path class="pw" d="M497 127 H523"/><text class="s" x="458" y="74">1 A</text><text class="s" x="458" y="168">2 K</text><path class="pw" d="M356 81 H362 M406 81 H410"/><rect class="pr" x="362" y="72" width="44" height="18" rx="3"/><circle class="term" cx="351" cy="81" r="5"/><text class="b ac" x="342" y="86" text-anchor="end">Kích</text><text class="b" x="384" y="64" text-anchor="middle">R<tspan class="sub" dy="3">3</tspan><tspan dy="-3">&#8203;</tspan></text><path class="pw" d="M410 149 V170"/><path class="pw" d="M395 170 H425 M401 176 H419 M406 182 H414"/><text class="b warm" x="480" y="206" text-anchor="middle">Kích V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3">&#8203;</tspan> → dẫn</text><text class="b" x="300" y="24">b)</text>
+</svg>
+<figcaption>Hai kiểu kích ngõ vào của opto</figcaption>
+</figure>
+<div class="tablewrap"><table><thead><tr><th>Sơ đồ</th><th>Chân đã nối cố định</th><th>Kích để dẫn</th><th>Kích để tắt</th></tr></thead><tbody>
+<tr><td>a) Kích vào chân 2 (K)</td><td>Chân 1 (A) lên V<sub>CC</sub> qua R<sub>3</sub></td><td><strong>Mass</strong> (mức thấp)</td><td>V<sub>CC</sub></td></tr>
+<tr><td>b) Kích vào chân 1 (A)</td><td>Chân 2 (K) xuống mass</td><td><strong>V<sub>CC</sub></strong> (mức cao)</td><td>Mass</td></tr>
+</tbody></table></div>
+<figure class="sim">
+<p class="sim-h">Thử ngay: kích opto cho D<sub>3</sub> sáng</p>
+<div class="simbox"><svg viewBox="0 0 560 290" role="img" aria-label="Mạch opto PC817 với ngõ kích đổi được giữa V CC và mass, LED D3 ở ngõ ra">
+<rect class="pr" x="190" y="120" width="170" height="130" rx="4"/><path class="pw" d="M160 151 H235 V174 M235 197 V219 H160"/><polygon class="pd" id="oLed" points="222,173 248,173 235,196"/><path class="pw" d="M222 197 H248"/><path class="pl" d="M295 163 V207"/><path class="pw" d="M295 175 L329 151 M295 195 L329 219"/><polygon class="pd" points="326,217 314.2,214.7 319.9,206.6"/><path class="pw" d="M329 151 H390 M329 219 H390"/><g id="oRay"><path class="lt" d="M254 167 L288 182 m-10 0.5 l10 -0.5 l-6 -7.5"/><path class="lt" d="M254 182 L288 197 m-10 0.5 l10 -0.5 l-6 -7.5"/></g><text class="s" x="200" y="144">A</text><text class="s" x="200" y="237">K</text><text class="s" x="342" y="144">C</text><text class="s" x="342" y="237">E</text><text class="b ac" x="176" y="144" text-anchor="middle">1</text><text class="b ac" x="176" y="237" text-anchor="middle">2</text><text class="b ac" x="376" y="237" text-anchor="middle">3</text><text class="b ac" x="376" y="144" text-anchor="middle">4</text><path class="pw" d="M160 151 V120 M160 219 V240"/><path class="pw" d="M160 60 V68.0 M160 112.0 V120"/><rect class="pr" x="151" y="68.0" width="18" height="44" rx="3"/><text class="b" x="144" y="95.0" text-anchor="end">R<tspan class="sub" dy="3">3</tspan><tspan dy="-3">&#8203;</tspan></text><g id="oTop"></g><g id="oBot"></g><path class="pw" d="M390 24 V8 m-6 9 l6 -9 l6 9"/><text class="b" x="402" y="18">V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3">&#8203;</tspan></text><path class="pw" d="M390 24 V33.0 M390 77.0 V86"/><rect class="pr" x="381" y="33.0" width="18" height="44" rx="3"/><text class="b" x="406" y="60.0">R<tspan class="sub" dy="3">4</tspan><tspan dy="-3">&#8203;</tspan></text><path class="pw" d="M390 86 V96 M390 120 V151 M390 219 V256"/><circle class="glow" id="oGlow" cx="390" cy="108" r="30"/><polygon class="pd" id="oD3" points="377,96 403,96 390,119"/><path class="pw" d="M377 120 H403"/><g id="oOut"><path class="lt" d="M408 104 l30 -16 m-10 0.5 l10 -0.5 l-5 8.5"/><path class="lt" d="M408 118 l30 -16 m-10 0.5 l10 -0.5 l-5 8.5"/></g><text class="b" x="448" y="112">D<tspan class="sub" dy="3">3</tspan><tspan dy="-3">&#8203;</tspan></text><path class="pw" d="M375 256 H405 M381 262 H399 M386 268 H394"/><path class="ov" id="oIn" d="M160 60 V151 H235 V219 H160 V240"/><path class="ov" id="oFlow" d="M390 24 V151 H329 L295 175 M295 195 L329 219 H390 V256"/>
+</svg></div>
+<div class="controls"><button type="button" id="oA" aria-pressed="true">Mạch a: kích chân 2</button><button type="button" id="oB" aria-pressed="false">Mạch b: kích chân 1</button></div>
+<div class="controls"><button type="button" id="oV" aria-pressed="false">Kích V<sub>CC</sub></button><button type="button" id="oM" aria-pressed="true">Kích mass</button></div>
+<p class="live" id="oLive" aria-live="polite"></p>
+<figcaption>V<sub>CC</sub> = 5 V, R<sub>3</sub> = 330 Ω, R<sub>4</sub> = 1 kΩ. Đoán trước kết quả rồi hãy bấm.</figcaption>
+</figure>
+<h3>Ví dụ 2</h3>
+<p>Mạch a) có V<sub>CC</sub> = 5 V, R<sub>3</sub> = 330 Ω, LED trong opto có điện áp thuận V<sub>F</sub> = 1,2 V. Phải kích gì vào chân 2 để opto dẫn? Tính dòng qua LED khi đó.</p>
+<div class="steps">
+<h4>Xác định mức kích</h4>
+<p>Chân 1 (A) đã nối V<sub>CC</sub> qua R<sub>3</sub> ⇒ chân 2 (K) phải <span class="ans">kích mass (0 V)</span></p>
+<h4>Tính dòng</h4>
+<p>I<sub>F</sub> = (V<sub>CC</sub> − V<sub>F</sub>)/R<sub>3</sub> = (5 − 1,2)/330 ≈ <span class="ans">11,5 mA</span></p>
+<h4>Kiểm tra nếu kích V<sub>CC</sub></h4>
+<p>Hai chân LED cùng 5 V ⇒ không có chênh lệch điện áp ⇒ I<sub>F</sub> = 0, opto ngưng ✓</p>
+</div>
+<a class="practice" href="/baitapdiode"><span class="practice-k">Luyện tập</span><span class="practice-t">Bài tập phân cực diode và LED</span><span class="practice-d">Tính dòng qua LED và điện trở hạn dòng, dùng được cho ngõ vào của opto.</span><span class="practice-go" aria-hidden="true">Làm bài →</span></a>
+
+<!-- 7 -->
+<h2 id="tom-tat"><span class="num">07</span>Bảng tóm tắt</h2>
+<div class="tablewrap"><table><thead><tr><th>Linh kiện</th><th>Hoạt động</th><th>Cần nhớ</th></tr></thead><tbody>
+<tr><td>Quang trở (LDR)</td><td>Tối: R rất lớn (hàng MΩ). Sáng càng mạnh: R càng nhỏ (vài trăm đến vài chục Ω)</td><td>2 chân, không phân cực</td></tr>
+<tr><td>Photodiode (LED thu)</td><td>Dẫn khi <strong>phân cực nghịch</strong> và có <strong>ánh sáng thích hợp</strong></td><td>V<sub>O</sub> = V<sub>CC</sub> − I<sub>CO</sub>·R; tối thì V<sub>O</sub> = V<sub>CC</sub></td></tr>
+<tr><td>Phototransistor</td><td>Ánh sáng thay cho dòng cực B; bằng photodiode ghép với transistor</td><td>I<sub>C</sub> = β·I<sub>B</sub>, nhạy hơn photodiode</td></tr>
+<tr><td>Opto (PC817)</td><td>Điện → ánh sáng → điện, qua khe cách ly</td><td>1 = A, 2 = K, 3 = E, 4 = C</td></tr>
+<tr><td>Kích opto</td><td>Dòng phải chạy A → K</td><td>A đã lên V<sub>CC</sub>: kích mass. K đã xuống mass: kích V<sub>CC</sub></td></tr>
+</tbody></table></div>
+<h3>Bảng tiền tố dùng trong chương</h3>
+<div class="tablewrap"><table><thead><tr><th>Tiền tố</th><th>Hệ số</th><th>Gặp ở đâu</th></tr></thead><tbody>
+<tr><td>mega <span class="say">mê-ga</span> (M)</td><td>10⁶</td><td>Điện trở quang trở khi tối: 1 MΩ = 1 000 000 Ω</td></tr>
+<tr><td>kilo <span class="say">ki-lô</span> (k)</td><td>10³</td><td>Điện trở R trong mạch thu: 100 kΩ</td></tr>
+<tr><td>mili <span class="say">mi-li</span> (m)</td><td>10⁻³</td><td>Dòng qua LED, phototransistor: 10 mA = 0,01 A</td></tr>
+<tr><td>micro <span class="say">mi-crô</span> (µ)</td><td>10⁻⁶</td><td>Dòng qua photodiode: 30 µA = 0,03 mA</td></tr>
+</tbody></table></div>
+
+<!-- 8 -->
+<h2 id="trac-nghiem"><span class="num">08</span>Trắc nghiệm ôn tập</h2>
+<p>10 câu hỏi tóm tắt lý thuyết của chương. Chọn một đáp án để xem đúng sai và giải thích.</p>
+<div class="quiz" id="quiz"></div>
+
+<a class="back" href="/namnhat-dientucoban">← Về Điện tử Cơ bản (Năm nhất)</a>
+</article>
+</div>
+<script src="/assets/posts.js?v=20261108d"></script>
+<script src="/assets/site.js?v=20261108d"></script>
+<script>
+/* Mô phỏng Chương 7 Điện tử cơ bản: quang trở, photodiode, phototransistor, opto. V_CC = 5 V. */
+(function () {
+  "use strict";
+  var VCC = 5, BAR_Y = 40, BAR_H = 160;
+  function $(id) { return document.getElementById(id); }
+  function fmt(x, d) {
+    var p = Math.pow(10, d == null ? 2 : d);
+    return String(Math.round(x * p) / p).replace(".", ",");
+  }
+  function ohm(r) {
+    if (r >= 1e6) return fmt(r / 1e6, 1) + " MΩ";
+    return r >= 1000 ? fmt(r / 1000, 1) + " kΩ" : fmt(r, 0) + " Ω";
+  }
+  function live(id, s) { $(id).innerHTML = s.replace(/([VIRD])_([A-Z0-9]+)/g, "$1<sub>$2</sub>"); }
+  /* level: 0..1 so với dòng lớn nhất của mạch */
+  function setFlow(id, level) {
+    var el = $(id);
+    el.classList.toggle("off", level < 0.005);
+    if (level < 0.005) return;
+    el.style.setProperty("--dur", Math.min(4, 0.5 / Math.sqrt(level)).toFixed(2) + "s");
+  }
+  function setBar(id, v) {
+    var h = BAR_H * v / VCC;
+    $(id).setAttribute("height", h.toFixed(1));
+    $(id).setAttribute("y", (BAR_Y + BAR_H - h).toFixed(1));
+  }
+  function dim(id, level) { $(id).style.opacity = (0.12 + 0.88 * level).toFixed(2); }
+  function bind(ids, draw) {
+    ids.forEach(function (id) { $(id).addEventListener("input", draw); });
+    draw();
+  }
+  function press(on, off, isOn) {
+    $(on).setAttribute("aria-pressed", String(isOn));
+    $(off).setAttribute("aria-pressed", String(!isOn));
+  }
+
+  /* 1. Quang trở: R = 15 kΩ ở 10 lux, giảm theo luỹ thừa 0,7 của độ rọi */
+  function initLdr() {
+    var R1 = 10000, R10 = 15000, GAMMA = 0.7;
+    bind(["lLux"], function () {
+      var e = +$("lLux").value, lux = Math.pow(10, e), r = R10 * Math.pow(10 / lux, GAMMA);
+      var vo = VCC * r / (R1 + r);
+      var name = lux < 0.1 ? "Tối hẳn" : lux < 5 ? "Tối mờ" : lux < 100 ? "Đèn phòng" : lux < 500 ? "Sáng" : "Rất sáng";
+      $("lLuxo").textContent = name;
+      $("lR").textContent = ohm(r);
+      setBar("lBar", vo);
+      setFlow("lFlow", R1 / (R1 + r));
+      dim("lSun", (e + 2) / 5);
+      live("lLive", "Khoảng " + fmt(lux, lux < 1 ? 2 : 0) + " lux: quang trở còn <b>" + ohm(r) + "</b>. V_O = 5 × R_LDR/(10 kΩ + R_LDR) = <b>" + fmt(vo) + " V</b>. " +
+        (r > R1 ? "R_LDR lớn hơn 10 kΩ nên V_O nghiêng về mức cao." : "R_LDR nhỏ hơn 10 kΩ nên V_O nghiêng về mức thấp."));
+    });
+  }
+
+  /* 2. Photodiode: 100% ứng với 50 µA */
+  function initDiode() {
+    var isMatched = true;
+    function draw() {
+      var L = +$("pL").value, r = +$("pR").value;
+      var photo = isMatched ? L / 2 : 0, iMax = VCC / r * 1000, i = Math.min(photo, iMax), vo = VCC - i * r / 1000;
+      $("pLo").textContent = L + "%";
+      $("pRo").textContent = r + " kΩ";
+      $("pI").textContent = fmt(i, 1) + " µA";
+      setBar("pBar", vo);
+      setFlow("pFlow", i / 50);
+      dim("pSun", L / 100);
+      $("pRay").style.opacity = L ? 1 : 0;
+      $("pD").classList.toggle("on", i > 0);
+      if (i === 0) {
+        live("pLive", (L ? "Có sáng nhưng <span class=\"neg\">không đúng loại ánh sáng</span>" : "<span class=\"neg\">Không có ánh sáng</span>") +
+          ": photodiode không dẫn, I_CO = 0, <b>V_O = V_CC = 5 V</b>.");
+      } else if (photo >= iMax) {
+        live("pLive", "<span class=\"ok\">Dẫn hết mức</span>: I_CO bị R giới hạn ở 5 V/" + r + " kΩ = " + fmt(i, 1) + " µA, <b>V_O ≈ 0 V</b>.");
+      } else {
+        live("pLive", "<span class=\"ok\">Photodiode dẫn</span>: V_O = 5 − " + fmt(i, 1) + " µA × " + r + " kΩ = <b>" + fmt(vo) + " V</b>.");
+      }
+    }
+    function setMatched(v) { isMatched = v; press("pOk", "pNo", v); draw(); }
+    $("pOk").addEventListener("click", function () { setMatched(true); });
+    $("pNo").addEventListener("click", function () { setMatched(false); });
+    bind(["pL", "pR"], draw);
+  }
+
+  /* 3. Phototransistor: 100% ứng với I_B = 50 µA */
+  function initTransistor() {
+    var VSAT = 0.2;
+    bind(["tL", "tB", "tR"], function () {
+      var L = +$("tL").value, beta = +$("tB").value, r = +$("tR").value;
+      var ib = L / 2, want = beta * ib / 1000, sat = (VCC - VSAT) / r, isSat = want >= sat;
+      var ic = isSat ? sat : want, vce = VCC - ic * r;
+      $("tLo").textContent = L + "%";
+      $("tBo").textContent = beta;
+      $("tRo").textContent = fmt(r, 1) + " kΩ";
+      $("tIb").textContent = fmt(ib, 1) + " µA";
+      $("tIc").textContent = fmt(ic) + " mA";
+      setBar("tBar", vce);
+      setFlow("tFlow", ic * r / VCC);
+      dim("tSun", L / 100);
+      $("tRay").style.opacity = L ? 1 : 0;
+      if (!L) live("tLive", "<span class=\"neg\">Tối</span>: I_B = 0 nên I_C = 0, transistor ngưng dẫn, <b>V_CE = 5 V</b>.");
+      else if (isSat) live("tLive", "β·I_B = " + fmt(want) + " mA nhưng mạch chỉ cho tối đa " + fmt(sat) + " mA: <span class=\"ok\">bão hoà</span>, <b>V_CE ≈ 0,2 V</b>.");
+      else live("tLive", "I_C = " + beta + " × " + fmt(ib, 1) + " µA = <b>" + fmt(ic) + " mA</b>. V_CE = 5 − " + fmt(ic) + " × " + fmt(r, 1) + " = <b>" + fmt(vce) + " V</b>.");
+    });
+  }
+
+  /* 4. Opto: mạch a kích chân 2, mạch b kích chân 1 */
+  function initOpto() {
+    var isA = true, isHigh = false;
+    var VCC_T = 'V<tspan class="sub" dy="3">CC</tspan>';
+    function rail(y, high, isInput, top) {
+      var x = 160, s = "";
+      if (high) s = top ? '<path class="pw" d="M160 60 V44 m-6 9 l6 -9 l6 9"/>' : '<path class="pw" d="M160 240 V262 m-6 -9 l6 9 l6 -9"/>';
+      else if (top) s = '<path class="pw" d="M160 60 V52 M145 52 H175 M151 46 H169 M156 40 H164"/>';
+      else s = '<path class="pw" d="M160 240 V252 M145 252 H175 M151 258 H169 M156 264 H164"/>';
+      return s + '<text class="b' + (isInput ? " warm" : "") + '" x="' + (x - 24) + '" y="' + y + '" text-anchor="end">' +
+        (isInput ? "Kích: " : "") + (high ? VCC_T : "mass") + "</text>";
+    }
+    function draw() {
+      var topHigh = isA ? true : isHigh, botHigh = isA ? isHigh : false, on = topHigh && !botHigh;
+      press("oA", "oB", isA);
+      press("oV", "oM", isHigh);
+      $("oTop").innerHTML = rail(54, topHigh, !isA, true);
+      $("oBot").innerHTML = rail(260, botHigh, isA, false);
+      setFlow("oIn", on ? 0.6 : 0);
+      setFlow("oFlow", on ? 0.4 : 0);
+      ["oRay", "oOut"].forEach(function (id) { $(id).style.opacity = on ? 1 : 0; });
+      $("oGlow").style.opacity = on ? 0.35 : 0;
+      $("oLed").classList.toggle("on", on);
+      $("oD3").classList.toggle("on", on);
+      live("oLive", on
+        ? "Chân 1 ở phía V_CC, chân 2 ở mass: có dòng A → K khoảng 11,5 mA, LED trong opto sáng, phototransistor dẫn, <span class=\"ok\">D_3 sáng</span>."
+        : (isA ? "Chân 1 và chân 2 cùng ở V_CC" : "Chân 1 và chân 2 cùng ở mass") + ": không có dòng qua LED trong opto, phototransistor ngưng, <span class=\"neg\">D_3 tắt</span>.");
+    }
+    $("oA").addEventListener("click", function () { isA = true; draw(); });
+    $("oB").addEventListener("click", function () { isA = false; draw(); });
+    $("oV").addEventListener("click", function () { isHigh = true; draw(); });
+    $("oM").addEventListener("click", function () { isHigh = false; draw(); });
+    draw();
+  }
+
+  initLdr();
+  initDiode();
+  initTransistor();
+  initOpto();
+})();
+</script>
+<script>
+window.CT_QUIZ = [
+  { q: "Khi ánh sáng chiếu vào quang trở càng mạnh thì điện trở của nó:",
+    opts: ["Càng tăng", "Không đổi", "Càng giảm", "Tăng rồi giảm"], a: 2,
+    why: "Quang trở sáng thì R giảm, tối thì R tăng. Nói 'càng tăng' là ngược; nếu không đổi thì đó là điện trở thường, không phải quang trở." },
+  { q: "Trong bóng tối hoàn toàn, điện trở của quang trở vào khoảng:",
+    opts: ["Có thể đến hàng MΩ", "Vài ohm", "Vài chục ohm", "Bằng 0"], a: 0,
+    why: "Khi không có ánh sáng, điện trở rất lớn, có thể đến hàng MΩ. Vài trăm đến vài chục ohm là khi được chiếu sáng mạnh; bằng 0 là ngắn mạch." },
+  { q: "Photodiode (LED thu) được mắc trong mạch ở chế độ nào?",
+    opts: ["Phân cực thuận", "Phân cực nghịch", "Mắc chiều nào cũng được", "Không cần nguồn phân cực"], a: 1,
+    why: "Photodiode làm việc ở chế độ phân cực nghịch: K về phía V<sub>CC</sub>, A về phía mass. Mắc thuận thì nó dẫn như diode thường dù không có ánh sáng. Mắc chiều nào cũng được là đặc điểm của quang trở." },
+  { q: "Điều kiện để photodiode dẫn là:",
+    opts: ["Chỉ cần phân cực nghịch", "Chỉ cần có ánh sáng bất kỳ", "Phân cực thuận và che tối", "Phân cực nghịch và có ánh sáng thích hợp"], a: 3,
+    why: "Phải đủ cả hai điều kiện. Chỉ phân cực nghịch mà tối thì I<sub>CO</sub> ≈ 0; có ánh sáng nhưng sai loại (vd. không phải hồng ngoại với LED thu hồng ngoại) thì cũng gần như không dẫn." },
+  { q: "Mạch V<sub>CC</sub> – R – photodiode mắc nghịch – mass, lấy V<sub>O</sub> tại cathode. Khi không có ánh sáng thì:",
+    opts: ["V<sub>O</sub> = 0", "V<sub>O</sub> = V<sub>CC</sub>", "V<sub>O</sub> = V<sub>CC</sub>/2", "V<sub>O</sub> = 0,7 V"], a: 1,
+    why: "Không có ánh sáng thì I<sub>CO</sub> = 0, R không sụt áp nên V<sub>O</sub> = V<sub>CC</sub> − 0 = V<sub>CC</sub>. V<sub>O</sub> gần 0 là khi ánh sáng rất mạnh; 0,7 V là diode Si phân cực thuận." },
+  { q: "Vẫn mạch photodiode đó với V<sub>CC</sub> = 5 V, R = 100 kΩ, I<sub>CO</sub> = 20 µA. Điện áp V<sub>O</sub> bằng:",
+    opts: ["3 V", "2 V", "5 V", "7 V"], a: 0,
+    why: "V<sub>O</sub> = V<sub>CC</sub> − I<sub>CO</sub>·R = 5 − 20·10⁻⁶ × 100·10³ = 5 − 2 = 3 V. 2 V là điện áp rơi trên R; 5 V là khi tối; 7 V là cộng nhầm thay vì trừ." },
+  { q: "Dòng điện của phototransistor được điều khiển bởi:",
+    opts: ["Điện áp ở cực E", "Nhiệt độ vỏ", "Ánh sáng chiếu vào", "Điện trở R ở cực C"], a: 2,
+    why: "Ánh sáng thay cho dòng ở cực B: photon tạo ra các cặp electron – lỗ trống, sinh dòng I<sub>B</sub>. Điện trở R chỉ giới hạn dòng lớn nhất, không phải phần tử điều khiển." },
+  { q: "Vì sao phototransistor nhạy hơn photodiode?",
+    opts: ["Vì vỏ lớn hơn", "Vì dòng quang được khuếch đại β lần", "Vì không cần nguồn", "Vì luôn được phân cực thuận"], a: 1,
+    why: "Phototransistor tương đương photodiode ghép vào cực B của transistor: dòng quang là I<sub>B</sub>, dòng ra là I<sub>C</sub> = β·I<sub>B</sub>. Nó vẫn cần nguồn V<sub>CC</sub>, còn kích thước vỏ không quyết định độ khuếch đại." },
+  { q: "Trong opto PC817, tín hiệu truyền từ đầu vào sang đầu ra bằng:",
+    opts: ["Dây dẫn nối chân 2 với chân 3", "Từ trường của cuộn dây", "Tụ điện bên trong", "Ánh sáng qua khe cách ly"], a: 3,
+    why: "LED phát sáng, ánh sáng qua khe cách ly tới phototransistor rồi trở lại thành tín hiệu điện. Hai bên không có dây nối, nhờ vậy mới cách ly được. Truyền bằng từ trường là máy biến áp." },
+  { q: "Opto có chân 1 (A) nối lên V<sub>CC</sub> qua R<sub>3</sub>, ngõ kích là chân 2 (K). Muốn opto dẫn phải kích:",
+    opts: ["Mass (0 V)", "V<sub>CC</sub>", "Để hở", "V<sub>CC</sub> hoặc mass đều được"], a: 0,
+    why: "Cần dòng chạy từ A sang K nên K phải ở mức thấp: kích mass. Kích V<sub>CC</sub> thì hai chân LED bằng điện áp, không có dòng; để hở thì mạch không kín. Kích V<sub>CC</sub> chỉ đúng khi chân 2 đã nối mass và ngõ kích là chân 1." }
+];
+</script>
+<script src="/assets/quiz.js?v=3"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

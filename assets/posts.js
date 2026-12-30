@@ -312,6 +312,16 @@ window.CT_POSTS = [
   {
     section: "hoctap",
     parent: "/namnhat-dientucoban",
+    title: "Chương 7: Linh kiện quang điện tử",
+    desc: "Quang trở LDR, photodiode (LED thu), phototransistor và opto PC817: ký hiệu, nguyên lý, công thức V_O = V_CC − I_CO·R, cách xác định kích V_CC hay mass cho opto dẫn; có mô phỏng và trắc nghiệm.",
+    short: "Quang trở, photodiode, phototransistor và opto PC817.",
+    date: "2026-12-30",
+    href: "/dientucoban-chuong7",
+    order: 7
+  },
+  {
+    section: "hoctap",
+    parent: "/namnhat-dientucoban",
     title: "Chương 5: Transistor hiệu ứng trường FET",
     desc: "FET là gì, khác BJT ở đâu; cấu tạo, ký hiệu JFET, D-MOSFET, E-MOSFET; thắt kênh, I_DSS, V_P, V_T; mạch tự phân cực JFET, phân cực hồi tiếp và cầu phân áp E-MOSFET, 4 ví dụ giải từng bước.",
     short: "JFET, MOSFET: ký hiệu, thắt kênh, tìm điểm Q và chọn R_D, R_S.",
