@@ -1,6 +1,7 @@
 /* Trac nghiem cuoi bai ly thuyet.
    Trang khai bao: <div id="quiz"></div> + window.CT_QUIZ = [{ q, opts: [4 phuong an], a: chi so dap an dung, why: giai thich }].
    q/opts/why la HTML tinh do tac gia viet trong file bai (cho phep <sub>, <sup>), khong nhan du lieu tu nguoi dung.
+   Tuy chon sec: tieu de nhom, chen truoc cau do voi id quiz-1, quiz-2... (vd. chia theo chuong).
    Tien do (phuong an da chon) luu trong localStorage theo duong dan trang, tai lai trang van con; "Lam lai" xoa. */
 (function () {
   "use strict";
@@ -82,7 +83,14 @@
     score.appendChild(scoreText);
     score.appendChild(again);
 
+    var secs = 0;
     items.forEach(function (it, k) {
+      if (it.sec) {
+        secs += 1;
+        var h = el("h3", "quiz-sec", it.sec);
+        h.id = "quiz-" + secs;
+        host.appendChild(h);
+      }
       var box = el("div", "quiz-item");
       box.appendChild(el("p", "quiz-q", '<span class="qn">' + t.q + (k + 1) + "</span>" + it.q));
       var opts = el("div", "quiz-opts");

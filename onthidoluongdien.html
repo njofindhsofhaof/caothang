@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đề ôn thi Đo lường điện · Thông tin học tập - Ôn tập ngành Điện Điện Tử</title>
-<meta name="description" content="Đề ôn thi môn Đo lường điện: sai số và chọn tầm đo, ampe kế dùng Shunt vạn năng, vôn kế dùng điện trở phụ vạn năng, độ nhạy. Có lời giải từng bước.">
+<meta name="description" content="Đề ôn thi môn Đo lường điện: 86 câu trắc nghiệm theo 4 chương có giải thích và 3 câu tự luận về sai số, Shunt vạn năng, điện trở phụ vạn năng, giải từng bước.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DDT26C Cao Thắng">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Đề ôn thi Đo lường điện">
-<meta property="og:description" content="Đề ôn thi môn Đo lường điện: sai số và chọn tầm đo, ampe kế dùng Shunt vạn năng, vôn kế dùng điện trở phụ vạn năng, độ nhạy. Có lời giải từng bước.">
+<meta property="og:description" content="Đề ôn thi môn Đo lường điện: 86 câu trắc nghiệm theo 4 chương có giải thích và 3 câu tự luận về sai số, Shunt vạn năng, điện trở phụ vạn năng, giải từng bước.">
 <meta property="og:url" content="https://caothang-gray.vercel.app/onthidoluongdien">
 <link rel="canonical" href="https://caothang-gray.vercel.app/onthidoluongdien">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/assets/kirchhoff.css?v=2">
 <link rel="stylesheet" href="/assets/phanap.css?v=2">
 <link rel="stylesheet" href="/assets/saiso.css">
+<link rel="stylesheet" href="/assets/quiz.css?v=2">
 <style>
 .ss-prob figure{margin:10px 0 6px;padding:10px 8px 6px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;}
 .il{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
@@ -49,6 +50,13 @@
 .il .arr-ac{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .il .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
 .ss-prob figcaption{font-size:13px;color:var(--ink-soft);text-align:center;margin-top:4px;}
+.il .srcc{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.qf{max-width:420px;margin:10px auto 0;}
+.quiz-q .frac,.quiz-opt .frac,.quiz-why .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;}
+.quiz-opt .frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px;}
+.qnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;}
+.qnav a{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:7px 12px;font-size:14px;color:var(--ink);text-decoration:none;}
+.qnav a:hover,.qnav a:focus-visible{border-color:var(--accent);color:var(--accent);}
 </style>
   <script src="/assets/theme.js"></script>
 </head>
@@ -78,10 +86,15 @@
   <div class="backbar">
     <a class="backlink" href="/doluongdien">&larr; Đo Lường Điện</a>
   </div>
-  <p class="kh-intro">3 câu tự luận: sai số và chọn tầm đo, ampe kế mở rộng tầm đo bằng Shunt vạn năng, vôn kế mở rộng tầm đo bằng điện trở phụ vạn năng. Làm ra giấy trước, rồi bấm <strong>Xem đáp án</strong> để so từng bước.</p>
-  <p class="kh-intro"><strong>FSD</strong> (Full Scale Deflection): độ lệch tối đa của kim. Kim lệch 30% FSD nghĩa là giá trị đo bằng 30% tầm đo.</p>
+  <p class="kh-intro">Đề thi gồm <strong>trắc nghiệm 3 điểm</strong> (10 câu, mỗi câu 0,3 điểm) và <strong>tự luận 7 điểm</strong>. Phần trắc nghiệm ở đây có 86 câu theo 4 chương, chọn đáp án là thấy giải thích ngay; phần tự luận làm ra giấy trước rồi bấm <strong>Xem đáp án</strong>.</p>
+<div class="kh-tabs" role="tablist" aria-label="Chọn phần"><button type="button" role="tab" aria-controls="tracnghiem">Trắc nghiệm (86 câu)</button><button type="button" role="tab" aria-controls="tuluan">Tự luận (3 câu)</button></div>
 <main>
-<section class="ss-list" aria-label="Đề ôn thi">
+<section role="tabpanel" id="tracnghiem" aria-label="Trắc nghiệm">
+<nav class="qnav" aria-label="Chọn chương"><a href="#quiz-1">Chương 1 · câu 1–20</a><a href="#quiz-2">Chương 2 · câu 21–38</a><a href="#quiz-3">Chương 3 · câu 39–60</a><a href="#quiz-4">Chương 4 · câu 61–86</a></nav>
+<div class="quiz" id="quiz"></div>
+</section>
+<section class="ss-list" role="tabpanel" id="tuluan" aria-label="Tự luận" hidden>
+  <p class="kh-intro"><strong>FSD</strong> (Full Scale Deflection): độ lệch tối đa của kim. Kim lệch 30% FSD nghĩa là giá trị đo bằng 30% tầm đo.</p>
 
 <article class="kh-prob pa-prob ss-prob" id="de1c1">
 <div class="kh-head"><span class="kh-num">Câu 1 · 1,5 điểm</span><h3 class="kh-ask">Sai số và chọn tầm đo</h3></div>
@@ -179,6 +192,10 @@
 </main>
   <p class="kh-intro">Ôn thêm: <a href="/baitapsaiso">bài tập sai số</a> · <a href="/baitapampevonke">bài tập đo dòng điện và điện áp</a> · <a href="/baitapdodientro">bài tập đo điện trở</a> · <a href="/dekiemtradoluong2">đề kiểm tra lần 2</a>.</p>
 </div>
+<script>(function(){var t=[].slice.call(document.querySelectorAll('.kh-tabs button'));function sel(id,u){t.forEach(function(b){var on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on?'true':'false');document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});if(u&&history.replaceState)history.replaceState(null,'','#'+id);}
+t.forEach(function(b){b.addEventListener('click',function(){sel(b.getAttribute('aria-controls'),true);});});var h=location.hash.slice(1);sel(h==='tuluan'?h:'tracnghiem',false);})();</script>
+<script src="/assets/onthidld-data.js?v=1"></script>
+<script src="/assets/quiz.js?v=2"></script>
 <script src="/assets/posts.js?v=20261108d"></script>
 <script src="/assets/site.js?v=20261108d"></script>
 <script defer src="/_vercel/insights/script.js"></script>

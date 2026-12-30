@@ -495,8 +495,8 @@ window.CT_POSTS = [
   {
     section: "ontap",
     title: "Đề ôn thi môn Đo lường điện",
-    desc: "Đề ôn thi tự luận: sai số và chọn tầm đo, ampe kế dùng Shunt vạn năng, vôn kế dùng điện trở phụ vạn năng, có lời giải từng bước.",
-    short: "Đề ôn thi ĐLĐ: sai số, Shunt vạn năng, điện trở phụ vạn năng.",
+    desc: "86 câu trắc nghiệm theo 4 chương có giải thích và 3 câu tự luận: sai số, Shunt vạn năng, điện trở phụ vạn năng, giải từng bước.",
+    short: "Đề ôn thi ĐLĐ: 86 câu trắc nghiệm và 3 câu tự luận có lời giải.",
     date: "2026-12-29",
     href: "/onthidoluongdien",
     parent: "/doluongdien"
