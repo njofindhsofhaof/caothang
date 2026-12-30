@@ -466,7 +466,7 @@
       <li>V<sub>GS</sub> càng âm thì dòng I<sub>D</sub> bão hoà càng <strong>giảm</strong>.</li>
       <li>Khi <strong>V<sub>GS</sub> = V<sub>P</sub></strong> thì I<sub>D</sub> giảm xuống bằng <strong>0</strong>: vùng nghèo mở rộng, chiếm hết chỗ của kênh dẫn (JFET ngưng dẫn).</li>
     </ul>
-    <div class="formula">I<sub>D</sub> = I<sub>DSS</sub> <span style="font-size:1.4em">(</span>1 − <span class="frac"><span>V<sub>GS</sub></span><span>V<sub>P</sub></span></span><span style="font-size:1.4em">)</span>²<small>đúng trong vùng bão hoà; điều kiện V<sub>P</sub> ≤ V<sub>GS</sub> ≤ 0 và I<sub>G</sub> = 0</small></div>
+    <div class="formula">I<sub>D</sub> = I<sub>DSS</sub> <span style="font-size:1.4em">(</span>1 − <span class="frac"><span>V<sub>GS</sub></span><span>V<sub>P</sub></span></span><span style="font-size:1.4em">)</span>²<small>điều kiện V<sub>P</sub> ≤ V<sub>GS</sub> ≤ 0 và I<sub>G</sub> = 0</small></div>
     <div class="note"><strong>Dấu của V<sub>P</sub>:</strong> cùng ký hiệu V<sub>P</sub> dùng cho cả V<sub>GS</sub> và V<sub>DS</sub>, nhưng hai giá trị <strong>trái dấu</strong> nhau. JFET kênh N có V<sub>P</sub> = −6 V nghĩa là: tắt hẳn khi V<sub>GS</sub> = −6 V, còn thắt kênh (lúc V<sub>GS</sub> = 0) khi V<sub>DS</sub> = +6 V. Trong công thức trên V<sub>P</sub> mang <strong>dấu âm</strong>.</div>
     <figure class="ill">
 <svg class="il" viewBox="0 0 620 284" role="img" aria-label="Đặc tuyến ra của JFET: I D tăng theo V DS rồi giữ không đổi khi thắt kênh; V GS bằng 0 cho dòng lớn nhất I DSS; V GS càng âm thì dòng bão hoà càng nhỏ">
@@ -597,7 +597,6 @@
       <h4>Kiểm tra lại với giá trị đã chọn</h4>
       <p>R<sub>S</sub> = 150 Ω, R<sub>D</sub> = 680 Ω ⇒ I<sub>D</sub> ≈ 9,93 mA ; V<sub>DS</sub> = 12 − 9,93 × 0,83 ≈ 3,76 V: sát điểm Q cần thiết kế.</p>
     </div>
-    <div class="note"><strong>Mở rộng: khi nào công thức bình phương còn đúng?</strong> Khi JFET đã thắt kênh, tức <strong>V<sub>DS</sub> ≥ V<sub>GS</sub> − V<sub>P</sub></strong>. Ví dụ 1: 13,12 V ≥ −2,29 + 6 = 3,71 V, đạt. Ví dụ 2a: 1,14 V &lt; −3,39 + 8 = 4,61 V và 2b: 4 V &lt; 6,53 V, chưa đạt, nên hai kết quả đó là tính theo công thức cho bài tập; ráp mạch thật thì I<sub>D</sub> nhỏ hơn. Muốn JFET làm việc đúng vùng bão hoà thì giảm R<sub>D</sub> hoặc tăng V<sub>DD</sub>.</div>
 
     <!-- 6 -->
     <h2 id="mosfet"><span class="num">06</span>MOSFET: cấu tạo và ký hiệu</h2>
@@ -775,7 +774,6 @@
       <p>R<sub>D</sub> = (V<sub>DD</sub> − V<sub>DS</sub>)/I<sub>D</sub> − R<sub>S</sub> = (24 − 6)/15 − 0,155 = 1,045 kΩ = 1 045 Ω ⇒ <span class="ans">chọn R<sub>D</sub> = 1 kΩ</span></p>
     </div>
     <div class="note"><strong>Kiểm tra lại:</strong> câu a: V<sub>D</sub> − V<sub>S</sub> = 20,24 − 1,71 = 18,53 V = V<sub>DS</sub>, và V<sub>G</sub> − V<sub>S</sub> = 9,6 − 1,71 = 7,89 V = V<sub>GS</sub>, khớp. Câu b với giá trị đã chọn: I<sub>D</sub> ≈ 15,2 mA, V<sub>DS</sub> ≈ 6,5 V, sát điểm Q yêu cầu.</div>
-    <div class="note"><strong>Mở rộng:</strong> công thức I<sub>D</sub> = k(V<sub>GS</sub> − V<sub>T</sub>)² đúng khi <strong>V<sub>DS</sub> ≥ V<sub>GS</sub> − V<sub>T</sub></strong>. Mạch hồi tiếp luôn đạt vì V<sub>DS</sub> = V<sub>GS</sub>. Ví dụ 4a đạt (18,53 ≥ 2,89 V); Ví dụ 4b thiếu một chút (6 V &lt; 7,07 V) nên mạch thật cho I<sub>D</sub> nhỏ hơn 15 mA một ít.</div>
     <figure class="sim" id="simM">
       <p class="sim-h">Thử ngay · Điểm Q của E-MOSFET</p>
       <div class="simbox">
@@ -964,8 +962,6 @@
       var s = "Hai nghiệm: I_D1 = " + fmt(r[0]) + " mA (V_GS1 = " + fmt(vgs) + " V, nhận) và I_D2 = " + fmt(r[1]) + " mA (V_GS2 = " + fmt(-r[1] * rs) + " V &lt; V_P, loại). " +
         "V_DS = " + vdd + " − " + fmt(id) + " × " + fmt(rd + rs) + " = <b>" + fmt(vds) + " V</b>. ";
       if (vds <= 0) s += "<span class=\"neg\">V_DS âm là vô lý</span>: R_D quá lớn, mạch không thể chạy ở dòng này.";
-      else if (vds < vgs - vp) s += "<span class=\"neg\">V_DS &lt; V_GS − V_P = " + fmt(vgs - vp) + " V</span>: JFET chưa thắt kênh, dòng thật nhỏ hơn kết quả tính.";
-      else s += "<span class=\"ok\">V_DS ≥ V_GS − V_P = " + fmt(vgs - vp) + " V</span>: đúng vùng bão hoà.";
       live("sLive", s);
     }
     bind(["sIdss", "sVp", "sRs", "sRd", "sVdd"], draw);
@@ -1029,8 +1025,6 @@
       }
       var s = head + "Hai nghiệm: I_D1 = " + fmt(r[0]) + " mA (V_GS1 = " + fmt(vgs) + " V ≥ V_T, nhận) và I_D2 = " + fmt(r[1]) + " mA (V_GS2 = " + fmt(E - r[1] * R) + " V &lt; V_T, loại). V_DS = <b>" + fmt(vds) + " V</b>. ";
       if (vds <= 0) s += "<span class=\"neg\">V_DS âm là vô lý</span>: R_D quá lớn cho dòng này.";
-      else if (vds < vgs - VT) s += "<span class=\"neg\">V_DS &lt; V_GS − V_T</span>: ngoài vùng bão hoà, dòng thật nhỏ hơn kết quả tính.";
-      else s += "<span class=\"ok\">V_DS ≥ V_GS − V_T</span>: đúng vùng bão hoà.";
       live("mLive", s);
     }
     function setMode(feedback) {
