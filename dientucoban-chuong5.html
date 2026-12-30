@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 5: Transistor hiệu ứng trường FET · Điện tử Cơ bản · Thông tin học tập - Ôn tập ngành Điện Điện Tử</title>
+<meta name="description" content="Điện tử cơ bản Chương 5: transistor hiệu ứng trường FET, cấu tạo và ký hiệu JFET, D-MOSFET, E-MOSFET, thắt kênh, I_DSS, V_P, V_T, mạch tự phân cực JFET, mạch hồi tiếp và cầu phân áp E-MOSFET, xác định điểm Q và chọn R_D, R_S.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DDT26C Cao Thắng">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Chương 5: Transistor hiệu ứng trường FET · Điện tử Cơ bản">
+<meta property="og:description" content="Điện tử cơ bản Chương 5: transistor hiệu ứng trường FET, cấu tạo và ký hiệu JFET, D-MOSFET, E-MOSFET, thắt kênh, I_DSS, V_P, V_T, mạch tự phân cực JFET, mạch hồi tiếp và cầu phân áp E-MOSFET, xác định điểm Q và chọn R_D, R_S.">
+<meta property="og:url" content="https://caothang-gray.vercel.app/dientucoban-chuong5">
+<link rel="canonical" href="https://caothang-gray.vercel.app/dientucoban-chuong5">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://caothang-gray.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261108d">
+<link rel="stylesheet" href="/assets/quiz.css?v=1">
+<style>
+.post{max-width:760px;font-size:16px;line-height:1.65;}
+.post .byline{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);margin:0 0 22px;}
+.post h2{font-family:var(--serif);font-size:24px;font-weight:600;margin:40px 0 10px;scroll-margin-top:16px;}
+.post h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:24px 0 6px;}
+.post p{margin:0 0 12px;}
+.post ol,.post ul{margin:0 0 16px;padding-left:22px;}
+.post li{margin-bottom:6px;}
+.post .num{font-family:var(--mono);font-size:13px;color:var(--accent-warm);margin-right:8px;}
+.post .toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 8px;}
+.post .toc p{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 6px;}
+.post .toc ol{columns:2;column-gap:28px;margin:0;font-size:14.5px;}
+.post .toc li{margin-bottom:4px;break-inside:avoid;}
+.post .toc a{color:var(--ink);text-decoration:none;}
+.post .toc a:hover{color:var(--accent);}
+.post .def{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;margin:8px 0 14px;}
+.post .def strong:first-child{color:var(--accent);}
+.post .note{background:var(--surface-2);border:1px dashed var(--line);border-radius:10px;padding:10px 16px;margin:8px 0 14px;font-size:15px;color:var(--ink-soft);}
+.post .note strong{color:var(--accent-warm);}
+.post .formula{font-family:var(--serif);font-size:20px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:6px 0 12px;}
+.post .formula small{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-soft);margin-top:4px;}
+.post .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;}
+.post .frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px;}
+.post .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:12px 0 8px;}
+.post table{width:100%;min-width:600px;border-collapse:collapse;font-size:14px;line-height:1.5;}
+.post th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);text-align:left;padding:10px 12px 8px;border-bottom:1px solid var(--line);}
+.post td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+.post tr:last-child td{border-bottom:none;}
+.post td:first-child{font-weight:600;}
+.post figure{margin:10px 0 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;}
+.post figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-soft);text-align:center;margin-top:6px;}
+.post .steps{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 18px 10px;margin:8px 0 14px;}
+.post .steps h4{font-family:var(--sans);font-size:14.5px;font-weight:600;margin:12px 0 4px;}
+.post .steps p{font-family:var(--mono);font-size:13.5px;margin:0 0 4px;}
+.post .steps .ans{color:var(--accent);font-weight:500;}
+.hero{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent-warm);border-radius:10px;padding:16px 20px 6px;margin:0 0 18px;}
+.post figure.photo{background:var(--surface);padding:12px;display:flex;gap:16px;align-items:center;}
+.post figure.photo img{flex:0 0 auto;width:42%;max-height:240px;object-fit:contain;border-radius:8px;background:#fff;height:auto;}
+.post figure.photo figcaption{flex:1;font-family:var(--sans);font-size:14.5px;color:var(--ink);text-align:left;margin:0;}
+.post figure.photo figcaption strong:first-child{color:var(--accent);}
+.post figure.photo .credit{display:block;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:8px;}
+.post figure.photo a{color:var(--accent);}
+@media (max-width:600px){.post figure.photo{flex-direction:column;align-items:stretch;}.post figure.photo img{width:100%;max-height:260px;}}
+.post .goals{margin:0 0 8px;padding-left:22px;font-size:15.5px;}
+.post .goals li{margin-bottom:5px;}
+.post .goals a{color:var(--accent);text-decoration:none;border-bottom:1px dotted currentColor;}
+.hero-k{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-warm);margin:0 0 8px !important;}
+.post .tag{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--accent-ink);background:var(--accent-warm);border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:1px;}
+.post .easy{font-size:16.5px;margin:4px 0 10px;}
+.post figure.ill{padding:14px 12px 10px;}
+.il{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.il .water{fill:#5B9BD5;opacity:.8;}
+.il .tank,.il .wire,.il .plate{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;}
+.il .plate{stroke-width:4;}
+.il .loop{fill:none;stroke:#5B9BD5;stroke-opacity:.8;stroke-width:16;}
+.il .dot circle{fill:#fff;opacity:.95;}
+.il .qdot circle{fill:var(--accent-warm);}
+.il .ruler,.il .tk line,.il .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.6;}
+.il .ground{stroke:var(--ink);stroke-width:2;stroke-dasharray:8 5;}
+.il .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.il .cut{stroke:var(--accent-warm);stroke-width:1.6;stroke-dasharray:4 4;}
+.il .field{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 5;opacity:.8;}
+.il .arr{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .arr-ac{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .curve-ac{fill:none;stroke:var(--accent);stroke-width:2.6;}
+.il .curve-warm{fill:none;stroke:var(--accent-warm);stroke-width:2.6;}
+.il .heat{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-linecap:round;}
+.il .pump{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .blade{stroke:var(--accent-warm);stroke-width:5;stroke-linecap:round;}
+.il .load{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .bulb{fill:var(--accent-warm);fill-opacity:.25;stroke:var(--ink);stroke-width:2.2;}
+.il .base{fill:var(--surface-2);stroke:var(--ink);stroke-width:2;}
+.il .ray line{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.il .bar-warm{fill:var(--accent-warm);}
+.il .bar-ac{fill:var(--accent);}
+.il text{fill:var(--ink);}
+.il .s{fill:var(--ink-soft);font-size:12.5px;}
+.il .b{font-weight:600;font-size:14px;}
+.il .big{font-size:17px;}
+.il .ac{fill:var(--accent);}
+.il .warm{fill:var(--accent-warm);}
+.il .sub{font-size:10px;}
+.post table.small{min-width:0;}
+.units{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px 4px;margin:6px 0 14px;}
+.units-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 6px !important;}
+.units .tablewrap{border:none;margin:0;background:none;}
+.post table.small td{padding:7px 10px;}
+.post table.small th{padding:8px 10px 6px;}
+.post tr.base td{background:var(--surface-2);color:var(--accent);}
+.units-ex{font-size:14px;margin:8px 0 6px !important;}
+.units-ex li{margin-bottom:2px !important;}
+
+.il .mask{fill:var(--surface-2);}
+.il .srcc{fill:var(--surface-2);stroke:var(--ink);stroke-width:2.2;}
+.il .br1,.il .br2,.il .br3{fill:none;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;}
+.il .br1{stroke:var(--accent-warm);} .il .c1{fill:var(--accent-warm);}
+.il .br2{stroke:var(--accent);} .il .c2{fill:var(--accent);}
+.il .br3{stroke:#3E9E6B;} .il .c3{fill:#3E9E6B;}
+.il .node{fill:var(--ink);stroke:var(--surface-2);stroke-width:2;}
+.il .outer{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-dasharray:7 5;}
+.il .loopv{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .pm{font-size:16px;font-weight:700;}
+.sym{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;font-family:var(--mono);font-size:12.5px;}
+.sym .w,.kh-svg .kh-w{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;}
+.sym .src,.kh-svg .kh-src{fill:var(--surface-2);stroke:var(--ink);stroke-width:1.8;}
+.sym .t,.kh-svg .kh-t{fill:var(--ink);}
+.sym .lbl{fill:var(--ink-soft);}
+.sym .pm,.kh-svg .kh-pm{fill:var(--ink);font-size:14px;font-weight:600;}
+.sym .ac{fill:var(--accent);}
+.kh-svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:var(--mono);font-size:13px;}
+.kh-svg .kh-mask{fill:var(--surface-2);}
+.kh-svg .kh-arrow,.kh-svg .kh-dot{fill:var(--accent);}
+.kh-svg .kh-cur{fill:var(--accent);font-weight:600;}
+.kh-svg .kh-node{fill:var(--accent);font-weight:600;}
+.kh-svg .kh-loop{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
+.kh-svg .kh-loop-t{fill:var(--ink-soft);font-size:12px;}
+.vidone{max-width:340px;margin:14px auto 18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.vidone iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#000;}
+.vidone p{font-family:var(--mono);font-size:12px;color:var(--ink-soft);padding:8px 12px;margin:0;}
+.vidone a{color:var(--accent);text-decoration:none;}
+.exlist a.card h2{font-size:18px;margin:0 0 6px;}
+.exlist{display:flex;flex-direction:column;gap:12px;margin:10px 0;}
+.exlist a.card .go{font-family:var(--mono);font-size:11px;color:var(--accent-warm);margin-top:8px;display:block;}
+.post .back{display:block;width:fit-content;margin:30px 0 0 auto;font-family:var(--mono);font-size:13px;color:var(--ink-soft);}
+.post .back-top{display:flex;width:fit-content;align-items:center;gap:6px;margin:0 0 10px auto;padding:6px 12px;font-family:var(--mono);font-size:13px;color:var(--accent);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:6px;transition:border-color .15s;}
+.post .back-top:hover{border-color:var(--accent);}
+.post .back-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (max-width:600px){.post h2{font-size:21px;}.post .toc ol{columns:1;}.post .formula{font-size:18px;}}
+
+/* Mô phỏng tương tác (.sim) */
+.sim{--flow-g:#2E8B57;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sim{--flow-g:#5CC08A;}}
+:root[data-theme="dark"] .sim{--flow-g:#5CC08A;}
+.post figure.sim{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:14px 14px 16px;margin:16px 0 18px;}
+.sim .sim-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 8px;}
+.sim .simbox{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px;background:var(--surface-2);padding:6px 0;}
+.sim svg{display:block;width:100%;min-width:500px;max-width:620px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.sim svg text{fill:var(--ink);}
+.sim .s{fill:var(--ink-soft);font-size:12.5px;}
+.sim .b{font-weight:600;font-size:14px;}
+.sim .sub{font-size:10px;}
+.sim .ac{fill:var(--accent);}
+.sim .warm{fill:var(--accent-warm);}
+.sim .grn{fill:var(--flow-g);}
+.sim .w{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.sim .thin{fill:none;stroke:var(--ink-soft);stroke-width:1.6;}
+.sim .water{fill:#5B9BD5;opacity:.8;}
+.sim .src,.sim .part{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.sim .node{fill:var(--ink);}
+.sim .ring{fill:none;stroke:var(--accent-warm);stroke-width:2.5;}
+.sim .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.sim .ref{stroke:var(--accent-warm);stroke-width:2;stroke-dasharray:8 5;}
+.sim .uarr{stroke:var(--accent-warm);stroke-width:2.4;}
+.sim .mk{fill:var(--accent-warm);}
+.sim .loopv{fill:none;stroke:var(--accent-warm);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.sim .heat{fill:none;stroke:var(--accent-warm);stroke-width:2;stroke-linecap:round;}
+.sim .bulb{fill:var(--accent-warm);stroke:var(--ink);stroke-width:2.2;}
+.sim .ray line{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.sim .track{fill:var(--surface);stroke:var(--line);}
+.sim .fillU{fill:var(--accent-warm);}
+.sim .fillI{fill:var(--accent);}
+.sim .fillP{fill:var(--flow-g);}
+.sim .ov{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s;}
+.sim .ov.c-w{stroke:var(--accent-warm);}
+.sim .ov.c-g{stroke:var(--flow-g);}
+.sim .ov.lane{stroke:#fff;stroke-width:3;stroke-dasharray:2 14;}
+.sim .ov.off,.sim .hide{opacity:0;}
+.sim g,.sim .ring,.sim .uarr,.sim text{transition:opacity .3s;}
+@media (prefers-reduced-motion:no-preference){
+  .sim .ov{stroke-dasharray:8 8;animation:simflow var(--dur,1s) linear infinite;}
+  .sim .ov.lane{stroke-dasharray:2 14;}
+  .sim .ov.rev{animation-direction:reverse;}
+}
+@keyframes simflow{to{stroke-dashoffset:-16;}}
+.sim .controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px;}
+.sim button{font-family:var(--mono);font-size:12.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;transition:border-color .15s,color .15s;}
+.sim button:hover,.sim button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);}
+.sim button[aria-pressed="true"]{background:var(--surface);box-shadow:inset 0 -2px 0 var(--accent);}
+.sim button:focus-visible,.sim input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.sim .sl{display:grid;grid-template-columns:150px minmax(0,1fr) 76px;gap:10px;align-items:center;font-size:14px;margin:6px 0;}
+.sim .sl input{width:100%;margin:0;accent-color:var(--accent);}
+.sim .sl input:disabled{opacity:.5;}
+.sim .sl output{font-family:var(--mono);font-size:13px;text-align:right;color:var(--ink);}
+.sim .live{font-size:14.5px;line-height:1.6;margin:10px 0 0;background:var(--surface-2);border-radius:8px;padding:10px 12px;}
+.sim .live b{color:var(--accent);}
+.sim .live .ok{color:var(--flow-g);font-weight:600;}
+.sim .live .neg{color:var(--accent-warm);font-weight:600;}
+.sim .plate{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;}
+.sim .gap{fill:var(--surface-2);}
+.sim .cu{fill:none;stroke:var(--accent-warm);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
+.sim .ci{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
+.sim .k-u{color:var(--accent-warm);font-weight:600;}
+.sim .k-i{color:var(--accent);font-weight:600;}
+.sim .iarr path{fill:var(--accent);stroke:var(--surface-2);stroke-width:1.5;stroke-linejoin:round;transition:fill .2s;}
+.sim .iarr.neg path{fill:var(--accent-warm);}
+.post figure.sim figcaption{font-family:var(--sans);font-size:13.5px;text-align:left;margin-top:8px;}
+@media (max-width:600px){.sim .sl{grid-template-columns:96px minmax(0,1fr) 64px;gap:8px;font-size:13px;}.post figure.sim{padding:12px 10px 14px;}}
+</style>
+<style>
+.il .nuc{fill:var(--accent-warm);fill-opacity:.25;stroke:var(--accent-warm);stroke-width:2;}
+.il .orb{fill:none;stroke:var(--ink-faint);stroke-width:1.4;}
+.il .el{fill:var(--accent);}
+.il .el-t{fill:#fff;font-size:12px;font-weight:700;}
+.il .cell{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.il .cap{fill:var(--ink);}
+.sim .cell{fill:var(--surface);stroke:var(--ink);stroke-width:1.8;}
+.sim .cellfill{fill:var(--flow-g);opacity:.35;}
+.sim .warnt{fill:var(--accent-warm);font-weight:600;}
+.post ol.ans{margin-top:4px;}
+.post .gallery{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px 14px;margin:6px 0 16px;}
+.post .gallery-h{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--accent);margin:0 0 10px;}
+.post .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.post figure.gcard{margin:0;padding:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;}
+.post figure.gcard img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:6px;}
+.post figure.gcard figcaption{font-family:var(--sans);font-size:13.5px;color:var(--ink);text-align:left;margin-top:8px;}
+.post figure.gcard figcaption strong:first-child{color:var(--accent);}
+.post figure.gcard .credit{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-top:6px;}
+.post figure.gcard a{color:var(--accent);}
+</style>
+<style>
+.il .pzone{fill:var(--accent-warm);fill-opacity:.14;stroke:var(--ink);stroke-width:2;}
+.il .nzone{fill:var(--accent);fill-opacity:.14;stroke:var(--ink);stroke-width:2;}
+.il .dep{fill:var(--surface-2);stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.il .atom{fill:var(--surface);stroke:var(--ink);stroke-width:1.8;}
+.il .atom-n{fill:var(--accent);fill-opacity:.25;stroke:var(--accent);stroke-width:2;}
+.il .atom-p{fill:var(--accent-warm);fill-opacity:.25;stroke:var(--accent-warm);stroke-width:2;}
+.il .bond{stroke:var(--ink-faint);stroke-width:2;}
+.il .hole{fill:var(--surface-2);stroke:var(--accent-warm);stroke-width:2;}
+.il .dsym{fill:var(--ink);}
+.il .dsym-o{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;}
+.il .glow{fill:var(--accent-warm);opacity:.25;}
+.sim .pzone{fill:var(--accent-warm);fill-opacity:.16;stroke:var(--ink);stroke-width:2;}
+.sim .nzone{fill:var(--accent);fill-opacity:.16;stroke:var(--ink);stroke-width:2;}
+.sim .dep{fill:var(--surface);stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.sim .el{fill:var(--accent);}
+.sim .hl{fill:var(--surface);stroke:var(--accent-warm);stroke-width:2;}
+.sim .dsym{fill:var(--ink);transition:fill .2s;}
+.sim .dsym.on{fill:var(--flow-g);}
+.sim .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4;}
+.sim .grid{stroke:var(--line);stroke-width:1;}
+.sim .wave-in{fill:none;stroke:var(--ink-faint);stroke-width:2;stroke-dasharray:6 4;}
+.sim .wave-out{fill:none;stroke:var(--accent);stroke-width:2.8;stroke-linejoin:round;}
+.sim .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;}
+.sim .cursor{stroke:var(--accent-warm);stroke-width:1.6;}
+.sim .opdot{fill:var(--accent-warm);stroke:var(--surface);stroke-width:2;}
+.sim .glow{fill:var(--accent-warm);transition:opacity .2s,fill .2s;}
+.sim .seg{fill:#3a4148;transition:fill .2s;}
+.sim .seg.on{fill:#FF4A3D;}
+.sim .segbox{fill:#1d2328;}
+.sim .pin1{fill:var(--accent-warm);font-weight:600;}
+.sim .pin0{fill:var(--ink-faint);}
+.sim .digits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;}
+.sim .digits button{min-width:38px;font-size:15px;}
+.il .curp{fill:none;stroke:var(--accent-warm);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.35;}
+.il .off{opacity:.38;}
+.il .tap{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 4;}
+.il .term{fill:var(--surface);stroke:var(--accent);stroke-width:2;}
+.il .xmark{stroke:#d64545;stroke-width:3;stroke-linecap:round;}
+.il .red{fill:#d64545;}
+</style>
+<style>
+.il .hatch{stroke:var(--ink-faint);stroke-width:1.4;}
+.il .dot-w circle{fill:var(--accent-warm);stroke:var(--surface-2);stroke-width:2;}
+.il .dot-a circle{fill:var(--accent);stroke:var(--surface-2);stroke-width:2;}
+.il .dot-k{fill:var(--ink);stroke:var(--surface-2);stroke-width:2;}
+.il .dash-a{stroke:var(--accent);opacity:.7;}
+.zbg{fill:var(--surface);}
+.il .cut{fill:none;}
+#sLab,#mLab{paint-order:stroke;stroke:var(--surface-2);stroke-width:6px;}
+.il .oxide{fill:var(--ink-faint);fill-opacity:.45;}
+.post .def ul{margin:6px 0 2px;}
+</style>
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Điện tử cơ bản – Chương 5: Transistor hiệu ứng trường FET</h1>
+    <div class="headright">
+      <a href="mailto:caothang.cdddt26c@gmail.com" class="feedbacklink">Contact: caothang.cdddt26c@gmail.com</a>
+      <a href="https://www.tiktok.com/@ckcddt26c" class="feedbacklink" target="_blank" rel="noopener">Tiktok: @ckcddt26c</a>
+    </div>
+  </header>
+  <nav class="menu" id="siteNav" aria-label="Menu chính">
+    <a href="/">Trang chủ</a>
+    <a href="/hoctap">Học tập</a>
+    <a href="/ontap">Ôn tập</a>
+    <a href="/duan">Dự án</a>
+    <a href="/hoatdong">Hoạt động</a>
+    <a href="/event">Bài viết</a>
+    <a href="/diemdanh">Điểm danh</a>
+  </nav>
+
+  <article class="post">
+    <a class="back-top" href="/namnhat-dientucoban">← Điện tử Cơ bản (Năm nhất)</a>
+    <p class="byline">30/12/2026 · Học tập · Năm nhất · Điện tử Cơ bản · Chương 5<br>theo giáo trình ThS. Huỳnh Xuân Dũng</p>
+
+    <div class="hero">
+      <p class="hero-k">Sau khi học Chương 5, bạn cần nắm</p>
+      <ol class="goals">
+        <li>Biết <a href="#fet">FET</a> là gì, khác BJT ở đâu; nhận dạng được FET thật và <a href="#phan-loai">phân loại</a> JFET, D-MOSFET, E-MOSFET.</li>
+        <li>Mô tả được <a href="#jfet">cấu tạo JFET</a> kênh N, kênh P; vẽ đúng ký hiệu và chiều mũi tên cực G.</li>
+        <li>Giải thích được <a href="#hoat-dong">hoạt động của JFET</a>: vùng nghèo, thắt kênh, I<sub>DSS</sub>, V<sub>P</sub>; dùng được I<sub>D</sub> = I<sub>DSS</sub>(1 − V<sub>GS</sub>/V<sub>P</sub>)².</li>
+        <li>Giải <a href="#tu-phan-cuc">mạch tự phân cực JFET</a>: <a href="#dang-1">Dạng 1</a> tìm điểm Q(I<sub>D</sub>; V<sub>DS</sub>), <a href="#dang-2">Dạng 2</a> chọn R<sub>D</sub>, R<sub>S</sub>.</li>
+        <li>Phân biệt <a href="#mosfet">D-MOSFET và E-MOSFET</a> qua cấu tạo, ký hiệu; hiểu <a href="#emosfet">điện áp ngưỡng V<sub>T</sub></a> và I<sub>D</sub> = k(V<sub>GS</sub> − V<sub>T</sub>)².</li>
+        <li>Giải được <a href="#hoi-tiep">mạch phân cực hồi tiếp</a> và <a href="#cau-phan-ap">mạch cầu phân áp</a> cho E-MOSFET, biết loại nghiệm sai.</li>
+      </ol>
+    </div>
+    <nav class="toc" aria-label="Mục lục">
+      <p>Nội dung</p>
+      <ol>
+        <li><a href="#fet">FET là gì</a></li>
+        <li><a href="#phan-loai">Phân loại FET</a></li>
+        <li><a href="#jfet">JFET: cấu tạo và ký hiệu</a></li>
+        <li><a href="#hoat-dong">JFET hoạt động thế nào</a></li>
+        <li><a href="#tu-phan-cuc">Mạch tự phân cực JFET</a></li>
+        <li><a href="#mosfet">MOSFET: cấu tạo và ký hiệu</a></li>
+        <li><a href="#emosfet">E-MOSFET hoạt động thế nào</a></li>
+        <li><a href="#hoi-tiep">E-MOSFET: phân cực hồi tiếp</a></li>
+        <li><a href="#cau-phan-ap">E-MOSFET: cầu phân áp</a></li>
+        <li><a href="#tom-tat">Bảng tóm tắt</a></li>
+        <li><a href="#trac-nghiem">Trắc nghiệm ôn tập</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1 -->
+    <h2 id="fet"><span class="num">01</span>Transistor hiệu ứng trường FET là gì</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>FET giống <strong>ống nước mềm bị tay bóp</strong>: nước chảy từ D sang S, còn cực G là bàn tay. Tay chỉ cần <strong>lực ép (điện áp)</strong>, không lấy giọt nước nào (I<sub>G</sub> = 0), mà vẫn làm nước chảy nhiều hay ít.</p>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 520 190" role="img" aria-label="Ví von FET như ống nước mềm: điện áp ở cực G bóp ống lại, nước chảy từ D sang S ít đi">
+<rect class="water" x="40" y="70" width="440" height="60" rx="4"/><path class="tank" d="M40 66 H480 M40 134 H480"/><path d="M210 64 H310 L280 92 H240 Z M210 136 H310 L280 108 H240 Z" style="fill:var(--accent-warm);opacity:.85"/><path class="arr" d="M260 24 V56 m-6 -9 l6 9 l6 -9 M260 176 V144 m-6 9 l6 -9 l6 9"/><path class="arr-ac" d="M70 100 H130 m-10 -7 l10 7 l-10 7 M390 100 H450 m-10 -7 l10 7 l-10 7"/><text class="b warm" x="276" y="28">điện áp V<tspan class="sub" dy="3">GS</tspan><tspan dy="-3"> bóp kênh (cực G)</tspan></text><text class="b" x="40" y="56">D (cực máng)</text><text class="b" x="480" y="56" text-anchor="end">S (cực nguồn)</text><text class="s ac" x="385" y="158">dòng I<tspan class="sub" dy="3">D</tspan></text>
+</svg>
+<figcaption>Điện áp ở cực G điều khiển độ rộng của kênh dẫn, nhờ đó điều khiển dòng I<sub>D</sub></figcaption>
+</figure>
+    <div class="def"><strong>Transistor hiệu ứng trường</strong> (FET – Field Effect Transistor) là linh kiện điện tử gồm <strong>3 cực</strong>, trong đó có 1 cực điều khiển: <strong>D</strong> (Drain, cực máng), <strong>S</strong> (Source, cực nguồn) và <strong>G</strong> (Gate, cực cổng, là cực điều khiển).</div>
+    <h3>FET khác BJT ở đâu</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>So sánh</th><th>BJT (Chương 4)</th><th>FET (Chương 5)</th></tr></thead>
+        <tbody>
+          <tr><td>Hạt dẫn</td><td>Dùng <strong>2 loại</strong> đồng thời: electron và lỗ trống (lưỡng cực)</td><td>Chỉ dùng <strong>1 loại</strong>: hoặc electron (kênh N), hoặc lỗ trống (kênh P)</td></tr>
+          <tr><td>Điều khiển bằng</td><td><strong>Dòng điện</strong> I<sub>B</sub></td><td><strong>Điện áp</strong> V<sub>GS</sub></td></tr>
+          <tr><td>Dòng cực điều khiển</td><td>I<sub>B</sub> nhỏ nhưng khác 0</td><td>I<sub>G</sub> ≈ 0</td></tr>
+          <tr><td>Ba cực</td><td>C – B – E</td><td>D – G – S</td></tr>
+          <tr><td>Công thức chính</td><td>I<sub>C</sub> = β·I<sub>B</sub></td><td>I<sub>D</sub> tính theo V<sub>GS</sub> (công thức bình phương)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Ưu điểm nổi bật của FET:</p>
+    <ul>
+      <li><strong>Tiêu thụ rất ít năng lượng</strong> để điều khiển, vì cực G gần như không lấy dòng.</li>
+      <li><strong>Trở kháng vào rất lớn</strong> (cỡ MΩ trở lên), không làm sụt áp của tín hiệu đưa vào.</li>
+      <li><strong>Thuận lợi trong công nghiệp chế tạo</strong>: làm được rất nhỏ nên ghép được rất nhiều con trong một vi mạch (IC).</li>
+    </ul>
+    <h3>FET ngoài thực tế</h3>
+    <figure class="photo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/MOSFET_transistors.jpg/960px-MOSFET_transistors.jpg" alt="Nhiều MOSFET với các kiểu vỏ: vỏ mô-đun bắt ốc, vỏ kim loại TO-3, vỏ TO-247, TO-220 và các vỏ dán nhỏ" width="960" height="671" loading="lazy">
+      <figcaption><strong>MOSFET với nhiều kiểu vỏ.</strong> Vỏ càng to thì chịu dòng và toả nhiệt càng tốt; hàng dưới là các loại vỏ dán dùng trên mạch in.<span class="credit">Ảnh: Mister rf · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:MOSFET_transistors.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+    </figure>
+    <div class="ggrid">
+      <figure class="gcard"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/IRFZ44N_N-Channel_power_MOSFET_transistor_%281%29.jpg/960px-IRFZ44N_N-Channel_power_MOSFET_transistor_%281%29.jpg" width="960" height="640" alt="MOSFET công suất kênh N IRFZ44N vỏ TO-220 ba chân" loading="lazy"><figcaption><strong>IRFZ44N</strong>: E-MOSFET kênh N công suất, vỏ TO-220. Hay gặp trong mạch tăng áp, điều khiển động cơ, đèn LED.<span class="credit">Suyash Dwivedi · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:IRFZ44N_N-Channel_power_MOSFET_transistor_(1).jpg" target="_blank" rel="noopener">Wikimedia</a></span></figcaption></figure>
+      <figure class="gcard"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/3EA4_Junction_Field_Effect_Transistor.jpg/960px-3EA4_Junction_Field_Effect_Transistor.jpg" width="960" height="960" alt="Bên trong một JFET vỏ kim loại đã mở nắp: chip bán dẫn nhỏ nối ra chân bằng hai sợi dây mảnh" loading="lazy"><figcaption><strong>Bên trong một JFET</strong> vỏ kim loại đã mở nắp, phóng to: miếng vuông nhỏ là chip bán dẫn, hai sợi dây mảnh nối ra chân.<span class="credit">Mister rf · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:3EA4_Junction_Field_Effect_Transistor.jpg" target="_blank" rel="noopener">Wikimedia</a></span></figcaption></figure>
+    </div>
+
+    <figure class="ill">
+<svg class="il" viewBox="0 0 580 220" role="img" aria-label="Vỏ TO-92 nhìn mặt phẳng: 2N5457 thứ tự D S G, 2N7000 thứ tự S G D; vỏ TO-220 IRFZ44N thứ tự G D S, tấm tản nhiệt nối cực D">
+<rect class="base" x="70" y="40" width="80" height="76" rx="4"/><text class="s" x="110" y="82" text-anchor="middle">mặt phẳng</text><g class="wire"><line x1="90" y1="116" x2="90" y2="170"/><line x1="110" y1="116" x2="110" y2="170"/><line x1="130" y1="116" x2="130" y2="170"/></g><text class="b" x="110" y="28" text-anchor="middle">TO-92</text><text class="b" x="90" y="190" text-anchor="middle">D</text><text class="s" x="90" y="210" text-anchor="middle">S</text><text class="b" x="110" y="190" text-anchor="middle">S</text><text class="s" x="110" y="210" text-anchor="middle">G</text><text class="b" x="130" y="190" text-anchor="middle">G</text><text class="s" x="130" y="210" text-anchor="middle">D</text><text class="s ac" x="150" y="190">JFET 2N5457</text><text class="s ac" x="150" y="210">MOSFET 2N7000</text><rect class="base" x="380" y="20" width="90" height="56" rx="3"/><circle class="load" cx="425" cy="44" r="11"/><rect class="load" x="380" y="76" width="90" height="66" rx="3"/><g class="wire"><line x1="400" y1="142" x2="400" y2="184"/><line x1="425" y1="142" x2="425" y2="184"/><line x1="450" y1="142" x2="450" y2="184"/></g><text class="b" x="400" y="204" text-anchor="middle">G</text><text class="b" x="425" y="204" text-anchor="middle">D</text><text class="b" x="450" y="204" text-anchor="middle">S</text><text class="b" x="366" y="48" text-anchor="end">TO-220</text><text class="s" x="366" y="68" text-anchor="end">tấm tản nhiệt nối D</text><text class="s ac" x="480" y="204">IRFZ44N</text>
+</svg>
+<figcaption>Thứ tự chân mỗi mã một khác dù cùng kiểu vỏ: luôn tra datasheet trước khi hàn</figcaption>
+</figure>
+    <div class="note"><strong>Coi chừng tĩnh điện:</strong> lớp cách điện ở cực G của MOSFET rất mỏng, tĩnh điện từ tay có thể đánh thủng. Chạm tay vào vật kim loại nối đất trước khi cầm, và đừng để chân G hở trong mạch.</div>
+    <p><strong>Ứng dụng:</strong> khuếch đại tín hiệu nhỏ (JFET) và làm công tắc điện tử đóng cắt rất nhanh (MOSFET) trong nguồn xung, mạch điều khiển động cơ.</p>
+    <a class="practice" href="/machboost"><span class="practice-k">Dự án</span><span class="practice-t">Mạch tăng áp Boost 12V lên 24V</span><span class="practice-d">MOSFET IRFZ44N làm công tắc đóng cắt cuộn cảm hàng chục nghìn lần mỗi giây.</span><span class="practice-go" aria-hidden="true">Xem mạch →</span></a>
+    <a class="practice" href="/machbuck"><span class="practice-k">Dự án</span><span class="practice-t">Mạch hạ áp Buck 24V xuống 12V</span><span class="practice-d">Cũng là công tắc điện tử đóng cắt nhanh, nhưng để hạ áp.</span><span class="practice-go" aria-hidden="true">Xem mạch →</span></a>
+
+    <!-- 2 -->
+    <h2 id="phan-loai"><span class="num">02</span>Phân loại FET</h2>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 615 246" role="img" aria-label="Sơ đồ phân loại FET: FET gồm JFET và MOSFET; JFET có kênh N, kênh P; MOSFET gồm D-MOSFET và E-MOSFET, mỗi loại có kênh N và kênh P">
+<path class="wire" d="M300 42 V56 H110 V70 M300 56 H430 V70 M110 110 V128 H60 V140 M110 128 H165 V140 M430 110 V124 H335 V136 M430 124 H525 V136 M335 176 V196 H290 V208 M335 196 H385 V208 M525 176 V196 H478 V208 M525 196 H572 V208"/><rect class="load" x="255.0" y="14" width="90" height="28" rx="6"/><text class="b" x="300" y="32" text-anchor="middle">FET</text><rect class="load" x="35.0" y="70" width="150" height="40" rx="6"/><text class="b" x="110" y="88" text-anchor="middle">JFET</text><text class="s" x="110" y="103" text-anchor="middle">cực cổng mối nối P-N</text><rect class="load" x="345.0" y="70" width="170" height="40" rx="6"/><text class="b" x="430" y="88" text-anchor="middle">MOSFET</text><text class="s" x="430" y="103" text-anchor="middle">cực cổng cách điện</text><rect class="load" x="12.0" y="140" width="96" height="28" rx="6"/><text class="b" x="60" y="158" text-anchor="middle">Kênh N</text><rect class="load" x="117.0" y="140" width="96" height="28" rx="6"/><text class="b" x="165" y="158" text-anchor="middle">Kênh P</text><rect class="load" x="270.0" y="136" width="130" height="40" rx="6"/><text class="b" x="335" y="154" text-anchor="middle">D-MOSFET</text><text class="s" x="335" y="169" text-anchor="middle">kênh có sẵn</text><rect class="load" x="460.0" y="136" width="130" height="40" rx="6"/><text class="b" x="525" y="154" text-anchor="middle">E-MOSFET</text><text class="s" x="525" y="169" text-anchor="middle">kênh cảm ứng</text><rect class="load" x="251.0" y="208" width="78" height="28" rx="6"/><text class="b" x="290" y="226" text-anchor="middle">Kênh N</text><rect class="load" x="346.0" y="208" width="78" height="28" rx="6"/><text class="b" x="385" y="226" text-anchor="middle">Kênh P</text><rect class="load" x="439.0" y="208" width="78" height="28" rx="6"/><text class="b" x="478" y="226" text-anchor="middle">Kênh N</text><rect class="load" x="533.0" y="208" width="78" height="28" rx="6"/><text class="b" x="572" y="226" text-anchor="middle">Kênh P</text>
+</svg>
+<figcaption>FET chia theo cách làm cực cổng (JFET, MOSFET), rồi theo loại kênh dẫn (N, P)</figcaption>
+</figure>
+    <ul>
+      <li><strong>JFET</strong> (Junction FET): cực G cách kênh dẫn bằng một <strong>mối nối P-N</strong> phân cực nghịch.</li>
+      <li><strong>MOSFET</strong> (Metal Oxide Semiconductor FET): cực G cách kênh dẫn bằng một <strong>lớp oxit cách điện</strong>. Có hai loại: <strong>D-MOSFET</strong> (kênh có sẵn) và <strong>E-MOSFET</strong> (kênh cảm ứng).</li>
+      <li>Mỗi loại đều có <strong>kênh N</strong> (dòng do electron tạo ra) và <strong>kênh P</strong> (dòng do lỗ trống tạo ra).</li>
+    </ul>
+
+    <!-- 3 -->
+    <h2 id="jfet"><span class="num">03</span>JFET: cấu tạo và ký hiệu</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>JFET là <strong>một con đường có hai bờ rào hai bên</strong>. Con đường là kênh dẫn nối D với S, bờ rào là vùng nghèo quanh cực G. Rào lấn ra thì đường hẹp lại, xe (hạt dẫn) đi khó hơn.</p>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 600 306" role="img" aria-label="Cấu tạo JFET: kênh N là thỏi bán dẫn N có cực D ở trên, cực S ở dưới, hai vùng P hai bên nối chung ra cực G; JFET kênh P đảo ngược hai loại bán dẫn; vùng nghèo nằm ở ranh giới">
+<g transform="translate(0 0)"><rect class="nzone" x="95" y="56" width="120" height="160" rx="0"/><rect class="dep" x="95" y="88" width="40" height="96" rx="0"/><rect class="dep" x="175" y="88" width="40" height="96" rx="0"/><rect class="zbg" x="95" y="96" width="28" height="80"/><rect class="pzone" x="95" y="96" width="28" height="80" rx="0"/><rect class="zbg" x="187" y="96" width="28" height="80"/><rect class="pzone" x="187" y="96" width="28" height="80" rx="0"/><path class="wire" d="M155 56 V26 M155 216 V262 M30 136 H95 M215 136 H236 V238 H163 A8 8 0 0 0 147 238 H62 V136"/><circle class="cap" cx="155" cy="26" r="4"/><circle class="cap" cx="155" cy="262" r="4"/><circle class="cap" cx="30" cy="136" r="4"/><circle class="cap" cx="62" cy="136" r="3"/><text class="b" x="109" y="141" text-anchor="middle">P</text><text class="b" x="201" y="141" text-anchor="middle">P</text><text class="b" x="155" y="141" text-anchor="middle">N</text><text class="b" x="166" y="32">D (Drain)</text><text class="b" x="166" y="268">S (Source)</text><text class="b" x="8" y="124">G (Gate)</text><text class="s" x="155" y="76" text-anchor="middle">kênh N</text><text class="b ac" x="155" y="296" text-anchor="middle">JFET kênh N</text></g><g transform="translate(310 0)"><rect class="pzone" x="95" y="56" width="120" height="160" rx="0"/><rect class="dep" x="95" y="88" width="40" height="96" rx="0"/><rect class="dep" x="175" y="88" width="40" height="96" rx="0"/><rect class="zbg" x="95" y="96" width="28" height="80"/><rect class="nzone" x="95" y="96" width="28" height="80" rx="0"/><rect class="zbg" x="187" y="96" width="28" height="80"/><rect class="nzone" x="187" y="96" width="28" height="80" rx="0"/><path class="wire" d="M155 56 V26 M155 216 V262 M30 136 H95 M215 136 H236 V238 H163 A8 8 0 0 0 147 238 H62 V136"/><circle class="cap" cx="155" cy="26" r="4"/><circle class="cap" cx="155" cy="262" r="4"/><circle class="cap" cx="30" cy="136" r="4"/><circle class="cap" cx="62" cy="136" r="3"/><text class="b" x="109" y="141" text-anchor="middle">N</text><text class="b" x="201" y="141" text-anchor="middle">N</text><text class="b" x="155" y="141" text-anchor="middle">P</text><text class="b" x="166" y="32">D (Drain)</text><text class="b" x="166" y="268">S (Source)</text><text class="b" x="8" y="124">G (Gate)</text><text class="s" x="155" y="76" text-anchor="middle">kênh P</text><text class="b warm" x="155" y="296" text-anchor="middle">JFET kênh P</text></g><path class="cut" d="M250 84 L212 92"/><text class="s" x="244" y="72">vùng nghèo</text>
+</svg>
+<figcaption>JFET kênh N (trái) và kênh P (phải). Hai vùng hai bên nối chung thành một cực G; chỗ dây vòng qua nhau là không nối</figcaption>
+</figure>
+    <div class="def"><strong>Cấu tạo JFET kênh N:</strong>
+      <ul>
+        <li>Hai đầu một thỏi bán dẫn hình trụ <strong>loại N</strong> gắn 2 điện cực: <strong>cực máng D</strong> (Drain) và <strong>cực nguồn S</strong> (Source).</li>
+        <li>Vòng theo chu vi thỏi, người ta tạo một vùng bán dẫn <strong>loại P</strong>, đặt điện cực kim loại tiếp xúc rồi đưa ra ngoài thành <strong>cực cổng G</strong> (Gate, còn gọi là cực điều khiển). Ranh giới giữa hai vùng bán dẫn khác loại tạo thành <strong>miền nghèo</strong>.</li>
+        <li>Phần thỏi N dọc từ D tới S mà miền nghèo không chiếm chỗ gọi là <strong>kênh dẫn</strong>.</li>
+      </ul>
+    </div>
+    <p><strong>JFET kênh P</strong> có cấu tạo ngược lại: thỏi bán dẫn loại P, vùng cực G loại N.</p>
+    <h3 id="ky-hieu">Ký hiệu</h3>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 560 218" role="img" aria-label="Ký hiệu JFET kênh N mũi tên cực G hướng vào, dòng I D chạy từ D xuống S; JFET kênh P mũi tên cực G hướng ra, dòng I D chạy từ S lên D">
+<g transform="translate(0 0)"><line class="wire" x1="120" y1="76" x2="120" y2="124" style="stroke-width:4"/><path class="wire" d="M50 100 H120 M120 86 H150 V30 M120 114 H150 V170"/><polygon class="cap" points="118,100 105,94 105,106"/><circle class="cap" cx="150" cy="30" r="4"/><circle class="cap" cx="150" cy="170" r="4"/><circle class="cap" cx="50" cy="100" r="4"/><text class="b" x="160" y="34">D</text><text class="b" x="160" y="176">S</text><text class="b" x="34" y="96">G</text><path class="arr-ac" d="M185 60 V100 m-6 -9 l6 9 l6 -9"/><text class="b ac" x="197" y="86">I<tspan class="sub" dy="3">D</tspan></text><text class="b ac" x="120" y="206" text-anchor="middle">Kênh N: mũi tên hướng vào</text></g><g transform="translate(300 0)"><line class="wire" x1="120" y1="76" x2="120" y2="124" style="stroke-width:4"/><path class="wire" d="M50 100 H120 M120 86 H150 V30 M120 114 H150 V170"/><polygon class="cap" points="92,100 105,94 105,106"/><circle class="cap" cx="150" cy="30" r="4"/><circle class="cap" cx="150" cy="170" r="4"/><circle class="cap" cx="50" cy="100" r="4"/><text class="b" x="160" y="34">D</text><text class="b" x="160" y="176">S</text><text class="b" x="34" y="96">G</text><path class="arr-ac" d="M185 100 V60 m-6 9 l6 -9 l6 9"/><text class="b ac" x="197" y="86">I<tspan class="sub" dy="3">D</tspan></text><text class="b warm" x="120" y="206" text-anchor="middle">Kênh P: mũi tên hướng ra</text></g>
+</svg>
+<figcaption>Mũi tên ở cực G luôn chỉ từ P sang N. Dòng I<sub>D</sub>: kênh N chạy D → S, kênh P chạy S → D</figcaption>
+</figure>
+    <div class="note"><strong>Mẹo nhớ:</strong> mũi tên chỉ từ <strong>P</strong> sang <strong>N</strong> như ký hiệu diode. Kênh N: cực G là P nên mũi tên đi <strong>vào</strong> kênh. Kênh P: cực G là N nên mũi tên đi <strong>ra</strong>. Phần còn lại của chương dùng <strong>kênh N</strong>; kênh P giống hệt nhưng đảo chiều mọi điện áp và dòng điện.</div>
+
+    <!-- 4 -->
+    <h2 id="hoat-dong"><span class="num">04</span>JFET hoạt động thế nào</h2>
+    <h3>Trường hợp 1: V<sub>GS</sub> = 0 và V<sub>DS</sub> &gt; 0</h3>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 620 300" role="img" aria-label="JFET kênh N với V GS bằng 0: cực G nối cực S, nguồn V DD đặt giữa D và S; vùng nghèo rộng hơn ở phía cực D; electron chạy từ S lên D, dòng I D chạy từ D xuống S">
+<rect class="nzone" x="150" y="70" width="120" height="150" rx="0"/><polygon class="dep" points="150,96 206,96 184,196 150,196"/><polygon class="dep" points="270,96 214,96 236,196 270,196"/><rect class="zbg" x="150" y="104" width="24" height="84"/><rect class="pzone" x="150" y="104" width="24" height="84" rx="0"/><rect class="zbg" x="246" y="104" width="24" height="84"/><rect class="pzone" x="246" y="104" width="24" height="84" rx="0"/><path class="wire" d="M210 70 V32 H430 V128 M430 146 V258 H70 V146 M210 220 V258 M70 146 H150 M70 146 H40 M270 146 H292 V238 H218 A8 8 0 0 0 202 238 H110 V146"/><g class="wire"><line x1="408" y1="128" x2="452" y2="128"/><line x1="418" y1="146" x2="442" y2="146" style="stroke-width:5"/></g><path class="wire" d="M194 268 H226 M200 274 H220 M206 280 H214"/><path class="wire" d="M210 258 V268"/><circle class="cap" cx="210" cy="258" r="4"/><circle class="cap" cx="70" cy="146" r="3"/><circle class="cap" cx="110" cy="146" r="3"/><circle class="cap" cx="40" cy="146" r="4"/><text class="b" x="162" y="150" text-anchor="middle">P</text><text class="b" x="258" y="150" text-anchor="middle">P</text><text class="b" x="210" y="212" text-anchor="middle">N</text><text class="b" x="192" y="58">D</text><text class="b" x="190" y="252">S</text><text class="b" x="28" y="136">G</text><text class="b" x="460" y="142">V<tspan class="sub" dy="3">DD</tspan></text><text class="b warm" x="396" y="124">+</text><text class="b warm" x="400" y="162">−</text><path class="arr-ac" d="M330 22 H270 m9 -6 l-9 6 l9 6"/><text class="b ac" x="292" y="14">I<tspan class="sub" dy="3">D</tspan></text><path class="arr-ac" d="M300 272 H360 m-9 -6 l9 6 l-9 6"/><text class="b ac" x="324" y="290">I<tspan class="sub" dy="3">S</tspan></text><path class="heat" d="M202 200 V110 m-5 8 l5 -8 l5 8"/><text class="s warm" x="464" y="206">electron chạy S → D</text><text class="s warm" x="464" y="224">(mũi tên cam)</text><text class="s ac" x="464" y="60">I<tspan class="sub" dy="3">D</tspan><tspan dy="-3"> chạy D → S</tspan></text><text class="s" x="10" y="176">V<tspan class="sub" dy="3">GS</tspan><tspan dy="-3"> = 0</tspan></text>
+</svg>
+<figcaption>V<sub>GS</sub> = 0, nguồn V<sub>DD</sub> kéo electron từ S lên D. Vùng nghèo rộng hơn ở phía D vì ở đó mối nối P-N bị phân cực nghịch mạnh hơn</figcaption>
+</figure>
+    <ol>
+      <li>Với chiều phân cực của V<sub>DD</sub>, electron di chuyển từ cực nguồn S đến cực máng D và bị hút về cực dương của nguồn, tạo nên dòng <strong>I<sub>D</sub> ngược chiều</strong> chuyển động của electron. Dòng điện vào cực D, chạy dọc kênh dẫn rồi ra cực S.</li>
+      <li>Mối nối P-N ở cực G bị phân cực nghịch nên không có dòng qua G.</li>
+    </ol>
+    <div class="formula">I<sub>D</sub> = I<sub>S</sub> ; &nbsp; I<sub>G</sub> = 0</div>
+    <ol start="3">
+      <li><strong>V<sub>DS</sub> tăng dần:</strong> bề rộng miền nghèo tăng lên, tiết diện kênh dẫn giảm dần. Khi V<sub>DS</sub> đạt giá trị |V<sub>P</sub>| thì vùng nghèo hai bên chạm nhau tại 1 điểm: hiện tượng <strong>thắt kênh</strong> (pinch-off) xảy ra.</li>
+      <li><strong>V<sub>DS</sub> vượt |V<sub>P</sub>|:</strong> điện áp phân cực nghịch tăng nên điểm thắt lan rộng về phía cực S. Kênh khó dẫn hơn, nhưng lực hút hạt dẫn từ nguồn V<sub>DD</sub> cũng tăng; hai tác động bù nhau nên <strong>I<sub>D</sub> giữ không đổi</strong>. Vùng này gọi là <strong>vùng thắt kênh</strong> hay <strong>vùng bão hoà</strong>.</li>
+    </ol>
+    <div class="def"><strong>I<sub>DSS</sub></strong>: dòng cực máng <strong>cực đại</strong>, là I<sub>D</sub> bão hoà khi V<sub>GS</sub> = 0. <strong>V<sub>P</sub></strong>: <strong>điện áp thắt kênh</strong>, hay điện áp nghẽn.</div>
+    <div class="note"><strong>Đừng nhầm chữ "bão hoà":</strong> với BJT, bão hoà là công tắc đóng hẳn (V<sub>CE</sub> ≈ 0,2 V). Với FET, vùng bão hoà là vùng <strong>I<sub>D</sub> không đổi theo V<sub>DS</sub></strong>, dùng để khuếch đại.</div>
+
+    <h3>Trường hợp 2: V<sub>GS</sub> &lt; 0 và V<sub>DS</sub> &gt; 0</h3>
+    <ul>
+      <li>V<sub>GS</sub> âm làm mối nối P-N bị <strong>phân cực nghịch mạnh hơn</strong> so với khi V<sub>GS</sub> = 0, nên thắt kênh xảy ra <strong>sớm hơn</strong> (ở V<sub>DS</sub> nhỏ hơn), hiện tượng đánh thủng cũng xảy ra sớm hơn.</li>
+      <li>V<sub>GS</sub> càng âm thì dòng I<sub>D</sub> bão hoà càng <strong>giảm</strong>.</li>
+      <li>Khi <strong>V<sub>GS</sub> = V<sub>P</sub></strong> thì I<sub>D</sub> giảm xuống bằng <strong>0</strong>: vùng nghèo mở rộng, chiếm hết chỗ của kênh dẫn (JFET ngưng dẫn).</li>
+    </ul>
+    <div class="formula">I<sub>D</sub> = I<sub>DSS</sub> <span style="font-size:1.4em">(</span>1 − <span class="frac"><span>V<sub>GS</sub></span><span>V<sub>P</sub></span></span><span style="font-size:1.4em">)</span>²<small>đúng trong vùng bão hoà; điều kiện V<sub>P</sub> ≤ V<sub>GS</sub> ≤ 0 và I<sub>G</sub> = 0</small></div>
+    <div class="note"><strong>Dấu của V<sub>P</sub>:</strong> cùng ký hiệu V<sub>P</sub> dùng cho cả V<sub>GS</sub> và V<sub>DS</sub>, nhưng hai giá trị <strong>trái dấu</strong> nhau. JFET kênh N có V<sub>P</sub> = −6 V nghĩa là: tắt hẳn khi V<sub>GS</sub> = −6 V, còn thắt kênh (lúc V<sub>GS</sub> = 0) khi V<sub>DS</sub> = +6 V. Trong công thức trên V<sub>P</sub> mang <strong>dấu âm</strong>.</div>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 620 284" role="img" aria-label="Đặc tuyến ra của JFET: I D tăng theo V DS rồi giữ không đổi khi thắt kênh; V GS bằng 0 cho dòng lớn nhất I DSS; V GS càng âm thì dòng bão hoà càng nhỏ">
+<path class="axis" d="M70 24 V250 H570 m-8 -5 l8 5 l-8 5 M65 32 l5 -8 l5 8"/><path class="curve-ac" d="M70.0 250.0 L80.3 222.4 L90.6 196.9 L100.9 173.5 L111.1 152.0 L121.4 132.7 L131.7 115.3 L142.0 100.0 L152.3 86.7 L162.6 75.5 L172.9 66.3 L183.1 59.2 L193.4 54.1 L203.7 51.0 L214.0 50.0 L526 50.0"/><text class="s ac" x="532" y="54.0">0 V</text><path class="curve-ac" d="M70.0 250.0 L78.6 230.9 L87.1 213.2 L95.7 196.9 L104.3 182.0 L112.9 168.5 L121.4 156.5 L130.0 145.8 L138.6 136.6 L147.1 128.8 L155.7 122.4 L164.3 117.5 L172.9 113.9 L181.4 111.8 L190.0 111.1 L526 111.1"/><text class="s ac" x="532" y="115.1">−1 V</text><path class="curve-ac" d="M70.0 250.0 L76.9 237.8 L83.7 226.4 L90.6 216.0 L97.4 206.5 L104.3 197.8 L111.1 190.1 L118.0 183.3 L124.9 177.4 L131.7 172.4 L138.6 168.4 L145.4 165.2 L152.3 162.9 L159.1 161.6 L166.0 161.1 L526 161.1"/><text class="s ac" x="532" y="165.1">−2 V</text><path class="curve-ac" d="M70.0 250.0 L75.1 243.1 L80.3 236.7 L85.4 230.9 L90.6 225.5 L95.7 220.7 L100.9 216.3 L106.0 212.5 L111.1 209.2 L116.3 206.4 L121.4 204.1 L126.6 202.3 L131.7 201.0 L136.9 200.3 L142.0 200.0 L526 200.0"/><text class="s ac" x="532" y="204.0">−3 V</text><path class="cut" d="M70.0 250.0 L77.2 249.5 L84.4 248.0 L91.6 245.5 L98.8 242.0 L106.0 237.5 L113.2 232.0 L120.4 225.5 L127.6 218.0 L134.8 209.5 L142.0 200.0 L149.2 189.5 L156.4 178.0 L163.6 165.5 L170.8 152.0 L178.0 137.5 L185.2 122.0 L192.4 105.5 L199.6 88.0 L206.8 69.5 L214.0 50.0 L221.2 29.5"/><circle class="cap" cx="214" cy="50" r="5"/><path class="dash" d="M214 50 V250"/><text class="s" x="214" y="268" text-anchor="middle">|V<tspan class="sub" dy="3">P</tspan><tspan dy="-3">| = 6 V</tspan></text><text class="s" x="62" y="54" text-anchor="end">I<tspan class="sub" dy="3">DSS</tspan></text><text class="b" x="30" y="22">I<tspan class="sub" dy="3">D</tspan></text><text class="b" x="536" y="274">V<tspan class="sub" dy="3">DS</tspan></text><text class="s ac" x="522" y="36">V<tspan class="sub" dy="3">GS</tspan><tspan dy="-3"> =</tspan></text><text class="b ac" x="360" y="40" text-anchor="middle">vùng bão hoà (I<tspan class="sub" dy="3">D</tspan><tspan dy="-3"> không đổi)</tspan></text><text class="s warm" x="150" y="34" text-anchor="middle">thắt kênh</text><text class="s" x="62" y="266" text-anchor="end">0</text>
+</svg>
+<figcaption>Đặc tuyến ra của JFET có I<sub>DSS</sub> = 8 mA, V<sub>P</sub> = −6 V. Đường nét đứt màu cam nối các điểm thắt kênh, nơi V<sub>DS</sub> = V<sub>GS</sub> − V<sub>P</sub></figcaption>
+</figure>
+    <figure class="sim" id="simJ">
+      <p class="sim-h">Thử ngay · Bóp kênh dẫn bằng V<sub>GS</sub> và V<sub>DS</sub></p>
+      <div class="simbox">
+        <svg viewBox="0 0 620 290" role="img" aria-labelledby="jTitle">
+          <title id="jTitle">Trái: mặt cắt JFET kênh N, vùng nghèo hai bên thay đổi theo điện áp. Phải: đặc tuyến I D theo V DS, chấm cam là điểm đang làm việc.</title>
+          <rect class="nzone" x="60" y="50" width="140" height="180"/>
+          <polygon class="dep" id="jDepL"/><polygon class="dep" id="jDepR"/>
+          <rect class="zbg" x="60" y="70" width="16" height="140"/><rect class="pzone" x="60" y="70" width="16" height="140"/><rect class="zbg" x="184" y="70" width="16" height="140"/><rect class="pzone" x="184" y="70" width="16" height="140"/>
+          <path class="w" d="M130 50 V24 M130 230 V256 M60 140 H26"/>
+          <path class="ov" id="jFlow" d="M130 24 V256"/>
+          <text class="b" x="140" y="32">D</text><text class="b" x="140" y="258">S</text><text class="b" x="12" y="132">G</text>
+          <text class="s" x="68" y="144" text-anchor="middle">P</text><text class="s" x="192" y="144" text-anchor="middle">P</text>
+          <text class="b" id="jState" x="130" y="282" text-anchor="middle"></text>
+          <path class="axis" d="M290 24 V240 H606 m-8 -5 l8 5 l-8 5 M285 32 l5 -8 l5 8"/>
+          <path class="wave-in" id="jCurve0"/><path class="curve" id="jCurve"/>
+          <circle class="opdot" id="jDot" r="7"/>
+          <text class="s" x="282" y="45" text-anchor="end">8</text><text class="s" x="282" y="256" text-anchor="end">0</text>
+          <text class="b" x="248" y="22">I<tspan class="sub" dy="3">D</tspan></text><text class="b" x="572" y="264">V<tspan class="sub" dy="3">DS</tspan></text>
+          <g class="s" text-anchor="middle"><text x="380" y="256">6 V</text><text x="440" y="256">10 V</text><text x="515" y="256">15 V</text></g>
+          <text class="s" x="596" y="34" text-anchor="end">nét đứt: V<tspan class="sub" dy="3">GS</tspan><tspan dy="-3"> = 0</tspan></text>
+        </svg>
+      </div>
+      <div class="sl"><label for="jVgs">V<sub>GS</sub></label><input type="range" id="jVgs" min="-6" max="0" step="0.1" value="0"><output id="jVgso" for="jVgs"></output></div>
+      <div class="sl"><label for="jVds">V<sub>DS</sub></label><input type="range" id="jVds" min="0" max="20" step="0.2" value="3"><output id="jVdso" for="jVds"></output></div>
+      <p class="live" id="jLive" aria-live="polite"></p>
+      <figcaption>JFET có I<sub>DSS</sub> = 8 mA, V<sub>P</sub> = −6 V. Để V<sub>GS</sub> = 0 rồi kéo V<sub>DS</sub> qua 6 V để thấy thắt kênh và I<sub>D</sub> đứng yên; sau đó kéo V<sub>GS</sub> về −6 V để thấy kênh bị đóng hẳn. Hình kênh dẫn vẽ minh hoạ, không theo tỉ lệ thật.</figcaption>
+    </figure>
+
+    <!-- 5 -->
+    <h2 id="tu-phan-cuc"><span class="num">05</span>Mạch tự phân cực cho JFET</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>JFET cần V<sub>GS</sub> <strong>âm</strong> mà chỉ có một nguồn dương. Mẹo là <strong>nâng chân S lên cao</strong> bằng R<sub>S</sub> thay vì kéo chân G xuống: G nằm ở 0 V, S ở +2 V thì V<sub>GS</sub> = 0 − 2 = −2 V. Mạch tự tạo điện áp phân cực nên gọi là "tự phân cực".</p>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 500 296" role="img" aria-label="Mạch tự phân cực JFET: V DD qua R D vào cực D, cực S qua R S xuống mass, cực G qua R G xuống mass; vòng 1 qua R G, G S, R S; vòng 2 qua R D, D S, R S">
+<path class="wire" d="M330 18 V40 M330 100 V126 M330 154 V200 M330 250 V274 M80 140 H150 M80 140 V262 H330"/><path class="arr" d="M322 24 l8 -10 l8 10"/><rect class="load" x="320" y="40" width="20" height="60" rx="3"/><rect class="load" x="320" y="200" width="20" height="50" rx="3"/><rect class="load" x="150" y="130" width="70" height="20" rx="3"/><line class="wire" x1="300" y1="116" x2="300" y2="164" style="stroke-width:4"/><path class="wire" d="M220 140 H300 M300 126 H330 V120 M300 154 H330 V160"/><polygon class="cap" points="298,140 285,134 285,146"/><path class="wire" d="M314 274 H346 M320 280 H340 M326 286 H334"/><circle class="cap" cx="330" cy="262" r="3"/><path class="loopv" d="M130 232 A40 40 0 1 1 205 220"/><path class="loopv" d="M197 211 l8 9 l-11 3"/><text class="b warm" x="165" y="212">1</text><path class="loopv" d="M420 30 V262 m-6 -10 l6 10 l6 -10"/><text class="b warm" x="430" y="146">2</text><text class="b" x="344" y="20">V<tspan class="sub" dy="3">DD</tspan></text><text class="b" x="348" y="76">R<tspan class="sub" dy="3">D</tspan></text><text class="b" x="348" y="230">R<tspan class="sub" dy="3">S</tspan></text><text class="b" x="185" y="122" text-anchor="middle">R<tspan class="sub" dy="3">G</tspan></text><text class="s ac" x="340" y="118">↓ I<tspan class="sub" dy="3">D</tspan></text><text class="s ac" x="340" y="180">↓ I<tspan class="sub" dy="3">S</tspan></text><text class="s ac" x="226" y="132">I<tspan class="sub" dy="3">G</tspan><tspan dy="-3"> →</tspan></text><text class="b" x="344" y="146">Q</text>
+</svg>
+<figcaption>Mạch tự phân cực: vòng 1 qua R<sub>G</sub>, G-S, R<sub>S</sub>; vòng 2 qua R<sub>D</sub>, D-S, R<sub>S</sub></figcaption>
+</figure>
+    <h3 id="dang-1">Dạng 1: xác định điểm làm việc Q(I<sub>D</sub>; V<sub>DS</sub>)</h3>
+    <div class="steps">
+      <h4>B1. K2 cho vòng 1</h4>
+      <p>I<sub>G</sub>·R<sub>G</sub> + V<sub>GS</sub> + I<sub>S</sub>·R<sub>S</sub> = 0</p>
+      <p>⇒ V<sub>GS</sub> + I<sub>S</sub>·R<sub>S</sub> = 0 (do I<sub>G</sub> = 0)</p>
+      <p>⇒ V<sub>GS</sub> = −I<sub>S</sub>·R<sub>S</sub> = −I<sub>D</sub>·R<sub>S</sub> (do I<sub>D</sub> = I<sub>S</sub>)</p>
+      <h4>B2. Thế vào công thức I<sub>D</sub></h4>
+      <p>I<sub>D</sub> = I<sub>DSS</sub>(1 − V<sub>GS</sub>/V<sub>P</sub>)² ⇒ I<sub>D</sub> = I<sub>DSS</sub>[1 − (−I<sub>D</sub>·R<sub>S</sub>)/V<sub>P</sub>]²</p>
+      <p>Giải phương trình bậc 2 được 2 nghiệm I<sub>D1</sub>, I<sub>D2</sub> ⇒ V<sub>GS1</sub>, V<sub>GS2</sub>.</p>
+      <h4>B3. Chọn nghiệm</h4>
+      <p>Chỉ nhận nghiệm thoả <span class="ans">V<sub>P</sub> ≤ V<sub>GS</sub> ≤ 0</span></p>
+      <h4>B4. K2 cho vòng 2</h4>
+      <p>−V<sub>DD</sub> + I<sub>D</sub>·R<sub>D</sub> + V<sub>DS</sub> + I<sub>S</sub>·R<sub>S</sub> = 0</p>
+    </div>
+    <div class="formula">V<sub>GS</sub> = −I<sub>D</sub>·R<sub>S</sub> &nbsp;;&nbsp; V<sub>DS</sub> = V<sub>DD</sub> − I<sub>D</sub>(R<sub>D</sub> + R<sub>S</sub>)</div>
+    <div class="note"><strong>Tính nhanh bằng mA và kΩ:</strong> mA × kΩ = V, nên thế I<sub>DSS</sub> theo mA, điện trở theo kΩ (750 Ω = 0,75 kΩ) thì I<sub>D</sub> ra thẳng mA, khỏi phải viết 10⁻³.</div>
+
+    <h3>Ví dụ 1</h3>
+    <p>Cho mạch tự phân cực JFET như hình trên. JFET có I<sub>DSS</sub> = 8 mA, V<sub>P</sub> = −6 V. Mạch có V<sub>DD</sub> = 20 V, R<sub>D</sub> = 1,5 kΩ, R<sub>S</sub> = 750 Ω, R<sub>G</sub> = 1 MΩ. Xác định điểm tĩnh Q(I<sub>D</sub>; V<sub>DS</sub>) và các điện áp V<sub>D</sub>, V<sub>S</sub>.</p>
+    <div class="steps">
+      <h4>K2 cho vòng 1</h4>
+      <p>I<sub>G</sub>·R<sub>G</sub> + V<sub>GS</sub> + I<sub>S</sub>·R<sub>S</sub> = 0 ⇒ V<sub>GS</sub> = −I<sub>D</sub>·R<sub>S</sub> (do I<sub>G</sub> = 0, I<sub>D</sub> = I<sub>S</sub>)</p>
+      <h4>Thế vào công thức I<sub>D</sub> (mA, kΩ)</h4>
+      <p>I<sub>D</sub> = 8 × [1 − (−I<sub>D</sub> × 0,75)/(−6)]² = 8 × (1 − 0,125·I<sub>D</sub>)²</p>
+      <p>⇒ I<sub>D</sub>/8 = 1 − 0,25·I<sub>D</sub> + 0,015625·I<sub>D</sub>²</p>
+      <p>⇔ 0,015625·I<sub>D</sub>² − 0,375·I<sub>D</sub> + 1 = 0 ⇒ I<sub>D1</sub> = 3,06 mA ; I<sub>D2</sub> = 20,94 mA</p>
+      <h4>Chọn nghiệm (V<sub>P</sub> ≤ V<sub>GS</sub> ≤ 0)</h4>
+      <p>V<sub>GS1</sub> = −3,06 × 0,75 ≈ −2,29 V: thoả −6 ≤ −2,29 ≤ 0 ⇒ nhận</p>
+      <p>V<sub>GS2</sub> = −20,94 × 0,75 ≈ −15,7 V &lt; V<sub>P</sub> ⇒ loại</p>
+      <h4>K2 cho vòng 2</h4>
+      <p>V<sub>DS</sub> = V<sub>DD</sub> − I<sub>D</sub>(R<sub>D</sub> + R<sub>S</sub>) = 20 − 3,06 × (1,5 + 0,75) ≈ 13,12 V</p>
+      <p>⇒ <span class="ans">Q(3,06 mA; 13,12 V)</span></p>
+      <h4>Điện áp các cực so với mass</h4>
+      <p>V<sub>S</sub> = I<sub>S</sub>·R<sub>S</sub> = 3,06 × 0,75 ≈ <span class="ans">2,29 V</span></p>
+      <p>V<sub>D</sub> = V<sub>DD</sub> − I<sub>D</sub>·R<sub>D</sub> = 20 − 3,06 × 1,5 ≈ <span class="ans">15,41 V</span></p>
+    </div>
+    <div class="note"><strong>Kiểm tra lại:</strong> V<sub>D</sub> − V<sub>S</sub> = 15,41 − 2,29 = 13,12 V, đúng bằng V<sub>DS</sub>. Thế V<sub>GS</sub> = −2,29 V vào công thức: 8 × (1 − 2,29/6)² ≈ 3,06 mA, khớp.</div>
+    <figure class="sim" id="simS">
+      <p class="sim-h">Thử ngay · Điểm Q là chỗ hai đường cắt nhau</p>
+      <div class="simbox">
+        <svg viewBox="0 0 600 300" role="img" aria-labelledby="sTitle">
+          <title id="sTitle">Đồ thị I D theo V GS: đường cong là công thức của JFET, đường thẳng là phương trình vòng 1, giao điểm là Q.</title>
+          <g id="sGrid"></g>
+          <path class="wave-in" id="sLine"/><path class="curve" id="sCurve"/>
+          <circle class="opdot" id="sDot" r="7"/><text class="b warm" id="sLab"></text>
+          <text class="b" x="526" y="20">I<tspan class="sub" dy="3">D</tspan><tspan dy="-3"> (mA)</tspan></text><text class="b" x="20" y="290">V<tspan class="sub" dy="3">GS</tspan><tspan dy="-3"> (V)</tspan></text>
+          <text class="s" x="80" y="24">đường liền: công thức JFET</text><text class="s" x="80" y="42">nét đứt: vòng 1, V<tspan class="sub" dy="3">GS</tspan><tspan dy="-3"> = −I</tspan><tspan class="sub" dy="3">D</tspan><tspan dy="-3">·R</tspan><tspan class="sub" dy="3">S</tspan></text>
+        </svg>
+      </div>
+      <div class="sl"><label for="sIdss">I<sub>DSS</sub></label><input type="range" id="sIdss" min="4" max="20" step="1" value="8"><output id="sIdsso" for="sIdss"></output></div>
+      <div class="sl"><label for="sVp">V<sub>P</sub></label><input type="range" id="sVp" min="-8" max="-2" step="0.5" value="-6"><output id="sVpo" for="sVp"></output></div>
+      <div class="sl"><label for="sRs">R<sub>S</sub></label><input type="range" id="sRs" min="100" max="2000" step="10" value="750"><output id="sRso" for="sRs"></output></div>
+      <div class="sl"><label for="sRd">R<sub>D</sub></label><input type="range" id="sRd" min="100" max="3000" step="10" value="1500"><output id="sRdo" for="sRd"></output></div>
+      <div class="sl"><label for="sVdd">V<sub>DD</sub></label><input type="range" id="sVdd" min="6" max="30" step="1" value="20"><output id="sVddo" for="sVdd"></output></div>
+      <p class="live" id="sLive" aria-live="polite"></p>
+      <figcaption>Giá trị mặc định là Ví dụ 1. Tăng R<sub>S</sub>: đường nét đứt nằm thấp xuống, V<sub>GS</sub> âm hơn và I<sub>D</sub> giảm. R<sub>D</sub> không làm đổi I<sub>D</sub>, chỉ làm đổi V<sub>DS</sub>.</figcaption>
+    </figure>
+
+    <h3 id="dang-2">Dạng 2: chọn R<sub>D</sub>, R<sub>S</sub> để mạch có điểm tĩnh Q(I<sub>D</sub>; V<sub>DS</sub>) cho trước</h3>
+    <div class="steps">
+      <h4>Cách giải</h4>
+      <p>B1. Từ I<sub>D</sub> = I<sub>DSS</sub>(1 − V<sub>GS</sub>/V<sub>P</sub>)² ⇒ V<sub>GS1</sub>, V<sub>GS2</sub>; chọn nghiệm thoả V<sub>P</sub> ≤ V<sub>GS</sub> ≤ 0.</p>
+      <p>B2. K2 vòng 1: V<sub>GS</sub> = −I<sub>D</sub>·R<sub>S</sub> ⇒ <span class="ans">R<sub>S</sub> = −V<sub>GS</sub> / I<sub>D</sub></span></p>
+      <p>B3. K2 vòng 2: −V<sub>DD</sub> + I<sub>D</sub>·R<sub>D</sub> + V<sub>DS</sub> + I<sub>S</sub>·R<sub>S</sub> = 0 ⇒ <span class="ans">R<sub>D</sub> = (V<sub>DD</sub> − V<sub>DS</sub>)/I<sub>D</sub> − R<sub>S</sub></span></p>
+      <p>B4. Chọn giá trị chuẩn gần nhất.</p>
+    </div>
+    <h3>Ví dụ 2</h3>
+    <p>Cho mạch tự phân cực JFET, biết JFET có I<sub>DSS</sub> = 15 mA, V<sub>P</sub> = −8 V; mạch có V<sub>DD</sub> = 12 V, R<sub>G</sub> = 1 MΩ.</p>
+    <p>a) Với R<sub>D</sub> = 1,5 kΩ, R<sub>S</sub> = 680 Ω, xác định điểm tĩnh Q(I<sub>D</sub>; V<sub>DS</sub>) và các điện áp V<sub>D</sub>, V<sub>S</sub>.<br>b) Xác định R<sub>D</sub>, R<sub>S</sub> để mạch phân cực tại điểm tĩnh Q(10 mA; 4 V).</p>
+    <div class="steps">
+      <h4>a) Tìm điểm Q</h4>
+      <p>K2 vòng 1: V<sub>GS</sub> = −I<sub>D</sub>·R<sub>S</sub> (do I<sub>G</sub> = 0, I<sub>D</sub> = I<sub>S</sub>)</p>
+      <p>I<sub>D</sub> = 15 × [1 − (−I<sub>D</sub> × 0,68)/(−8)]² = 15 × (1 − 0,085·I<sub>D</sub>)²</p>
+      <p>⇒ I<sub>D1</sub> = 4,98 mA ; I<sub>D2</sub> = 27,77 mA</p>
+      <p>V<sub>GS1</sub> = −4,98 × 0,68 ≈ −3,39 V: thoả −8 ≤ −3,39 ≤ 0 ⇒ nhận</p>
+      <p>V<sub>GS2</sub> = −27,77 × 0,68 ≈ −18,89 V &lt; V<sub>P</sub> ⇒ loại</p>
+      <p>K2 vòng 2: V<sub>DS</sub> = 12 − 4,98 × (1,5 + 0,68) ≈ 1,14 V ⇒ <span class="ans">Q(4,98 mA; 1,14 V)</span></p>
+      <p>V<sub>S</sub> = 4,98 × 0,68 ≈ <span class="ans">3,39 V</span> ; V<sub>D</sub> = 12 − 4,98 × 1,5 = <span class="ans">4,53 V</span></p>
+      <h4>b) Chọn R<sub>S</sub>, R<sub>D</sub> cho Q(10 mA; 4 V)</h4>
+      <p>10 = 15 × [1 − V<sub>GS</sub>/(−8)]² ⇒ V<sub>GS1</sub> = −1,47 V ; V<sub>GS2</sub> = −14,53 V</p>
+      <p>Điều kiện V<sub>P</sub> ≤ V<sub>GS</sub> ≤ 0 ⇒ nhận V<sub>GS</sub> = −1,47 V</p>
+      <p>R<sub>S</sub> = −V<sub>GS</sub> / I<sub>D</sub> = 1,47 / 10 = 0,147 kΩ = 147 Ω ⇒ <span class="ans">chọn R<sub>S</sub> = 150 Ω</span></p>
+      <p>R<sub>D</sub> = (V<sub>DD</sub> − V<sub>DS</sub>)/I<sub>D</sub> − R<sub>S</sub> = (12 − 4)/10 − 0,15 = 0,65 kΩ = 650 Ω ⇒ <span class="ans">chọn R<sub>D</sub> = 680 Ω</span></p>
+      <h4>Kiểm tra lại với giá trị đã chọn</h4>
+      <p>R<sub>S</sub> = 150 Ω, R<sub>D</sub> = 680 Ω ⇒ I<sub>D</sub> ≈ 9,93 mA ; V<sub>DS</sub> = 12 − 9,93 × 0,83 ≈ 3,76 V: sát điểm Q cần thiết kế.</p>
+    </div>
+    <div class="note"><strong>Mở rộng: khi nào công thức bình phương còn đúng?</strong> Khi JFET đã thắt kênh, tức <strong>V<sub>DS</sub> ≥ V<sub>GS</sub> − V<sub>P</sub></strong>. Ví dụ 1: 13,12 V ≥ −2,29 + 6 = 3,71 V, đạt. Ví dụ 2a: 1,14 V &lt; −3,39 + 8 = 4,61 V và 2b: 4 V &lt; 6,53 V, chưa đạt, nên hai kết quả đó là tính theo công thức cho bài tập; ráp mạch thật thì I<sub>D</sub> nhỏ hơn. Muốn JFET làm việc đúng vùng bão hoà thì giảm R<sub>D</sub> hoặc tăng V<sub>DD</sub>.</div>
+
+    <!-- 6 -->
+    <h2 id="mosfet"><span class="num">06</span>MOSFET: cấu tạo và ký hiệu</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>D-MOSFET là <strong>cây cầu xây sẵn</strong> nối S với D: để yên cũng có dòng. E-MOSFET là <strong>cây cầu kéo</strong>: bình thường đứt đoạn, phải cấp đủ điện áp vào G thì cầu mới hạ xuống cho dòng đi qua.</p>
+    <h3 id="d-mosfet">D-MOSFET (MOSFET kênh có sẵn)</h3>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 600 264" role="img" aria-label="Cấu tạo D-MOSFET: hai vùng N nối nhau bằng kênh N có sẵn trên đế P; cực G cách kênh bằng lớp cách điện SiO2; kênh P đảo ngược hai loại bán dẫn">
+<g transform="translate(0 0)"><rect class="pzone" x="30" y="90" width="230" height="100" rx="0"/><rect class="zbg" x="46" y="90" width="56" height="40"/><rect class="nzone" x="46" y="90" width="56" height="40" rx="0"/><rect class="zbg" x="188" y="90" width="56" height="40"/><rect class="nzone" x="188" y="90" width="56" height="40" rx="0"/><rect class="zbg" x="102" y="90" width="86" height="14"/><rect class="nzone" x="102" y="90" width="86" height="14" rx="0"/><rect class="oxide" x="94" y="80" width="102" height="10" rx="0"/><rect class="cap" x="102" y="70" width="86" height="10" rx="0"/><rect class="cap" x="58" y="82" width="32" height="8" rx="0"/><rect class="cap" x="200" y="82" width="32" height="8" rx="0"/><rect class="cap" x="120" y="190" width="50" height="8" rx="0"/><path class="wire" d="M74 82 V40 M145 70 V40 M216 82 V40 M145 198 V222"/><circle class="cap" cx="74" cy="40" r="4"/><circle class="cap" cx="145" cy="40" r="4"/><circle class="cap" cx="216" cy="40" r="4"/><circle class="cap" cx="145" cy="222" r="4"/><text class="b" x="74" y="28" text-anchor="middle">S</text><text class="b" x="145" y="28" text-anchor="middle">G</text><text class="b" x="216" y="28" text-anchor="middle">D</text><text class="s" x="156" y="228">SS (đế)</text><text class="b" x="74" y="116" text-anchor="middle">N</text><text class="b" x="216" y="116" text-anchor="middle">N</text><text class="b" x="145" y="164" text-anchor="middle">đế P</text><text class="s ac" x="145" y="122" text-anchor="middle">kênh N có sẵn</text><text class="b ac" x="145" y="254" text-anchor="middle">D-MOSFET kênh N</text></g><g transform="translate(310 0)"><rect class="nzone" x="30" y="90" width="230" height="100" rx="0"/><rect class="zbg" x="46" y="90" width="56" height="40"/><rect class="pzone" x="46" y="90" width="56" height="40" rx="0"/><rect class="zbg" x="188" y="90" width="56" height="40"/><rect class="pzone" x="188" y="90" width="56" height="40" rx="0"/><rect class="zbg" x="102" y="90" width="86" height="14"/><rect class="pzone" x="102" y="90" width="86" height="14" rx="0"/><rect class="oxide" x="94" y="80" width="102" height="10" rx="0"/><rect class="cap" x="102" y="70" width="86" height="10" rx="0"/><rect class="cap" x="58" y="82" width="32" height="8" rx="0"/><rect class="cap" x="200" y="82" width="32" height="8" rx="0"/><rect class="cap" x="120" y="190" width="50" height="8" rx="0"/><path class="wire" d="M74 82 V40 M145 70 V40 M216 82 V40 M145 198 V222"/><circle class="cap" cx="74" cy="40" r="4"/><circle class="cap" cx="145" cy="40" r="4"/><circle class="cap" cx="216" cy="40" r="4"/><circle class="cap" cx="145" cy="222" r="4"/><text class="b" x="74" y="28" text-anchor="middle">S</text><text class="b" x="145" y="28" text-anchor="middle">G</text><text class="b" x="216" y="28" text-anchor="middle">D</text><text class="s" x="156" y="228">SS (đế)</text><text class="b" x="74" y="116" text-anchor="middle">P</text><text class="b" x="216" y="116" text-anchor="middle">P</text><text class="b" x="145" y="164" text-anchor="middle">đế N</text><text class="s ac" x="145" y="122" text-anchor="middle">kênh P có sẵn</text><text class="b warm" x="145" y="254" text-anchor="middle">D-MOSFET kênh P</text></g><path class="cut" d="M285 62 L198 84"/><text class="s" x="262" y="54">lớp cách điện SiO₂</text>
+</svg>
+<figcaption>D-MOSFET: hai vùng của S và D đã được nối sẵn bằng một kênh dẫn cùng loại</figcaption>
+</figure>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 600 204" role="img" aria-label="Ký hiệu D-MOSFET: vạch kênh liền nét; kênh N mũi tên hướng vào kênh, kênh P mũi tên hướng ra; mỗi loại vẽ hai kiểu, đế SS để riêng hoặc nối với S">
+<g transform="translate(0 0)"><line class="wire" x1="51" y1="75" x2="51" y2="115" style="stroke-width:3"/><path class="wire" d="M60 69 V121" style="stroke-width:4;stroke-linecap:butt"/><path class="wire" d="M14 113 H51 M60 77 H92 V30 M60 113 H92 V160"/><path class="wire" d="M60 95 H130"/><circle class="cap" cx="130" cy="95" r="4"/><polygon class="cap" points="63,95 75,90 75,100"/><circle class="cap" cx="92" cy="30" r="4"/><circle class="cap" cx="92" cy="160" r="4"/><circle class="cap" cx="14" cy="113" r="4"/><text class="b" x="102" y="34">D</text><text class="b" x="102" y="166">S</text><text class="b" x="8" y="104">G</text><text class="s" x="120" y="86">SS</text></g><g transform="translate(150 0)"><line class="wire" x1="51" y1="75" x2="51" y2="115" style="stroke-width:3"/><path class="wire" d="M60 69 V121" style="stroke-width:4;stroke-linecap:butt"/><path class="wire" d="M14 113 H51 M60 77 H92 V30 M60 113 H92 V160"/><path class="wire" d="M60 95 H92 V113"/><polygon class="cap" points="63,95 75,90 75,100"/><circle class="cap" cx="92" cy="30" r="4"/><circle class="cap" cx="92" cy="160" r="4"/><circle class="cap" cx="14" cy="113" r="4"/><text class="b" x="102" y="34">D</text><text class="b" x="102" y="166">S</text><text class="b" x="8" y="104">G</text></g><g transform="translate(300 0)"><line class="wire" x1="51" y1="75" x2="51" y2="115" style="stroke-width:3"/><path class="wire" d="M60 69 V121" style="stroke-width:4;stroke-linecap:butt"/><path class="wire" d="M14 113 H51 M60 77 H92 V30 M60 113 H92 V160"/><path class="wire" d="M60 95 H130"/><circle class="cap" cx="130" cy="95" r="4"/><polygon class="cap" points="86,95 74,90 74,100"/><circle class="cap" cx="92" cy="30" r="4"/><circle class="cap" cx="92" cy="160" r="4"/><circle class="cap" cx="14" cy="113" r="4"/><text class="b" x="102" y="34">D</text><text class="b" x="102" y="166">S</text><text class="b" x="8" y="104">G</text><text class="s" x="120" y="86">SS</text></g><g transform="translate(450 0)"><line class="wire" x1="51" y1="75" x2="51" y2="115" style="stroke-width:3"/><path class="wire" d="M60 69 V121" style="stroke-width:4;stroke-linecap:butt"/><path class="wire" d="M14 113 H51 M60 77 H92 V30 M60 113 H92 V160"/><path class="wire" d="M60 95 H92 V113"/><polygon class="cap" points="86,95 74,90 74,100"/><circle class="cap" cx="92" cy="30" r="4"/><circle class="cap" cx="92" cy="160" r="4"/><circle class="cap" cx="14" cy="113" r="4"/><text class="b" x="102" y="34">D</text><text class="b" x="102" y="166">S</text><text class="b" x="8" y="104">G</text></g><text class="b ac" x="140" y="194" text-anchor="middle">Kênh N: mũi tên hướng vào</text><text class="b warm" x="440" y="194" text-anchor="middle">Kênh P: mũi tên hướng ra</text>
+</svg>
+<figcaption>Ký hiệu D-MOSFET: vạch kênh vẽ liền nét. Mỗi loại có kiểu đế SS đưa ra ngoài và kiểu SS nối sẵn với S</figcaption>
+</figure>
+    <h3 id="e-mosfet">E-MOSFET (MOSFET kênh cảm ứng)</h3>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 600 264" role="img" aria-label="Cấu tạo E-MOSFET: hai vùng N tách rời trên đế P, chưa có kênh dẫn; cực G cách kênh bằng lớp cách điện SiO2; kênh P đảo ngược hai loại bán dẫn">
+<g transform="translate(0 0)"><rect class="pzone" x="30" y="90" width="230" height="100" rx="0"/><rect class="zbg" x="46" y="90" width="56" height="40"/><rect class="nzone" x="46" y="90" width="56" height="40" rx="0"/><rect class="zbg" x="188" y="90" width="56" height="40"/><rect class="nzone" x="188" y="90" width="56" height="40" rx="0"/><rect class="oxide" x="94" y="80" width="102" height="10" rx="0"/><rect class="cap" x="102" y="70" width="86" height="10" rx="0"/><rect class="cap" x="58" y="82" width="32" height="8" rx="0"/><rect class="cap" x="200" y="82" width="32" height="8" rx="0"/><rect class="cap" x="120" y="190" width="50" height="8" rx="0"/><path class="wire" d="M74 82 V40 M145 70 V40 M216 82 V40 M145 198 V222"/><circle class="cap" cx="74" cy="40" r="4"/><circle class="cap" cx="145" cy="40" r="4"/><circle class="cap" cx="216" cy="40" r="4"/><circle class="cap" cx="145" cy="222" r="4"/><text class="b" x="74" y="28" text-anchor="middle">S</text><text class="b" x="145" y="28" text-anchor="middle">G</text><text class="b" x="216" y="28" text-anchor="middle">D</text><text class="s" x="156" y="228">SS (đế)</text><text class="b" x="74" y="116" text-anchor="middle">N</text><text class="b" x="216" y="116" text-anchor="middle">N</text><text class="b" x="145" y="164" text-anchor="middle">đế P</text><text class="s warm" x="145" y="122" text-anchor="middle">chưa có kênh</text><text class="b ac" x="145" y="254" text-anchor="middle">E-MOSFET kênh N</text></g><g transform="translate(310 0)"><rect class="nzone" x="30" y="90" width="230" height="100" rx="0"/><rect class="zbg" x="46" y="90" width="56" height="40"/><rect class="pzone" x="46" y="90" width="56" height="40" rx="0"/><rect class="zbg" x="188" y="90" width="56" height="40"/><rect class="pzone" x="188" y="90" width="56" height="40" rx="0"/><rect class="oxide" x="94" y="80" width="102" height="10" rx="0"/><rect class="cap" x="102" y="70" width="86" height="10" rx="0"/><rect class="cap" x="58" y="82" width="32" height="8" rx="0"/><rect class="cap" x="200" y="82" width="32" height="8" rx="0"/><rect class="cap" x="120" y="190" width="50" height="8" rx="0"/><path class="wire" d="M74 82 V40 M145 70 V40 M216 82 V40 M145 198 V222"/><circle class="cap" cx="74" cy="40" r="4"/><circle class="cap" cx="145" cy="40" r="4"/><circle class="cap" cx="216" cy="40" r="4"/><circle class="cap" cx="145" cy="222" r="4"/><text class="b" x="74" y="28" text-anchor="middle">S</text><text class="b" x="145" y="28" text-anchor="middle">G</text><text class="b" x="216" y="28" text-anchor="middle">D</text><text class="s" x="156" y="228">SS (đế)</text><text class="b" x="74" y="116" text-anchor="middle">P</text><text class="b" x="216" y="116" text-anchor="middle">P</text><text class="b" x="145" y="164" text-anchor="middle">đế N</text><text class="s warm" x="145" y="122" text-anchor="middle">chưa có kênh</text><text class="b warm" x="145" y="254" text-anchor="middle">E-MOSFET kênh P</text></g><path class="cut" d="M285 62 L198 84"/><text class="s" x="262" y="54">lớp cách điện SiO₂</text>
+</svg>
+<figcaption>E-MOSFET: giữa S và D chưa có kênh dẫn, kênh chỉ hình thành khi cấp điện áp vào G</figcaption>
+</figure>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 600 204" role="img" aria-label="Ký hiệu E-MOSFET: vạch kênh nét đứt; kênh N mũi tên hướng vào kênh, kênh P mũi tên hướng ra; mỗi loại vẽ hai kiểu, đế SS để riêng hoặc nối với S">
+<g transform="translate(0 0)"><line class="wire" x1="51" y1="75" x2="51" y2="115" style="stroke-width:3"/><path class="wire" d="M60 69 V84 M60 88 V102 M60 106 V121" style="stroke-width:4;stroke-linecap:butt"/><path class="wire" d="M14 113 H51 M60 77 H92 V30 M60 113 H92 V160"/><path class="wire" d="M60 95 H130"/><circle class="cap" cx="130" cy="95" r="4"/><polygon class="cap" points="63,95 75,90 75,100"/><circle class="cap" cx="92" cy="30" r="4"/><circle class="cap" cx="92" cy="160" r="4"/><circle class="cap" cx="14" cy="113" r="4"/><text class="b" x="102" y="34">D</text><text class="b" x="102" y="166">S</text><text class="b" x="8" y="104">G</text><text class="s" x="120" y="86">SS</text></g><g transform="translate(150 0)"><line class="wire" x1="51" y1="75" x2="51" y2="115" style="stroke-width:3"/><path class="wire" d="M60 69 V84 M60 88 V102 M60 106 V121" style="stroke-width:4;stroke-linecap:butt"/><path class="wire" d="M14 113 H51 M60 77 H92 V30 M60 113 H92 V160"/><path class="wire" d="M60 95 H92 V113"/><polygon class="cap" points="63,95 75,90 75,100"/><circle class="cap" cx="92" cy="30" r="4"/><circle class="cap" cx="92" cy="160" r="4"/><circle class="cap" cx="14" cy="113" r="4"/><text class="b" x="102" y="34">D</text><text class="b" x="102" y="166">S</text><text class="b" x="8" y="104">G</text></g><g transform="translate(300 0)"><line class="wire" x1="51" y1="75" x2="51" y2="115" style="stroke-width:3"/><path class="wire" d="M60 69 V84 M60 88 V102 M60 106 V121" style="stroke-width:4;stroke-linecap:butt"/><path class="wire" d="M14 113 H51 M60 77 H92 V30 M60 113 H92 V160"/><path class="wire" d="M60 95 H130"/><circle class="cap" cx="130" cy="95" r="4"/><polygon class="cap" points="86,95 74,90 74,100"/><circle class="cap" cx="92" cy="30" r="4"/><circle class="cap" cx="92" cy="160" r="4"/><circle class="cap" cx="14" cy="113" r="4"/><text class="b" x="102" y="34">D</text><text class="b" x="102" y="166">S</text><text class="b" x="8" y="104">G</text><text class="s" x="120" y="86">SS</text></g><g transform="translate(450 0)"><line class="wire" x1="51" y1="75" x2="51" y2="115" style="stroke-width:3"/><path class="wire" d="M60 69 V84 M60 88 V102 M60 106 V121" style="stroke-width:4;stroke-linecap:butt"/><path class="wire" d="M14 113 H51 M60 77 H92 V30 M60 113 H92 V160"/><path class="wire" d="M60 95 H92 V113"/><polygon class="cap" points="86,95 74,90 74,100"/><circle class="cap" cx="92" cy="30" r="4"/><circle class="cap" cx="92" cy="160" r="4"/><circle class="cap" cx="14" cy="113" r="4"/><text class="b" x="102" y="34">D</text><text class="b" x="102" y="166">S</text><text class="b" x="8" y="104">G</text></g><text class="b ac" x="140" y="194" text-anchor="middle">Kênh N: mũi tên hướng vào</text><text class="b warm" x="440" y="194" text-anchor="middle">Kênh P: mũi tên hướng ra</text>
+</svg>
+<figcaption>Ký hiệu E-MOSFET: vạch kênh vẽ đứt nét vì bình thường chưa có kênh</figcaption>
+</figure>
+    <div class="def"><strong>Điểm chung:</strong> cực G là lớp kim loại đặt trên lớp oxit cách điện SiO₂ nên không có dòng vào G: <strong>I<sub>G</sub> = 0</strong>. <strong>SS</strong> (Substrate) là cực đế, thường được nối sẵn với S bên trong vỏ.</div>
+    <div class="note"><strong>Mẹo đọc ký hiệu:</strong> vạch <strong>liền</strong> là kênh có sẵn (D), vạch <strong>đứt</strong> là kênh chưa có (E). Mũi tên ở đế chỉ từ P sang N: hướng <strong>vào</strong> kênh là <strong>kênh N</strong>, hướng <strong>ra</strong> là <strong>kênh P</strong>.</div>
+
+    <!-- 7 -->
+    <h2 id="emosfet"><span class="num">07</span>E-MOSFET hoạt động thế nào</h2>
+    <ol>
+      <li>Khi <strong>V<sub>GS</sub> = 0</strong>: giữa D và S chưa có kênh dẫn nên I<sub>D</sub> = 0.</li>
+      <li>Khi <strong>V<sub>GS</sub> dương và tăng dần</strong> (kênh N): cực G hút electron trong đế P về sát lớp cách điện.</li>
+      <li>Khi <strong>V<sub>GS</sub> ≥ V<sub>T</sub></strong>: electron đủ nhiều để tạo thành một <strong>kênh N</strong> nối S với D, bắt đầu có dòng I<sub>D</sub>. V<sub>GS</sub> càng lớn, kênh càng dày, I<sub>D</sub> càng lớn.</li>
+    </ol>
+    <div class="def"><strong>Điện áp ngưỡng V<sub>T</sub></strong> (Threshold voltage) là điện áp V<sub>GS</sub> nhỏ nhất để hình thành kênh dẫn.</div>
+    <div class="formula">I<sub>D</sub> = k(V<sub>GS</sub> − V<sub>T</sub>)²<small>k: hằng số của từng MOSFET, đơn vị mA/V²; điều kiện V<sub>GS</sub> ≥ V<sub>T</sub> &gt; 0 và I<sub>G</sub> = 0</small></div>
+    <figure class="sim" id="simE">
+      <p class="sim-h">Thử ngay · Cực G "hút" ra kênh dẫn</p>
+      <div class="simbox">
+        <svg viewBox="0 0 620 270" role="img" aria-labelledby="eTitle">
+          <title id="eTitle">Trái: mặt cắt E-MOSFET kênh N, kênh xanh dày lên khi V GS vượt V T. Phải: đường cong I D theo V GS.</title>
+          <rect class="pzone" x="30" y="100" width="240" height="110"/>
+          <rect class="zbg" x="44" y="100" width="56" height="44"/><rect class="nzone" x="44" y="100" width="56" height="44"/><rect class="zbg" x="200" y="100" width="56" height="44"/><rect class="nzone" x="200" y="100" width="56" height="44"/>
+          <rect id="eCh" x="100" y="100" width="100" height="0" style="fill:var(--accent);opacity:.75"/>
+          <g id="eDots"></g>
+          <rect x="94" y="90" width="112" height="10" style="fill:var(--ink-faint);opacity:.5"/>
+          <rect class="node" x="104" y="80" width="92" height="10"/><rect class="node" x="56" y="92" width="32" height="8"/><rect class="node" x="212" y="92" width="32" height="8"/>
+          <path class="w" d="M72 92 V44 M150 80 V44 M228 92 V44"/>
+          <path class="ov" id="eFlow" d="M228 44 V108 H72 V44"/>
+          <text class="b" x="72" y="34" text-anchor="middle">S</text><text class="b" x="150" y="34" text-anchor="middle">G</text><text class="b" x="228" y="34" text-anchor="middle">D</text>
+          <text class="s" x="72" y="136" text-anchor="middle">N</text><text class="s" x="228" y="136" text-anchor="middle">N</text><text class="s" x="150" y="198" text-anchor="middle">đế P</text>
+          <text class="b" id="eState" x="150" y="240" text-anchor="middle"></text>
+          <path class="axis" d="M330 24 V220 H606 m-8 -5 l8 5 l-8 5 M325 32 l5 -8 l5 8"/>
+          <line class="cursor" id="eVtl" y1="60" y2="220" style="stroke-dasharray:5 4"/>
+          <path class="curve" id="eCurve"/><circle class="opdot" id="eDot" r="7"/>
+          <text class="b" x="288" y="22">I<tspan class="sub" dy="3">D</tspan></text><text class="b" x="566" y="258">V<tspan class="sub" dy="3">GS</tspan></text>
+          <text class="s warm" id="eVtt" y="54" text-anchor="middle">V<tspan class="sub" dy="3">T</tspan></text>
+          <text class="s" x="330" y="238" text-anchor="middle">0</text><text class="s" x="580" y="238" text-anchor="middle">12 V</text>
+        </svg>
+      </div>
+      <div class="sl"><label for="eVgs">V<sub>GS</sub></label><input type="range" id="eVgs" min="0" max="12" step="0.1" value="3"><output id="eVgso" for="eVgs"></output></div>
+      <div class="sl"><label for="eVt">V<sub>T</sub></label><input type="range" id="eVt" min="1" max="7" step="0.5" value="5"><output id="eVto" for="eVt"></output></div>
+      <p class="live" id="eLive" aria-live="polite"></p>
+      <figcaption>k = 0,3 mA/V². Kéo V<sub>GS</sub> từ 0 lên: dưới V<sub>T</sub> không có dòng, qua V<sub>T</sub> thì kênh xanh xuất hiện và I<sub>D</sub> tăng nhanh theo bình phương.</figcaption>
+    </figure>
+    <h3>So sánh điều kiện làm việc (kênh N)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Loại</th><th>V<sub>GS</sub></th><th>V<sub>DS</sub></th><th>Điều kiện chọn nghiệm</th><th>Dòng I<sub>D</sub></th></tr></thead>
+        <tbody>
+          <tr><td>JFET</td><td>≤ 0</td><td>≥ 0</td><td>V<sub>P</sub> ≤ V<sub>GS</sub> ≤ 0</td><td>I<sub>DSS</sub>(1 − V<sub>GS</sub>/V<sub>P</sub>)²</td></tr>
+          <tr><td>E-MOSFET</td><td>≥ 0</td><td>≥ 0</td><td>V<sub>GS</sub> ≥ V<sub>T</sub> &gt; 0</td><td>k(V<sub>GS</sub> − V<sub>T</sub>)²</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="units">
+      <p class="units-h">Đổi đơn vị dùng trong chương</p>
+      <div class="tablewrap">
+        <table class="small">
+          <thead><tr><th>Đơn vị</th><th>Ký hiệu</th><th>Bằng</th><th>Gặp ở đâu</th></tr></thead>
+          <tbody>
+            <tr><td>Megaohm <span class="say" title="Cách đọc">mê-ga-ôm</span></td><td>MΩ</td><td>10⁶ Ω = 1 000 kΩ</td><td>R<sub>G</sub> = 1 MΩ, R<sub>G1</sub> = 15 MΩ</td></tr>
+            <tr><td>Kiloohm <span class="say" title="Cách đọc">ki-lô-ôm</span></td><td>kΩ</td><td>10³ Ω</td><td>R<sub>D</sub> = 1,5 kΩ</td></tr>
+            <tr class="base"><td>ohm <span class="say" title="Cách đọc">ôm</span></td><td>Ω</td><td>1 Ω</td><td>R<sub>S</sub> = 680 Ω = 0,68 kΩ</td></tr>
+            <tr class="base"><td>ampere <span class="say" title="Cách đọc">am-pe</span></td><td>A</td><td>1 A = 1 000 mA</td><td>I<sub>D</sub> MOSFET công suất: hàng chục A</td></tr>
+            <tr><td>Miliampere <span class="say" title="Cách đọc">mi-li-am-pe</span></td><td>mA</td><td>10⁻³ A</td><td>I<sub>DSS</sub> = 8 mA</td></tr>
+            <tr class="base"><td>volt <span class="say" title="Cách đọc">vôn</span></td><td>V</td><td>1 V = 1 mA × 1 kΩ</td><td>V<sub>GS</sub>, V<sub>DS</sub>, V<sub>P</sub>, V<sub>T</sub></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <h2 id="hoi-tiep"><span class="num">08</span>E-MOSFET: mạch phân cực hồi tiếp</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>R<sub>G</sub> nối ngược từ D về G. Vì I<sub>G</sub> = 0 nên R<sub>G</sub> <strong>không sụt áp</strong>, G luôn bằng điện áp với D: V<sub>GS</sub> = V<sub>DS</sub>. Nếu I<sub>D</sub> lỡ tăng thì V<sub>DS</sub> tụt, V<sub>GS</sub> tụt theo và kéo I<sub>D</sub> giảm lại: mạch <strong>tự ổn định</strong>.</p>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 500 296" role="img" aria-label="Mạch phân cực hồi tiếp E-MOSFET: V DD qua R D vào cực D, R G nối từ cực D về cực G, cực S nối mass; vòng 1 qua R D, R G, G S; vòng 2 qua R D, D S">
+<path class="wire" d="M330 18 V40 M330 100 V160 M330 200 V274 M330 124 H90 V198 H130"/><path class="arr" d="M322 24 l8 -10 l8 10"/><rect class="load" x="320" y="40" width="20" height="60" rx="3"/><rect class="load" x="130" y="188" width="70" height="20" rx="3"/><line class="wire" x1="289" y1="160" x2="289" y2="200" style="stroke-width:3"/><path class="wire" d="M298 154 V169 M298 173 V187 M298 191 V206" style="stroke-width:4;stroke-linecap:butt"/><path class="wire" d="M200 198 H289 M298 162 H330 V150 M298 198 H330 V210"/><path class="wire" d="M298 180 H330 V198"/><polygon class="cap" points="301,180 313,175 313,185"/><path class="wire" d="M314 274 H346 M320 280 H340 M326 286 H334"/><circle class="cap" cx="330" cy="124" r="4"/><path class="dash dash-a" d="M306 28 V108 H66 V222 H306 V262"/><path class="arr-ac" d="M300 253 l6 9 l6 -9"/><text class="b ac" x="48" y="170">1</text><path class="loopv" d="M420 30 V264 m-6 -10 l6 10 l6 -10"/><text class="b warm" x="430" y="147">2</text><text class="b" x="344" y="20">V<tspan class="sub" dy="3">DD</tspan></text><text class="b" x="348" y="76">R<tspan class="sub" dy="3">D</tspan></text><text class="b" x="165" y="180" text-anchor="middle">R<tspan class="sub" dy="3">G</tspan></text><text class="s ac" x="340" y="116">↓ I<tspan class="sub" dy="3">RD</tspan></text><text class="s ac" x="340" y="146">↓ I<tspan class="sub" dy="3">D</tspan></text><text class="s ac" x="196" y="144">← I<tspan class="sub" dy="3">G</tspan></text>
+</svg>
+<figcaption>Mạch phân cực hồi tiếp: vòng 1 (nét đứt) qua R<sub>D</sub>, R<sub>G</sub>, G-S; vòng 2 (mũi tên bên phải) qua R<sub>D</sub>, D-S</figcaption>
+</figure>
+    <div class="steps">
+      <h4>K2 cho vòng 1</h4>
+      <p>−V<sub>DD</sub> + I<sub>RD</sub>·R<sub>D</sub> + I<sub>G</sub>·R<sub>G</sub> + V<sub>GS</sub> = 0, mà I<sub>RD</sub> = I<sub>G</sub> + I<sub>D</sub> = I<sub>D</sub> (do I<sub>G</sub> = 0)</p>
+      <p>⇒ −V<sub>DD</sub> + I<sub>D</sub>·R<sub>D</sub> + V<sub>GS</sub> = 0 ⇒ V<sub>GS</sub> = V<sub>DD</sub> − I<sub>D</sub>·R<sub>D</sub> &nbsp;(1)</p>
+      <h4>K2 cho vòng 2</h4>
+      <p>−V<sub>DD</sub> + I<sub>D</sub>·R<sub>D</sub> + V<sub>DS</sub> = 0 ⇒ V<sub>DS</sub> = V<sub>DD</sub> − I<sub>D</sub>·R<sub>D</sub> &nbsp;(2)</p>
+    </div>
+    <div class="formula">V<sub>DS</sub> = V<sub>GS</sub> = V<sub>DD</sub> − I<sub>D</sub>·R<sub>D</sub><small>từ (1) và (2)</small></div>
+    <h3>Ví dụ 3</h3>
+    <p>Cho mạch phân cực hồi tiếp dùng E-MOSFET như hình, có V<sub>DD</sub> = 12 V, R<sub>G</sub> = 10 MΩ; E-MOSFET có V<sub>T</sub> = 5 V, k = 0,3 mA/V².</p>
+    <p>a) Với R<sub>D</sub> = 560 Ω, xác định điểm tĩnh Q và điện áp V<sub>D</sub>.<br>b) Chọn R<sub>D</sub> để transistor hoạt động tại điểm tĩnh Q có I<sub>D</sub> = 8 mA.</p>
+    <div class="steps">
+      <h4>a) Tìm điểm Q</h4>
+      <p>K2 vòng 1: V<sub>GS</sub> = V<sub>DD</sub> − I<sub>D</sub>·R<sub>D</sub> (do I<sub>G</sub> = 0)</p>
+      <p>I<sub>D</sub> = k(V<sub>GS</sub> − V<sub>T</sub>)² = k[(V<sub>DD</sub> − I<sub>D</sub>·R<sub>D</sub>) − V<sub>T</sub>]²</p>
+      <p>⇔ I<sub>D</sub> = 0,3 × [(12 − 0,56·I<sub>D</sub>) − 5]² = 0,3 × (7 − 0,56·I<sub>D</sub>)²</p>
+      <p>⇒ I<sub>D1</sub> = 5,12 mA ; I<sub>D2</sub> = 30,5 mA</p>
+      <p>V<sub>GS1</sub> = 12 − 5,12 × 0,56 ≈ 9,13 V ≥ V<sub>T</sub> = 5 V ⇒ nhận</p>
+      <p>V<sub>GS2</sub> = 12 − 30,5 × 0,56 ≈ −5,08 V &lt; V<sub>T</sub> ⇒ loại</p>
+      <p>K2 vòng 2: V<sub>DS</sub> = 12 − 5,12 × 0,56 ≈ 9,13 V ⇒ <span class="ans">Q(5,12 mA; 9,13 V)</span></p>
+      <p>Cực S nối mass nên V<sub>D</sub> = V<sub>DS</sub> = <span class="ans">9,13 V</span></p>
+      <h4>b) Chọn R<sub>D</sub> cho I<sub>D</sub> = 8 mA</h4>
+      <p>8 = 0,3 × (V<sub>GS</sub> − 5)² ⇒ V<sub>GS1</sub> = −0,16 V (loại) ; V<sub>GS2</sub> = 10,16 V (nhận, ≥ V<sub>T</sub>)</p>
+      <p>V<sub>DS</sub> = V<sub>GS</sub> = 10,16 V</p>
+      <p>R<sub>D</sub> = (V<sub>DD</sub> − V<sub>DS</sub>)/I<sub>D</sub> = (12 − 10,16)/8 = 0,23 kΩ = <span class="ans">230 Ω</span> ⇒ thực tế chọn 220 Ω</p>
+    </div>
+    <div class="note"><strong>Kiểm tra lại câu a:</strong> thế V<sub>GS</sub> = 9,13 V vào công thức: 0,3 × (9,13 − 5)² ≈ 5,12 mA, khớp. Nếu chọn R<sub>D</sub> = 220 Ω ở câu b thì I<sub>D</sub> ≈ 8,1 mA, sát yêu cầu 8 mA.</div>
+
+    <!-- 9 -->
+    <h2 id="cau-phan-ap"><span class="num">09</span>E-MOSFET: mạch phân cực bằng cầu phân áp</h2>
+    <p class="easy"><span class="tag">Dễ nhớ</span>Hai điện trở R<sub>G1</sub>, R<sub>G2</sub> <strong>chia nhỏ V<sub>DD</sub></strong> để đưa đúng mức điện áp cần thiết vào cực G. Vì G không lấy dòng nên dùng điện trở rất lớn (MΩ) cũng được, đỡ tốn điện.</p>
+    <figure class="ill">
+<svg class="il" viewBox="0 0 610 308" role="img" aria-label="Mạch phân cực cầu phân áp E-MOSFET: R G1 và R G2 chia áp V DD đưa vào cực G; mạch tương đương thay cầu phân áp bằng nguồn V GG nối tiếp R G">
+<path class="wire" d="M60 34 H190 M60 34 V60 M60 120 V200 M60 260 V282 H190 M190 34 V50 M190 104 V140 M190 176 V206 M190 260 V282 M125 34 V20"/><path class="arr" d="M117 26 l8 -10 l8 10"/><rect class="load" x="50" y="60" width="20" height="60" rx="3"/><rect class="load" x="50" y="200" width="20" height="60" rx="3"/><rect class="load" x="180" y="50" width="20" height="54" rx="3"/><rect class="load" x="180" y="206" width="20" height="54" rx="3"/><line class="wire" x1="149" y1="138" x2="149" y2="178" style="stroke-width:3"/><path class="wire" d="M158 132 V147 M158 151 V165 M158 169 V184" style="stroke-width:4;stroke-linecap:butt"/><path class="wire" d="M60 176 H149 M158 140 H190 V130 M158 176 H190 V190"/><path class="wire" d="M158 158 H190 V176"/><polygon class="cap" points="161,158 173,153 173,163"/><circle class="cap" cx="60" cy="176" r="3"/><circle class="cap" cx="125" cy="34" r="3"/><circle class="cap" cx="125" cy="282" r="3"/><path class="wire" d="M125 282 V290"/><path class="wire" d="M109 290 H141 M115 296 H135 M121 302 H129"/><text class="b" x="138" y="18">V<tspan class="sub" dy="3">DD</tspan></text><text class="b" x="12" y="94">R<tspan class="sub" dy="3">G1</tspan></text><text class="b" x="12" y="234">R<tspan class="sub" dy="3">G2</tspan></text><text class="b" x="208" y="82">R<tspan class="sub" dy="3">D</tspan></text><text class="b" x="208" y="238">R<tspan class="sub" dy="3">S</tspan></text><text class="big" x="272" y="164" text-anchor="middle">⇔</text><path class="wire" d="M500 24 V50 M500 104 V140 M500 176 V206 M500 260 V290 M340 176 H370 M340 176 V214 M340 230 V282 H500"/><path class="arr" d="M492 28 l8 -10 l8 10"/><rect class="load" x="490" y="50" width="20" height="54" rx="3"/><rect class="load" x="490" y="206" width="20" height="54" rx="3"/><rect class="load" x="370" y="166" width="54" height="20" rx="3"/><line class="wire" x1="459" y1="138" x2="459" y2="178" style="stroke-width:3"/><path class="wire" d="M468 132 V147 M468 151 V165 M468 169 V184" style="stroke-width:4;stroke-linecap:butt"/><path class="wire" d="M424 176 H459 M468 140 H500 V130 M468 176 H500 V190"/><path class="wire" d="M468 158 H500 V176"/><polygon class="cap" points="471,158 483,153 483,163"/><path class="wire" d="M484 290 H516 M490 296 H510 M496 302 H504"/><circle class="cap" cx="500" cy="282" r="3"/><g class="wire"><line x1="322" y1="214" x2="358" y2="214"/><line x1="330" y1="230" x2="350" y2="230" style="stroke-width:5"/></g><path class="loopv" d="M390 256 A32 32 0 1 1 452 246"/><path class="loopv" d="M445 237 l7 9 l-10 3"/><text class="b warm" x="416" y="242">1</text><path class="loopv" d="M570 34 V276 m-6 -10 l6 10 l6 -10"/><text class="b warm" x="580" y="155">2</text><text class="b" x="514" y="24">V<tspan class="sub" dy="3">DD</tspan></text><text class="b" x="518" y="82">R<tspan class="sub" dy="3">D</tspan></text><text class="b" x="518" y="238">R<tspan class="sub" dy="3">S</tspan></text><text class="b" x="397" y="158" text-anchor="middle">R<tspan class="sub" dy="3">G</tspan></text><text class="b" x="296" y="256">V<tspan class="sub" dy="3">GG</tspan></text><text class="s ac" x="508" y="122">↓ I<tspan class="sub" dy="3">D</tspan></text><text class="s ac" x="508" y="196">↓ I<tspan class="sub" dy="3">S</tspan></text>
+</svg>
+<figcaption>Mạch cầu phân áp (trái) và mạch tương đương (phải): cầu phân áp thay bằng nguồn V<sub>GG</sub> nối tiếp R<sub>G</sub></figcaption>
+</figure>
+    <div class="formula">V<sub>GG</sub> = V<sub>DD</sub> · <span class="frac"><span>R<sub>G2</sub></span><span>R<sub>G1</sub> + R<sub>G2</sub></span></span> &nbsp;;&nbsp; R<sub>G</sub> = <span class="frac"><span>R<sub>G1</sub> · R<sub>G2</sub></span><span>R<sub>G1</sub> + R<sub>G2</sub></span></span></div>
+    <div class="steps">
+      <h4>K2 cho vòng 1</h4>
+      <p>−V<sub>GG</sub> + I<sub>G</sub>·R<sub>G</sub> + V<sub>GS</sub> + I<sub>S</sub>·R<sub>S</sub> = 0 ⇒ <span class="ans">V<sub>GS</sub> = V<sub>GG</sub> − I<sub>D</sub>·R<sub>S</sub></span></p>
+      <h4>Thế vào công thức I<sub>D</sub></h4>
+      <p>I<sub>D</sub> = k(V<sub>GS</sub> − V<sub>T</sub>)² = k(V<sub>GG</sub> − I<sub>D</sub>·R<sub>S</sub> − V<sub>T</sub>)²</p>
+      <p>Giải phương trình bậc 2 được I<sub>D1</sub>, I<sub>D2</sub> ⇒ V<sub>GS1</sub>, V<sub>GS2</sub>; nhận nghiệm thoả <span class="ans">V<sub>GS</sub> ≥ V<sub>T</sub> &gt; 0</span></p>
+      <h4>K2 cho vòng 2</h4>
+      <p>−V<sub>DD</sub> + I<sub>D</sub>·R<sub>D</sub> + V<sub>DS</sub> + I<sub>S</sub>·R<sub>S</sub> = 0 ⇒ <span class="ans">V<sub>DS</sub> = V<sub>DD</sub> − I<sub>D</sub>(R<sub>D</sub> + R<sub>S</sub>)</span></p>
+    </div>
+    <h3>Ví dụ 4</h3>
+    <p>Cho mạch phân cực cầu phân áp dùng E-MOSFET như hình, có V<sub>DD</sub> = 24 V; E-MOSFET có V<sub>T</sub> = 5 V, k = 0,3 mA/V².</p>
+    <p>a) Với R<sub>D</sub> = 1,5 kΩ, R<sub>S</sub> = 680 Ω, R<sub>G1</sub> = 15 MΩ, R<sub>G2</sub> = 10 MΩ, xác định điểm tĩnh Q và các điện áp V<sub>S</sub>, V<sub>G</sub>, V<sub>D</sub>.<br>b) Chọn R<sub>D</sub>, R<sub>S</sub>, R<sub>G2</sub> để transistor hoạt động tại điểm tĩnh Q(15 mA; 6 V), biết R<sub>G2</sub> = 1,5·R<sub>G1</sub> và R<sub>G1</sub> = 10 MΩ.</p>
+    <div class="steps">
+      <h4>a) Mạch tương đương</h4>
+      <p>V<sub>GG</sub> = 24 × 10/(15 + 10) = 9,6 V ; R<sub>G</sub> = 15 × 10/(15 + 10) = 6 MΩ</p>
+      <h4>K2 vòng 1 và công thức I<sub>D</sub></h4>
+      <p>V<sub>GS</sub> = V<sub>GG</sub> − I<sub>D</sub>·R<sub>S</sub> = 9,6 − 0,68·I<sub>D</sub></p>
+      <p>I<sub>D</sub> = 0,3 × (9,6 − 0,68·I<sub>D</sub> − 5)² = 0,3 × (4,6 − 0,68·I<sub>D</sub>)²</p>
+      <p>⇒ I<sub>D1</sub> = 2,51 mA ; I<sub>D2</sub> = 18,23 mA</p>
+      <p>V<sub>GS1</sub> = 9,6 − 2,51 × 0,68 ≈ 7,89 V ≥ V<sub>T</sub> ⇒ nhận</p>
+      <p>V<sub>GS2</sub> = 9,6 − 18,23 × 0,68 ≈ −2,8 V &lt; V<sub>T</sub> ⇒ loại</p>
+      <h4>K2 vòng 2</h4>
+      <p>V<sub>DS</sub> = 24 − 2,51 × (1,5 + 0,68) ≈ 18,53 V ⇒ <span class="ans">Q(2,51 mA; 18,53 V)</span></p>
+      <p>V<sub>S</sub> = 2,51 × 0,68 ≈ <span class="ans">1,71 V</span> ; V<sub>G</sub> = V<sub>GG</sub> = <span class="ans">9,6 V</span> (do I<sub>G</sub> = 0) ; V<sub>D</sub> = 24 − 2,51 × 1,5 ≈ <span class="ans">20,24 V</span></p>
+      <h4>b) Chọn điện trở cho Q(15 mA; 6 V)</h4>
+      <p>R<sub>G2</sub> = 1,5 × 10 = <span class="ans">15 MΩ</span></p>
+      <p>V<sub>GG</sub> = 24 × 1,5·R<sub>G1</sub>/(R<sub>G1</sub> + 1,5·R<sub>G1</sub>) = 24 × 3/5 = 14,4 V</p>
+      <p>15 = 0,3 × (V<sub>GS</sub> − 5)² ⇒ V<sub>GS1</sub> = −2,07 V (loại) ; V<sub>GS2</sub> = 12,07 V (nhận, ≥ V<sub>T</sub>)</p>
+      <p>R<sub>S</sub> = (V<sub>GG</sub> − V<sub>GS</sub>)/I<sub>D</sub> = (14,4 − 12,07)/15 ≈ 0,155 kΩ = 155 Ω ⇒ <span class="ans">chọn R<sub>S</sub> = 150 Ω</span></p>
+      <p>R<sub>D</sub> = (V<sub>DD</sub> − V<sub>DS</sub>)/I<sub>D</sub> − R<sub>S</sub> = (24 − 6)/15 − 0,155 = 1,045 kΩ = 1 045 Ω ⇒ <span class="ans">chọn R<sub>D</sub> = 1 kΩ</span></p>
+    </div>
+    <div class="note"><strong>Kiểm tra lại:</strong> câu a: V<sub>D</sub> − V<sub>S</sub> = 20,24 − 1,71 = 18,53 V = V<sub>DS</sub>, và V<sub>G</sub> − V<sub>S</sub> = 9,6 − 1,71 = 7,89 V = V<sub>GS</sub>, khớp. Câu b với giá trị đã chọn: I<sub>D</sub> ≈ 15,2 mA, V<sub>DS</sub> ≈ 6,5 V, sát điểm Q yêu cầu.</div>
+    <div class="note"><strong>Mở rộng:</strong> công thức I<sub>D</sub> = k(V<sub>GS</sub> − V<sub>T</sub>)² đúng khi <strong>V<sub>DS</sub> ≥ V<sub>GS</sub> − V<sub>T</sub></strong>. Mạch hồi tiếp luôn đạt vì V<sub>DS</sub> = V<sub>GS</sub>. Ví dụ 4a đạt (18,53 ≥ 2,89 V); Ví dụ 4b thiếu một chút (6 V &lt; 7,07 V) nên mạch thật cho I<sub>D</sub> nhỏ hơn 15 mA một ít.</div>
+    <figure class="sim" id="simM">
+      <p class="sim-h">Thử ngay · Điểm Q của E-MOSFET</p>
+      <div class="simbox">
+        <svg viewBox="0 0 600 300" role="img" aria-labelledby="mTitle">
+          <title id="mTitle">Đồ thị I D theo V GS của E-MOSFET: đường cong là công thức, đường nét đứt là phương trình vòng 1, giao điểm là Q.</title>
+          <g id="mGrid"></g>
+          <path class="wave-in" id="mLine"/><path class="curve" id="mCurve"/>
+          <circle class="opdot" id="mDot" r="7"/><text class="b warm" id="mLab"></text>
+          <text class="b" x="10" y="20">I<tspan class="sub" dy="3">D</tspan><tspan dy="-3"> (mA)</tspan></text><text class="b" x="512" y="290">V<tspan class="sub" dy="3">GS</tspan><tspan dy="-3"> (V)</tspan></text>
+          <text class="s" x="100" y="24">đường liền: công thức MOSFET · nét đứt: vòng 1</text>
+        </svg>
+      </div>
+      <div class="controls"><button type="button" id="mFb" aria-pressed="false">Hồi tiếp (Ví dụ 3a)</button><button type="button" id="mDv" aria-pressed="true">Cầu phân áp (Ví dụ 4a)</button></div>
+      <div class="sl"><label for="mVdd">V<sub>DD</sub></label><input type="range" id="mVdd" min="8" max="30" step="1" value="24"><output id="mVddo" for="mVdd"></output></div>
+      <div class="sl"><label for="mRd">R<sub>D</sub></label><input type="range" id="mRd" min="100" max="3000" step="10" value="1500"><output id="mRdo" for="mRd"></output></div>
+      <div class="sl"><label for="mRs">R<sub>S</sub></label><input type="range" id="mRs" min="50" max="2000" step="10" value="680"><output id="mRso" for="mRs"></output></div>
+      <div class="sl"><label for="mG1">R<sub>G1</sub></label><input type="range" id="mG1" min="1" max="30" step="1" value="15"><output id="mG1o" for="mG1"></output></div>
+      <div class="sl"><label for="mG2">R<sub>G2</sub></label><input type="range" id="mG2" min="1" max="30" step="1" value="10"><output id="mG2o" for="mG2"></output></div>
+      <p class="live" id="mLive" aria-live="polite"></p>
+      <figcaption>V<sub>T</sub> = 5 V, k = 0,3 mA/V². Ở mạch cầu phân áp, giảm R<sub>G2</sub> tới khi V<sub>GG</sub> &lt; 5 V thì MOSFET tắt hẳn. Bấm hai nút để đổi mạch.</figcaption>
+    </figure>
+
+    <!-- 10 -->
+    <h2 id="tom-tat"><span class="num">10</span>Bảng tóm tắt</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Nội dung</th><th>Ghi nhớ, công thức</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td>FET</td><td>3 cực D (máng), G (cổng), S (nguồn); điều khiển bằng điện áp; 1 loại hạt dẫn; I<sub>G</sub> = 0, I<sub>D</sub> = I<sub>S</sub></td><td>2N5457 (JFET), IRFZ44N (E-MOSFET)</td></tr>
+          <tr><td>Phân loại</td><td>JFET · D-MOSFET (kênh có sẵn) · E-MOSFET (kênh cảm ứng), mỗi loại có kênh N, P</td><td>Vạch kênh liền: D; đứt: E</td></tr>
+          <tr><td>Mũi tên</td><td>Kênh N hướng vào, kênh P hướng ra</td><td>JFET: mũi tên ở G; MOSFET: ở đế SS</td></tr>
+          <tr><td>JFET</td><td>I<sub>D</sub> = I<sub>DSS</sub>(1 − V<sub>GS</sub>/V<sub>P</sub>)² · V<sub>P</sub> ≤ V<sub>GS</sub> ≤ 0</td><td>V<sub>GS</sub> = 0 → I<sub>D</sub> = I<sub>DSS</sub>; V<sub>GS</sub> = V<sub>P</sub> → I<sub>D</sub> = 0</td></tr>
+          <tr><td>Tự phân cực</td><td>V<sub>GS</sub> = −I<sub>D</sub>·R<sub>S</sub> · V<sub>DS</sub> = V<sub>DD</sub> − I<sub>D</sub>(R<sub>D</sub> + R<sub>S</sub>)</td><td>Q(3,06 mA; 13,12 V)</td></tr>
+          <tr><td>Chọn R (JFET)</td><td>R<sub>S</sub> = −V<sub>GS</sub>/I<sub>D</sub> · R<sub>D</sub> = (V<sub>DD</sub> − V<sub>DS</sub>)/I<sub>D</sub> − R<sub>S</sub></td><td>150 Ω, 680 Ω</td></tr>
+          <tr><td>E-MOSFET</td><td>I<sub>D</sub> = k(V<sub>GS</sub> − V<sub>T</sub>)² · V<sub>GS</sub> ≥ V<sub>T</sub> &gt; 0</td><td>k = 0,3 mA/V², V<sub>T</sub> = 5 V</td></tr>
+          <tr><td>Hồi tiếp</td><td>V<sub>GS</sub> = V<sub>DS</sub> = V<sub>DD</sub> − I<sub>D</sub>·R<sub>D</sub></td><td>Q(5,12 mA; 9,13 V)</td></tr>
+          <tr><td>Cầu phân áp</td><td>V<sub>GG</sub> = V<sub>DD</sub>·R<sub>G2</sub>/(R<sub>G1</sub> + R<sub>G2</sub>) · V<sub>GS</sub> = V<sub>GG</sub> − I<sub>D</sub>·R<sub>S</sub> · V<sub>DS</sub> = V<sub>DD</sub> − I<sub>D</sub>(R<sub>D</sub> + R<sub>S</sub>)</td><td>Q(2,51 mA; 18,53 V)</td></tr>
+          <tr><td>Chọn R (cầu phân áp)</td><td>R<sub>S</sub> = (V<sub>GG</sub> − V<sub>GS</sub>)/I<sub>D</sub> · R<sub>D</sub> = (V<sub>DD</sub> − V<sub>DS</sub>)/I<sub>D</sub> − R<sub>S</sub></td><td>150 Ω, 1 kΩ</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 11 -->
+    <h2 id="trac-nghiem"><span class="num">11</span>Trắc nghiệm ôn tập</h2>
+    <p>10 câu hỏi tóm tắt lý thuyết của chương. Chọn một đáp án để xem đúng sai và giải thích.</p>
+    <div class="quiz" id="quiz"></div>
+
+    <a class="back" href="/namnhat-dientucoban">← Về Điện tử Cơ bản (Năm nhất)</a>
+  </article>
+</div>
+<script src="/assets/posts.js?v=20261108d"></script>
+<script src="/assets/site.js?v=20261108d"></script>
+<script>
+/* Mô phỏng Chương 5 Điện tử cơ bản: kênh dẫn JFET, tự phân cực JFET, kênh cảm ứng E-MOSFET, phân cực E-MOSFET.
+   Đơn vị tính: V, mA, kΩ. */
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function fmt(x, d) {
+    var p = Math.pow(10, d == null ? 2 : d), r = Math.round(x * p) / p;
+    return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ",");
+  }
+  function ohm(r) { return r >= 1000 ? fmt(r / 1000) + " kΩ" : r + " Ω"; }
+  function attr(el, o) { Object.keys(o).forEach(function (k) { el.setAttribute(k, o[k]); }); return el; }
+  function add(g, tag, o, text) {
+    var el = attr(document.createElementNS(NS, tag), o);
+    if (text != null) el.textContent = text;
+    g.appendChild(el);
+  }
+  function clear(g) { while (g.firstChild) g.removeChild(g.firstChild); }
+  /* "V_GS" → V<sub>GS</sub> */
+  function html(s) { return s.replace(/([VIR])_([A-Z][A-Z0-9]*)/g, "$1<sub>$2</sub>"); }
+  function live(id, s) { $(id).innerHTML = html(s); }
+  function path(pts) {
+    return pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+  }
+  function sample(a, b, n, f) {
+    var out = [];
+    for (var i = 0; i <= n; i++) out.push(f(a + (b - a) * i / n));
+    return out;
+  }
+  function setFlow(el, level) {
+    el.classList.toggle("off", level <= 0.001);
+    if (level <= 0.001) return;
+    el.style.setProperty("--dur", clamp(1 / Math.sqrt(level), 0.4, 4).toFixed(2) + "s");
+    el.style.strokeWidth = String(clamp(2 + level * 4, 2, 6));
+  }
+  function bind(ids, draw) {
+    ids.forEach(function (id) { $(id).addEventListener("input", draw); });
+    draw();
+  }
+  /* Nghiệm nhỏ và lớn của a·x² + b·x + c = 0 */
+  function roots(a, b, c) {
+    var q = Math.sqrt(b * b - 4 * a * c);
+    return [(-b - q) / (2 * a), (-b + q) / (2 * a)];
+  }
+
+  /* 1. Kênh dẫn JFET (I_DSS = 8 mA, V_P = −6 V) */
+  function initChannel() {
+    var IDSS = 8, VP = 6;
+    function id(vgs, vds) {
+      var sat = VP + vgs;
+      if (sat <= 0) return 0;
+      if (vds >= sat) return IDSS * Math.pow(sat / VP, 2);
+      return IDSS * (2 * (sat / VP) * (vds / VP) - Math.pow(vds / VP, 2));
+    }
+    function px(v) { return 290 + v * 15; }
+    function py(i) { return 240 - i * 25; }
+    function curve(vgs) { return path(sample(0, 20, 100, function (v) { return [px(v), py(id(vgs, v))]; })); }
+    $("jCurve0").setAttribute("d", curve(0));
+    function draw() {
+      var vgs = +$("jVgs").value, vds = +$("jVds").value, i = id(vgs, vds), sat = VP + vgs;
+      $("jVgso").textContent = fmt(vgs, 1) + " V";
+      $("jVdso").textContent = fmt(vds, 1) + " V";
+      /* Nửa bề rộng kênh 54px; vùng nghèo rộng dần từ S (y = 210) lên D (y = 70) */
+      var half = 54, pinched = vds >= sat, off = sat <= 0.001;
+      var wS = off ? half : 4 + (half - 4) * -vgs / VP;
+      var wD = pinched ? half : 4 + (half - 4) * (vds - vgs) / VP;
+      var yPin = pinched && !off ? 78 + 60 * (vds - sat) / 20 : 70;
+      function side(x0, dir) {
+        return [[x0, 70], [x0 + dir * wD, 70], [x0 + dir * wD, yPin], [x0 + dir * wS, 210], [x0, 210]].join(" ");
+      }
+      $("jDepL").setAttribute("points", side(76, 1));
+      $("jDepR").setAttribute("points", side(184, -1));
+      setFlow($("jFlow"), i / IDSS);
+      $("jCurve").setAttribute("d", curve(vgs));
+      attr($("jDot"), { cx: px(vds), cy: py(i) });
+      var state = off ? "Ngưng dẫn" : pinched ? "Đã thắt kênh" : "Chưa thắt kênh";
+      $("jState").textContent = state;
+      live("jLive", off
+        ? "<span class=\"neg\">V_GS = V_P = −6 V</span>: vùng nghèo chiếm hết kênh dẫn, <b>I_D = 0</b> dù V_DS bằng bao nhiêu."
+        : "Thắt kênh khi V_DS = V_GS − V_P = " + fmt(sat, 1) + " V. Hiện V_DS = " + fmt(vds, 1) + " V: " +
+          (pinched
+            ? "<span class=\"ok\">vùng bão hoà</span>, I_D = 8 × (1 − " + fmt(-vgs, 1) + "/6)² = <b>" + fmt(i) + " mA</b>, tăng V_DS nữa I_D cũng không đổi."
+            : "<span class=\"neg\">chưa thắt kênh</span>, I_D = <b>" + fmt(i) + " mA</b> và còn tăng theo V_DS."));
+    }
+    bind(["jVgs", "jVds"], draw);
+  }
+
+  /* Khung đồ thị I_D – V_GS dùng chung cho hai mô phỏng tìm Q */
+  var BOX = { x0: 60, x1: 540, y0: 250, y1: 50 };
+  function plot(pre, v0, v1, imax, axisRight) {
+    function xs(v) { return BOX.x0 + (BOX.x1 - BOX.x0) * (v - v0) / (v1 - v0); }
+    function ys(i) { return BOX.y0 - (BOX.y0 - BOX.y1) * i / imax; }
+    var g = $(pre + "Grid"), step = v1 - v0 > 12 ? 5 : 1, i;
+    clear(g);
+    for (var v = Math.ceil(v0 / step) * step; v <= v1; v += step) {
+      add(g, "line", { "class": "grid", x1: xs(v), y1: BOX.y1, x2: xs(v), y2: BOX.y0 });
+      add(g, "text", { "class": "s", x: xs(v), y: BOX.y0 + 18, "text-anchor": "middle" }, fmt(v, 0));
+    }
+    for (i = 0; i <= 4; i++) {
+      var c = imax * i / 4;
+      add(g, "line", { "class": "grid", x1: BOX.x0, y1: ys(c), x2: BOX.x1, y2: ys(c) });
+      add(g, "text", { "class": "s", x: axisRight ? BOX.x1 + 8 : BOX.x0 - 8, y: ys(c) + 4, "text-anchor": axisRight ? "start" : "end" }, fmt(c, 1));
+    }
+    var ax = axisRight ? BOX.x1 : BOX.x0;
+    add(g, "path", { "class": "axis", d: "M" + ax + " " + BOX.y1 + " V" + BOX.y0 + " M" + BOX.x0 + " " + BOX.y0 + " H" + BOX.x1 });
+    return { x: xs, y: ys };
+  }
+  function putQ(pre, p, vgs, id, vds) {
+    var x = p.x(vgs), y = p.y(id), lab = $(pre + "Lab");
+    attr($(pre + "Dot"), { cx: x, cy: y });
+    lab.textContent = "Q(" + fmt(id) + " mA; " + fmt(vds) + " V)";
+    attr(lab, { x: clamp(x + 12, BOX.x0 + 4, BOX.x1 - 160), y: clamp(y - 12, BOX.y1 + 14, BOX.y0 - 10) });
+  }
+
+  /* 2. Mạch tự phân cực JFET */
+  function initSelf() {
+    function draw() {
+      var idss = +$("sIdss").value, vp = +$("sVp").value, rs = +$("sRs").value / 1000;
+      var rd = +$("sRd").value / 1000, vdd = +$("sVdd").value, P = -vp;
+      $("sIdsso").textContent = idss + " mA";
+      $("sVpo").textContent = fmt(vp, 1) + " V";
+      $("sRso").textContent = ohm(+$("sRs").value);
+      $("sRdo").textContent = ohm(+$("sRd").value);
+      $("sVddo").textContent = vdd + " V";
+      var r = roots(rs * rs / (P * P), -(2 * rs / P + 1 / idss), 1);
+      var id = r[0], vgs = -id * rs, vds = vdd - id * (rd + rs);
+      var p = plot("s", vp, 0, idss, true);
+      $("sCurve").setAttribute("d", path(sample(vp, 0, 60, function (v) { return [p.x(v), p.y(idss * Math.pow(1 - v / vp, 2))]; })));
+      var iEnd = Math.min(idss, P / rs);
+      $("sLine").setAttribute("d", path([[p.x(0), p.y(0)], [p.x(-iEnd * rs), p.y(iEnd)]]));
+      putQ("s", p, vgs, id, vds);
+      var s = "Hai nghiệm: I_D1 = " + fmt(r[0]) + " mA (V_GS1 = " + fmt(vgs) + " V, nhận) và I_D2 = " + fmt(r[1]) + " mA (V_GS2 = " + fmt(-r[1] * rs) + " V &lt; V_P, loại). " +
+        "V_DS = " + vdd + " − " + fmt(id) + " × " + fmt(rd + rs) + " = <b>" + fmt(vds) + " V</b>. ";
+      if (vds <= 0) s += "<span class=\"neg\">V_DS âm là vô lý</span>: R_D quá lớn, mạch không thể chạy ở dòng này.";
+      else if (vds < vgs - vp) s += "<span class=\"neg\">V_DS &lt; V_GS − V_P = " + fmt(vgs - vp) + " V</span>: JFET chưa thắt kênh, dòng thật nhỏ hơn kết quả tính.";
+      else s += "<span class=\"ok\">V_DS ≥ V_GS − V_P = " + fmt(vgs - vp) + " V</span>: đúng vùng bão hoà.";
+      live("sLive", s);
+    }
+    bind(["sIdss", "sVp", "sRs", "sRd", "sVdd"], draw);
+  }
+
+  /* 3. Kênh cảm ứng của E-MOSFET (k = 0,3 mA/V²) */
+  var K = 0.3, VT = 5;
+  function initInduced() {
+    var VMAX = 12;
+    function draw() {
+      var v = +$("eVgs").value, vt = +$("eVt").value, on = v >= vt;
+      var imax = K * Math.pow(VMAX - vt, 2), i = on ? K * Math.pow(v - vt, 2) : 0;
+      function px(x) { return 330 + x * 250 / VMAX; }
+      function py(y) { return 220 - y * 150 / imax; }
+      $("eVgso").textContent = fmt(v, 1) + " V";
+      $("eVto").textContent = fmt(vt, 1) + " V";
+      $("eCh").setAttribute("height", on ? fmtPx(3 + 17 * (v - vt) / (VMAX - vt)) : 0);
+      var g = $("eDots"), n = on ? 0 : Math.round(8 * v / vt);
+      clear(g);
+      for (var k = 0; k < n; k++) add(g, "circle", { "class": "el", cx: 108 + k * 12, cy: 108, r: 3.5 });
+      setFlow($("eFlow"), i / imax);
+      attr($("eVtl"), { x1: px(vt), x2: px(vt) });
+      $("eVtt").setAttribute("x", px(vt));
+      $("eCurve").setAttribute("d", path([[px(0), py(0)]].concat(sample(vt, VMAX, 50, function (x) { return [px(x), py(K * Math.pow(x - vt, 2))]; }))));
+      attr($("eDot"), { cx: px(v), cy: py(i) });
+      $("eState").textContent = on ? "Có kênh dẫn" : "Chưa có kênh";
+      live("eLive", on
+        ? "<span class=\"ok\">V_GS ≥ V_T</span>: có kênh dẫn, I_D = 0,3 × (" + fmt(v, 1) + " − " + fmt(vt, 1) + ")² = <b>" + fmt(i) + " mA</b>."
+        : "<span class=\"neg\">V_GS &lt; V_T</span>: electron tụ về chưa đủ, chưa có kênh, <b>I_D = 0</b>.");
+    }
+    function fmtPx(x) { return x.toFixed(1); }
+    bind(["eVgs", "eVt"], draw);
+  }
+
+  /* 4. Phân cực E-MOSFET: hồi tiếp hoặc cầu phân áp. Cả hai đều có dạng V_GS = E − I_D·R */
+  function initMos() {
+    var isFeedback = false;
+    function draw() {
+      var vdd = +$("mVdd").value, rd = +$("mRd").value / 1000, rs = +$("mRs").value / 1000;
+      var g1 = +$("mG1").value, g2 = +$("mG2").value;
+      $("mVddo").textContent = vdd + " V";
+      $("mRdo").textContent = ohm(+$("mRd").value);
+      $("mRso").textContent = isFeedback ? "–" : ohm(+$("mRs").value);
+      $("mG1o").textContent = isFeedback ? "–" : g1 + " MΩ";
+      $("mG2o").textContent = isFeedback ? "–" : g2 + " MΩ";
+      var E = isFeedback ? vdd : vdd * g2 / (g1 + g2), R = isFeedback ? rd : rs;
+      var rTot = isFeedback ? rd : rd + rs, on = E > VT;
+      var head = isFeedback ? "V_GS = V_DD − I_D·R_D. " : "V_GG = " + vdd + " × " + g2 + "/" + (g1 + g2) + " = <b>" + fmt(E) + " V</b>. ";
+      var r = on ? roots(R * R, -(2 * (E - VT) * R + 1 / K), (E - VT) * (E - VT)) : [0, 0];
+      var id = r[0], vgs = E - id * R, vds = vdd - id * rTot;
+      var vmax = Math.max(10, Math.ceil(E / 5) * 5), imax = Math.max(4, Math.ceil(id * 2 / 4) * 4);
+      var p = plot("m", 0, vmax, imax, false);
+      var vTop = Math.min(vmax, VT + Math.sqrt(imax / K));
+      $("mCurve").setAttribute("d", path([[p.x(0), p.y(0)]].concat(sample(VT, vTop, 50, function (v) { return [p.x(v), p.y(K * Math.pow(v - VT, 2))]; }))));
+      var iEnd = Math.min(imax, E / R);
+      $("mLine").setAttribute("d", path([[p.x(E), p.y(0)], [p.x(E - iEnd * R), p.y(iEnd)]]));
+      putQ("m", p, vgs, id, vds);
+      if (!on) {
+        live("mLive", head + "<span class=\"neg\">V_GG ≤ V_T = 5 V</span>: MOSFET ngưng dẫn, I_D = 0, V_DS = V_DD.");
+        return;
+      }
+      var s = head + "Hai nghiệm: I_D1 = " + fmt(r[0]) + " mA (V_GS1 = " + fmt(vgs) + " V ≥ V_T, nhận) và I_D2 = " + fmt(r[1]) + " mA (V_GS2 = " + fmt(E - r[1] * R) + " V &lt; V_T, loại). V_DS = <b>" + fmt(vds) + " V</b>. ";
+      if (vds <= 0) s += "<span class=\"neg\">V_DS âm là vô lý</span>: R_D quá lớn cho dòng này.";
+      else if (vds < vgs - VT) s += "<span class=\"neg\">V_DS &lt; V_GS − V_T</span>: ngoài vùng bão hoà, dòng thật nhỏ hơn kết quả tính.";
+      else s += "<span class=\"ok\">V_DS ≥ V_GS − V_T</span>: đúng vùng bão hoà.";
+      live("mLive", s);
+    }
+    function setMode(feedback) {
+      isFeedback = feedback;
+      $("mFb").setAttribute("aria-pressed", String(feedback));
+      $("mDv").setAttribute("aria-pressed", String(!feedback));
+      ["mRs", "mG1", "mG2"].forEach(function (id) { $(id).disabled = feedback; });
+      var preset = feedback ? { mVdd: 12, mRd: 560 } : { mVdd: 24, mRd: 1500, mRs: 680, mG1: 15, mG2: 10 };
+      Object.keys(preset).forEach(function (id) { $(id).value = preset[id]; });
+      draw();
+    }
+    $("mFb").addEventListener("click", function () { setMode(true); });
+    $("mDv").addEventListener("click", function () { setMode(false); });
+    bind(["mVdd", "mRd", "mRs", "mG1", "mG2"], draw);
+  }
+
+  initChannel();
+  initSelf();
+  initInduced();
+  initMos();
+})();
+</script>
+<script>
+window.CT_QUIZ = [
+  { q: "FET khác BJT ở điểm cơ bản nào?",
+    opts: ["FET điều khiển bằng dòng điện, dùng 2 loại hạt dẫn", "FET điều khiển bằng điện áp, chỉ dùng 1 loại hạt dẫn", "FET có 2 cực, BJT có 3 cực", "FET chỉ dùng được với điện xoay chiều"], a: 1,
+    why: "FET điều khiển dòng I<sub>D</sub> bằng điện áp V<sub>GS</sub> và chỉ dùng 1 loại hạt dẫn (electron hoặc lỗ trống). Điều khiển bằng dòng với 2 loại hạt dẫn là BJT. FET cũng có 3 cực (D, G, S) và được phân cực bằng nguồn một chiều." },
+  { q: "Ba cực D, G, S của FET lần lượt là:",
+    opts: ["Cực cổng, cực nguồn, cực máng", "Cực nguồn, cực cổng, cực máng", "Cực máng, cực cổng, cực nguồn", "Cực thu, cực nền, cực phát"], a: 2,
+    why: "D – Drain là cực máng, G – Gate là cực cổng (điều khiển), S – Source là cực nguồn. Cực thu, nền, phát (C, B, E) là của BJT; hai phương án còn lại xếp sai thứ tự." },
+  { q: "Trong ký hiệu JFET kênh N, mũi tên ở cực G:",
+    opts: ["Hướng ra khỏi kênh", "Không có mũi tên", "Nằm ở cực S, hướng ra", "Hướng vào kênh"], a: 3,
+    why: "Mũi tên chỉ từ P sang N. JFET kênh N có cực G là bán dẫn P, kênh là N nên mũi tên hướng vào. Hướng ra là kênh P; mũi tên ở cực E hướng ra là BJT loại NPN." },
+  { q: "JFET kênh N có V<sub>GS</sub> = 0. Khi tăng V<sub>DS</sub> vượt quá |V<sub>P</sub>| (chưa tới mức đánh thủng) thì dòng I<sub>D</sub>:",
+    opts: ["Giữ gần như không đổi, bằng I<sub>DSS</sub>", "Tăng tỉ lệ thuận với V<sub>DS</sub>", "Giảm về 0", "Đổi chiều"], a: 0,
+    why: "Khi V<sub>DS</sub> vượt |V<sub>P</sub>|, kênh đã thắt: kênh khó dẫn hơn nhưng lực hút từ nguồn cũng mạnh hơn, hai tác động bù nhau nên I<sub>D</sub> giữ ở I<sub>DSS</sub>. I<sub>D</sub> chỉ tăng theo V<sub>DS</sub> khi chưa thắt kênh; I<sub>D</sub> = 0 là khi V<sub>GS</sub> = V<sub>P</sub>." },
+  { q: "JFET có I<sub>DSS</sub> = 12 mA, V<sub>P</sub> = −4 V, làm việc ở vùng bão hoà với V<sub>GS</sub> = −2 V. Dòng I<sub>D</sub> bằng:",
+    opts: ["6 mA", "3 mA", "27 mA", "12 mA"], a: 1,
+    why: "I<sub>D</sub> = 12 × (1 − (−2)/(−4))² = 12 × 0,5² = 3 mA. 6 mA là quên bình phương; 27 mA là nhầm dấu thành (1 + 0,5)²; 12 mA là trường hợp V<sub>GS</sub> = 0." },
+  { q: "Giải phương trình bậc 2 của mạch tự phân cực JFET có V<sub>P</sub> = −6 V được V<sub>GS1</sub> = −2,3 V và V<sub>GS2</sub> = −15,7 V. Ta chọn:",
+    opts: ["V<sub>GS2</sub> vì có trị số lớn hơn", "Cả hai đều đúng", "V<sub>GS1</sub> vì thoả V<sub>P</sub> ≤ V<sub>GS</sub> ≤ 0", "Loại cả hai vì đều âm"], a: 2,
+    why: "JFET kênh N làm việc với V<sub>P</sub> ≤ V<sub>GS</sub> ≤ 0, ở đây là −6 V ≤ V<sub>GS</sub> ≤ 0, nên chỉ nhận −2,3 V. Ở −15,7 V thì JFET đã tắt hẳn. V<sub>GS</sub> âm là bình thường với JFET kênh N, không phải lý do để loại." },
+  { q: "Trong mạch tự phân cực JFET, vì sao cực G ở 0 V mà V<sub>GS</sub> lại âm?",
+    opts: ["Vì R<sub>G</sub> sụt áp rất lớn", "Vì có thêm nguồn âm nối vào cực G", "Vì V<sub>DD</sub> là nguồn âm", "Vì dòng I<sub>S</sub> qua R<sub>S</sub> làm điện áp cực S dương"], a: 3,
+    why: "V<sub>S</sub> = I<sub>S</sub>·R<sub>S</sub> > 0 còn V<sub>G</sub> = 0 nên V<sub>GS</sub> = V<sub>G</sub> − V<sub>S</sub> = −I<sub>D</sub>·R<sub>S</sub> &lt; 0. R<sub>G</sub> không sụt áp vì I<sub>G</sub> = 0; mạch chỉ dùng một nguồn V<sub>DD</sub> dương nên mới gọi là tự phân cực." },
+  { q: "Trong ký hiệu MOSFET, vạch kênh vẽ đứt nét cho biết đó là:",
+    opts: ["E-MOSFET, kênh chưa có sẵn", "D-MOSFET, kênh có sẵn", "JFET kênh P", "MOSFET bị hỏng"], a: 0,
+    why: "Nét đứt nghĩa là bình thường chưa có kênh dẫn nối D với S, phải có V<sub>GS</sub> ≥ V<sub>T</sub> thì kênh mới hình thành: E-MOSFET (kênh cảm ứng). D-MOSFET có kênh sẵn nên vẽ liền nét; JFET không có khe cách điện ở cực G." },
+  { q: "E-MOSFET kênh N có V<sub>T</sub> = 5 V, k = 0,3 mA/V². Khi V<sub>GS</sub> = 3 V thì I<sub>D</sub> bằng:",
+    opts: ["1,2 mA", "0", "2,7 mA", "−0,6 mA"], a: 1,
+    why: "V<sub>GS</sub> = 3 V &lt; V<sub>T</sub> = 5 V nên chưa có kênh dẫn, I<sub>D</sub> = 0. 1,2 mA là thế số vào công thức mà quên điều kiện V<sub>GS</sub> ≥ V<sub>T</sub>; 2,7 mA là lấy 0,3 × 3²; −0,6 mA là quên bình phương." },
+  { q: "Trong mạch phân cực hồi tiếp của E-MOSFET (R<sub>G</sub> nối từ D về G, cực S nối mass), quan hệ nào đúng?",
+    opts: ["V<sub>GS</sub> = −I<sub>D</sub>·R<sub>D</sub>", "V<sub>GS</sub> = 0", "V<sub>DS</sub> = V<sub>GS</sub>", "V<sub>DS</sub> = V<sub>DD</sub>"], a: 2,
+    why: "I<sub>G</sub> = 0 nên R<sub>G</sub> không sụt áp, cực G cùng điện áp với cực D, suy ra V<sub>GS</sub> = V<sub>DS</sub> = V<sub>DD</sub> − I<sub>D</sub>·R<sub>D</sub>. V<sub>GS</sub> = −I<sub>D</sub>·R<sub>S</sub> là của mạch tự phân cực JFET; V<sub>DS</sub> = V<sub>DD</sub> chỉ xảy ra khi I<sub>D</sub> = 0." }
+];
+</script>
+<script src="/assets/quiz.js?v=3"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

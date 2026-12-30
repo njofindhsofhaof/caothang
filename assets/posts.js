@@ -312,6 +312,16 @@ window.CT_POSTS = [
   {
     section: "hoctap",
     parent: "/namnhat-dientucoban",
+    title: "Chương 5: Transistor hiệu ứng trường FET",
+    desc: "FET là gì, khác BJT ở đâu; cấu tạo, ký hiệu JFET, D-MOSFET, E-MOSFET; thắt kênh, I_DSS, V_P, V_T; mạch tự phân cực JFET, phân cực hồi tiếp và cầu phân áp E-MOSFET, 4 ví dụ giải từng bước.",
+    short: "JFET, MOSFET: ký hiệu, thắt kênh, tìm điểm Q và chọn R_D, R_S.",
+    date: "2026-12-30",
+    href: "/dientucoban-chuong5",
+    order: 5
+  },
+  {
+    section: "hoctap",
+    parent: "/namnhat-dientucoban",
     title: "Chương 4: Transistor lưỡng cực BJT",
     desc: "Cấu tạo PNP, NPN, ký hiệu, nguyên lý hoạt động và I_C = β·I_B, ba vùng ngưng dẫn – khuếch đại – bão hoà, mạch phân cực cố định, đường tải tĩnh DCLL, xác định điểm Q và chọn R_B, R_C, R_E; có mô phỏng và trắc nghiệm.",
     short: "Transistor BJT, ba vùng làm việc, đường tải tĩnh và điểm Q.",
