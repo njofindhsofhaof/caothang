@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề ôn thi Đo lường điện · Thông tin học tập - Ôn tập ngành Điện Điện Tử</title>
+<meta name="description" content="Đề ôn thi môn Đo lường điện: sai số và chọn tầm đo, ampe kế dùng Shunt vạn năng, vôn kế dùng điện trở phụ vạn năng, độ nhạy. Có lời giải từng bước.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DDT26C Cao Thắng">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đề ôn thi Đo lường điện">
+<meta property="og:description" content="Đề ôn thi môn Đo lường điện: sai số và chọn tầm đo, ampe kế dùng Shunt vạn năng, vôn kế dùng điện trở phụ vạn năng, độ nhạy. Có lời giải từng bước.">
+<meta property="og:url" content="https://caothang-gray.vercel.app/onthidoluongdien">
+<link rel="canonical" href="https://caothang-gray.vercel.app/onthidoluongdien">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://caothang-gray.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261108d">
+<link rel="stylesheet" href="/assets/kirchhoff.css?v=2">
+<link rel="stylesheet" href="/assets/phanap.css?v=2">
+<link rel="stylesheet" href="/assets/saiso.css">
+<style>
+.ss-prob figure{margin:10px 0 6px;padding:10px 8px 6px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;}
+.il{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.il .wire{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;}
+.il .thin{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;}
+.il .src{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .ah{fill:var(--accent);}
+.il .arr{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;}
+.il text{fill:var(--ink);}
+.il .b{font-weight:600;font-size:14px;}
+.il .ac{fill:var(--accent);}
+.il .pm{font-weight:600;font-size:14px;text-anchor:middle;}
+.il .sub{font-size:10px;}
+.il .node{fill:var(--ink);stroke:var(--surface-2);stroke-width:2;}
+.ss-prob .kh-sol{margin-top:10px;}
+.ss-list .ss-prob{margin-bottom:18px;}
+.ss-steps figure{margin:8px 0;}
+.il .mtr{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .sw{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.il .ct{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.il .arr-ac{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.ss-prob figcaption{font-size:13px;color:var(--ink-soft);text-align:center;margin-top:4px;}
+</style>
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rH" viewBox="0 0 40 16"><path d="M0 8 l5 -6 l6 12 l6 -12 l6 12 l6 -12 l6 12 l5 -6" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/></symbol>
+  <symbol id="rV" viewBox="0 0 16 40"><path d="M8 0 l-6 5 l12 6 l-12 6 l12 6 l-12 6 l12 6 l-6 5" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/></symbol>
+  <symbol id="lH" viewBox="0 0 40 16"><path d="M0 13 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round"/></symbol>
+</svg>
+<div class="wrap">
+  <header>
+    <h1>Đề ôn thi môn Đo lường điện</h1>
+    <div class="headright">
+      <a href="mailto:caothang.cdddt26c@gmail.com" class="feedbacklink">Contact: caothang.cdddt26c@gmail.com</a>
+      <a href="https://www.tiktok.com/@ckcddt26c" class="feedbacklink" target="_blank" rel="noopener">Tiktok: @ckcddt26c</a>
+    </div>
+  </header>
+  <nav class="menu" id="siteNav" aria-label="Menu chính">
+    <a href="/">Trang chủ</a>
+    <a href="/hoctap">Học tập</a>
+    <a href="/ontap">Ôn tập</a>
+    <a href="/duan">Dự án</a>
+    <a href="/hoatdong">Hoạt động</a>
+    <a href="/event">Bài viết</a>
+    <a href="/diemdanh">Điểm danh</a>
+  </nav>
+  <div class="backbar">
+    <a class="backlink" href="/doluongdien">&larr; Đo Lường Điện</a>
+  </div>
+  <p class="kh-intro">3 câu tự luận: sai số và chọn tầm đo, ampe kế mở rộng tầm đo bằng Shunt vạn năng, vôn kế mở rộng tầm đo bằng điện trở phụ vạn năng. Làm ra giấy trước, rồi bấm <strong>Xem đáp án</strong> để so từng bước.</p>
+  <p class="kh-intro"><strong>FSD</strong> (Full Scale Deflection): độ lệch tối đa của kim. Kim lệch 30% FSD nghĩa là giá trị đo bằng 30% tầm đo.</p>
+<main>
+<section class="ss-list" aria-label="Đề ôn thi">
+
+<article class="kh-prob pa-prob ss-prob" id="de1c1">
+<div class="kh-head"><span class="kh-num">Câu 1 · 1,5 điểm</span><h3 class="kh-ask">Sai số và chọn tầm đo</h3></div>
+<p class="ss-ask">Một vôn kế có cấp chính xác 1,0 với hai tầm đo 50 V và 250 V. Dùng vôn kế này để đo một điện áp khoảng 40 V.</p>
+<ul class="pa-asks"><li>a. Tính sai số tuyệt đối lớn nhất ΔU<sub>max</sub> của vôn kế ở mỗi tầm đo.</li><li>b. Tính sai số tương đối lớn nhất δ<sub>U</sub> của kết quả đo 40 V ở mỗi tầm đo.</li><li>c. Nên chọn tầm đo nào? Giải thích.</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<h4>a. Sai số tuyệt đối lớn nhất</h4>
+<p>ΔU<sub>max</sub> = cấp chính xác (%) × tầm đo</p>
+<p>Tầm 50 V: ΔU<sub>max</sub> = 1% × 50 = <span class="ans">0,5 V</span></p>
+<p>Tầm 250 V: ΔU<sub>max</sub> = 1% × 250 = <span class="ans">2,5 V</span></p>
+<h4>b. Sai số tương đối lớn nhất khi đo 40 V</h4>
+<p>Tầm 50 V: δ<sub>U</sub> = <span class="frac"><span>ΔU<sub>max</sub></span><span>U</span></span> × 100% = <span class="frac"><span>0,5</span><span>40</span></span> × 100% = <span class="ans">1,25%</span></p>
+<p>Tầm 250 V: δ<sub>U</sub> = <span class="frac"><span>2,5</span><span>40</span></span> × 100% = <span class="ans">6,25%</span></p>
+<h4>c. Chọn tầm đo</h4>
+<p><span class="ans">Chọn tầm 50 V</span>: 40 V vẫn nằm trong tầm đo và sai số chỉ 1,25%, nhỏ hơn 5 lần so với tầm 250 V. Ở tầm 50 V kim lệch 40/50 = 80% thang; ở tầm 250 V kim chỉ lệch 40/250 = 16% thang. Nên chọn tầm nhỏ nhất mà vẫn lớn hơn giá trị cần đo.</p>
+</div></details>
+</article>
+
+<article class="kh-prob pa-prob ss-prob" id="de1c2">
+<div class="kh-head"><span class="kh-num">Câu 2 · 3,0 điểm</span><h3 class="kh-ask">Ampe kế dùng Shunt vạn năng</h3></div>
+<p class="ss-ask">Một ampe kế DC dùng cơ cấu đo từ điện có R<sub>g</sub> = 2,7 kΩ; I<sub>gm</sub> = 100 µA, mở rộng tầm đo bằng mạch Shunt vạn năng như hình với 3 tầm đo: tầm A (I<sub>A</sub> = 1 mA), tầm B (I<sub>B</sub> = 10 mA), tầm C (I<sub>C</sub> = 50 mA).</p>
+<figure>
+<svg class="il" viewBox="0 0 600 240" role="img" aria-label="Mạch Shunt vạn năng: R1, R2, R3 nối tiếp, cả chuỗi song song với cơ cấu; các điểm A, B, C lấy ra từ chuỗi, khoá S chọn thang đo">
+<path class="wire" d="M30 140 H140 M180 140 H290 M330 140 H400 M440 140 H480 M100 140 V60 H200 M240 60 H300 M340 60 H480 V140 M480 140 V165 H522 M360 140 V190 H522 M230 140 V215 H522"/>
+<use href="#rH" x="140" y="132" width="40" height="16"/><use href="#rH" x="290" y="132" width="40" height="16"/><use href="#rH" x="400" y="132" width="40" height="16"/><use href="#rH" x="200" y="52" width="40" height="16"/>
+<circle class="mtr" cx="320" cy="60" r="20"/><text class="b" x="313" y="65">G</text>
+<g class="node"><circle cx="100" cy="140" r="4"/><circle cx="230" cy="140" r="4"/><circle cx="360" cy="140" r="4"/><circle cx="480" cy="140" r="4"/></g>
+<line class="sw" x1="575" y1="190" x2="534" y2="168"/>
+<circle class="ct" cx="526" cy="165" r="4"/><circle class="ct" cx="526" cy="190" r="4"/><circle class="ct" cx="526" cy="215" r="4"/><circle class="ct" cx="575" cy="190" r="4"/>
+<g class="b"><text x="540" y="160">A</text><text x="540" y="208">B</text><text x="540" y="232">C</text><text x="578" y="178">S</text>
+<text x="150" y="124">R<tspan class="sub" dy="3">1</tspan></text><text x="300" y="124">R<tspan class="sub" dy="3">2</tspan></text><text x="410" y="124">R<tspan class="sub" dy="3">3</tspan></text><text x="208" y="44">R<tspan class="sub" dy="3">g</tspan></text></g>
+<path class="arr-ac" d="M246 52 H284 M276 46 L284 52 L276 58"/><text class="b ac" x="258" y="42">I<tspan class="sub" dy="3">g</tspan></text><path class="arr-ac" d="M40 132 H80 M72 126 L80 132 L72 138"/><text class="b ac" x="52" y="122">I</text><path class="arr-ac" d="M104 158 H134 M126 152 L134 158 L126 164"/><text class="b ac" x="112" y="178">I<tspan class="sub" dy="3">s</tspan></text>
+</svg>
+<figcaption>Mạch đo dòng điện mở rộng tầm đo dùng điện trở Shunt vạn năng</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Tính tổng điện trở R1 + R2 + R3.</li><li>b. Tính giá trị từng điện trở R1, R2, R3.</li><li>c. Ở tầm đo B, kim lệch 30% FSD. Tính dòng điện cần đo và dòng điện qua cơ cấu đo.</li><li>d. Giữ nguyên dòng điện cần đo ở câu c, nếu chuyển sang tầm A và tầm C thì kim lệch bao nhiêu phần trăm FSD? Nhận xét và cho biết nên dùng tầm đo nào.</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<h4>a. Tổng điện trở (khóa S ở A)</h4>
+<p>Cả ba điện trở làm Shunt, song song với R<sub>g</sub>. Đổi: I<sub>gm</sub> = 100 µA = 0,1 mA.</p>
+<p>R1 + R2 + R3 = <span class="frac"><span>I<sub>gm</sub> · R<sub>g</sub></span><span>I<sub>A</sub> − I<sub>gm</sub></span></span> = <span class="frac"><span>0,1 × 2700</span><span>1 − 0,1</span></span> = <span class="ans">300 Ω</span></p>
+<h4>b. Từng điện trở</h4>
+<p>Tầm B: Shunt là R1 + R2, còn R3 nối tiếp với R<sub>g</sub>. Hai nhánh cùng điện áp:</p>
+<p>(I<sub>B</sub> − I<sub>gm</sub>)(R1 + R2) = I<sub>gm</sub>(R<sub>g</sub> + R3)</p>
+<p>Cộng I<sub>gm</sub>(R1 + R2) vào hai vế: I<sub>B</sub> (R1 + R2) = I<sub>gm</sub>(R<sub>g</sub> + R1 + R2 + R3) = 0,1 mA × (2700 + 300) Ω = 300 mV</p>
+<p>R1 + R2 = <span class="frac"><span>300 mV</span><span>10 mA</span></span> = 30 Ω</p>
+<p>Tầm C, làm tương tự với Shunt là R1: R1 = <span class="frac"><span>300 mV</span><span>50 mA</span></span> = <span class="ans">6 Ω</span></p>
+<p>R2 = 30 − 6 = <span class="ans">24 Ω</span></p>
+<p>R3 = 300 − 30 = <span class="ans">270 Ω</span></p>
+<p>Kiểm tra tầm C: Shunt có 49,9 mA × 6 Ω = 299,4 mV; nhánh cơ cấu có 0,1 mA × (2700 + 24 + 270) Ω = 299,4 mV ✓</p>
+<h4>c. Tầm B, kim lệch 30% FSD</h4>
+<p>Dòng cần đo: I = 30% × 10 mA = <span class="ans">3 mA</span></p>
+<p>Dòng qua cơ cấu: I<sub>g</sub> = 30% × 100 µA = <span class="ans">30 µA</span></p>
+<h4>d. Chuyển tầm, vẫn đo 3 mA</h4>
+<p>Tầm A: <span class="frac"><span>3</span><span>1</span></span> × 100% = <span class="ans">300% FSD</span>, kim vượt quá thang. Dòng qua cơ cấu là 300 µA, gấp 3 lần I<sub>gm</sub>, có thể làm hỏng cơ cấu.</p>
+<p>Tầm C: <span class="frac"><span>3</span><span>50</span></span> × 100% = <span class="ans">6% FSD</span>, kim lệch quá ít nên khó đọc và sai số lớn.</p>
+<p>Nhận xét: <span class="ans">nên dùng tầm B (10 mA)</span>, là tầm nhỏ nhất vẫn lớn hơn 3 mA, kim lệch 30% FSD.</p>
+</div></details>
+</article>
+
+<article class="kh-prob pa-prob ss-prob" id="de1c3">
+<div class="kh-head"><span class="kh-num">Câu 3 · 2,5 điểm</span><h3 class="kh-ask">Vôn kế dùng điện trở phụ vạn năng</h3></div>
+<p class="ss-ask">Một vôn kế DC dùng cơ cấu đo từ điện có I<sub>gm</sub> = 40 µA, R<sub>g</sub> = 2,5 kΩ, mắc mạch điện trở phụ vạn năng như hình với R1 = 247,5 kΩ; R2 = 1 MΩ; R3 = 3,75 MΩ.</p>
+<figure>
+<svg class="il" viewBox="0 0 600 220" role="img" aria-label="Mạch điện trở phụ vạn năng: Rg, G, R1, R2, R3 nối tiếp; điểm A sau R1, B sau R2, C sau R3; khoá S chọn thang">
+<path class="wire" d="M40 190 V80 H70 M110 80 H150 M190 80 H220 M260 80 H290 M330 80 H360 M400 80 H415 M275 80 V110 H452 M345 80 V135 H452 M415 80 V160 H452 M510 135 H540 V190"/>
+<use href="#rH" x="70" y="72" width="40" height="16"/><use href="#rH" x="220" y="72" width="40" height="16"/><use href="#rH" x="290" y="72" width="40" height="16"/><use href="#rH" x="360" y="72" width="40" height="16"/>
+<circle class="mtr" cx="170" cy="80" r="20"/><text class="b" x="163" y="85">G</text>
+<g class="node"><circle cx="275" cy="80" r="4"/><circle cx="345" cy="80" r="4"/><circle cx="415" cy="80" r="4"/></g>
+<line class="sw" x1="510" y1="135" x2="466" y2="112"/>
+<circle class="ct" cx="458" cy="110" r="4"/><circle class="ct" cx="458" cy="135" r="4"/><circle class="ct" cx="458" cy="160" r="4"/><circle class="ct" cx="510" cy="135" r="4"/>
+<circle class="ct" cx="40" cy="190" r="5"/><circle class="ct" cx="540" cy="190" r="5"/><line class="dash" x1="52" y1="190" x2="528" y2="190"/><text class="b" x="285" y="184">U</text>
+<g class="b"><text x="470" y="104">A</text><text x="470" y="152">B</text><text x="470" y="176">C</text><text x="516" y="124">S</text>
+<text x="78" y="62">R<tspan class="sub" dy="3">g</tspan></text><text x="228" y="62">R<tspan class="sub" dy="3">1</tspan></text><text x="298" y="62">R<tspan class="sub" dy="3">2</tspan></text><text x="368" y="62">R<tspan class="sub" dy="3">3</tspan></text></g>
+<path class="arr-ac" d="M114 72 H144 M136 66 L144 72 L136 78"/><text class="b ac" x="122" y="62">I<tspan class="sub" dy="3">g</tspan></text>
+</svg>
+<figcaption>Mạch đo điện áp mở rộng tầm đo dùng điện trở phụ vạn năng</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Xác định tầm đo U<sub>A</sub> khi khóa S ở vị trí A.</li><li>b. Xác định các tầm đo U<sub>B</sub>, U<sub>C</sub> khi khóa S ở vị trí B và C.</li><li>c. Chọn tầm đo thích hợp để đo điện áp 36 V. Ở tầm đo đó, kim lệch bao nhiêu phần trăm FSD?</li><li>d. Tính độ nhạy của vôn kế (Ω/V) và tổng trở vào của vôn kế ở tầm đo C.</li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; lời giải chi tiết</summary><div class="ss-steps">
+<h4>a. Tầm đo A</h4>
+<p>U<sub>A</sub> = I<sub>gm</sub>(R<sub>g</sub> + R1) = 40 µA × (2,5 + 247,5) kΩ = 40 µA × 250 kΩ = <span class="ans">10 V</span></p>
+<h4>b. Tầm đo B và C</h4>
+<p>U<sub>B</sub> = I<sub>gm</sub>(R<sub>g</sub> + R1 + R2) = 40 µA × 1,25 MΩ = <span class="ans">50 V</span></p>
+<p>U<sub>C</sub> = I<sub>gm</sub>(R<sub>g</sub> + R1 + R2 + R3) = 40 µA × 5 MΩ = <span class="ans">200 V</span></p>
+<h4>c. Đo điện áp 36 V</h4>
+<p><span class="ans">Chọn tầm B (50 V)</span>: tầm A (10 V) nhỏ hơn 36 V nên kim vượt quá thang; tầm C (200 V) kim chỉ lệch 36/200 = 18% FSD.</p>
+<p>Độ lệch ở tầm B: <span class="frac"><span>36</span><span>50</span></span> × 100% = <span class="ans">72% FSD</span></p>
+<h4>d. Độ nhạy và tổng trở vào</h4>
+<p>Độ nhạy: S = <span class="frac"><span>1</span><span>I<sub>gm</sub></span></span> = <span class="frac"><span>1</span><span>40 × 10<sup>−6</sup></span></span> = 25 000 Ω/V = <span class="ans">25 kΩ/V</span></p>
+<p>Tổng trở vào ở tầm C: Z<sub>vào</sub> = S × U<sub>C</sub> = 25 kΩ/V × 200 V = <span class="ans">5 MΩ</span></p>
+<p>Kiểm tra: R<sub>g</sub> + R1 + R2 + R3 = 0,0025 + 0,2475 + 1 + 3,75 = 5 MΩ ✓</p>
+</div></details>
+</article>
+</section>
+</main>
+  <p class="kh-intro">Ôn thêm: <a href="/baitapsaiso">bài tập sai số</a> · <a href="/baitapampevonke">bài tập đo dòng điện và điện áp</a> · <a href="/baitapdodientro">bài tập đo điện trở</a> · <a href="/dekiemtradoluong2">đề kiểm tra lần 2</a>.</p>
+</div>
+<script src="/assets/posts.js?v=20261108d"></script>
+<script src="/assets/site.js?v=20261108d"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

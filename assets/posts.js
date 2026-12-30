@@ -494,6 +494,15 @@ window.CT_POSTS = [
   },
   {
     section: "ontap",
+    title: "Đề ôn thi môn Đo lường điện",
+    desc: "Đề ôn thi tự luận: sai số và chọn tầm đo, ampe kế dùng Shunt vạn năng, vôn kế dùng điện trở phụ vạn năng, có lời giải từng bước.",
+    short: "Đề ôn thi ĐLĐ: sai số, Shunt vạn năng, điện trở phụ vạn năng.",
+    date: "2026-12-29",
+    href: "/onthidoluongdien",
+    parent: "/doluongdien"
+  },
+  {
+    section: "ontap",
     title: "Đề ôn thi môn Lý thuyết Mạch",
     desc: "5 đề ôn thi, mỗi đề 5 câu (10 điểm): Kirchhoff, mạch xác lập điều hoà, mạch 3 pha hai tải Y và Δ, mạch 3 pha tải không cân bằng, điện thế nút. Có sơ đồ và lời giải từng bước.",
     short: "5 đề ôn thi LTM: Kirchhoff, xác lập điều hoà, 3 pha, điện thế nút.",
