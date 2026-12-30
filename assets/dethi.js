@@ -1,6 +1,7 @@
 /* Đề thi thử: trắc nghiệm nộp bài mới chấm + đồng hồ đếm ngược (trang /dethithudoluongdien).
    Mỗi đề là <section class="dt-exam" id="deN" data-q="3,6,..."> chứa .dt-clock và .dt-mc;
    data-q là số câu (đếm từ 1) trong window.CT_QUIZ (assets/onthidld-data.js).
+   Đề chỉ có tự luận (trang /dethithudientucoban) thì bỏ data-q và .dt-mc, chỉ còn đồng hồ.
    Bài làm và giờ bắt đầu lưu trong localStorage theo từng đề, tải lại trang vẫn còn. */
 (function () {
   "use strict";
@@ -19,7 +20,8 @@
 
   function initExam(sec) {
     var key = "ct-dethi:" + location.pathname.replace(/\.html$/, "") + ":" + sec.id;
-    var items = sec.getAttribute("data-q").split(",").map(function (n) { return window.CT_QUIZ[n - 1]; });
+    var ids = sec.getAttribute("data-q");
+    var items = (ids ? ids.split(",") : []).map(function (n) { return window.CT_QUIZ[n - 1]; });
     var clock = sec.querySelector(".dt-clock");
     var host = sec.querySelector(".dt-mc");
     var state = load();
@@ -108,7 +110,7 @@
       label();
     }
 
-    render();
+    if (host) render();
     tick();
     setInterval(function () { if (state.start) tick(); }, 1000);
   }

@@ -311,6 +311,15 @@ window.CT_POSTS = [
   },
   {
     section: "ontap",
+    title: "5 đề thi thử Điện tử cơ bản (60 phút)",
+    desc: "5 đề 60 phút / 10 điểm, mỗi đề 7 câu tự luận: nhận dạng linh kiện và ký hiệu FET, đọc điện trở và tụ điện, mạch điện trở, diode, Zener, BJT, opamp. Có đồng hồ tính giờ, lời giải từng bước và thang điểm.",
+    short: "5 đề thi thử ĐTCB 60 phút, 7 câu tự luận, có lời giải, thang điểm.",
+    date: "2026-12-30",
+    href: "/dethithudientucoban",
+    parent: "/dientucoban"
+  },
+  {
+    section: "ontap",
     title: "Đề mẫu kiểm tra 1 tiết Điện tử cơ bản (Chương 1–4)",
     desc: "4 đề 45 phút / 10 điểm: chỉnh lưu bán kỳ dương/âm, đọc điện trở vòng màu, tụ, SMD, điện trở hỗn hợp, diode, Zener, transistor BJT. Mỗi câu ghi số phút và điểm, có sơ đồ, lời giải từng bước và bảng thời gian/điểm để tự ghép đề.",
     short: "4 đề kiểm tra 45 phút Chương 1–4, có thời gian, điểm và lời giải.",
