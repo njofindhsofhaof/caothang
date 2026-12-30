@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261108d">
+<link rel="stylesheet" href="/assets/site.css?v=20261230">
 <link rel="stylesheet" href="/assets/quiz.css?v=1">
 <style>
 .post{max-width:760px;font-size:16px;line-height:1.65;}
@@ -626,7 +626,7 @@
     <figure class="ill">
       <svg class="il" viewBox="0 0 560 320" role="img" aria-label="Diode song song: nguồn 5 V qua điện trở R tới nút A; nhánh trái diode silicon 0,7 V dẫn, nhánh phải LED đỏ 2,0 V không dẫn; điện áp nút A bị ghim ở 0,7 V">
   <path class="curp" d="M150 34 V140 H90 V270 H150 V282"/>
-  <text class="b" x="164" y="24">V<tspan dy="4" font-size="10">CC</tspan><tspan dy="-4"> = 5 V</tspan></text><path class="dsym" d="M144 30 L156 30 L150 18 Z"/><line class="wire" x1="150" y1="30" x2="150" y2="60"/><rect class="load" x="139" y="60" width="22" height="50" rx="2"/><text class="b" x="170" y="90">R</text><line class="wire" x1="150" y1="110" x2="150" y2="140"/>
+  <text class="b" x="164" y="24">V<tspan dy="4" font-size="10">CC</tspan><tspan dy="-4"> = 5 V</tspan></text><path class="dsym" d="M144 30 L156 30 L150 18 Z"/><line class="wire" x1="150" y1="30" x2="150" y2="60"/><rect class="zr-m" x="139" y="60" width="22" height="50"/><path class="zr" d="M150 60 L150 66 L158 69.2 L142 75.5 L158 81.8 L142 88.2 L158 94.5 L142 100.8 L150 104 L150 110"/><text class="b" x="170" y="90">R</text><line class="wire" x1="150" y1="110" x2="150" y2="140"/>
   <line class="wire" x1="90" y1="140" x2="210" y2="140"/>
   <line class="wire" x1="90" y1="140" x2="90" y2="180"/><path class="dsym" d="M77 180 L103 180 L90 204 Z"/><line class="wire" x1="76" y1="204" x2="104" y2="204" style="stroke-width:3"/><line class="wire" x1="90" y1="204" x2="90" y2="270"/>
   <g class="off"><line class="wire" x1="210" y1="140" x2="210" y2="180"/><path class="dsym-o" d="M197 180 L223 180 L210 204 Z"/><line class="wire" x1="196" y1="204" x2="224" y2="204" style="stroke-width:3"/><line class="wire" x1="210" y1="204" x2="210" y2="270"/>
@@ -649,7 +649,7 @@
     <div class="def"><strong>Diode nối tiếp:</strong> chỉ cần <strong>1 diode không dẫn</strong> (lắp ngược, hoặc V<sub>CC</sub> nhỏ hơn tổng điện áp ngưỡng các diode) thì <strong>cả mạch không dẫn</strong>, I = 0. Khi đó điện trở không sụt áp (U<sub>R</sub> = R × 0 = 0) nên <strong>điện áp ở các điểm đo đều bằng V<sub>CC</sub></strong>.</div>
     <figure class="ill">
       <svg class="il" viewBox="0 0 560 330" role="img" aria-label="Diode nối tiếp: nguồn 5 V qua điện trở R, diode D1 phân cực thuận rồi diode D2 lắp ngược xuống mass; D2 không dẫn nên cả mạch không có dòng, các điểm đo V1 và V2 đều bằng V_CC = 5 V">
-  <text class="b" x="164" y="24">V<tspan dy="4" font-size="10">CC</tspan><tspan dy="-4"> = 5 V</tspan></text><path class="dsym" d="M144 30 L156 30 L150 18 Z"/><line class="wire" x1="150" y1="30" x2="150" y2="60"/><rect class="load" x="139" y="60" width="22" height="50" rx="2"/><text class="b" x="170" y="90">R</text><line class="wire" x1="150" y1="110" x2="150" y2="140"/>
+  <text class="b" x="164" y="24">V<tspan dy="4" font-size="10">CC</tspan><tspan dy="-4"> = 5 V</tspan></text><path class="dsym" d="M144 30 L156 30 L150 18 Z"/><line class="wire" x1="150" y1="30" x2="150" y2="60"/><rect class="zr-m" x="139" y="60" width="22" height="50"/><path class="zr" d="M150 60 L150 66 L158 69.2 L142 75.5 L158 81.8 L142 88.2 L158 94.5 L142 100.8 L150 104 L150 110"/><text class="b" x="170" y="90">R</text><line class="wire" x1="150" y1="110" x2="150" y2="140"/>
   <circle class="node" cx="150" cy="140" r="5"/>
   <line class="wire" x1="150" y1="140" x2="150" y2="160"/><path class="dsym" d="M137 160 L163 160 L150 184 Z"/><line class="wire" x1="136" y1="184" x2="164" y2="184" style="stroke-width:3"/><line class="wire" x1="150" y1="184" x2="150" y2="210"/>
   <circle class="node" cx="150" cy="210" r="5"/>
@@ -800,7 +800,7 @@
   <line class="plate" x1="70" y1="64" x2="110" y2="64"/><line class="wire" x1="78" y1="80" x2="102" y2="80" style="stroke-width:5"/>
   <line class="plate" x1="70" y1="94" x2="110" y2="94"/><line class="wire" x1="78" y1="108" x2="102" y2="108" style="stroke-width:5"/>
   <text class="b warm" x="56" y="70" text-anchor="end">+</text><text class="b" x="44" y="94" text-anchor="end">9 V</text>
-  <rect class="load" x="240" y="18" width="80" height="24" rx="3"/><text class="b" x="280" y="35" text-anchor="middle">R</text>
+  <rect class="zr-m" x="240" y="18" width="80" height="24"/><path class="zr" d="M240 30 L249.6 30 L254.7 38 L264.8 22 L274.9 38 L285.1 22 L295.2 38 L305.3 22 L310.4 30 L320 30"/><text class="b" x="280" y="14" text-anchor="middle">R</text>
   <path class="dsym" d="M384 74 L416 74 L400 102 Z"/><line class="wire" x1="382" y1="104" x2="418" y2="104" style="stroke-width:3"/>
   <path class="arr-ac" d="M422 84 L444 70 m-8 0 l8 0 l-3 7 M424 96 L446 82 m-8 0 l8 0 l-3 7"/>
   <text class="b ac" x="280" y="66" text-anchor="middle">U<tspan class="sub" dy="3">R</tspan><tspan dy="-3"> = 9 − 2 = 7 V</tspan></text>
@@ -825,7 +825,7 @@
           <path class="w" d="M80 70 L80 40 L230 40 M310 40 L420 40 L420 80 M420 120 L420 165 L80 165 L80 120"/>
           <path class="ov" id="ledFlow" d="M80 70 L80 40 L230 40 M310 40 L420 40 L420 80 M420 120 L420 165 L80 165 L80 120"/>
           <circle class="src" cx="80" cy="95" r="24"/><text class="b" x="80" y="91" text-anchor="middle">+</text><text class="b" x="80" y="112" text-anchor="middle">−</text>
-          <rect class="part" x="230" y="28" width="80" height="24" rx="3"/>
+          <rect class="zr-m" x="230" y="28" width="80" height="24"/><path class="zr" d="M230 40 L239.6 40 L244.7 48 L254.8 32 L264.9 48 L275.1 32 L285.2 48 L295.3 32 L300.4 40 L310 40"/>
           <circle class="glow" id="ledGlow" cx="420" cy="100" r="40" opacity=".4"/>
           <path class="dsym" d="M404 84 L436 84 L420 112 Z"/><line class="w" x1="402" y1="114" x2="438" y2="114" style="stroke-width:3"/>
           <text class="b warm" id="ledUt" x="40" y="60" text-anchor="end">9 V</text>
@@ -902,7 +902,7 @@
   <path class="wire" d="M60 80 L60 30 L120 30 M160 30 L220 30 L220 70 M220 120 L220 170 L60 170 L60 120"/>
   <circle class="pump" cx="60" cy="100" r="22"/><path class="curve-warm" d="M46 100 q7 -14 14 0 q7 14 14 0"/>
   <path class="dsym" d="M122 16 L122 44 L150 30 Z"/><line class="wire" x1="152" y1="14" x2="152" y2="46" style="stroke-width:3"/>
-  <rect class="load" x="208" y="70" width="24" height="50" rx="3"/><text class="b" x="244" y="100">R<tspan class="sub" dy="3">L</tspan></text>
+  <rect class="zr-m" x="208" y="70" width="24" height="50"/><path class="zr" d="M220 70 L220 76 L228 79.2 L212 85.5 L228 91.8 L212 98.2 L228 104.5 L212 110.8 L220 114 L220 120"/><text class="b" x="244" y="100">R<tspan class="sub" dy="3">L</tspan></text>
   <text class="s" x="18" y="140">AC</text><text class="b" x="136" y="62" text-anchor="middle">D</text>
   <path class="axis" d="M300 60 L540 60 M300 160 L540 160"/>
   <path class="curve-warm" d="M300 60 C315 10 345 10 360 60 C375 110 405 110 420 60 C435 10 465 10 480 60 C495 110 525 110 540 60"/>
@@ -920,7 +920,7 @@
       <path class="wire" d="M110 80 a10.0 10.0 0 0 0 0 20.0 a10.0 10.0 0 0 0 0 20.0 a10.0 10.0 0 0 0 0 20.0 a10.0 10.0 0 0 0 0 20.0"/><path class="wire" d="M132 80 a10.0 10.0 0 0 1 0 20.0 a10.0 10.0 0 0 1 0 20.0 a10.0 10.0 0 0 1 0 20.0 a10.0 10.0 0 0 1 0 20.0"/><path class="wire" d="M119.0 76 L119.0 164 M123.0 76 L123.0 164"/>
       <path class="wire" d="M132 80 L132 60 L220 60 M132 160 L132 180 L330 180 M290 60 L330 60 L330 95 M330 145 L330 180"/>
       <path class="wire" d="M220.0 60.0 L246.0 60.0 M264.0 60.0 L290.0 60.0"/><path class="dsym" d="M246.0 69.0 L246.0 51.0 L264.0 60.0 Z"/><path class="wire" style="stroke-width:3" d="M264.0 69.0 L264.0 51.0"/>
-      <rect class="load" x="318" y="95" width="24" height="50" rx="3"/><text class="b" x="350" y="126">R</text>
+      <rect class="zr-m" x="318" y="95" width="24" height="50"/><path class="zr" d="M330 95 L330 101 L338 104.2 L322 110.5 L338 116.8 L322 123.2 L338 129.5 L322 135.8 L330 139 L330 145"/><text class="b" x="350" y="126">R</text>
       <circle class="node" cx="330" cy="180" r="4"/>
       <path class="wire" d="M330 180 L330 200 M318 200 L342 200 M322 206 L338 206 M326 212 L334 212"/>
       <path class="arr" d="M380 70 L380 170 m-5 -7 l5 7 l5 -7"/><text class="b" x="388" y="126">V<tspan class="sub" dy="3">O</tspan></text>
@@ -999,7 +999,7 @@
           <path class="ov" id="rectFlow" d="M50 100 L50 40 L100 40 M150 40 L200 40 L200 95 M200 155 L200 210 L50 210 L50 150"/>
           <circle class="src" cx="50" cy="125" r="24"/><path class="thin" d="M36 125 q7 -14 14 0 q7 14 14 0"/>
           <g id="rectD"><path class="dsym" id="rectDs" d="M106 24 L106 56 L138 40 Z"/><line class="w" x1="140" y1="22" x2="140" y2="58" style="stroke-width:3"/></g>
-          <rect class="part" x="188" y="95" width="24" height="60" rx="3"/>
+          <rect class="zr-m" x="188" y="95" width="24" height="60"/><path class="zr" d="M200 95 L200 102.2 L208 106 L192 113.6 L208 121.2 L192 128.8 L208 136.4 L192 144 L200 147.8 L200 155"/>
           <text class="b" x="222" y="130">R<tspan class="sub" dy="3">L</tspan></text>
           <text class="b" id="rectState" x="125" y="80" text-anchor="middle">D dẫn</text>
           <line class="grid" x1="260" y1="70" x2="610" y2="70"/><line class="grid" x1="260" y1="180" x2="610" y2="180"/>
@@ -1028,7 +1028,7 @@
       <path class="wire" d="M110 80 a10.0 10.0 0 0 0 0 20.0 a10.0 10.0 0 0 0 0 20.0 a10.0 10.0 0 0 0 0 20.0 a10.0 10.0 0 0 0 0 20.0"/><path class="wire" d="M132 80 a10.0 10.0 0 0 1 0 20.0 a10.0 10.0 0 0 1 0 20.0 a10.0 10.0 0 0 1 0 20.0 a10.0 10.0 0 0 1 0 20.0"/><path class="wire" d="M119.0 76 L119.0 164 M123.0 76 L123.0 164"/>
       <path class="wire" d="M132 80 L132 60 L220 60 M132 160 L132 180 L330 180 M290 60 L330 60 L330 95 M330 145 L330 180"/>
       <path class="wire" d="M220.0 60.0 L246.0 60.0 M264.0 60.0 L290.0 60.0"/><path class="dsym" d="M246.0 69.0 L246.0 51.0 L264.0 60.0 Z"/><path class="wire" style="stroke-width:3" d="M264.0 69.0 L264.0 51.0"/>
-      <rect class="load" x="318" y="95" width="24" height="50" rx="3"/><text class="b" x="350" y="126">R</text>
+      <rect class="zr-m" x="318" y="95" width="24" height="50"/><path class="zr" d="M330 95 L330 101 L338 104.2 L322 110.5 L338 116.8 L322 123.2 L338 129.5 L322 135.8 L330 139 L330 145"/><text class="b" x="350" y="126">R</text>
       <circle class="node" cx="330" cy="180" r="4"/>
       <path class="wire" d="M330 180 L330 200 M318 200 L342 200 M322 206 L338 206 M326 212 L334 212"/>
       <circle class="node" cx="330" cy="60" r="4"/>
@@ -1075,7 +1075,7 @@
       <path class="wire" d="M210.0 40.0 L231.0 40.0 M249.0 40.0 L270.0 40.0"/><path class="dsym" d="M231.0 49.0 L231.0 31.0 L249.0 40.0 Z"/><path class="wire" style="stroke-width:3" d="M249.0 49.0 L249.0 31.0"/>
       <path class="wire" d="M210.0 220.0 L231.0 220.0 M249.0 220.0 L270.0 220.0"/><path class="dsym" d="M231.0 229.0 L231.0 211.0 L249.0 220.0 Z"/><path class="wire" style="stroke-width:3" d="M249.0 229.0 L249.0 211.0"/>
       <circle class="node" cx="360" cy="130" r="4"/><circle class="node" cx="122" cy="130" r="4"/>
-      <rect class="load" x="200" y="118" width="80" height="24" rx="3"/>
+      <rect class="zr-m" x="200" y="118" width="80" height="24"/><path class="zr" d="M200 130 L209.6 130 L214.7 138 L224.8 122 L234.9 138 L245.1 122 L255.2 138 L265.3 122 L270.4 130 L280 130"/>
       <text class="b" x="240" y="112" text-anchor="middle">R</text>
       <path class="br1" style="stroke-width:2.6" d="M140 56 L140 50 L205 50 M285 50 L350 50 L350 122 L290 122 M190 122 L140 122"/>
       <path class="br2" style="stroke-width:2.6;stroke-dasharray:6 4" d="M140 204 L140 210 L205 210 M285 210 L350 210 L350 138 L290 138 M190 138 L140 138"/>
@@ -1111,7 +1111,7 @@
       <circle class="node" cx="350" cy="130" r="4"/>
       <circle class="node" cx="290" cy="190" r="4"/>
       <path class="wire" d="M290 70 L290 30 L480 30 L480 100 M480 160 L480 210 L290 210 L290 190"/>
-      <rect class="load" x="468" y="100" width="24" height="60" rx="3"/><text class="b" x="500" y="134">R</text>
+      <rect class="zr-m" x="468" y="100" width="24" height="60"/><path class="zr" d="M480 100 L480 107.2 L488 111 L472 118.6 L488 126.2 L472 133.8 L488 141.4 L472 149 L480 152.8 L480 160"/><text class="b" x="500" y="134">R</text>
       <path class="arr" d="M530 40 L530 200 m-5 -7 l5 7 l5 -7"/><text class="b" x="514" y="226">V<tspan class="sub" dy="3">O</tspan></text>
       <text class="b warm" x="298" y="46">+</text><text class="b" x="298" y="226">−</text>
       <text class="s" x="246" y="88" text-anchor="end">D<tspan class="sub" dy="3">1</tspan></text><text class="s" x="334" y="88">D<tspan class="sub" dy="3">2</tspan></text>
@@ -1197,9 +1197,9 @@
   <path class="wire" d="M60 40 L170 40 M250 40 L300 40 L460 40 L460 80 M460 140 L460 190 L60 190 M300 40 L300 92 M300 130 L300 190"/>
   <circle class="node" cx="300" cy="40" r="4"/><circle class="node" cx="300" cy="190" r="4"/>
   <circle class="node" cx="60" cy="40" r="5"/><circle class="node" cx="60" cy="190" r="5"/>
-  <rect class="load" x="170" y="28" width="80" height="24" rx="3"/><text class="b" x="210" y="22" text-anchor="middle">R<tspan class="sub" dy="3">S</tspan></text>
+  <rect class="zr-m" x="170" y="28" width="80" height="24"/><path class="zr" d="M170 40 L179.6 40 L184.7 48 L194.8 32 L204.9 48 L215.1 32 L225.2 48 L235.3 32 L240.4 40 L250 40"/><text class="b" x="210" y="22" text-anchor="middle">R<tspan class="sub" dy="3">S</tspan></text>
   <path class="dsym" d="M284 128 L316 128 L300 100 Z"/><path class="dsym-o" d="M280 104 L286 98 L314 98 L320 92" style="stroke-width:3"/>
-  <rect class="load" x="448" y="80" width="24" height="60" rx="3"/><text class="b" x="482" y="114">R<tspan class="sub" dy="3">L</tspan></text>
+  <rect class="zr-m" x="448" y="80" width="24" height="60"/><path class="zr" d="M460 80 L460 87.2 L468 91 L452 98.6 L468 106.2 L452 113.8 L468 121.4 L452 129 L460 132.8 L460 140"/><text class="b" x="482" y="114">R<tspan class="sub" dy="3">L</tspan></text>
   <text class="b warm" x="40" y="44" text-anchor="end">+V</text><text class="b" x="40" y="194" text-anchor="end">0 V</text>
   <text class="b" x="76" y="120">V<tspan class="sub" dy="3">in</tspan></text>
   <text class="b ac" x="340" y="120">V<tspan class="sub" dy="3">out</tspan><tspan dy="-3"> = V</tspan><tspan class="sub" dy="3">Z</tspan></text>
@@ -1234,9 +1234,9 @@
           <path class="ov" id="zFlowZ" d="M300 40 L300 96 M300 130 L300 195 L60 195 L60 145"/>
           <path class="ov c-g" id="zFlowL" d="M300 40 L460 40 L460 85 M460 145 L460 195 L300 195"/>
           <circle class="src" cx="60" cy="115" r="24"/><text class="b" x="60" y="111" text-anchor="middle">+</text><text class="b" x="60" y="132" text-anchor="middle">−</text>
-          <rect class="part" x="150" y="28" width="100" height="24" rx="3"/>
+          <rect class="zr-m" x="150" y="28" width="100" height="24"/><path class="zr" d="M150 40 L162 40 L168.3 48 L181 32 L193.7 48 L206.3 32 L219 48 L231.7 32 L238 40 L250 40"/>
           <path class="dsym" id="zSym" d="M284 130 L316 130 L300 102 Z"/><path class="w" d="M280 106 L286 100 L314 100 L320 94" style="stroke-width:3"/>
-          <rect class="part" x="448" y="85" width="24" height="60" rx="3"/>
+          <rect class="zr-m" x="448" y="85" width="24" height="60"/><path class="zr" d="M460 85 L460 92.2 L468 96 L452 103.6 L468 111.2 L452 118.8 L468 126.4 L452 134 L460 137.8 L460 145"/>
           <circle class="node" cx="300" cy="40" r="4"/><circle class="node" cx="300" cy="195" r="4"/>
           <text class="b warm" id="zVint" x="22" y="170">15 V</text>
           <text class="b" id="zRst" x="200" y="74" text-anchor="middle">R<tspan class="sub" dy="3">S</tspan><tspan dy="-3"> = 120 Ω</tspan></text>
@@ -1265,9 +1265,9 @@
       <svg class="il" viewBox="0 0 560 230" role="img" aria-label="Mạch ổn áp Zener để phân tích: nguồn V_S thay đổi được, điện trở R_S có dòng I_S chạy tới nút A; từ A dòng chia thành I_Z qua Zener và I_RL qua tải R_L; vòng 1 gồm V_S, R_S và Zener; V_O lấy trên R_L">
       <path class="wire" d="M70 101 L70 50 L150 50 M230 50 L440 50 L440 90 M440 150 L440 190 L70 190 L70 149 M300 50 L300 104 M300 136 L300 190"/>
       <circle class="pump" cx="70" cy="125" r="24"/><path class="arr" d="M54 143 L88 107 m-9 1 l9 -1 l-1 9"/><text class="b" x="62" y="121" text-anchor="middle" style="font-size:12px">+</text>
-      <rect class="load" x="150" y="38" width="80" height="24" rx="3"/><text class="b" x="190" y="30" text-anchor="middle">R<tspan class="sub" dy="3">S</tspan></text>
+      <rect class="zr-m" x="150" y="38" width="80" height="24"/><path class="zr" d="M150 50 L159.6 50 L164.7 58 L174.8 42 L184.9 58 L195.1 42 L205.2 58 L215.3 42 L220.4 50 L230 50"/><text class="b" x="190" y="30" text-anchor="middle">R<tspan class="sub" dy="3">S</tspan></text>
       <path class="dsym" d="M284 136 L316 136 L300 108 Z"/><path class="wire" style="stroke-width:3" d="M280 112 L286 106 L314 106 L320 100"/>
-      <rect class="load" x="428" y="90" width="24" height="60" rx="3"/><text class="b" x="460" y="124">R<tspan class="sub" dy="3">L</tspan></text>
+      <rect class="zr-m" x="428" y="90" width="24" height="60"/><path class="zr" d="M440 90 L440 97.2 L448 101 L432 108.6 L448 116.2 L432 123.8 L448 131.4 L432 139 L440 142.8 L440 150"/><text class="b" x="460" y="124">R<tspan class="sub" dy="3">L</tspan></text>
       <circle class="node" cx="300" cy="50" r="5"/><text class="b" x="300" y="34" text-anchor="middle">A</text><circle class="node" cx="300" cy="190" r="4"/>
       <text class="b" x="18" y="130">V<tspan class="sub" dy="3">S</tspan></text>
       <text class="b" x="326" y="128">V<tspan class="sub" dy="3">Z</tspan></text>

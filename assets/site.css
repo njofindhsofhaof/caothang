@@ -108,3 +108,7 @@ table.news .c-sec a.c-sub:hover{color:var(--accent);}
 .say{font-family:var(--sans);font-size:.85em;font-style:italic;font-weight:400;color:var(--ink-soft);white-space:nowrap;}
 .say::before{content:"/";}
 .say::after{content:"/";}
+
+/* Điện trở vẽ zigzag trong sơ đồ mạch: .zr-m xoá dây phía sau, .zr là đường răng cưa */
+.zr{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.zr-m{fill:var(--surface-2);stroke:none;}

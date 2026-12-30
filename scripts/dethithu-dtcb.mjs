@@ -382,7 +382,7 @@ const head = pick(/^[\s\S]*?(?=<style>)/)
   .replace(/(name="description" content=")[^"]*/, `$1${DESC}`).replace(/(property="og:description" content=")[^"]*/, `$1${DESC}`)
   .replaceAll('/dethithudoluongdien', '/dethithudientucoban')
   .replace(/<link rel="stylesheet" href="\/assets\/quiz\.css[^>]*>\n/, '')
-  .replace('<link rel="stylesheet" href="/assets/saiso.css">', ['saiso.css', 'diode.css?v=3', 'zener.css', 'bjt.css', 'opamp.css'].map((f) => `<link rel="stylesheet" href="/assets/${f}">`).join('\n'));
+  .replace('<link rel="stylesheet" href="/assets/saiso.css">', ['saiso.css', 'diode.css?v=3', 'zener.css', 'bjt.css?v=2', 'opamp.css'].map((f) => `<link rel="stylesheet" href="/assets/${f}">`).join('\n'));
 const dtCss = base.match(/<style>([\s\S]*?)<\/style>/)[1].split('\n').filter((l) => /^\.(dt-|ss-)/.test(l)).join('\n');
 const CSS = `${dtCss}
 .ss-prob figure{overflow-x:auto;}

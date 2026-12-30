@@ -18,22 +18,21 @@
     if (sub) { var ts = s("tspan", { dy: 4, "class": "dd-sub" }, t); ts.textContent = sub; }
     return t;
   }
-  function resV(g, x, y, h) { s("rect", { x: x - 9, y: y, width: 18, height: h, rx: 1.5, "class": "dd-res" }, g); }
-  function resH(g, x, y, w) { s("rect", { x: x, y: y - 9, width: w, height: 18, rx: 1.5, "class": "dd-res" }, g); }
+  /** Dien tro zigzag dai len, bat dau tai (x, y); v = true: doc xuong, false: ngang sang phai. */
+  function zigzag(x, y, len, v) {
+    var lead = len * 0.12, step = (len - 2 * lead) / 12, d = "M" + x + " " + y;
+    function to(a, o) { d += "L" + Math.round((v ? x + o : x + a) * 10) / 10 + " " + Math.round((v ? y + a : y + o) * 10) / 10; }
+    to(lead, 0);
+    for (var i = 0; i < 6; i++) to(lead + step * (2 * i + 1), i % 2 ? -8 : 8);
+    to(len - lead, 0); to(len, 0);
+    return d;
+  }
+  function resV(g, x, y, h) { s("path", { d: zigzag(x, y, h, true), "class": "dd-wire", fill: "none" }, g); }
+  function resH(g, x, y, w) { s("path", { d: zigzag(x, y, w, false), "class": "dd-wire", fill: "none" }, g); }
   function arrowDown(g, x, y) { s("path", { d: "M" + (x - 4) + " " + (y - 7) + "L" + (x + 4) + " " + (y - 7) + "L" + x + " " + y + "Z", "class": "dd-cur" }, g); }
   function arrowRight(g, x, y) { s("path", { d: "M" + (x - 7) + " " + (y - 4) + "L" + (x - 7) + " " + (y + 4) + "L" + x + " " + y + "Z", "class": "dd-cur" }, g); }
-  /** Nguon DC tron, cuc + o tren, dat tren day doc x tu yTop toi yBot. */
-  function source(g, x, cy, yTop, yBot, name, sub, side) {
-    line(g, x, yTop, x, cy - 18); line(g, x, cy + 18, x, yBot);
-    s("circle", { cx: x, cy: cy, r: 18, "class": "dd-res" }, g);
-    label(g, x, cy - 4, "+", "", "middle", "dd-val"); label(g, x, cy + 12, "−", "", "middle", "dd-val");
-    label(g, side === "right" ? x + 26 : x - 26, cy + 5, name, sub, side === "right" ? "start" : "end");
-  }
-  function loopMark(g, x, y, n) {
-    s("circle", { cx: x, cy: y, r: 22, "class": "dd-loop-ring" }, g);
-    s("circle", { cx: x, cy: y, r: 9, "class": "dd-loop-c" }, g);
-    s("text", { x: x, y: y + 4, "text-anchor": "middle", "class": "dd-loop-t" }, g).textContent = n;
-  }
+  function path(g, d, cls) { return s("path", { d: d, "class": cls || "dd-wire", fill: "none" }, g); }
+  function loopNum(g, x, y, n) { label(g, x, y, n, "", "middle", "bj-loop-t"); }
 
   /**
    * Mach phan cuc BJT NPN.
@@ -43,55 +42,57 @@
     var aria = o.two
       ? "Mạch phân cực cố định: nguồn V_BB qua R_B vào cực B của transistor NPN, nguồn V_CC qua R_C vào cực C, cực E " + (o.re ? "qua R_E " : "") + "xuống mass"
       : "Mạch phân cực một nguồn: V_CC qua R_B vào cực B, V_CC qua R_C vào cực C, cực E qua R_E xuống mass";
-    var svg = s("svg", { viewBox: "0 0 480 260", "class": "dd-svg bj-svg", role: "img", "aria-label": aria });
+    var svg = s("svg", { viewBox: (o.two ? "-36" : "0") + " 0 480 270", "class": "dd-svg bj-svg", role: "img", "aria-label": aria });
     var g = s("g", {}, svg);
-    var top = 30, bot = 236, bx = 250, by = 140, cx = 274;
+    var top = 34, bot = 240, bx = 250, by = 140, cx = 274, vx = o.two ? cx : 212;
 
     /* transistor NPN */
-    s("circle", { cx: bx + 12, cy: by, r: 27, "class": "bj-case" }, g);
-    line(g, bx, by - 17, bx, by + 17, "dd-bar");
+    line(g, bx, by - 20, bx, by + 20, "dd-bar");
     line(g, bx, by - 7, cx, by - 22); line(g, bx, by + 7, cx, by + 22);
     s("path", { d: "M" + (cx - 1) + " " + (by + 21) + "l-10 -1 l5 -8 Z", "class": "dd-sym" }, g);
-    label(g, bx - 8, by - 8, "B", "", "end", "dd-node");
-    label(g, cx + 8, by - 26, "C", "", "start", "dd-node");
-    label(g, cx + 8, by + 34, "E", "", "start", "dd-node");
+    label(g, bx - 8, by + 18, "B", "", "end", "dd-node");
+    label(g, cx - 10, by - 22, "C", "", "end", "dd-node");
+    label(g, cx - 10, by + 36, "E", "", "end", "dd-node");
 
-    /* nhanh C: R_C tu ray V_CC */
-    line(g, cx, top, cx, 44); resV(g, cx, 44, 42); line(g, cx, 86, cx, by - 22);
+    /* V_CC: mui ten huong len; mass o day */
+    path(g, "M" + vx + " " + (o.two ? 44 : top) + "V14m-7 9l7 -9l7 9");
+    label(g, vx + 14, 22, "V", "CC", "start", "dd-vcc");
+    path(g, "M" + cx + " " + bot + "v8m-14 0h28m-22 6h16m-11 6h6");
+
+    /* nhanh C - E */
+    if (!o.two) line(g, cx, top, cx, 44);
+    resV(g, cx, 44, 42); line(g, cx, 86, cx, by - 22);
     label(g, cx + 16, 70, "R", "C", "start");
-    arrowDown(g, cx, 103); label(g, cx - 10, 104, "I", "C", "end", "dd-cur-label");
-
-    /* nhanh E */
+    arrowDown(g, cx, 105); label(g, cx + 10, 107, "I", "C", "start", "dd-cur-label");
+    arrowDown(g, cx, 178); label(g, cx + 10, 179, "I", "E", "start", "dd-cur-label");
     if (o.re) {
-      line(g, cx, by + 22, cx, 180); resV(g, cx, 180, 40); line(g, cx, 220, cx, bot);
-      label(g, cx + 16, 205, "R", "E", "start");
+      line(g, cx, by + 22, cx, 188); resV(g, cx, 188, 40); line(g, cx, 228, cx, bot);
+      label(g, cx + 16, 213, "R", "E", "start");
     } else {
       line(g, cx, by + 22, cx, bot);
     }
 
-    /* V_CC ben phai */
-    line(g, cx, top, 410, top);
-    source(g, 410, 133, top, bot, "V", "CC", "right");
-    line(g, o.two ? 60 : 150, bot, 410, bot);
-    s("circle", { cx: cx, cy: bot, r: 3.2, "class": "dd-dot" }, g);
-    s("circle", { cx: cx, cy: top, r: 3.2, "class": "dd-dot" }, g);
-
-    /* nhanh B */
+    /* nhanh B va vong 1 */
+    arrowRight(g, 218, by); label(g, 208, by - 10, "I", "B", "middle", "dd-cur-label");
     if (o.two) {
-      source(g, 60, 190, by, bot, "V", "BB", "left");
-      line(g, 60, by, 120, by); resH(g, 120, by, 56); line(g, 176, by, bx, by);
-      label(g, 148, by - 16, "R", "B", "middle");
-      arrowRight(g, 214, by); label(g, 206, by + 22, "I", "B", "middle", "dd-cur-label");
-      loopMark(g, 160, 196, "1");
+      path(g, "M60 184V" + by + "H120M176 " + by + "H" + bx + "M60 194V" + bot + "H" + cx);
+      line(g, 44, 184, 76, 184); s("line", { x1: 51, y1: 194, x2: 69, y2: 194, "class": "dd-bar", "stroke-width": 4 }, g);
+      label(g, 38, 194, "V", "BB", "end");
+      resH(g, 120, by, 56); label(g, 148, by - 16, "R", "B", "middle");
+      s("circle", { cx: cx, cy: bot, r: 3.2, "class": "dd-dot" }, g);
+      path(g, "M128 212A28 28 0 1 1 176 212", "bj-loop"); path(g, "M183.8 207.6L176 212L176.1 203", "bj-loop");
+      loopNum(g, 152, 203, "1");
     } else {
-      line(g, 150, top, cx, top);
-      s("circle", { cx: 150, cy: top, r: 3.2, "class": "dd-dot" }, g);
-      line(g, 150, top, 150, 60); resV(g, 150, 60, 46); line(g, 150, 106, 150, by); line(g, 150, by, bx, by);
-      label(g, 134, 88, "R", "B", "end");
-      arrowRight(g, 214, by); label(g, 206, by + 22, "I", "B", "middle", "dd-cur-label");
-      loopMark(g, 200, 196, "1");
+      path(g, "M150 60V" + top + "H" + cx + "M150 106V" + by + "H" + bx);
+      s("circle", { cx: vx, cy: top, r: 3.2, "class": "dd-dot" }, g);
+      resV(g, 150, 60, 46); label(g, 134, 88, "R", "B", "end");
+      path(g, "M176 50V222H250m-8 -6l8 6l-8 6", "bj-loop");
+      loopNum(g, 192, 196, "1");
     }
-    loopMark(g, 352, 100, "2");
+
+    /* vong 2: tu V_CC di xuong qua R_C, C - E, R_E toi mass */
+    path(g, "M352 34V240m-6 -8l6 8l6 -8", "bj-loop");
+    loopNum(g, 368, 144, "2");
     return svg;
   }
 
@@ -115,11 +116,15 @@
     label(g, x0 - 6, Y(icmaxMa) + 4, String(icmaxMa).replace(".", ","), "", "end", "dd-val");
     label(g, X(vcc), y0 + 18, String(vcc).replace(".", ","), "", "middle", "dd-val");
     label(g, x0 - 6, y0 + 14, "0", "", "end", "dd-val");
-    label(g, X(vcc * 0.55) + 8, Y(icmaxMa * 0.45) - 6, "DCLL", "", "start", "bj-dcll-t");
+    /* chu DCLL dat o doan duong tai xa cac diem Q nhat */
+    var at = [0.55, 0.3, 0.75].map(function (k) {
+      return { k: k, d: Math.min.apply(null, pts.map(function (p) { return Math.abs(p.vce / vcc - k); }).concat(1)) };
+    }).reduce(function (a, b) { return b.d > a.d + 0.001 ? b : a; }).k;
+    label(g, X(vcc * at) + 8, Y(icmaxMa * (1 - at)) - 6, "DCLL", "", "start", "bj-dcll-t");
     pts.forEach(function (p) {
       var px = X(p.vce), py = Y(p.icMa);
       s("circle", { cx: px, cy: py, r: 5, "class": "bj-q" }, g);
-      label(g, px + 8, py - 8, p.name, "", "start", "bj-q-t");
+      label(g, px + 8, py - 8, p.name.charAt(0), p.name.slice(1), "start", "bj-q-t");
     });
     return svg;
   }

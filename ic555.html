@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261108d">
+<link rel="stylesheet" href="/assets/site.css?v=20261230">
 <style>
 :root{--sig-cap:#1D9E75;--sig-out:#9E5A25;}
 .post{max-width:760px;font-size:16px;line-height:1.65;}
@@ -141,8 +141,8 @@
         <circle class="dot" cx="40" cy="30" r="3"/><circle class="dot" cx="40" cy="300" r="3"/>
         <text class="tb" x="44" y="22">+5V…12V</text><text class="tb" x="44" y="320">GND</text>
         <path class="w" d="M120 30V60M120 100V140M120 180V230M120 242V300"/>
-        <rect class="part" x="113" y="60" width="14" height="40"/><text class="t" x="134" y="84">R1 1k</text>
-        <rect class="part" x="113" y="140" width="14" height="40"/><text class="t" x="134" y="164">R2 68k</text>
+        <rect class="zr-m" style="fill:var(--surface)" x="113" y="60" width="14" height="40"/><path class="zr" d="M120 60 L120 64.8 L126 67.3 L114 72.4 L126 77.5 L114 82.5 L126 87.6 L114 92.7 L120 95.2 L120 100"/><text class="t" x="134" y="84">R1 1k</text>
+        <rect class="zr-m" style="fill:var(--surface)" x="113" y="140" width="14" height="40"/><path class="zr" d="M120 140 L120 144.8 L126 147.3 L114 152.4 L126 157.5 L114 162.5 L126 167.6 L114 172.7 L120 175.2 L120 180"/><text class="t" x="134" y="164">R2 68k</text>
         <path class="w" d="M102 230H138M102 242H138" style="stroke-width:2.4"/>
         <text class="t" x="144" y="241">C 10µF</text>
         <circle class="dot" cx="120" cy="120" r="3"/><circle class="dot" cx="120" cy="200" r="3"/>
@@ -157,7 +157,7 @@
         <path class="w" d="M334 256H366M334 268H366" style="stroke-width:2.4"/>
         <text class="t" x="372" y="267">10nF</text>
         <path class="w" d="M380 160H430M470 160H500V185"/>
-        <rect class="part" x="430" y="153" width="40" height="14"/><text class="t" x="438" y="146">1k</text>
+        <rect class="zr-m" style="fill:var(--surface)" x="430" y="153" width="40" height="14"/><path class="zr" d="M430 160 L434.8 160 L437.3 166 L442.4 154 L447.5 166 L452.5 154 L457.6 166 L462.7 154 L465.2 160 L470 160"/><text class="t" x="438" y="146">1k</text>
         <polygon points="488,185 512,185 500,205" style="fill:var(--ink)"/>
         <path class="w" d="M488 207H512M500 207V300M516 190l10 -8M516 198l10 -8"/>
         <text class="t" x="530" y="205">LED</text>
@@ -178,8 +178,8 @@
         <text class="tm" x="40" y="26">+12V</text>
         <path class="w" d="M80 30 H372 V45"/>
         <path class="w" d="M80 30 V50 M80 94 V140 M80 184 V215 M80 223 V270"/>
-        <rect class="part" x="72" y="50" width="16" height="44" rx="2"/><text class="t" x="96" y="76">R1</text>
-        <rect class="part" x="72" y="140" width="16" height="44" rx="2"/><text class="t" x="96" y="166">R2</text>
+        <text class="t" x="96" y="76">R1</text>
+        <text class="t" x="96" y="166">R2</text>
         <path class="w" d="M62 215 H98 M62 223 H98"/><text class="t" x="30" y="223">C</text>
         <path class="w" d="M68 270 H92 M72 275 H88 M77 280 H83"/>
         <!-- chân 7 (có cầu vượt qua dây so sánh) -->
@@ -224,7 +224,7 @@
         <text class="tm" x="510" y="214" text-anchor="middle">LED</text>
         <text id="ledTxt" class="tb" x="510" y="231" text-anchor="middle" fill="var(--sig-out)">SÁNG</text>
         <polygon class="part" points="535,168 555,168 545,184"/><path class="w" d="M535 184 H555"/>
-        <rect class="part" x="539" y="196" width="12" height="36" rx="2"/><text class="tm" x="557" y="218">1k</text>
+        <text class="tm" x="557" y="218">1k</text>
         <text id="outLbl" class="tm" x="500" y="142">cao 12V</text>
         <!-- dòng chảy -->
         <path id="flowCharge" class="ov" stroke="var(--sig-cap)" d="M80 34 V211"/>
@@ -237,7 +237,7 @@
         <path class="w" d="M594 127 H636 M594 193 H636" stroke-dasharray="4 3"/>
         <text class="tm" x="640" y="131">8V</text><text class="tm" x="640" y="197">4V</text>
         <text id="gVal" class="tb" x="615" y="282" text-anchor="middle">6,0 V</text>
-      </svg>
+      <rect class="zr-m" style="fill:var(--surface)" x="72" y="50" width="16" height="44"/><path class="zr" d="M80 50 L80 55.3 L87 58.1 L73 63.6 L87 69.2 L73 74.8 L87 80.4 L73 85.9 L80 88.7 L80 94"/><rect class="zr-m" style="fill:var(--surface)" x="72" y="140" width="16" height="44"/><path class="zr" d="M80 140 L80 145.3 L87 148.1 L73 153.6 L87 159.2 L73 164.8 L87 170.4 L73 175.9 L80 178.7 L80 184"/><rect class="zr-m" style="fill:var(--surface)" x="539" y="196" width="12" height="36"/><path class="zr" d="M545 196 L545 200.3 L550 202.6 L540 207.2 L550 211.7 L540 216.3 L550 220.8 L540 225.4 L545 227.7 L545 232"/></svg>
       </div>
       <div class="controls" role="group" aria-label="Điều khiển mô phỏng">
         <button type="button" data-step="0" aria-pressed="true">Bước 1: Nạp</button>

@@ -4,7 +4,7 @@
   "use strict";
 
   var NS = "http://www.w3.org/2000/svg";
-  var CX = 210, COL = 62, TAP_X = 430, W = 490, RW = 18, RH = 44;
+  var CX = 210, COL = 62, TAP_X = 430, W = 490, RH = 44;
   var SINGLE_H = 74, PAR_H = 96;
 
   function s(tag, attrs, parent) {
@@ -12,6 +12,15 @@
     Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
     if (parent) parent.appendChild(n);
     return n;
+  }
+  /** Dien tro zigzag dai len, bat dau tai (x, y); v = true: doc xuong, false: ngang sang phai. */
+  function zigzag(x, y, len, v) {
+    var lead = len * 0.12, step = (len - 2 * lead) / 12, d = "M" + x + " " + y;
+    function to(a, o) { d += "L" + Math.round((v ? x + o : x + a) * 10) / 10 + " " + Math.round((v ? y + a : y + o) * 10) / 10; }
+    to(lead, 0);
+    for (var i = 0; i < 6; i++) to(lead + step * (2 * i + 1), i % 2 ? -8 : 8);
+    to(len - lead, 0); to(len, 0);
+    return d;
   }
   function line(g, x1, y1, x2, y2, cls) { return s("line", { x1: x1, y1: y1, x2: x2, y2: y2, "class": cls || "dd-wire" }, g); }
 
@@ -107,7 +116,7 @@
     line(g, CX, 22, CX, 54);
     arrowDown(g, CX - 9, 46);
     label(g, CX - 16, 46, "I", "R", "end", "dd-cur-label");
-    s("rect", { x: CX - RW / 2, y: 54, width: RW, height: RH, rx: 1.5, "class": "dd-res" }, g);
+    s("path", { d: zigzag(CX, 54, RH, true), "class": "dd-wire", fill: "none" }, g);
     text(g, CX + 18, 82, "R");
     line(g, CX, 54 + RH, CX, 116);
 
