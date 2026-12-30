@@ -65,16 +65,13 @@
     return wire("M" + pts.join("L"), cls);
   }
   /** lane: {name, sub, unit, max, body(y0, scale), ticks:[v]} */
-  function lanes(list, aria, marks) {
-    var step = HALF * 2 + GAP, h = 26 + list.length * step + (marks && marks.length ? 16 : -14), out = "";
-    (marks || []).forEach(function (m) {
-      out += wire("M" + X(m.t).toFixed(1) + " 26V" + (h - 40), "op-dash") + text(X(m.t).toFixed(1), h - 26, "t", m.sub, "", "op-s op-warm", "middle");
-    });
+  function lanes(list, aria) {
+    var step = HALF * 2 + GAP, h = 26 + list.length * step - 14, out = "";
     list.forEach(function (ln, i) {
       var y0 = 26 + HALF + i * step, scale = HALF / ln.max;
       out += wire("M" + L + " " + (y0 - HALF - 12) + "V" + (y0 + HALF + 6) + "M" + L + " " + y0 + "H" + (R + 14), "op-axis") +
         wire("M" + (R + 14) + " " + (y0 - 4) + "l8 4l-8 4Z", "op-axis-h") + text(R + 28, y0 + 4, "t", "", "", "op-s") + text(L - 8, y0 + 4, "0", "", "", "op-s", "end");
-      out += text(L + 8, y0 - HALF - 8, ln.name, ln.sub, ln.unit, "op-b " + (ln.cls || "")) + (ln.extra ? ln.extra(y0) : "");
+      out += text(L + 8, y0 - HALF - 8, ln.name, ln.sub, ln.unit, "op-b " + (ln.cls || ""));
       ln.ticks.forEach(function (v) {
         out += wire("M" + L + " " + (y0 - v * scale) + "H" + R, "op-dash") + text(L - 8, y0 - v * scale + 4, num(v), "", "", "op-s", "end");
       });
@@ -94,25 +91,38 @@
     ], "Dạng sóng: V in biên độ " + num(Math.abs(vin)) + " milivolt, V o1 biên độ " + num(Math.abs(r.o1)) + " volt, V o2 biên độ " + num(r.peak) + " volt" + (r.sat ? ", bị cắt đỉnh" : ""));
   }
 
-  /** Vi du 2: V+ (V_o1) va V- (V_o2) chong nhau, ben duoi la V_o3. */
+  /**
+   * Vi du 2: V_o1, V_o2, V_o3 chung MOT he truc nhu ghi trong tap (cung kieu voi hinh trong bai ly thuyet).
+   * Truc dung khong theo ti le: V_o1, V_o2 cao toi da SMALL px, V_o3 o muc +-BIG px.
+   */
   function waveCmp(r, vcc) {
-    var f1 = r.ac === 1 ? sine(r.o1) : function () { return r.o1; }, f2 = r.ac === 2 ? sine(r.o2) : function () { return r.o2; };
-    var amp = r.ac === 1 ? r.o1 : r.o2, level = r.ac === 1 ? r.o2 : r.o1, x = r.cross, marks = [], d;
-    var y3 = function (y, s, sign) { return (y - sign * vcc * s).toFixed(1); };
-    if (x) marks = [{ t: x.t1, sub: "1" }, { t: x.t2, sub: "2" }, { t: x.t1 + 20, sub: "3" }, { t: x.t2 + 20, sub: "4" }];
-    return lanes([
-      { name: "V", sub: "+", unit: " = V" + tsub("o1"), cls: "op-ac", max: Math.max(Math.abs(amp), Math.abs(level)), ticks: [amp, -amp],
-        extra: function (y) { return text(L + 84, y - HALF - 8, "V", "−", " = V" + tsub("o2"), "op-b op-warm") + text(L + 160, y - HALF - 8, "(V)"); },
-        body: function (y, s) {
-          return curve(f1, y, s, "op-c op-c-ac") + curve(f2, y, s, "op-c op-c-warm") +
-            text(R + 6, y - level * s + (level > 0 ? -6 : 16), num(level) + " V", "", "", "op-s " + (r.ac === 1 ? "op-warm" : "op-ac"));
-        } },
-      { name: "V", sub: "o3", unit: " (V)", max: vcc, ticks: [vcc, -vcc], body: function (y, s) {
-        d = "M" + L + " " + y3(y, s, r.first);
-        marks.forEach(function (m, i) { d += "H" + X(m.t).toFixed(1) + "V" + y3(y, s, i % 2 ? r.first : -r.first); });
-        return wire(d + "H" + R, "op-c op-c-ink");
-      } }
-    ], "Dạng sóng: V cộng và V trừ của opamp 3, bên dưới là V o3 " + (x ? "đổi qua lại giữa cộng và trừ " + vcc + " volt" : "luôn bằng " + (r.first > 0 ? "cộng " : "trừ ") + vcc + " volt"), marks);
+    var BIG = 132, SMALL = 78, Y0 = 170, x = r.cross;
+    var amp = Math.abs(r.ac === 1 ? r.o1 : r.o2), level = r.ac === 1 ? r.o2 : r.o1;
+    var scale = SMALL / Math.max(amp, Math.abs(level));
+    var c1 = "op-c op-c-ac", c2 = "op-c op-c-warm", y3 = function (sign) { return Y0 - sign * BIG; };
+    var ts = x ? [x.t1, x.t2, x.t1 + 20, x.t2 + 20] : [], out = "";
+    var flat = function (v, cls) { return wire("M" + L + " " + (Y0 - v * scale).toFixed(1) + "H" + R, cls); };
+    out += wire("M" + L + " " + Y0 + "H" + (R + 30) + "M" + L + " " + (Y0 + BIG + 16) + "V14", "op-axis") +
+      wire("M" + (R + 30) + " " + (Y0 - 4) + "l8 4l-8 4ZM" + (L - 4) + " 14l4 -8l4 8Z", "op-axis-h") +
+      text(R + 32, Y0 + 20, "t") + text(L + 12, 18, "V (V)");
+    ts.forEach(function (t, i) {
+      var left = level < 0 && i % 2 === 1;      // ben phai t_2, t_4 co song di len
+      out += wire("M" + X(t).toFixed(1) + " " + y3(1) + "V" + y3(-1), "op-dash") + text((X(t) + (left ? -4 : 4)).toFixed(1), Y0 + (level < 0 ? -7 : 17), "t", String(i + 1), "", "op-b", left ? "end" : "start");
+    });
+    /* so tren truc cach nhau it nhat 14 px: muc mot chieu sat dinh song thi day nhan ra xa */
+    var gap = (Math.abs(level) - amp) * scale, push = gap > 0 && gap < 14 ? (14 - gap) * (level < 0 ? -1 : 1) : 0;
+    [[vcc, BIG], [amp, amp * scale], [level, level * scale + push], [0, 0], [-amp, -amp * scale], [-vcc, -BIG]].forEach(function (k) {
+      out += text(L - 8, (Y0 - k[1] + 4).toFixed(1), num(k[0]), "", "", "op-s", "end");
+    });
+    out += r.ac === 1 ? curve(sine(r.o1), Y0, scale, c1) + flat(r.o2, c2) : flat(r.o1, c1) + curve(sine(r.o2), Y0, scale, c2);
+    [0].concat(ts).forEach(function (t, i, all) {
+      out += wire("M" + X(t).toFixed(1) + " " + y3(i % 2 ? -r.first : r.first) + "H" + (i + 1 < all.length ? X(all[i + 1]).toFixed(1) : R), "op-c op-c-out");
+    });
+    /* chu thich tung duong, dat phia tren hinh de khong de len song */
+    out += text(L + 90, 18, "V", "+", " = V" + tsub("o1"), "op-b op-ac") + text(L + 190, 18, "V", "−", " = V" + tsub("o2"), "op-b op-warm") +
+      text(L + 290, 18, "V", "o3", " (nét đậm)");
+    return svg(620, Y0 + BIG + 24, "V o1, V o2, V o3 vẽ chung một hệ trục; V o3 " +
+      (x ? "đổi qua lại giữa cộng và trừ " + vcc + " volt tại t1, t2, t3, t4" : "luôn bằng " + (r.first > 0 ? "cộng " : "trừ ") + vcc + " volt"), out);
   }
 
   root.OPAMP_SVG = { twoStage: twoStage, comparator: comparator, waveAmp: waveAmp, waveCmp: waveCmp };

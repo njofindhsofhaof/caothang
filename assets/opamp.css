@@ -27,3 +27,4 @@
 .op-prob figcaption{text-align:center;font-size:14px;color:var(--ink-soft);}
 /* Vien nen quanh chu de net dut khong cat ngang ten truc. */
 .op-svg .op-b,.op-svg .op-s{paint-order:stroke;stroke:var(--surface-2);stroke-width:3px;stroke-linejoin:round;}
+.op-c-out{stroke:var(--ink);stroke-width:3.6;}

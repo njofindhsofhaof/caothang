@@ -163,8 +163,8 @@
         ampLines("V_o1", "A_v1", r.a1, "V_in1", c[0], r.o1), ampLines("V_o2", "A_v2", r.a2, "V_in2", c[1], r.o2),
         r.cross ? pulseLines(r, p.vcc) : steadyLines(r, p.vcc),
         r.ac ? [{ svg: SVG.waveCmp(r, p.vcc), cap: r.cross
-          ? "V_o3 = +" + V(p.vcc) + " đúng lúc V_{+} nằm trên V_{−}, còn lại là −" + V(p.vcc) + "."
-          : "V_{+} luôn nằm " + (r.first > 0 ? "trên" : "dưới") + " V_{−} nên V_o3 = " + V(r.first * p.vcc) + " suốt." }] : [])
+          ? "V_o3 = +" + V(p.vcc) + " đúng lúc V_{+} nằm trên V_{−}, còn lại là −" + V(p.vcc) + " (trục đứng không theo tỉ lệ)."
+          : "V_{+} luôn nằm " + (r.first > 0 ? "trên" : "dưới") + " V_{−} nên V_o3 = " + V(r.first * p.vcc) + " suốt (trục đứng không theo tỉ lệ)." }] : [])
     };
   }
   function cmp(p) {
