@@ -8,6 +8,7 @@ import { escapeHtml, shell } from './subscribe.js';
 export const COURSES = {
   dld: { icon: '📘', title: 'Ôn tập công thức Đo lường điện', path: '/doluongdien-ontap' },
   ltm: { icon: '📗', title: 'Ôn tập công thức Lý thuyết mạch', path: '/lythuyetmach-ontap' },
+  dtcb: { icon: '📙', title: 'Ôn tập Điện tử cơ bản', path: '/dientucoban-ontap' },
 };
 
 export const CODE_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789'; // bỏ i, l, o, 0, 1 cho khỏi nhầm
@@ -66,7 +67,7 @@ function courseBlock(c) {
 const USAGE = 'mở link tương ứng, nhập mã truy cập vào ô yêu cầu là xem được tài liệu.';
 const WARN = 'mã truy cập chỉ dành riêng cho bạn, vui lòng không chia sẻ cho người khác.';
 const HELP = 'Nếu gặp lỗi khi đăng nhập hoặc có thắc mắc về nội dung ôn tập, bạn cứ trả lời email mình sẽ hỗ trợ sớm nhất.';
-const INTRO = 'Cảm ơn bạn đã đăng ký <b>khoá ôn tập DLD và LTM</b>! Đơn của bạn đã được xác nhận. Dưới đây là thông tin để bạn vào xem tài liệu:';
+const INTRO = 'Cảm ơn bạn đã đăng ký <b>khoá ôn tập</b>! Đơn của bạn đã được xác nhận. Dưới đây là thông tin để bạn vào xem tài liệu:';
 const WISH = 'Chúc bạn ôn tập hiệu quả và đạt kết quả cao!';
 
 // items: [{ course, code }]
@@ -95,5 +96,5 @@ ${para(`${WISH}<br><br>Thân mến`, '0 0 14px')}`,
     '',
     'Thân mến',
   ].join('\n');
-  return { subject: 'Xác nhận đăng ký khoá ôn tập DLD & LTM – Mã truy cập tài liệu', html, text };
+  return { subject: 'Xác nhận đăng ký khoá ôn tập – Mã truy cập tài liệu', html, text };
 }

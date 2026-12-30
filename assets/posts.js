@@ -440,6 +440,16 @@ window.CT_POSTS = [
   },
   {
     section: "hoctap",
+    parent: "/namnhat-dientucoban",
+    title: "Ôn thi: 7 dạng bài Điện tử cơ bản (có khoá)",
+    desc: "Bảy dạng bài ôn thi: nhận dạng linh kiện, đọc điện trở và tụ điện, ghép điện trở, phân cực diode và ổn áp Zener, phân cực BJT, ký hiệu FET, opamp. Có ví dụ mẫu, bài tự luyện kèm đáp án. Cần mã để mở.",
+    short: "7 dạng bài ôn thi Điện tử cơ bản, cần mã để mở.",
+    date: "2026-12-30",
+    href: "/dientucoban-ontap",
+    order: 8
+  },
+  {
+    section: "hoctap",
     parent: "/namnhat-doluongdien",
     title: "Chương 1: Tổng quan về đo lường điện",
     desc: "Đại lượng đo, đơn vị SI, độ nhạy, phương pháp đo, sơ đồ cấu trúc, chuẩn hoá, sai số tuyệt đối, sai số tương đối, cấp chính xác và cách viết kết quả đo; có mô phỏng và trắc nghiệm.",

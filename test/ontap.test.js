@@ -50,6 +50,17 @@ test('issued code unlocks only its own course', async () => {
   assert.equal((await unlockCode({ course: 'ltm', code: dld, ip: '1.1.1.1' }, db, SECRET)).status, 401);
 });
 
+test('Điện tử cơ bản code unlocks only dtcb and the email links to its page', async () => {
+  const db = fakeDb();
+  const { items } = await issueCodes({ email: 'buyer@example.edu.vn', courses: ['dtcb'] }, db);
+  const ok = await unlockCode({ course: 'dtcb', code: items[0].code, ip: '1.1.1.1' }, db, SECRET);
+  assert.equal(ok.body.key, contentKey(SECRET, 'dtcb').toString('base64'));
+  assert.equal((await unlockCode({ course: 'dld', code: items[0].code, ip: '1.1.1.1' }, db, SECRET)).status, 401);
+  const mail = buildOntapEmail(items, 'https://example.test');
+  assert.match(mail.html, /https:\/\/example\.test\/dientucoban-ontap/);
+  assert.doesNotMatch(mail.subject + mail.html + mail.text, /DLD|LTM/);
+});
+
 test('issueCodes rejects bad email or course', async () => {
   assert.ok((await issueCodes({ email: 'nope', courses: ['dld'] }, fakeDb())).error);
   assert.ok((await issueCodes({ email: 'a@b.vn', courses: ['xyz'] }, fakeDb())).error);
