@@ -494,6 +494,15 @@ window.CT_POSTS = [
   },
   {
     section: "ontap",
+    title: "5 đề thi thử Đo lường điện (60 phút)",
+    desc: "5 đề 60 phút / 10 điểm theo đề cương: 10 câu trắc nghiệm và 4 câu tự luận (sai số, ký hiệu, Shunt, điện trở phụ, Ohm kế). Có đồng hồ tính giờ, chấm trắc nghiệm, lời giải từng bước và thang điểm.",
+    short: "5 đề thi thử ĐLĐ 60 phút: trắc nghiệm, tự luận, có thang điểm.",
+    date: "2026-12-30",
+    href: "/dethithudoluongdien",
+    parent: "/doluongdien"
+  },
+  {
+    section: "ontap",
     title: "Đề ôn thi môn Đo lường điện",
     desc: "86 câu trắc nghiệm theo 4 chương có giải thích và 3 câu tự luận: sai số, Shunt vạn năng, điện trở phụ vạn năng, giải từng bước.",
     short: "Đề ôn thi ĐLĐ: 86 câu trắc nghiệm và 3 câu tự luận có lời giải.",

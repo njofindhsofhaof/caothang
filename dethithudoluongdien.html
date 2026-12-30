@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 đề thi thử Đo lường điện (60 phút) · Thông tin học tập - Ôn tập ngành Điện Điện Tử</title>
+<meta name="description" content="5 đề thi thử môn Đo lường điện, 60 phút, 10 điểm: 10 câu trắc nghiệm và 4 câu tự luận về sai số, Shunt, điện trở phụ, Ohm kế; có lời giải và thang điểm.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DDT26C Cao Thắng">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="5 đề thi thử Đo lường điện (60 phút)">
+<meta property="og:description" content="5 đề thi thử môn Đo lường điện, 60 phút, 10 điểm: 10 câu trắc nghiệm và 4 câu tự luận về sai số, Shunt, điện trở phụ, Ohm kế; có lời giải và thang điểm.">
+<meta property="og:url" content="https://caothang-gray.vercel.app/dethithudoluongdien">
+<link rel="canonical" href="https://caothang-gray.vercel.app/dethithudoluongdien">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://caothang-gray.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261108d">
+<link rel="stylesheet" href="/assets/kirchhoff.css?v=2">
+<link rel="stylesheet" href="/assets/phanap.css?v=2">
+<link rel="stylesheet" href="/assets/saiso.css">
+<link rel="stylesheet" href="/assets/quiz.css?v=2">
+<style>
+.ss-prob figure{margin:10px 0 6px;padding:10px 8px 6px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;}
+.il{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:var(--sans);font-size:13px;}
+.il .wire{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;}
+.il .thin{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;}
+.il .src{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .ah{fill:var(--accent);}
+.il .arr{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;}
+.il text{fill:var(--ink);}
+.il .b{font-weight:600;font-size:14px;}
+.il .ac{fill:var(--accent);}
+.il .pm{font-weight:600;font-size:14px;text-anchor:middle;}
+.il .sub{font-size:10px;}
+.il .node{fill:var(--ink);stroke:var(--surface-2);stroke-width:2;}
+.ss-prob .kh-sol{margin-top:10px;}
+.ss-list .ss-prob{margin-bottom:18px;}
+.ss-steps figure{margin:8px 0;}
+.il .mtr{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.il .sw{stroke:var(--accent-warm);stroke-width:3;stroke-linecap:round;}
+.il .ct{fill:var(--surface);stroke:var(--ink);stroke-width:2;}
+.il .arr-ac{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.il .dash{fill:none;stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:5 4;}
+.ss-prob figcaption{font-size:13px;color:var(--ink-soft);text-align:center;margin-top:4px;}
+.il .srcc{fill:var(--surface);stroke:var(--ink);stroke-width:2.2;}
+.qf{max-width:420px;margin:10px auto 0;}
+.quiz-q .frac,.quiz-opt .frac,.quiz-why .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;}
+.quiz-opt .frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px;}
+.ks{display:block;width:64px;height:40px;}
+.ks path,.ks line,.ks circle,.ks rect,.ks polyline,.ks polygon{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ks .f{fill:var(--ink);}
+.ks text{fill:var(--ink);font-family:var(--sans);font-size:13px;font-weight:600;}
+.ks .sm{font-size:9.5px;}
+.dt-sym{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;padding:8px 0;}
+.dt-sym span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13.5px;}
+.dt-pt{font-family:var(--mono);font-size:12.5px;font-weight:400;color:var(--ink-soft);white-space:nowrap;}
+.dt-clock{position:sticky;top:8px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent-warm);border-radius:10px;padding:8px 14px;box-shadow:0 2px 8px rgb(0 0 0 / .08);}
+.dt-time{font-family:var(--mono);font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;}
+.dt-clock.over .dt-time{color:var(--accent-warm);}
+.dt-clock button{font-family:var(--mono);font-size:13px;color:var(--accent);background:none;border:1px solid currentColor;border-radius:6px;padding:7px 12px;cursor:pointer;}
+.quiz-opt[aria-pressed="true"]:not(.ok):not(.bad){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface-2));}
+</style>
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rH" viewBox="0 0 40 16"><path d="M0 8 l5 -6 l6 12 l6 -12 l6 12 l6 -12 l6 12 l5 -6" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/></symbol>
+  <symbol id="rV" viewBox="0 0 16 40"><path d="M8 0 l-6 5 l12 6 l-12 6 l12 6 l-12 6 l12 6 l-6 5" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/></symbol>
+  <symbol id="lH" viewBox="0 0 40 16"><path d="M0 13 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round"/></symbol>
+</svg>
+<div class="wrap">
+  <header>
+    <h1>5 đề thi thử Đo lường điện (60 phút)</h1>
+    <div class="headright">
+      <a href="mailto:caothang.cdddt26c@gmail.com" class="feedbacklink">Contact: caothang.cdddt26c@gmail.com</a>
+      <a href="https://www.tiktok.com/@ckcddt26c" class="feedbacklink" target="_blank" rel="noopener">Tiktok: @ckcddt26c</a>
+    </div>
+  </header>
+  <nav class="menu" id="siteNav" aria-label="Menu chính">
+    <a href="/">Trang chủ</a>
+    <a href="/hoctap">Học tập</a>
+    <a href="/ontap">Ôn tập</a>
+    <a href="/duan">Dự án</a>
+    <a href="/hoatdong">Hoạt động</a>
+    <a href="/event">Bài viết</a>
+    <a href="/diemdanh">Điểm danh</a>
+  </nav>
+  <div class="backbar">
+    <a class="backlink" href="/doluongdien">&larr; Đo Lường Điện</a>
+  </div>
+  <p class="kh-intro">Mỗi đề <strong>60 phút, 10 điểm</strong>, không dùng tài liệu: trắc nghiệm 3 điểm (10 câu) và tự luận 7 điểm (4 câu). Đây là đề luyện tập soạn theo đề cương ôn thi, không phải đề thi chính thức. Làm hết đề ra giấy rồi mới bấm <strong>Chấm trắc nghiệm</strong> và <strong>Xem đáp án</strong>.</p>
+<div class="kh-tabs" role="tablist" aria-label="Chọn đề"><button type="button" role="tab" aria-controls="de1">Đề 1</button><button type="button" role="tab" aria-controls="de2">Đề 2</button><button type="button" role="tab" aria-controls="de3">Đề 3</button><button type="button" role="tab" aria-controls="de4">Đề 4</button><button type="button" role="tab" aria-controls="de5">Đề 5</button></div>
+<main>
+<section class="ss-list dt-exam" role="tabpanel" id="de1" aria-label="Đề 1" data-q="3,6,16,21,29,40,48,57,63,77" hidden>
+<div class="dt-clock" role="group" aria-label="Đồng hồ làm bài"></div>
+<h2 class="ss-part">Đề 1 · Phần 1: Trắc nghiệm (3 điểm)</h2>
+<p class="ss-ask">10 câu, mỗi câu 0,3 điểm, nên làm trong khoảng 12 phút.</p>
+<div class="quiz dt-mc"></div>
+<h2 class="ss-part">Đề 1 · Phần 2: Tự luận (7 điểm)</h2>
+<p class="ss-ask">Chương 1 và 2: Câu 1 (2 điểm). Chương 3: Câu 2, 3, 4 (5 điểm).</p>
+<article class="kh-prob pa-prob ss-prob" id="de1c1">
+<div class="kh-head"><span class="kh-num">Câu 1 · 2 điểm · 13 phút</span><h4 class="kh-ask">Đại lượng đo và tính sai số</h4></div>
+<p class="ss-ask">Câu b dùng số liệu: một vôn kế có cấp chính xác 1,5 và tầm đo 300 V được kiểm tra bằng vôn kế mẫu. Khi đo cùng một điện áp, vôn kế mẫu chỉ 220 V, vôn kế cần kiểm tra chỉ 223,3 V.</p>
+<ul class="pa-asks"><li>a. Trình bày đại lượng điện và đại lượng không điện. Đại lượng điện được chia thành những loại nào? Cho ví dụ. <span class="dt-pt">(1 đ)</span></li><li>b. Tính sai số tuyệt đối, sai số tương đối, sai số quy dẫn của vôn kế. Tại điểm đo này vôn kế còn đạt cấp chính xác 1,5 không? <span class="dt-pt">(1 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Đại lượng điện và không điện <span class="dt-pt">(1 đ)</span></h4><p>Đại lượng điện: các đại lượng đặc trưng cho tính chất điện, gồm 2 loại:</p><p>– Tác động (mang sẵn năng lượng điện): điện áp, dòng điện, công suất.</p><p>– Thụ động (không mang năng lượng, phải có nguồn cấp khi đo): điện trở, điện cảm, điện dung.</p><p>Đại lượng không điện: nhiệt độ, áp suất, tốc độ, khối lượng… Muốn đo bằng dụng cụ điện phải dùng cảm biến đổi sang đại lượng điện.</p><h4>b. Tính sai số <span class="dt-pt">(1 đ)</span></h4><p>ΔU = |U<sub>Đ</sub> − U<sub>T</sub>| = |223,3 − 220| = <span class="ans">3,3 V</span></p><p>δ<sub>U</sub> = <span class="frac"><span>ΔU</span><span>U<sub>T</sub></span></span> · 100% = <span class="frac"><span>3,3</span><span>220</span></span> · 100% = <span class="ans">1,5%</span></p><p>δ<sub>qd</sub> = <span class="frac"><span>ΔU</span><span>U<sub>max</sub></span></span> · 100% = <span class="frac"><span>3,3</span><span>300</span></span> · 100% = <span class="ans">1,1%</span></p><p>1,1% &lt; 1,5% ⇒ <span class="ans">vẫn đạt cấp chính xác 1,5</span> tại điểm đo này.</p><p class="say-why">So với cấp chính xác thì dùng sai số quy dẫn (chia cho tầm đo), không dùng sai số tương đối.</p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de1c2">
+<div class="kh-head"><span class="kh-num">Câu 2 · 2 điểm · 13 phút</span><h4 class="kh-ask">Ampe kế dùng Shunt vạn năng</h4></div>
+<p class="ss-ask">Cho mạch đo như hình vẽ. Cơ cấu đo từ điện có I<sub>gm</sub> = 50 µA, R<sub>g</sub> = 1,9 kΩ. Ampe kế có 3 tầm đo: I<sub>A</sub> = 1 mA; I<sub>B</sub> = 10 mA; I<sub>C</sub> = 100 mA.</p>
+<figure>
+<svg class="il" viewBox="0 0 600 240" role="img" aria-label="Mạch Shunt vạn năng: R1, R2, R3 nối tiếp, cả chuỗi song song với cơ cấu; các điểm A, B, C lấy ra từ chuỗi, khoá S chọn thang đo">
+<path class="wire" d="M30 140 H140 M180 140 H290 M330 140 H400 M440 140 H480 M100 140 V60 H200 M240 60 H300 M340 60 H480 V140 M480 140 V165 H522 M360 140 V190 H522 M230 140 V215 H522"/>
+<use href="#rH" x="140" y="132" width="40" height="16"/><use href="#rH" x="290" y="132" width="40" height="16"/><use href="#rH" x="400" y="132" width="40" height="16"/><use href="#rH" x="200" y="52" width="40" height="16"/>
+<circle class="mtr" cx="320" cy="60" r="20"/><text class="b" x="313" y="65">G</text>
+<g class="node"><circle cx="100" cy="140" r="4"/><circle cx="230" cy="140" r="4"/><circle cx="360" cy="140" r="4"/><circle cx="480" cy="140" r="4"/></g>
+<line class="sw" x1="575" y1="190" x2="534" y2="168"/>
+<circle class="ct" cx="526" cy="165" r="4"/><circle class="ct" cx="526" cy="190" r="4"/><circle class="ct" cx="526" cy="215" r="4"/><circle class="ct" cx="575" cy="190" r="4"/>
+<g class="b"><text x="540" y="160">A</text><text x="540" y="208">B</text><text x="540" y="232">C</text><text x="578" y="178">S</text>
+<text x="150" y="124">R<tspan class="sub" dy="3">1</tspan></text><text x="300" y="124">R<tspan class="sub" dy="3">2</tspan></text><text x="410" y="124">R<tspan class="sub" dy="3">3</tspan></text><text x="208" y="44">R<tspan class="sub" dy="3">g</tspan></text></g>
+<path class="arr-ac" d="M246 52 H284 M276 46 L284 52 L276 58"/><text class="b ac" x="258" y="42">I<tspan class="sub" dy="3">g</tspan></text><path class="arr-ac" d="M40 132 H80 M72 126 L80 132 L72 138"/><text class="b ac" x="52" y="122">I</text><path class="arr-ac" d="M104 158 H134 M126 152 L134 158 L126 164"/><text class="b ac" x="112" y="178">I<tspan class="sub" dy="3">s</tspan></text>
+</svg>
+<figcaption>Mạch đo dòng điện dùng Shunt vạn năng</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Tính tổng điện trở R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>. <span class="dt-pt">(0,5 đ)</span></li><li>b. Tính giá trị từng điện trở R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub>. <span class="dt-pt">(1 đ)</span></li><li>c. Ở tầm B, kim lệch 3/4 thang đo. Tính dòng điện cần đo và dòng điện qua cơ cấu. <span class="dt-pt">(0,5 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Tổng điện trở <span class="dt-pt">(0,5 đ)</span></h4><p>Đổi I<sub>gm</sub> = 50 µA = 0,05 mA. Khóa S ở A: cả ba điện trở làm Shunt, song song với R<sub>g</sub>.</p><p>R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = <span class="frac"><span>I<sub>gm</sub> · R<sub>g</sub></span><span>I<sub>A</sub> − I<sub>gm</sub></span></span> = <span class="frac"><span>0,05 · 1900</span><span>1 − 0,05</span></span> = <span class="ans">100 Ω</span></p><h4>b. Từng điện trở <span class="dt-pt">(1 đ)</span></h4><p>Khóa S ở B: Shunt là R<sub>1</sub> + R<sub>2</sub>, còn R<sub>3</sub> nối tiếp với R<sub>g</sub>:</p><p>(I<sub>B</sub> − I<sub>gm</sub>)(R<sub>1</sub> + R<sub>2</sub>) = I<sub>gm</sub>(R<sub>g</sub> + R<sub>3</sub>)</p><p>⇒ R<sub>1</sub> + R<sub>2</sub> = <span class="frac"><span>I<sub>gm</sub>(R<sub>g</sub> + R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>)</span><span>I<sub>B</sub></span></span> = <span class="frac"><span>0,05 · (1900 + 100)</span><span>10</span></span> = 10 Ω</p><p>Khóa S ở C, tương tự: R<sub>1</sub> = <span class="frac"><span>0,05 · (1900 + 100)</span><span>100</span></span> = <span class="ans">1 Ω</span></p><p>R<sub>2</sub> = 10 − 1 = <span class="ans">9 Ω</span></p><p>R<sub>3</sub> = 100 − 10 = <span class="ans">90 Ω</span></p><p>Kiểm tra tầm C: Shunt 99,95 mA × 1 Ω = 99,95 mV; nhánh cơ cấu 0,05 mA × 1999 Ω = 99,95 mV ✓</p><h4>c. Tầm B, kim lệch 3/4 <span class="dt-pt">(0,5 đ)</span></h4><p>I = 3/4 · 10 = <span class="ans">7,5 mA</span></p><p>I<sub>g</sub> = 3/4 · 50 = <span class="ans">37,5 µA</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de1c3">
+<div class="kh-head"><span class="kh-num">Câu 3 · 1,5 điểm · 10 phút</span><h4 class="kh-ask">Vôn kế dùng điện trở phụ riêng rẽ</h4></div>
+<p class="ss-ask">Cho mạch đo như hình vẽ. Cơ cấu đo từ điện có I<sub>gm</sub> = 100 µA, R<sub>g</sub> = 1 kΩ. Vôn kế có 3 tầm đo: U<sub>A</sub> = 10 V; U<sub>B</sub> = 50 V; U<sub>C</sub> = 250 V.</p>
+<figure>
+<svg class="il" viewBox="0 0 600 220" role="img" aria-label="Mạch điện trở phụ riêng rẽ: Rg và G nối tiếp tới một nút, từ đó R1, R2, R3 rẽ ra các điểm A, B, C, khoá S chọn thang">
+          <path class="wire" d="M40 190 V80 H80 M120 80 H180 M220 80 H280 M280 40 V120 M280 40 H320 M360 40 H396 M280 80 H320 M360 80 H396 M280 120 H320 M360 120 H396 M474 80 H520 V190"/>
+          <use href="#rH" x="80" y="72" width="40" height="16"/>
+          <use href="#rH" x="320" y="32" width="40" height="16"/><use href="#rH" x="320" y="72" width="40" height="16"/><use href="#rH" x="320" y="112" width="40" height="16"/>
+          <circle class="mtr" cx="200" cy="80" r="20"/><text class="b" x="193" y="85">G</text><circle class="node" cx="280" cy="80" r="4"/>
+          <line class="sw" x1="470" y1="80" x2="408" y2="44"/>
+          <circle class="ct" cx="400" cy="40" r="4"/><circle class="ct" cx="400" cy="80" r="4"/><circle class="ct" cx="400" cy="120" r="4"/><circle class="ct" cx="470" cy="80" r="4"/>
+          <circle class="ct" cx="40" cy="190" r="5"/><circle class="ct" cx="520" cy="190" r="5"/><line class="dash" x1="52" y1="190" x2="508" y2="190"/><text class="b" x="275" y="184">U</text>
+          <g class="b"><text x="408" y="32">A</text><text x="408" y="100">B</text><text x="408" y="140">C</text><text x="478" y="70">S</text>
+          <text x="88" y="62">R<tspan class="sub" dy="3">g</tspan></text><text x="328" y="24">R<tspan class="sub" dy="3">1</tspan></text><text x="328" y="66">R<tspan class="sub" dy="3">2</tspan></text><text x="328" y="146">R<tspan class="sub" dy="3">3</tspan></text></g>
+        </svg>
+<figcaption>Mạch đo điện áp dùng điện trở phụ riêng rẽ</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Tính R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub>. <span class="dt-pt">(1 đ)</span></li><li>b. Ở tầm B, kim lệch 60% thang đo. Tính điện áp cần đo. <span class="dt-pt">(0,25 đ)</span></li><li>c. Tính độ nhạy (Ω/V) của vôn kế. <span class="dt-pt">(0,25 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Điện trở phụ <span class="dt-pt">(1 đ)</span></h4><p>Điện trở phụ nối tiếp với cơ cấu: R<sub>P</sub> = <span class="frac"><span>U</span><span>I<sub>gm</sub></span></span> − R<sub>g</sub></p><p>Tầm A: R<sub>1</sub> = <span class="frac"><span>10 V</span><span>100 µA</span></span> − 1 kΩ = 100 − 1 = <span class="ans">99 kΩ</span></p><p>Tầm B: R<sub>2</sub> = <span class="frac"><span>50 V</span><span>100 µA</span></span> − 1 kΩ = 500 − 1 = <span class="ans">499 kΩ</span></p><p>Tầm C: R<sub>3</sub> = <span class="frac"><span>250 V</span><span>100 µA</span></span> − 1 kΩ = 2500 − 1 = <span class="ans">2499 kΩ</span></p><h4>b. Điện áp cần đo <span class="dt-pt">(0,25 đ)</span></h4><p>U = 60% · 50 = <span class="ans">30 V</span></p><h4>c. Độ nhạy <span class="dt-pt">(0,25 đ)</span></h4><p>S = <span class="frac"><span>1</span><span>I<sub>gm</sub></span></span> = <span class="frac"><span>1</span><span>100 · 10<sup>−6</sup></span></span> = 10 000 Ω/V = <span class="ans">10 kΩ/V</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de1c4">
+<div class="kh-head"><span class="kh-num">Câu 4 · 1,5 điểm · 10 phút</span><h4 class="kh-ask">Ohm kế nối tiếp</h4></div>
+<p class="ss-ask">Cho mạch Ohm kế nối tiếp như hình vẽ: E<sub>b</sub> = 3 V; cơ cấu đo có I<sub>gm</sub> = 75 µA; R<sub>g</sub> = 2 kΩ.</p>
+<figure>
+<svg class="il" viewBox="0 0 560 200" role="img" aria-label="Ohm kế nối tiếp: pin Eb, R1, cơ cấu G có Rg nối tiếp, hai que đo kẹp RX">
+          <path class="wire" d="M100 104 V30 H160 M200 30 H280 M320 30 H440 V70 M440 110 V170 H100 V116"/>
+          <line class="wire" x1="82" y1="104" x2="118" y2="104"/><line class="wire" x1="91" y1="116" x2="109" y2="116" style="stroke-width:4"/><text class="b" x="40" y="115">E<tspan class="sub" dy="3">b</tspan></text><text class="b ac" x="122" y="100">+</text>
+          <use href="#rH" x="160" y="22" width="40" height="16"/><text class="b" x="170" y="14">R<tspan class="sub" dy="3">1</tspan></text>
+          <circle class="mtr" cx="300" cy="30" r="20"/><text class="b" x="293" y="35">G</text><text class="b" x="286" y="68">R<tspan class="sub" dy="3">g</tspan></text>
+          <use href="#rV" x="432" y="70" width="16" height="40"/><text class="b" x="456" y="95">R<tspan class="sub" dy="3">X</tspan></text>
+          <circle class="ct" cx="440" cy="60" r="5"/><circle class="ct" cx="440" cy="120" r="5"/>
+          <path class="arr-ac" d="M220 22 H250 M242 16 L250 22 L242 28"/><text class="b ac" x="226" y="12">I<tspan class="sub" dy="3">g</tspan></text>
+        </svg>
+<figcaption>Ohm kế nối tiếp</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Tính R<sub>1</sub> để khi R<sub>X</sub> = 0 thì kim lệch hết thang. <span class="dt-pt">(0,6 đ)</span></li><li>b. Tính R<sub>X</sub> khi kim lệch 3/4, 1/2 và 1/4 thang đo. <span class="dt-pt">(0,9 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Tính R<sub>1</sub> <span class="dt-pt">(0,6 đ)</span></h4><p>R<sub>X</sub> = 0 thì I<sub>g</sub> = I<sub>gm</sub>: R<sub>1</sub> + R<sub>g</sub> = <span class="frac"><span>E<sub>b</sub></span><span>I<sub>gm</sub></span></span> = <span class="frac"><span>3 V</span><span>75 µA</span></span> = 40 kΩ</p><p>R<sub>1</sub> = 40 − 2 = <span class="ans">38 kΩ</span></p><h4>b. Tính R<sub>X</sub> <span class="dt-pt">(0,9 đ)</span></h4><p>Từ I<sub>g</sub> = <span class="frac"><span>E<sub>b</sub></span><span>R<sub>X</sub> + R<sub>1</sub> + R<sub>g</sub></span></span> suy ra R<sub>X</sub> = <span class="frac"><span>E<sub>b</sub></span><span>I<sub>g</sub></span></span> − (R<sub>1</sub> + R<sub>g</sub>)</p><p>Kim lệch 3/4 thang: I<sub>g</sub> = 3/4 · 75 = 56,25 µA ⇒ R<sub>X</sub> = <span class="frac"><span>3 V</span><span>56,25 µA</span></span> − 40 kΩ ≈ <span class="ans">13,33 kΩ</span></p><p>Kim lệch 1/2 thang: I<sub>g</sub> = 1/2 · 75 = 37,5 µA ⇒ R<sub>X</sub> = <span class="frac"><span>3 V</span><span>37,5 µA</span></span> − 40 kΩ = <span class="ans">40 kΩ</span></p><p>Kim lệch 1/4 thang: I<sub>g</sub> = 1/4 · 75 = 18,75 µA ⇒ R<sub>X</sub> = <span class="frac"><span>3 V</span><span>18,75 µA</span></span> − 40 kΩ = <span class="ans">120 kΩ</span></p><p class="say-why">Kim lệch 1/2 thang thì R<sub>X</sub> đúng bằng tổng trở trong R<sub>1</sub> + R<sub>g</sub>.</p>
+</div></details>
+</article>
+</section>
+<section class="ss-list dt-exam" role="tabpanel" id="de2" aria-label="Đề 2" data-q="2,9,14,25,35,39,51,58,64,78" hidden>
+<div class="dt-clock" role="group" aria-label="Đồng hồ làm bài"></div>
+<h2 class="ss-part">Đề 2 · Phần 1: Trắc nghiệm (3 điểm)</h2>
+<p class="ss-ask">10 câu, mỗi câu 0,3 điểm, nên làm trong khoảng 12 phút.</p>
+<div class="quiz dt-mc"></div>
+<h2 class="ss-part">Đề 2 · Phần 2: Tự luận (7 điểm)</h2>
+<p class="ss-ask">Chương 1 và 2: Câu 1 (2 điểm). Chương 3: Câu 2, 3, 4 (5 điểm).</p>
+<article class="kh-prob pa-prob ss-prob" id="de2c1">
+<div class="kh-head"><span class="kh-num">Câu 1 · 2 điểm · 13 phút</span><h4 class="kh-ask">Phương pháp đo và ký hiệu trên mặt dụng cụ</h4></div>
+<p class="ss-ask">Câu b dùng hình sau: mặt một dụng cụ đo có thang 0 – 50 V và các ký hiệu (1) đến (5).</p>
+<figure>
+<div class="dt-sym"><span><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><line x1="2" y1="20" x2="16" y2="20"/><line x1="48" y1="20" x2="62" y2="20"/><circle cx="32" cy="20" r="16"/><text x="27" y="24">V</text><line x1="26" y1="28" x2="38" y2="28"/></svg><b>(1)</b></span><span><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><path d="M20 36 V18 A12 12 0 0 1 44 18 V36"/><rect class="f" x="26" y="26" width="12" height="4"/></svg><b>(2)</b></span><span><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><line x1="6" y1="20" x2="28" y2="20"/><polyline points="22,15 28,20 22,25"/><polyline points="38,30 38,14 58,14 58,30"/></svg><b>(3)</b></span><span><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><polygon points="32,3 36.5,15 49,15 39,23 43,36 32,28 21,36 25,23 15,15 27.5,15"/><text class="sm" x="29" y="26">2</text></svg><b>(4)</b></span><span><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><text x="22" y="26" style="font-size:16px">2.5</text></svg><b>(5)</b></span></div>
+<figcaption>Các ký hiệu ghi trên mặt dụng cụ đo</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Trình bày phương pháp đo trực tiếp và phương pháp đo gián tiếp. Cho ví dụ mỗi loại. <span class="dt-pt">(1 đ)</span></li><li>b. Cho biết ý nghĩa của từng ký hiệu và tính sai số tuyệt đối lớn nhất của dụng cụ. <span class="dt-pt">(1 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Phân loại phương pháp đo <span class="dt-pt">(1 đ)</span></h4><p>Đo trực tiếp: kết quả có ngay từ một lần đo. Ví dụ: ampe kế đo dòng điện, Ohm kế đo điện trở. Nhanh, đơn giản.</p><p>Đo gián tiếp: kết quả tính từ nhiều phép đo trực tiếp. Ví dụ: đo U và I rồi tính P = U · I hoặc R = U / I. Sai số tích luỹ qua các lần đo.</p><h4>b. Đọc ký hiệu <span class="dt-pt">(1 đ)</span></h4><p>(1) Vôn kế một chiều (DC).</p><p>(2) Cơ cấu đo từ điện, khung dây ở phần động.</p><p>(3) Khi đo đặt dụng cụ nằm ngang.</p><p>(4) Cách điện của vỏ từ 500 V đến 2 kV.</p><p>(5) Cấp chính xác 2,5.</p><p>ΔU<sub>max</sub> = <span class="frac"><span>CCX · U<sub>max</sub></span><span>100</span></span> = <span class="frac"><span>2,5 · 50</span><span>100</span></span> = <span class="ans">1,25 V</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de2c2">
+<div class="kh-head"><span class="kh-num">Câu 2 · 2 điểm · 13 phút</span><h4 class="kh-ask">Ampe kế dùng Shunt riêng rẽ</h4></div>
+<p class="ss-ask">Cho mạch đo như hình vẽ. Cơ cấu đo từ điện có I<sub>gm</sub> = 100 µA, R<sub>g</sub> = 900 Ω. Ampe kế có 3 tầm đo: I<sub>A</sub> = 1 mA; I<sub>B</sub> = 10 mA; I<sub>C</sub> = 100 mA.</p>
+<figure>
+<svg class="il" viewBox="0 0 600 220" role="img" aria-label="Mạch Shunt riêng rẽ: cơ cấu G và Rg ở nhánh trên; khoá S chọn một trong ba điện trở R1, R2, R3 mắc song song với cơ cấu">
+          <path class="wire" d="M40 90 H120 V40 H180 M220 40 H280 M320 40 H480 V90 H560 M120 90 V150 H178 M248 110 H300 M340 110 H440 M248 150 H300 M340 150 H440 M248 190 H300 M340 190 H440 M440 110 V190 M440 110 V90 H480"/>
+          <use href="#rH" x="180" y="32" width="40" height="16"/>
+          <use href="#rH" x="300" y="102" width="40" height="16"/><use href="#rH" x="300" y="142" width="40" height="16"/><use href="#rH" x="300" y="182" width="40" height="16"/>
+          <circle class="mtr" cx="300" cy="40" r="20"/><text class="b" x="293" y="45">G</text>
+          <line class="sw" x1="182" y1="150" x2="240" y2="114"/>
+          <circle class="ct" cx="182" cy="150" r="4"/><circle class="ct" cx="244" cy="110" r="4"/><circle class="ct" cx="244" cy="150" r="4"/><circle class="ct" cx="244" cy="190" r="4"/>
+          <g class="b"><text x="228" y="102">A</text><text x="228" y="142">B</text><text x="228" y="182">C</text><text x="170" y="175">S</text>
+          <text x="310" y="98">R<tspan class="sub" dy="3">1</tspan></text><text x="310" y="138">R<tspan class="sub" dy="3">2</tspan></text><text x="310" y="178">R<tspan class="sub" dy="3">3</tspan></text><text x="188" y="24">R<tspan class="sub" dy="3">g</tspan></text></g>
+          <circle class="node" cx="120" cy="90" r="4"/><circle class="node" cx="480" cy="90" r="4"/>
+        </svg>
+<figcaption>Mạch đo dòng điện dùng Shunt riêng rẽ</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Tính các điện trở Shunt R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub>. <span class="dt-pt">(1,2 đ)</span></li><li>b. Ở tầm B, kim lệch 40% thang đo. Tính dòng điện cần đo, dòng điện qua cơ cấu và dòng điện qua Shunt. <span class="dt-pt">(0,8 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Điện trở Shunt <span class="dt-pt">(1,2 đ)</span></h4><p>I<sub>gm</sub> = 0,1 mA. Shunt song song với cơ cấu: R<sub>S</sub> = <span class="frac"><span>I<sub>gm</sub> · R<sub>g</sub></span><span>I − I<sub>gm</sub></span></span>, với I<sub>gm</sub> · R<sub>g</sub> = 0,1 · 900 = 90 mV</p><p>Tầm A: R<sub>1</sub> = <span class="frac"><span>90</span><span>1 − 0,1</span></span> = <span class="ans">100 Ω</span></p><p>Tầm B: R<sub>2</sub> = <span class="frac"><span>90</span><span>10 − 0,1</span></span> ≈ <span class="ans">9,091 Ω</span></p><p>Tầm C: R<sub>3</sub> = <span class="frac"><span>90</span><span>100 − 0,1</span></span> ≈ <span class="ans">0,901 Ω</span></p><h4>b. Tầm B, kim lệch 40% <span class="dt-pt">(0,8 đ)</span></h4><p>I = 40% · 10 = <span class="ans">4 mA</span></p><p>I<sub>g</sub> = 40% · 100 = <span class="ans">40 µA</span> = 0,04 mA</p><p>I<sub>S</sub> = I − I<sub>g</sub> = 4 − 0,04 = <span class="ans">3,96 mA</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de2c3">
+<div class="kh-head"><span class="kh-num">Câu 3 · 1,5 điểm · 10 phút</span><h4 class="kh-ask">Vôn kế dùng điện trở phụ vạn năng</h4></div>
+<p class="ss-ask">Cho mạch đo như hình vẽ. Cơ cấu đo từ điện có I<sub>gm</sub> = 50 µA, R<sub>g</sub> = 2 kΩ. Vôn kế có 3 tầm đo: U<sub>A</sub> = 5 V; U<sub>B</sub> = 25 V; U<sub>C</sub> = 100 V.</p>
+<figure>
+<svg class="il" viewBox="0 0 600 220" role="img" aria-label="Mạch điện trở phụ vạn năng: Rg, G, R1, R2, R3 nối tiếp; điểm A sau R1, B sau R2, C sau R3; khoá S chọn thang">
+<path class="wire" d="M40 190 V80 H70 M110 80 H150 M190 80 H220 M260 80 H290 M330 80 H360 M400 80 H415 M275 80 V110 H452 M345 80 V135 H452 M415 80 V160 H452 M510 135 H540 V190"/>
+<use href="#rH" x="70" y="72" width="40" height="16"/><use href="#rH" x="220" y="72" width="40" height="16"/><use href="#rH" x="290" y="72" width="40" height="16"/><use href="#rH" x="360" y="72" width="40" height="16"/>
+<circle class="mtr" cx="170" cy="80" r="20"/><text class="b" x="163" y="85">G</text>
+<g class="node"><circle cx="275" cy="80" r="4"/><circle cx="345" cy="80" r="4"/><circle cx="415" cy="80" r="4"/></g>
+<line class="sw" x1="510" y1="135" x2="466" y2="112"/>
+<circle class="ct" cx="458" cy="110" r="4"/><circle class="ct" cx="458" cy="135" r="4"/><circle class="ct" cx="458" cy="160" r="4"/><circle class="ct" cx="510" cy="135" r="4"/>
+<circle class="ct" cx="40" cy="190" r="5"/><circle class="ct" cx="540" cy="190" r="5"/><line class="dash" x1="52" y1="190" x2="528" y2="190"/><text class="b" x="285" y="184">U</text>
+<g class="b"><text x="470" y="104">A</text><text x="470" y="152">B</text><text x="470" y="176">C</text><text x="516" y="124">S</text>
+<text x="78" y="62">R<tspan class="sub" dy="3">g</tspan></text><text x="228" y="62">R<tspan class="sub" dy="3">1</tspan></text><text x="298" y="62">R<tspan class="sub" dy="3">2</tspan></text><text x="368" y="62">R<tspan class="sub" dy="3">3</tspan></text></g>
+<path class="arr-ac" d="M114 72 H144 M136 66 L144 72 L136 78"/><text class="b ac" x="122" y="62">I<tspan class="sub" dy="3">g</tspan></text>
+</svg>
+<figcaption>Mạch đo điện áp dùng điện trở phụ vạn năng</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Tính R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub>. <span class="dt-pt">(1 đ)</span></li><li>b. Cần đo điện áp khoảng 18 V, nên chọn tầm nào? Kim lệch bao nhiêu phần trăm thang đo? <span class="dt-pt">(0,5 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Điện trở phụ <span class="dt-pt">(1 đ)</span></h4><p>Tầm A: R<sub>1</sub> = <span class="frac"><span>U<sub>A</sub></span><span>I<sub>gm</sub></span></span> − R<sub>g</sub> = <span class="frac"><span>5 V</span><span>50 µA</span></span> − 2 kΩ = 100 − 2 = <span class="ans">98 kΩ</span></p><p>Tầm B: R<sub>2</sub> = <span class="frac"><span>U<sub>B</sub> − U<sub>A</sub></span><span>I<sub>gm</sub></span></span> = <span class="frac"><span>25 − 5</span><span>50 µA</span></span> = <span class="ans">400 kΩ</span></p><p>Tầm C: R<sub>3</sub> = <span class="frac"><span>U<sub>C</sub> − U<sub>B</sub></span><span>I<sub>gm</sub></span></span> = <span class="frac"><span>100 − 25</span><span>50 µA</span></span> = <span class="ans">1,5 MΩ</span></p><p>Kiểm tra tầm C: 50 µA × 2000 kΩ = 100 V ✓</p><h4>b. Chọn tầm đo <span class="dt-pt">(0,5 đ)</span></h4><p><span class="ans">Chọn tầm B (25 V)</span>: tầm nhỏ nhất vẫn lớn hơn 18 V. Tầm A làm kim vượt thang, tầm C kim chỉ lệch 18%.</p><p>Độ lệch: <span class="frac"><span>18</span><span>25</span></span> · 100% = <span class="ans">72%</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de2c4">
+<div class="kh-head"><span class="kh-num">Câu 4 · 1,5 điểm · 10 phút</span><h4 class="kh-ask">Ohm kế có cân chỉnh 0 Ω</h4></div>
+<p class="ss-ask">Cho mạch Ohm kế như hình vẽ: E<sub>b</sub> = 3 V; R<sub>1</sub> = 20 kΩ; cơ cấu đo có I<sub>gm</sub> = 100 µA; R<sub>g</sub> = 1 kΩ. Xem R<sub>2</sub> // R<sub>g</sub> rất nhỏ so với R<sub>1</sub>.</p>
+<figure>
+<svg class="il" viewBox="0 0 560 220" role="img" aria-label="Ohm kế có R2: pin Eb nối tiếp R1, rồi cơ cấu G (Rg) mắc song song biến trở R2, hai que đo kẹp RX">
+          <path class="wire" d="M100 124 V30 H150 M190 30 H240 M240 30 V90 M240 30 H280 M320 30 H360 V90 M240 90 H280 M320 90 H360 M360 30 H440 V90 M440 130 V190 H100 V136"/>
+          <line class="wire" x1="82" y1="124" x2="118" y2="124"/><line class="wire" x1="91" y1="136" x2="109" y2="136" style="stroke-width:4"/><text class="b" x="40" y="135">E<tspan class="sub" dy="3">b</tspan></text><text class="b ac" x="122" y="120">+</text>
+          <use href="#rH" x="150" y="22" width="40" height="16"/><text class="b" x="160" y="14">R<tspan class="sub" dy="3">1</tspan></text>
+          <circle class="mtr" cx="300" cy="30" r="20"/><text class="b" x="293" y="35">G</text><text class="b" x="330" y="18">R<tspan class="sub" dy="3">g</tspan></text>
+          <use href="#rH" x="280" y="82" width="40" height="16"/><text class="b" x="290" y="118">R<tspan class="sub" dy="3">2</tspan></text>
+          <path class="arr-ac" d="M286 104 L316 76 M308 76 L316 76 L316 84"/>
+          <circle class="node" cx="240" cy="30" r="4"/><circle class="node" cx="360" cy="30" r="4"/>
+          <use href="#rV" x="432" y="90" width="16" height="40"/><text class="b" x="456" y="115">R<tspan class="sub" dy="3">X</tspan></text>
+          <circle class="ct" cx="440" cy="80" r="5"/><circle class="ct" cx="440" cy="140" r="5"/>
+          <text class="b ac" x="200" y="56">I<tspan class="sub" dy="3">b</tspan></text>
+        </svg>
+<figcaption>Ohm kế có R<sub>2</sub> cân chỉnh 0 Ω</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Tính R<sub>2</sub> để khi R<sub>X</sub> = 0 thì kim lệch hết thang. <span class="dt-pt">(0,6 đ)</span></li><li>b. Với R<sub>2</sub> vừa tính, tìm R<sub>X</sub> khi kim lệch 3/4, 1/2 và 1/4 thang đo. <span class="dt-pt">(0,9 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Tính R<sub>2</sub> <span class="dt-pt">(0,6 đ)</span></h4><p>R<sub>X</sub> = 0: I<sub>b</sub> ≈ <span class="frac"><span>E<sub>b</sub></span><span>R<sub>1</sub></span></span> = <span class="frac"><span>3 V</span><span>20 kΩ</span></span> = 150 µA</p><p>R<sub>2</sub> = <span class="frac"><span>I<sub>gm</sub> · R<sub>g</sub></span><span>I<sub>b</sub> − I<sub>gm</sub></span></span> = <span class="frac"><span>100 · 1</span><span>150 − 100</span></span> = <span class="ans">2 kΩ</span></p><p class="say-why">Kiểm tra giả thiết: R<sub>2</sub> // R<sub>g</sub> ≈ 0,67 kΩ, rất nhỏ so với 20 kΩ.</p><h4>b. Tính R<sub>X</sub> <span class="dt-pt">(0,9 đ)</span></h4><p>I<sub>b</sub> = I<sub>g</sub> + <span class="frac"><span>I<sub>g</sub> · R<sub>g</sub></span><span>R<sub>2</sub></span></span> = I<sub>g</sub> · (1 + <span class="frac"><span>1</span><span>2</span></span>) = 1,5 · I<sub>g</sub>; &nbsp; R<sub>X</sub> ≈ <span class="frac"><span>E<sub>b</sub></span><span>I<sub>b</sub></span></span> − R<sub>1</sub></p><p>Kim lệch 3/4 thang: I<sub>g</sub> = 75 µA; I<sub>b</sub> = 112,5 µA ⇒ R<sub>X</sub> ≈ <span class="frac"><span>3 V</span><span>112,5 µA</span></span> − 20 kΩ ≈ <span class="ans">6,67 kΩ</span></p><p>Kim lệch 1/2 thang: I<sub>g</sub> = 50 µA; I<sub>b</sub> = 75 µA ⇒ R<sub>X</sub> ≈ <span class="frac"><span>3 V</span><span>75 µA</span></span> − 20 kΩ = <span class="ans">20 kΩ</span></p><p>Kim lệch 1/4 thang: I<sub>g</sub> = 25 µA; I<sub>b</sub> = 37,5 µA ⇒ R<sub>X</sub> ≈ <span class="frac"><span>3 V</span><span>37,5 µA</span></span> − 20 kΩ = <span class="ans">60 kΩ</span></p>
+</div></details>
+</article>
+</section>
+<section class="ss-list dt-exam" role="tabpanel" id="de3" aria-label="Đề 3" data-q="1,8,18,22,33,43,55,56,65,79" hidden>
+<div class="dt-clock" role="group" aria-label="Đồng hồ làm bài"></div>
+<h2 class="ss-part">Đề 3 · Phần 1: Trắc nghiệm (3 điểm)</h2>
+<p class="ss-ask">10 câu, mỗi câu 0,3 điểm, nên làm trong khoảng 12 phút.</p>
+<div class="quiz dt-mc"></div>
+<h2 class="ss-part">Đề 3 · Phần 2: Tự luận (7 điểm)</h2>
+<p class="ss-ask">Chương 1 và 2: Câu 1 (2 điểm). Chương 3: Câu 2, 3, 4 (5 điểm).</p>
+<article class="kh-prob pa-prob ss-prob" id="de3c1">
+<div class="kh-head"><span class="kh-num">Câu 1 · 2 điểm · 13 phút</span><h4 class="kh-ask">Chuẩn hoá trong đo lường và giới hạn sai số</h4></div>
+<p class="ss-ask">Câu b dùng số liệu: một ampe kế có cấp chính xác 1,5 và tầm đo 10 A, khi đo kim chỉ 6 A.</p>
+<ul class="pa-asks"><li>a. Vì sao phải chuẩn hoá (kiểm định) thiết bị đo? Kể tên các cấp chuẩn hoá từ cao xuống thấp. <span class="dt-pt">(1 đ)</span></li><li>b. Tính sai số tuyệt đối lớn nhất, sai số tương đối lớn nhất của phép đo và khoảng giá trị của dòng điện cần đo. <span class="dt-pt">(1 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Chuẩn hoá <span class="dt-pt">(1 đ)</span></h4><p>Vận chuyển và sử dụng làm thiết bị đo giảm độ chính xác, nên phải định kỳ so với thiết bị chuẩn có cấp cao hơn để bảo đảm kết quả đo tin cậy.</p><p>4 cấp: (1) chuẩn quốc tế; (2) chuẩn quốc gia; (3) chuẩn khu vực; (4) chuẩn phòng thí nghiệm.</p><h4>b. Giới hạn sai số <span class="dt-pt">(1 đ)</span></h4><p>ΔI<sub>max</sub> = <span class="frac"><span>CCX · I<sub>max</sub></span><span>100</span></span> = <span class="frac"><span>1,5 · 10</span><span>100</span></span> = <span class="ans">0,15 A</span></p><p>δ<sub>I</sub> = <span class="frac"><span>0,15</span><span>6</span></span> · 100% = <span class="ans">2,5%</span></p><p>I = 6 ± 0,15 (A) ⇒ <span class="ans">I ∈ [5,85 A; 6,15 A]</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de3c2">
+<div class="kh-head"><span class="kh-num">Câu 2 · 2 điểm · 13 phút</span><h4 class="kh-ask">Shunt vạn năng: tìm tầm đo</h4></div>
+<p class="ss-ask">Cho mạch đo như hình vẽ. Cơ cấu đo từ điện có I<sub>gm</sub> = 100 µA, R<sub>g</sub> = 1,8 kΩ; R<sub>1</sub> = 2 Ω; R<sub>2</sub> = 18 Ω; R<sub>3</sub> = 180 Ω.</p>
+<figure>
+<svg class="il" viewBox="0 0 600 240" role="img" aria-label="Mạch Shunt vạn năng: R1, R2, R3 nối tiếp, cả chuỗi song song với cơ cấu; các điểm A, B, C lấy ra từ chuỗi, khoá S chọn thang đo">
+<path class="wire" d="M30 140 H140 M180 140 H290 M330 140 H400 M440 140 H480 M100 140 V60 H200 M240 60 H300 M340 60 H480 V140 M480 140 V165 H522 M360 140 V190 H522 M230 140 V215 H522"/>
+<use href="#rH" x="140" y="132" width="40" height="16"/><use href="#rH" x="290" y="132" width="40" height="16"/><use href="#rH" x="400" y="132" width="40" height="16"/><use href="#rH" x="200" y="52" width="40" height="16"/>
+<circle class="mtr" cx="320" cy="60" r="20"/><text class="b" x="313" y="65">G</text>
+<g class="node"><circle cx="100" cy="140" r="4"/><circle cx="230" cy="140" r="4"/><circle cx="360" cy="140" r="4"/><circle cx="480" cy="140" r="4"/></g>
+<line class="sw" x1="575" y1="190" x2="534" y2="168"/>
+<circle class="ct" cx="526" cy="165" r="4"/><circle class="ct" cx="526" cy="190" r="4"/><circle class="ct" cx="526" cy="215" r="4"/><circle class="ct" cx="575" cy="190" r="4"/>
+<g class="b"><text x="540" y="160">A</text><text x="540" y="208">B</text><text x="540" y="232">C</text><text x="578" y="178">S</text>
+<text x="150" y="124">R<tspan class="sub" dy="3">1</tspan></text><text x="300" y="124">R<tspan class="sub" dy="3">2</tspan></text><text x="410" y="124">R<tspan class="sub" dy="3">3</tspan></text><text x="208" y="44">R<tspan class="sub" dy="3">g</tspan></text></g>
+<path class="arr-ac" d="M246 52 H284 M276 46 L284 52 L276 58"/><text class="b ac" x="258" y="42">I<tspan class="sub" dy="3">g</tspan></text><path class="arr-ac" d="M40 132 H80 M72 126 L80 132 L72 138"/><text class="b ac" x="52" y="122">I</text><path class="arr-ac" d="M104 158 H134 M126 152 L134 158 L126 164"/><text class="b ac" x="112" y="178">I<tspan class="sub" dy="3">s</tspan></text>
+</svg>
+<figcaption>Mạch đo dòng điện dùng Shunt vạn năng</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Xác định các tầm đo I<sub>A</sub>, I<sub>B</sub>, I<sub>C</sub>. <span class="dt-pt">(1,2 đ)</span></li><li>b. Cần đo dòng điện khoảng 6 mA, nên chọn tầm nào? Kim lệch bao nhiêu phần trăm thang đo? <span class="dt-pt">(0,4 đ)</span></li><li>c. Nếu để nhầm ở tầm A khi đo 6 mA thì điều gì xảy ra? <span class="dt-pt">(0,4 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Các tầm đo <span class="dt-pt">(1,2 đ)</span></h4><p>Ở mỗi tầm: I · R<sub>S</sub> = I<sub>gm</sub> · (R<sub>g</sub> + R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>), với R<sub>S</sub> là phần điện trở làm Shunt.</p><p>Vế phải: 0,1 mA · (1800 + 2 + 18 + 180) Ω = 0,1 · 2000 = 200 mV</p><p>Tầm A, R<sub>S</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = 200 Ω: I<sub>A</sub> = <span class="frac"><span>200</span><span>200</span></span> = <span class="ans">1 mA</span></p><p>Tầm B, R<sub>S</sub> = R<sub>1</sub> + R<sub>2</sub> = 20 Ω: I<sub>B</sub> = <span class="frac"><span>200</span><span>20</span></span> = <span class="ans">10 mA</span></p><p>Tầm C, R<sub>S</sub> = R<sub>1</sub> = 2 Ω: I<sub>C</sub> = <span class="frac"><span>200</span><span>2</span></span> = <span class="ans">100 mA</span></p><h4>b. Chọn tầm đo <span class="dt-pt">(0,4 đ)</span></h4><p><span class="ans">Chọn tầm B (10 mA)</span>: tầm nhỏ nhất vẫn lớn hơn 6 mA. Độ lệch: <span class="frac"><span>6</span><span>10</span></span> · 100% = <span class="ans">60%</span></p><h4>c. Để nhầm tầm A <span class="dt-pt">(0,4 đ)</span></h4><p>6 mA gấp 6 lần tầm đo 1 mA ⇒ dòng qua cơ cấu I<sub>g</sub> = 6 · 100 = <span class="ans">600 µA</span>, kim vượt quá thang và có thể hỏng cơ cấu đo.</p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de3c3">
+<div class="kh-head"><span class="kh-num">Câu 3 · 1,5 điểm · 10 phút</span><h4 class="kh-ask">Điện trở phụ riêng rẽ: tìm tầm đo</h4></div>
+<p class="ss-ask">Cho mạch đo như hình vẽ. Cơ cấu đo từ điện có I<sub>gm</sub> = 50 µA, R<sub>g</sub> = 2 kΩ; R<sub>1</sub> = 198 kΩ; R<sub>2</sub> = 998 kΩ; R<sub>3</sub> = 4,998 MΩ.</p>
+<figure>
+<svg class="il" viewBox="0 0 600 220" role="img" aria-label="Mạch điện trở phụ riêng rẽ: Rg và G nối tiếp tới một nút, từ đó R1, R2, R3 rẽ ra các điểm A, B, C, khoá S chọn thang">
+          <path class="wire" d="M40 190 V80 H80 M120 80 H180 M220 80 H280 M280 40 V120 M280 40 H320 M360 40 H396 M280 80 H320 M360 80 H396 M280 120 H320 M360 120 H396 M474 80 H520 V190"/>
+          <use href="#rH" x="80" y="72" width="40" height="16"/>
+          <use href="#rH" x="320" y="32" width="40" height="16"/><use href="#rH" x="320" y="72" width="40" height="16"/><use href="#rH" x="320" y="112" width="40" height="16"/>
+          <circle class="mtr" cx="200" cy="80" r="20"/><text class="b" x="193" y="85">G</text><circle class="node" cx="280" cy="80" r="4"/>
+          <line class="sw" x1="470" y1="80" x2="408" y2="44"/>
+          <circle class="ct" cx="400" cy="40" r="4"/><circle class="ct" cx="400" cy="80" r="4"/><circle class="ct" cx="400" cy="120" r="4"/><circle class="ct" cx="470" cy="80" r="4"/>
+          <circle class="ct" cx="40" cy="190" r="5"/><circle class="ct" cx="520" cy="190" r="5"/><line class="dash" x1="52" y1="190" x2="508" y2="190"/><text class="b" x="275" y="184">U</text>
+          <g class="b"><text x="408" y="32">A</text><text x="408" y="100">B</text><text x="408" y="140">C</text><text x="478" y="70">S</text>
+          <text x="88" y="62">R<tspan class="sub" dy="3">g</tspan></text><text x="328" y="24">R<tspan class="sub" dy="3">1</tspan></text><text x="328" y="66">R<tspan class="sub" dy="3">2</tspan></text><text x="328" y="146">R<tspan class="sub" dy="3">3</tspan></text></g>
+        </svg>
+<figcaption>Mạch đo điện áp dùng điện trở phụ riêng rẽ</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Xác định các tầm đo U<sub>A</sub>, U<sub>B</sub>, U<sub>C</sub>. <span class="dt-pt">(0,9 đ)</span></li><li>b. Ở tầm C, kim lệch 1/4 thang đo. Tính điện áp cần đo và dòng điện qua cơ cấu. <span class="dt-pt">(0,6 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Các tầm đo <span class="dt-pt">(0,9 đ)</span></h4><p>U = I<sub>gm</sub> · (R<sub>g</sub> + R<sub>P</sub>)</p><p>U<sub>A</sub> = 50 µA · (2 + 198) kΩ = <span class="ans">10 V</span></p><p>U<sub>B</sub> = 50 µA · (2 + 998) kΩ = <span class="ans">50 V</span></p><p>U<sub>C</sub> = 50 µA · (2 + 4998) kΩ = <span class="ans">250 V</span></p><h4>b. Tầm C, kim lệch 1/4 <span class="dt-pt">(0,6 đ)</span></h4><p>U = 1/4 · 250 = <span class="ans">62,5 V</span></p><p>I<sub>g</sub> = 1/4 · 50 = <span class="ans">12,5 µA</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de3c4">
+<div class="kh-head"><span class="kh-num">Câu 4 · 1,5 điểm · 10 phút</span><h4 class="kh-ask">Ohm kế nối tiếp</h4></div>
+<p class="ss-ask">Cho mạch Ohm kế nối tiếp như hình vẽ: E<sub>b</sub> = 3 V; R<sub>1</sub> = 58 kΩ; R<sub>g</sub> = 2 kΩ; I<sub>gm</sub> = 50 µA.</p>
+<figure>
+<svg class="il" viewBox="0 0 560 200" role="img" aria-label="Ohm kế nối tiếp: pin Eb, R1, cơ cấu G có Rg nối tiếp, hai que đo kẹp RX">
+          <path class="wire" d="M100 104 V30 H160 M200 30 H280 M320 30 H440 V70 M440 110 V170 H100 V116"/>
+          <line class="wire" x1="82" y1="104" x2="118" y2="104"/><line class="wire" x1="91" y1="116" x2="109" y2="116" style="stroke-width:4"/><text class="b" x="40" y="115">E<tspan class="sub" dy="3">b</tspan></text><text class="b ac" x="122" y="100">+</text>
+          <use href="#rH" x="160" y="22" width="40" height="16"/><text class="b" x="170" y="14">R<tspan class="sub" dy="3">1</tspan></text>
+          <circle class="mtr" cx="300" cy="30" r="20"/><text class="b" x="293" y="35">G</text><text class="b" x="286" y="68">R<tspan class="sub" dy="3">g</tspan></text>
+          <use href="#rV" x="432" y="70" width="16" height="40"/><text class="b" x="456" y="95">R<tspan class="sub" dy="3">X</tspan></text>
+          <circle class="ct" cx="440" cy="60" r="5"/><circle class="ct" cx="440" cy="120" r="5"/>
+          <path class="arr-ac" d="M220 22 H250 M242 16 L250 22 L242 28"/><text class="b ac" x="226" y="12">I<tspan class="sub" dy="3">g</tspan></text>
+        </svg>
+<figcaption>Ohm kế nối tiếp</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Chứng tỏ khi R<sub>X</sub> = 0 thì kim lệch hết thang. <span class="dt-pt">(0,3 đ)</span></li><li>b. Tính R<sub>X</sub> khi kim lệch 3/4, 1/2 và 1/4 thang đo. <span class="dt-pt">(0,9 đ)</span></li><li>c. Khi đo R<sub>X</sub> = 40 kΩ thì kim lệch bao nhiêu phần trăm thang đo? <span class="dt-pt">(0,3 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. R<sub>X</sub> = 0 <span class="dt-pt">(0,3 đ)</span></h4><p>I<sub>g</sub> = <span class="frac"><span>E<sub>b</sub></span><span>R<sub>1</sub> + R<sub>g</sub></span></span> = <span class="frac"><span>3 V</span><span>60 kΩ</span></span> = <span class="ans">50 µA = I<sub>gm</sub></span>: kim lệch hết thang, chỉ 0 Ω.</p><h4>b. Tính R<sub>X</sub> <span class="dt-pt">(0,9 đ)</span></h4><p>Từ I<sub>g</sub> = <span class="frac"><span>E<sub>b</sub></span><span>R<sub>X</sub> + R<sub>1</sub> + R<sub>g</sub></span></span> suy ra R<sub>X</sub> = <span class="frac"><span>E<sub>b</sub></span><span>I<sub>g</sub></span></span> − (R<sub>1</sub> + R<sub>g</sub>)</p><p>Kim lệch 3/4 thang: I<sub>g</sub> = 3/4 · 50 = 37,5 µA ⇒ R<sub>X</sub> = <span class="frac"><span>3 V</span><span>37,5 µA</span></span> − 60 kΩ = <span class="ans">20 kΩ</span></p><p>Kim lệch 1/2 thang: I<sub>g</sub> = 1/2 · 50 = 25 µA ⇒ R<sub>X</sub> = <span class="frac"><span>3 V</span><span>25 µA</span></span> − 60 kΩ = <span class="ans">60 kΩ</span></p><p>Kim lệch 1/4 thang: I<sub>g</sub> = 1/4 · 50 = 12,5 µA ⇒ R<sub>X</sub> = <span class="frac"><span>3 V</span><span>12,5 µA</span></span> − 60 kΩ = <span class="ans">180 kΩ</span></p><h4>c. R<sub>X</sub> = 40 kΩ <span class="dt-pt">(0,3 đ)</span></h4><p>I<sub>g</sub> = <span class="frac"><span>3 V</span><span>40 + 60 kΩ</span></span> = 30 µA ⇒ độ lệch <span class="frac"><span>30</span><span>50</span></span> · 100% = <span class="ans">60%</span></p>
+</div></details>
+</article>
+</section>
+<section class="ss-list dt-exam" role="tabpanel" id="de4" aria-label="Đề 4" data-q="10,11,15,26,36,41,50,59,67,80" hidden>
+<div class="dt-clock" role="group" aria-label="Đồng hồ làm bài"></div>
+<h2 class="ss-part">Đề 4 · Phần 1: Trắc nghiệm (3 điểm)</h2>
+<p class="ss-ask">10 câu, mỗi câu 0,3 điểm, nên làm trong khoảng 12 phút.</p>
+<div class="quiz dt-mc"></div>
+<h2 class="ss-part">Đề 4 · Phần 2: Tự luận (7 điểm)</h2>
+<p class="ss-ask">Chương 1 và 2: Câu 1 (2 điểm). Chương 3: Câu 2, 3, 4 (5 điểm).</p>
+<article class="kh-prob pa-prob ss-prob" id="de4c1">
+<div class="kh-head"><span class="kh-num">Câu 1 · 2 điểm · 13 phút</span><h4 class="kh-ask">Nguyên nhân sai số và cấp chính xác</h4></div>
+<p class="ss-ask">Câu b dùng số liệu: nguồn 24 V cấp cho tải 6 Ω. Một ampe kế có cấp chính xác 1,5, tầm đo 5 A đo dòng điện qua tải thì chỉ 3,92 A. Lấy giá trị tính toán làm giá trị thực, bỏ qua nội trở ampe kế.</p>
+<ul class="pa-asks"><li>a. Trình bày các nguyên nhân gây ra sai số trong đo lường điện và cách làm giảm sai số. <span class="dt-pt">(1 đ)</span></li><li>b. Tính sai số tuyệt đối, tương đối, quy dẫn. Ampe kế còn đạt cấp chính xác 1,5 không? <span class="dt-pt">(1 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Nguyên nhân gây sai số <span class="dt-pt">(1 đ)</span></h4><p>Chủ quan (do người đo): không nắm nguyên lý, chọn sai dụng cụ hoặc tầm đo, đọc sai, ghi sai. Cách giảm: làm đúng quy trình, đọc cẩn thận.</p><p>Khách quan: do thiết bị đo (cấp chính xác, nội trở, cũ, mòn) và do môi trường (nhiệt độ, độ ẩm, từ trường, điện trường nhiễu).</p><p>Cách giảm: kiểm định thiết bị thường xuyên, bảo đảm điều kiện đo, đo nhiều lần rồi lấy trung bình.</p><h4>b. Tính sai số <span class="dt-pt">(1 đ)</span></h4><p>I<sub>T</sub> = <span class="frac"><span>24</span><span>6</span></span> = 4 A</p><p>ΔI = |3,92 − 4| = <span class="ans">0,08 A</span></p><p>δ<sub>I</sub> = <span class="frac"><span>0,08</span><span>4</span></span> · 100% = <span class="ans">2%</span></p><p>δ<sub>qd</sub> = <span class="frac"><span>0,08</span><span>5</span></span> · 100% = <span class="ans">1,6%</span></p><p>1,6% &gt; 1,5% ⇒ <span class="ans">không còn đạt cấp chính xác 1,5</span>, phải hiệu chỉnh hoặc hạ cấp.</p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de4c2">
+<div class="kh-head"><span class="kh-num">Câu 2 · 2 điểm · 13 phút</span><h4 class="kh-ask">Ampe kế dùng Shunt riêng rẽ</h4></div>
+<p class="ss-ask">Cho mạch đo như hình vẽ. Cơ cấu đo từ điện có I<sub>gm</sub> = 1 mA, R<sub>g</sub> = 99 Ω. Ampe kế có 3 tầm đo: I<sub>A</sub> = 10 mA; I<sub>B</sub> = 100 mA; I<sub>C</sub> = 1 A.</p>
+<figure>
+<svg class="il" viewBox="0 0 600 220" role="img" aria-label="Mạch Shunt riêng rẽ: cơ cấu G và Rg ở nhánh trên; khoá S chọn một trong ba điện trở R1, R2, R3 mắc song song với cơ cấu">
+          <path class="wire" d="M40 90 H120 V40 H180 M220 40 H280 M320 40 H480 V90 H560 M120 90 V150 H178 M248 110 H300 M340 110 H440 M248 150 H300 M340 150 H440 M248 190 H300 M340 190 H440 M440 110 V190 M440 110 V90 H480"/>
+          <use href="#rH" x="180" y="32" width="40" height="16"/>
+          <use href="#rH" x="300" y="102" width="40" height="16"/><use href="#rH" x="300" y="142" width="40" height="16"/><use href="#rH" x="300" y="182" width="40" height="16"/>
+          <circle class="mtr" cx="300" cy="40" r="20"/><text class="b" x="293" y="45">G</text>
+          <line class="sw" x1="182" y1="150" x2="240" y2="114"/>
+          <circle class="ct" cx="182" cy="150" r="4"/><circle class="ct" cx="244" cy="110" r="4"/><circle class="ct" cx="244" cy="150" r="4"/><circle class="ct" cx="244" cy="190" r="4"/>
+          <g class="b"><text x="228" y="102">A</text><text x="228" y="142">B</text><text x="228" y="182">C</text><text x="170" y="175">S</text>
+          <text x="310" y="98">R<tspan class="sub" dy="3">1</tspan></text><text x="310" y="138">R<tspan class="sub" dy="3">2</tspan></text><text x="310" y="178">R<tspan class="sub" dy="3">3</tspan></text><text x="188" y="24">R<tspan class="sub" dy="3">g</tspan></text></g>
+          <circle class="node" cx="120" cy="90" r="4"/><circle class="node" cx="480" cy="90" r="4"/>
+        </svg>
+<figcaption>Mạch đo dòng điện dùng Shunt riêng rẽ</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Tính các điện trở Shunt R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub>. <span class="dt-pt">(1,2 đ)</span></li><li>b. Ở tầm C, kim lệch 1/4 thang đo. Tính dòng điện cần đo và dòng điện qua cơ cấu. <span class="dt-pt">(0,4 đ)</span></li><li>c. Cần đo dòng điện khoảng 70 mA, nên chọn tầm nào? Kim lệch bao nhiêu phần trăm thang đo? <span class="dt-pt">(0,4 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Điện trở Shunt <span class="dt-pt">(1,2 đ)</span></h4><p>I<sub>gm</sub> = 1 mA. Shunt song song với cơ cấu: R<sub>S</sub> = <span class="frac"><span>I<sub>gm</sub> · R<sub>g</sub></span><span>I − I<sub>gm</sub></span></span>, với I<sub>gm</sub> · R<sub>g</sub> = 1 · 99 = 99 mV</p><p>Tầm A: R<sub>1</sub> = <span class="frac"><span>99</span><span>10 − 1</span></span> = <span class="ans">11 Ω</span></p><p>Tầm B: R<sub>2</sub> = <span class="frac"><span>99</span><span>100 − 1</span></span> = <span class="ans">1 Ω</span></p><p>Tầm C: R<sub>3</sub> = <span class="frac"><span>99</span><span>1000 − 1</span></span> ≈ <span class="ans">0,099 Ω</span></p><h4>b. Tầm C, kim lệch 1/4 <span class="dt-pt">(0,4 đ)</span></h4><p>I = 1/4 · 1 A = <span class="ans">0,25 A</span></p><p>I<sub>g</sub> = 1/4 · 1 mA = <span class="ans">0,25 mA</span></p><h4>c. Chọn tầm đo <span class="dt-pt">(0,4 đ)</span></h4><p><span class="ans">Chọn tầm B (100 mA)</span>: tầm nhỏ nhất vẫn lớn hơn 70 mA. Độ lệch: <span class="frac"><span>70</span><span>100</span></span> · 100% = <span class="ans">70%</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de4c3">
+<div class="kh-head"><span class="kh-num">Câu 3 · 1,5 điểm · 10 phút</span><h4 class="kh-ask">Điện trở phụ vạn năng: tìm tầm đo</h4></div>
+<p class="ss-ask">Cho mạch đo như hình vẽ. Cơ cấu đo từ điện có I<sub>gm</sub> = 200 µA, R<sub>g</sub> = 500 Ω; R<sub>1</sub> = 49,5 kΩ; R<sub>2</sub> = 200 kΩ; R<sub>3</sub> = 1 MΩ.</p>
+<figure>
+<svg class="il" viewBox="0 0 600 220" role="img" aria-label="Mạch điện trở phụ vạn năng: Rg, G, R1, R2, R3 nối tiếp; điểm A sau R1, B sau R2, C sau R3; khoá S chọn thang">
+<path class="wire" d="M40 190 V80 H70 M110 80 H150 M190 80 H220 M260 80 H290 M330 80 H360 M400 80 H415 M275 80 V110 H452 M345 80 V135 H452 M415 80 V160 H452 M510 135 H540 V190"/>
+<use href="#rH" x="70" y="72" width="40" height="16"/><use href="#rH" x="220" y="72" width="40" height="16"/><use href="#rH" x="290" y="72" width="40" height="16"/><use href="#rH" x="360" y="72" width="40" height="16"/>
+<circle class="mtr" cx="170" cy="80" r="20"/><text class="b" x="163" y="85">G</text>
+<g class="node"><circle cx="275" cy="80" r="4"/><circle cx="345" cy="80" r="4"/><circle cx="415" cy="80" r="4"/></g>
+<line class="sw" x1="510" y1="135" x2="466" y2="112"/>
+<circle class="ct" cx="458" cy="110" r="4"/><circle class="ct" cx="458" cy="135" r="4"/><circle class="ct" cx="458" cy="160" r="4"/><circle class="ct" cx="510" cy="135" r="4"/>
+<circle class="ct" cx="40" cy="190" r="5"/><circle class="ct" cx="540" cy="190" r="5"/><line class="dash" x1="52" y1="190" x2="528" y2="190"/><text class="b" x="285" y="184">U</text>
+<g class="b"><text x="470" y="104">A</text><text x="470" y="152">B</text><text x="470" y="176">C</text><text x="516" y="124">S</text>
+<text x="78" y="62">R<tspan class="sub" dy="3">g</tspan></text><text x="228" y="62">R<tspan class="sub" dy="3">1</tspan></text><text x="298" y="62">R<tspan class="sub" dy="3">2</tspan></text><text x="368" y="62">R<tspan class="sub" dy="3">3</tspan></text></g>
+<path class="arr-ac" d="M114 72 H144 M136 66 L144 72 L136 78"/><text class="b ac" x="122" y="62">I<tspan class="sub" dy="3">g</tspan></text>
+</svg>
+<figcaption>Mạch đo điện áp dùng điện trở phụ vạn năng</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Xác định các tầm đo U<sub>A</sub>, U<sub>B</sub>, U<sub>C</sub>. <span class="dt-pt">(0,9 đ)</span></li><li>b. Tính độ nhạy và tổng trở vào của vôn kế ở tầm C. <span class="dt-pt">(0,6 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Các tầm đo <span class="dt-pt">(0,9 đ)</span></h4><p>U<sub>A</sub> = I<sub>gm</sub>(R<sub>g</sub> + R<sub>1</sub>) = 200 µA · (0,5 + 49,5) kΩ = <span class="ans">10 V</span></p><p>U<sub>B</sub> = I<sub>gm</sub>(R<sub>g</sub> + R<sub>1</sub> + R<sub>2</sub>) = 200 µA · 250 kΩ = <span class="ans">50 V</span></p><p>U<sub>C</sub> = I<sub>gm</sub>(R<sub>g</sub> + R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>) = 200 µA · 1250 kΩ = <span class="ans">250 V</span></p><h4>b. Độ nhạy, tổng trở vào <span class="dt-pt">(0,6 đ)</span></h4><p>S = <span class="frac"><span>1</span><span>I<sub>gm</sub></span></span> = <span class="frac"><span>1</span><span>200 · 10<sup>−6</sup></span></span> = 5000 Ω/V = <span class="ans">5 kΩ/V</span></p><p>Z<sub>vào</sub> = S · U<sub>C</sub> = 5 · 250 = 1250 kΩ = <span class="ans">1,25 MΩ</span></p><p>Kiểm tra: R<sub>g</sub> + R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = 0,5 + 49,5 + 200 + 1000 = 1250 kΩ ✓</p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de4c4">
+<div class="kh-head"><span class="kh-num">Câu 4 · 1,5 điểm · 10 phút</span><h4 class="kh-ask">Ohm kế có cân chỉnh 0 Ω</h4></div>
+<p class="ss-ask">Cho mạch Ohm kế như hình vẽ: E<sub>b</sub> = 1,5 V; R<sub>1</sub> = 15 kΩ; cơ cấu đo có I<sub>gm</sub> = 50 µA; R<sub>g</sub> = R<sub>2</sub> = 1 kΩ. Xem R<sub>2</sub> // R<sub>g</sub> rất nhỏ so với R<sub>1</sub>.</p>
+<figure>
+<svg class="il" viewBox="0 0 560 220" role="img" aria-label="Ohm kế có R2: pin Eb nối tiếp R1, rồi cơ cấu G (Rg) mắc song song biến trở R2, hai que đo kẹp RX">
+          <path class="wire" d="M100 124 V30 H150 M190 30 H240 M240 30 V90 M240 30 H280 M320 30 H360 V90 M240 90 H280 M320 90 H360 M360 30 H440 V90 M440 130 V190 H100 V136"/>
+          <line class="wire" x1="82" y1="124" x2="118" y2="124"/><line class="wire" x1="91" y1="136" x2="109" y2="136" style="stroke-width:4"/><text class="b" x="40" y="135">E<tspan class="sub" dy="3">b</tspan></text><text class="b ac" x="122" y="120">+</text>
+          <use href="#rH" x="150" y="22" width="40" height="16"/><text class="b" x="160" y="14">R<tspan class="sub" dy="3">1</tspan></text>
+          <circle class="mtr" cx="300" cy="30" r="20"/><text class="b" x="293" y="35">G</text><text class="b" x="330" y="18">R<tspan class="sub" dy="3">g</tspan></text>
+          <use href="#rH" x="280" y="82" width="40" height="16"/><text class="b" x="290" y="118">R<tspan class="sub" dy="3">2</tspan></text>
+          <path class="arr-ac" d="M286 104 L316 76 M308 76 L316 76 L316 84"/>
+          <circle class="node" cx="240" cy="30" r="4"/><circle class="node" cx="360" cy="30" r="4"/>
+          <use href="#rV" x="432" y="90" width="16" height="40"/><text class="b" x="456" y="115">R<tspan class="sub" dy="3">X</tspan></text>
+          <circle class="ct" cx="440" cy="80" r="5"/><circle class="ct" cx="440" cy="140" r="5"/>
+          <text class="b ac" x="200" y="56">I<tspan class="sub" dy="3">b</tspan></text>
+        </svg>
+<figcaption>Ohm kế có R<sub>2</sub> cân chỉnh 0 Ω</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Tính R<sub>X</sub> khi kim lệch 3/4, 1/2 và 1/4 thang đo. <span class="dt-pt">(0,9 đ)</span></li><li>b. Pin yếu còn 1,2 V. Phải chỉnh R<sub>2</sub> bằng bao nhiêu để khi R<sub>X</sub> = 0 kim vẫn lệch hết thang? <span class="dt-pt">(0,6 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Tính R<sub>X</sub> <span class="dt-pt">(0,9 đ)</span></h4><p>I<sub>b</sub> = I<sub>g</sub> + <span class="frac"><span>I<sub>g</sub> · R<sub>g</sub></span><span>R<sub>2</sub></span></span> = I<sub>g</sub> · (1 + <span class="frac"><span>1</span><span>1</span></span>) = 2 · I<sub>g</sub>; &nbsp; R<sub>X</sub> ≈ <span class="frac"><span>E<sub>b</sub></span><span>I<sub>b</sub></span></span> − R<sub>1</sub></p><p>Kim lệch 3/4 thang: I<sub>g</sub> = 37,5 µA; I<sub>b</sub> = 75 µA ⇒ R<sub>X</sub> ≈ <span class="frac"><span>1,5 V</span><span>75 µA</span></span> − 15 kΩ = <span class="ans">5 kΩ</span></p><p>Kim lệch 1/2 thang: I<sub>g</sub> = 25 µA; I<sub>b</sub> = 50 µA ⇒ R<sub>X</sub> ≈ <span class="frac"><span>1,5 V</span><span>50 µA</span></span> − 15 kΩ = <span class="ans">15 kΩ</span></p><p>Kim lệch 1/4 thang: I<sub>g</sub> = 12,5 µA; I<sub>b</sub> = 25 µA ⇒ R<sub>X</sub> ≈ <span class="frac"><span>1,5 V</span><span>25 µA</span></span> − 15 kΩ = <span class="ans">45 kΩ</span></p><h4>b. Chỉnh R<sub>2</sub> khi pin yếu <span class="dt-pt">(0,6 đ)</span></h4><p>I<sub>b</sub> ≈ <span class="frac"><span>E<sub>b</sub></span><span>R<sub>1</sub></span></span> = <span class="frac"><span>1,2 V</span><span>15 kΩ</span></span> = 80 µA</p><p>R<sub>2</sub> = <span class="frac"><span>I<sub>gm</sub> · R<sub>g</sub></span><span>I<sub>b</sub> − I<sub>gm</sub></span></span> = <span class="frac"><span>50 · 1</span><span>80 − 50</span></span> ≈ <span class="ans">1,67 kΩ</span></p>
+</div></details>
+</article>
+</section>
+<section class="ss-list dt-exam" role="tabpanel" id="de5" aria-label="Đề 5" data-q="5,13,19,27,38,44,53,60,73,75" hidden>
+<div class="dt-clock" role="group" aria-label="Đồng hồ làm bài"></div>
+<h2 class="ss-part">Đề 5 · Phần 1: Trắc nghiệm (3 điểm)</h2>
+<p class="ss-ask">10 câu, mỗi câu 0,3 điểm, nên làm trong khoảng 12 phút.</p>
+<div class="quiz dt-mc"></div>
+<h2 class="ss-part">Đề 5 · Phần 2: Tự luận (7 điểm)</h2>
+<p class="ss-ask">Chương 1 và 2: Câu 1 (2 điểm). Chương 3: Câu 2, 3, 4 (5 điểm).</p>
+<article class="kh-prob pa-prob ss-prob" id="de5c1">
+<div class="kh-head"><span class="kh-num">Câu 1 · 2 điểm · 13 phút</span><h4 class="kh-ask">Phân loại sai số và ký hiệu trên mặt dụng cụ</h4></div>
+<p class="ss-ask">Câu b dùng hình sau: mặt một dụng cụ đo có thang 0 – 20 A và các ký hiệu (1) đến (5). Khi đo kim chỉ 12 A.</p>
+<figure>
+<div class="dt-sym"><span><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><line x1="2" y1="20" x2="16" y2="20"/><line x1="48" y1="20" x2="62" y2="20"/><circle cx="32" cy="20" r="16"/><text x="27" y="22">A</text><path d="M26 28 q3 -4 6 0 t6 0"/></svg><b>(1)</b></span><span><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><polyline points="24,4 18,10 28,15 18,20 28,25 18,30 24,36"/><polyline points="44,4 38,10 48,15 38,20 48,25 38,30 44,36"/><line x1="14" y1="24" x2="30" y2="16"/></svg><b>(2)</b></span><span><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><line x1="14" y1="36" x2="14" y2="6"/><polyline points="9,12 14,6 19,12"/><line x1="44" y1="8" x2="44" y2="34"/><line x1="32" y1="34" x2="56" y2="34"/></svg><b>(3)</b></span><span><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><polygon points="32,3 36.5,15 49,15 39,23 43,36 32,28 21,36 25,23 15,15 27.5,15"/></svg><b>(4)</b></span><span><svg class="ks" viewBox="0 0 64 40" aria-hidden="true"><text x="22" y="26" style="font-size:16px">1.5</text></svg><b>(5)</b></span></div>
+<figcaption>Các ký hiệu ghi trên mặt dụng cụ đo</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Phân biệt sai số hệ thống và sai số ngẫu nhiên: nguyên nhân, đặc điểm, cách làm giảm. <span class="dt-pt">(1 đ)</span></li><li>b. Cho biết ý nghĩa của từng ký hiệu và tính sai số tương đối lớn nhất của phép đo. <span class="dt-pt">(1 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Phân biệt sai số <span class="dt-pt">(1 đ)</span></h4><p>Sai số hệ thống: do bản thân dụng cụ đo và môi trường; lặp lại, có quy luật. Giảm bằng cách kiểm định thiết bị thường xuyên.</p><p>Sai số ngẫu nhiên: do các yếu tố bất thường; không có quy luật, lúc dương lúc âm. Giảm bằng cách đo nhiều lần rồi lấy trung bình.</p><h4>b. Đọc ký hiệu <span class="dt-pt">(1 đ)</span></h4><p>(1) Ampe kế xoay chiều (AC).</p><p>(2) Cơ cấu đo điện từ.</p><p>(3) Khi đo đặt dụng cụ thẳng đứng.</p><p>(4) Cách điện của vỏ từ 0 V đến 500 V.</p><p>(5) Cấp chính xác 1,5.</p><p>ΔI<sub>max</sub> = <span class="frac"><span>1,5 · 20</span><span>100</span></span> = 0,3 A</p><p>δ<sub>I</sub> = <span class="frac"><span>0,3</span><span>12</span></span> · 100% = <span class="ans">2,5%</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de5c2">
+<div class="kh-head"><span class="kh-num">Câu 2 · 2 điểm · 13 phút</span><h4 class="kh-ask">Ampe kế dùng Shunt vạn năng</h4></div>
+<p class="ss-ask">Cho mạch đo như hình vẽ. Cơ cấu đo từ điện có R<sub>g</sub> = 3,6 kΩ; khi kim lệch 60% thang đo thì dòng điện qua cơ cấu là 30 µA. Ampe kế có 3 tầm đo: I<sub>A</sub> = 0,5 mA; I<sub>B</sub> = 5 mA; I<sub>C</sub> = 50 mA.</p>
+<figure>
+<svg class="il" viewBox="0 0 600 240" role="img" aria-label="Mạch Shunt vạn năng: R1, R2, R3 nối tiếp, cả chuỗi song song với cơ cấu; các điểm A, B, C lấy ra từ chuỗi, khoá S chọn thang đo">
+<path class="wire" d="M30 140 H140 M180 140 H290 M330 140 H400 M440 140 H480 M100 140 V60 H200 M240 60 H300 M340 60 H480 V140 M480 140 V165 H522 M360 140 V190 H522 M230 140 V215 H522"/>
+<use href="#rH" x="140" y="132" width="40" height="16"/><use href="#rH" x="290" y="132" width="40" height="16"/><use href="#rH" x="400" y="132" width="40" height="16"/><use href="#rH" x="200" y="52" width="40" height="16"/>
+<circle class="mtr" cx="320" cy="60" r="20"/><text class="b" x="313" y="65">G</text>
+<g class="node"><circle cx="100" cy="140" r="4"/><circle cx="230" cy="140" r="4"/><circle cx="360" cy="140" r="4"/><circle cx="480" cy="140" r="4"/></g>
+<line class="sw" x1="575" y1="190" x2="534" y2="168"/>
+<circle class="ct" cx="526" cy="165" r="4"/><circle class="ct" cx="526" cy="190" r="4"/><circle class="ct" cx="526" cy="215" r="4"/><circle class="ct" cx="575" cy="190" r="4"/>
+<g class="b"><text x="540" y="160">A</text><text x="540" y="208">B</text><text x="540" y="232">C</text><text x="578" y="178">S</text>
+<text x="150" y="124">R<tspan class="sub" dy="3">1</tspan></text><text x="300" y="124">R<tspan class="sub" dy="3">2</tspan></text><text x="410" y="124">R<tspan class="sub" dy="3">3</tspan></text><text x="208" y="44">R<tspan class="sub" dy="3">g</tspan></text></g>
+<path class="arr-ac" d="M246 52 H284 M276 46 L284 52 L276 58"/><text class="b ac" x="258" y="42">I<tspan class="sub" dy="3">g</tspan></text><path class="arr-ac" d="M40 132 H80 M72 126 L80 132 L72 138"/><text class="b ac" x="52" y="122">I</text><path class="arr-ac" d="M104 158 H134 M126 152 L134 158 L126 164"/><text class="b ac" x="112" y="178">I<tspan class="sub" dy="3">s</tspan></text>
+</svg>
+<figcaption>Mạch đo dòng điện dùng Shunt vạn năng</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Tính I<sub>gm</sub> và tổng điện trở R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>. <span class="dt-pt">(0,7 đ)</span></li><li>b. Tính giá trị từng điện trở R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub>. <span class="dt-pt">(1 đ)</span></li><li>c. Ở tầm C, kim lệch 1/2 thang đo. Tính dòng điện cần đo. <span class="dt-pt">(0,3 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. I<sub>gm</sub> và tổng điện trở <span class="dt-pt">(0,7 đ)</span></h4><p>I<sub>gm</sub> = <span class="frac"><span>30</span><span>60%</span></span> = <span class="ans">50 µA</span></p><p>Đổi I<sub>gm</sub> = 50 µA = 0,05 mA. Khóa S ở A: cả ba điện trở làm Shunt, song song với R<sub>g</sub>.</p><p>R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = <span class="frac"><span>I<sub>gm</sub> · R<sub>g</sub></span><span>I<sub>A</sub> − I<sub>gm</sub></span></span> = <span class="frac"><span>0,05 · 3600</span><span>0,5 − 0,05</span></span> = <span class="ans">400 Ω</span></p><h4>b. Từng điện trở <span class="dt-pt">(1 đ)</span></h4><p>Khóa S ở B: Shunt là R<sub>1</sub> + R<sub>2</sub>, còn R<sub>3</sub> nối tiếp với R<sub>g</sub>:</p><p>(I<sub>B</sub> − I<sub>gm</sub>)(R<sub>1</sub> + R<sub>2</sub>) = I<sub>gm</sub>(R<sub>g</sub> + R<sub>3</sub>)</p><p>⇒ R<sub>1</sub> + R<sub>2</sub> = <span class="frac"><span>I<sub>gm</sub>(R<sub>g</sub> + R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>)</span><span>I<sub>B</sub></span></span> = <span class="frac"><span>0,05 · (3600 + 400)</span><span>5</span></span> = 40 Ω</p><p>Khóa S ở C, tương tự: R<sub>1</sub> = <span class="frac"><span>0,05 · (3600 + 400)</span><span>50</span></span> = <span class="ans">4 Ω</span></p><p>R<sub>2</sub> = 40 − 4 = <span class="ans">36 Ω</span></p><p>R<sub>3</sub> = 400 − 40 = <span class="ans">360 Ω</span></p><p>Kiểm tra tầm C: Shunt 49,95 mA × 4 Ω = 199,8 mV; nhánh cơ cấu 0,05 mA × 3996 Ω = 199,8 mV ✓</p><h4>c. Tầm C, kim lệch 1/2 <span class="dt-pt">(0,3 đ)</span></h4><p>I = 1/2 · 50 = <span class="ans">25 mA</span></p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de5c3">
+<div class="kh-head"><span class="kh-num">Câu 3 · 1,5 điểm · 10 phút</span><h4 class="kh-ask">Vôn kế dùng điện trở phụ vạn năng</h4></div>
+<p class="ss-ask">Cho mạch đo như hình vẽ. Cơ cấu đo từ điện có I<sub>gm</sub> = 100 µA, R<sub>g</sub> = 1 kΩ. Vôn kế có 3 tầm đo: U<sub>A</sub> = 10 V; U<sub>B</sub> = 100 V; U<sub>C</sub> = 500 V.</p>
+<figure>
+<svg class="il" viewBox="0 0 600 220" role="img" aria-label="Mạch điện trở phụ vạn năng: Rg, G, R1, R2, R3 nối tiếp; điểm A sau R1, B sau R2, C sau R3; khoá S chọn thang">
+<path class="wire" d="M40 190 V80 H70 M110 80 H150 M190 80 H220 M260 80 H290 M330 80 H360 M400 80 H415 M275 80 V110 H452 M345 80 V135 H452 M415 80 V160 H452 M510 135 H540 V190"/>
+<use href="#rH" x="70" y="72" width="40" height="16"/><use href="#rH" x="220" y="72" width="40" height="16"/><use href="#rH" x="290" y="72" width="40" height="16"/><use href="#rH" x="360" y="72" width="40" height="16"/>
+<circle class="mtr" cx="170" cy="80" r="20"/><text class="b" x="163" y="85">G</text>
+<g class="node"><circle cx="275" cy="80" r="4"/><circle cx="345" cy="80" r="4"/><circle cx="415" cy="80" r="4"/></g>
+<line class="sw" x1="510" y1="135" x2="466" y2="112"/>
+<circle class="ct" cx="458" cy="110" r="4"/><circle class="ct" cx="458" cy="135" r="4"/><circle class="ct" cx="458" cy="160" r="4"/><circle class="ct" cx="510" cy="135" r="4"/>
+<circle class="ct" cx="40" cy="190" r="5"/><circle class="ct" cx="540" cy="190" r="5"/><line class="dash" x1="52" y1="190" x2="528" y2="190"/><text class="b" x="285" y="184">U</text>
+<g class="b"><text x="470" y="104">A</text><text x="470" y="152">B</text><text x="470" y="176">C</text><text x="516" y="124">S</text>
+<text x="78" y="62">R<tspan class="sub" dy="3">g</tspan></text><text x="228" y="62">R<tspan class="sub" dy="3">1</tspan></text><text x="298" y="62">R<tspan class="sub" dy="3">2</tspan></text><text x="368" y="62">R<tspan class="sub" dy="3">3</tspan></text></g>
+<path class="arr-ac" d="M114 72 H144 M136 66 L144 72 L136 78"/><text class="b ac" x="122" y="62">I<tspan class="sub" dy="3">g</tspan></text>
+</svg>
+<figcaption>Mạch đo điện áp dùng điện trở phụ vạn năng</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Tính R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub>. <span class="dt-pt">(1 đ)</span></li><li>b. Ở tầm C, kim lệch 1/4 thang đo. Tính điện áp cần đo. Có thể chuyển sang tầm B để đọc rõ hơn không? Vì sao? <span class="dt-pt">(0,5 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Điện trở phụ <span class="dt-pt">(1 đ)</span></h4><p>Tầm A: R<sub>1</sub> = <span class="frac"><span>U<sub>A</sub></span><span>I<sub>gm</sub></span></span> − R<sub>g</sub> = <span class="frac"><span>10 V</span><span>100 µA</span></span> − 1 kΩ = 100 − 1 = <span class="ans">99 kΩ</span></p><p>Tầm B: R<sub>2</sub> = <span class="frac"><span>U<sub>B</sub> − U<sub>A</sub></span><span>I<sub>gm</sub></span></span> = <span class="frac"><span>100 − 10</span><span>100 µA</span></span> = <span class="ans">900 kΩ</span></p><p>Tầm C: R<sub>3</sub> = <span class="frac"><span>U<sub>C</sub> − U<sub>B</sub></span><span>I<sub>gm</sub></span></span> = <span class="frac"><span>500 − 100</span><span>100 µA</span></span> = <span class="ans">4 MΩ</span></p><p>Kiểm tra tầm C: 100 µA × 5000 kΩ = 500 V ✓</p><h4>b. Tầm C, kim lệch 1/4 <span class="dt-pt">(0,5 đ)</span></h4><p>U = 1/4 · 500 = <span class="ans">125 V</span></p><p><span class="ans">Không chuyển sang tầm B</span>: 125 V lớn hơn 100 V nên kim vượt quá thang, có thể hỏng cơ cấu đo.</p>
+</div></details>
+</article>
+<article class="kh-prob pa-prob ss-prob" id="de5c4">
+<div class="kh-head"><span class="kh-num">Câu 4 · 1,5 điểm · 10 phút</span><h4 class="kh-ask">Ohm kế nối tiếp và ảnh hưởng của pin yếu</h4></div>
+<p class="ss-ask">Cho mạch Ohm kế nối tiếp như hình vẽ: E<sub>b</sub> = 1,5 V; R<sub>1</sub> = 28 kΩ; R<sub>g</sub> = 2 kΩ. Khi R<sub>X</sub> = 0 thì kim lệch hết thang.</p>
+<figure>
+<svg class="il" viewBox="0 0 560 200" role="img" aria-label="Ohm kế nối tiếp: pin Eb, R1, cơ cấu G có Rg nối tiếp, hai que đo kẹp RX">
+          <path class="wire" d="M100 104 V30 H160 M200 30 H280 M320 30 H440 V70 M440 110 V170 H100 V116"/>
+          <line class="wire" x1="82" y1="104" x2="118" y2="104"/><line class="wire" x1="91" y1="116" x2="109" y2="116" style="stroke-width:4"/><text class="b" x="40" y="115">E<tspan class="sub" dy="3">b</tspan></text><text class="b ac" x="122" y="100">+</text>
+          <use href="#rH" x="160" y="22" width="40" height="16"/><text class="b" x="170" y="14">R<tspan class="sub" dy="3">1</tspan></text>
+          <circle class="mtr" cx="300" cy="30" r="20"/><text class="b" x="293" y="35">G</text><text class="b" x="286" y="68">R<tspan class="sub" dy="3">g</tspan></text>
+          <use href="#rV" x="432" y="70" width="16" height="40"/><text class="b" x="456" y="95">R<tspan class="sub" dy="3">X</tspan></text>
+          <circle class="ct" cx="440" cy="60" r="5"/><circle class="ct" cx="440" cy="120" r="5"/>
+          <path class="arr-ac" d="M220 22 H250 M242 16 L250 22 L242 28"/><text class="b ac" x="226" y="12">I<tspan class="sub" dy="3">g</tspan></text>
+        </svg>
+<figcaption>Ohm kế nối tiếp</figcaption>
+</figure>
+<ul class="pa-asks"><li>a. Tính I<sub>gm</sub> của cơ cấu đo. <span class="dt-pt">(0,3 đ)</span></li><li>b. Tính R<sub>X</sub> khi kim lệch 3/4, 1/2 và 1/4 thang đo. <span class="dt-pt">(0,9 đ)</span></li><li>c. Pin yếu còn 1,35 V. Khi R<sub>X</sub> = 0 thì kim lệch bao nhiêu phần trăm thang đo? Nhận xét. <span class="dt-pt">(0,3 đ)</span></li></ul>
+<details class="kh-sol"><summary>Xem đáp án &amp; thang điểm</summary><div class="ss-steps">
+<h4>a. Tính I<sub>gm</sub> <span class="dt-pt">(0,3 đ)</span></h4><p>I<sub>gm</sub> = <span class="frac"><span>E<sub>b</sub></span><span>R<sub>1</sub> + R<sub>g</sub></span></span> = <span class="frac"><span>1,5 V</span><span>30 kΩ</span></span> = <span class="ans">50 µA</span></p><h4>b. Tính R<sub>X</sub> <span class="dt-pt">(0,9 đ)</span></h4><p>Từ I<sub>g</sub> = <span class="frac"><span>E<sub>b</sub></span><span>R<sub>X</sub> + R<sub>1</sub> + R<sub>g</sub></span></span> suy ra R<sub>X</sub> = <span class="frac"><span>E<sub>b</sub></span><span>I<sub>g</sub></span></span> − (R<sub>1</sub> + R<sub>g</sub>)</p><p>Kim lệch 3/4 thang: I<sub>g</sub> = 3/4 · 50 = 37,5 µA ⇒ R<sub>X</sub> = <span class="frac"><span>1,5 V</span><span>37,5 µA</span></span> − 30 kΩ = <span class="ans">10 kΩ</span></p><p>Kim lệch 1/2 thang: I<sub>g</sub> = 1/2 · 50 = 25 µA ⇒ R<sub>X</sub> = <span class="frac"><span>1,5 V</span><span>25 µA</span></span> − 30 kΩ = <span class="ans">30 kΩ</span></p><p>Kim lệch 1/4 thang: I<sub>g</sub> = 1/4 · 50 = 12,5 µA ⇒ R<sub>X</sub> = <span class="frac"><span>1,5 V</span><span>12,5 µA</span></span> − 30 kΩ = <span class="ans">90 kΩ</span></p><h4>c. Pin còn 1,35 V <span class="dt-pt">(0,3 đ)</span></h4><p>I<sub>g</sub> = <span class="frac"><span>1,35 V</span><span>30 kΩ</span></span> = 45 µA ⇒ độ lệch <span class="frac"><span>45</span><span>50</span></span> · 100% = <span class="ans">90%</span></p><p>Kim không về được vạch 0 Ω nên kết quả đo bị sai ⇒ cần mạch có R<sub>2</sub> cân chỉnh 0 Ω hoặc thay pin.</p>
+</div></details>
+</article>
+</section>
+</main>
+  <p class="kh-intro">Ôn thêm: <a href="/onthidoluongdien">86 câu trắc nghiệm theo chương</a> · <a href="/baitapsaiso">bài tập sai số</a> · <a href="/baitapampevonke">bài tập đo dòng điện và điện áp</a> · <a href="/baitapdodientro">bài tập đo điện trở</a>.</p>
+</div>
+<script>(function(){var t=[].slice.call(document.querySelectorAll('.kh-tabs button'));function sel(id,u){t.forEach(function(b){var on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on?'true':'false');document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});if(u&&history.replaceState)history.replaceState(null,'','#'+id);}
+t.forEach(function(b){b.addEventListener('click',function(){sel(b.getAttribute('aria-controls'),true);});});var h=location.hash.slice(1);sel(/^de[1-5]$/.test(h)?h:'de1',false);})();</script>
+<script src="/assets/onthidld-data.js?v=1"></script>
+<script src="/assets/dethi.js?v=1"></script>
+<script src="/assets/posts.js?v=20261108d"></script>
+<script src="/assets/site.js?v=20261108d"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
