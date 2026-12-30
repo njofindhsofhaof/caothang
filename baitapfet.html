@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập transistor hiệu ứng trường FET · Thông tin học tập - Ôn tập ngành Điện Điện Tử</title>
+<meta name="description" content="Bài tập Chương 5 Điện tử cơ bản: transistor hiệu ứng trường FET, mạch tự phân cực JFET, mạch hồi tiếp và cầu phân áp E-MOSFET, xác định điểm tĩnh Q và chọn R_D, R_S; 12 bài tự chấm, lời giải từng bước.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DDT26C Cao Thắng">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Bài tập transistor hiệu ứng trường FET">
+<meta property="og:description" content="JFET tự phân cực, E-MOSFET hồi tiếp và cầu phân áp: tìm điểm tĩnh Q, chọn R_D, R_S; 12 bài tự chấm, lời giải từng bước.">
+<meta property="og:url" content="https://caothang-gray.vercel.app/baitapfet">
+<link rel="canonical" href="https://caothang-gray.vercel.app/baitapfet">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://caothang-gray.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261108d">
+<link rel="stylesheet" href="/assets/kirchhoff.css">
+<link rel="stylesheet" href="/assets/phanap.css?v=2">
+<link rel="stylesheet" href="/assets/diode.css?v=3">
+<link rel="stylesheet" href="/assets/zener.css">
+<link rel="stylesheet" href="/assets/bjt.css">
+<link rel="stylesheet" href="/assets/fet.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Bài tập transistor hiệu ứng trường FET</h1>
+    <div class="headright">
+      <a href="mailto:caothang.cdddt26c@gmail.com" class="feedbacklink">Contact: caothang.cdddt26c@gmail.com</a>
+      <a href="https://www.tiktok.com/@ckcddt26c" class="feedbacklink" target="_blank" rel="noopener">Tiktok: @ckcddt26c</a>
+    </div>
+  </header>
+  <nav class="menu" id="siteNav" aria-label="Menu chính">
+    <a href="/">Trang chủ</a>
+    <a href="/hoctap">Học tập</a>
+    <a href="/ontap">Ôn tập</a>
+    <a href="/duan">Dự án</a>
+    <a href="/hoatdong">Hoạt động</a>
+    <a href="/event">Bài viết</a>
+    <a href="/diemdanh">Điểm danh</a>
+  </nav>
+  <div class="backbar">
+    <a class="backlink" href="/dientucoban">&larr; Điện Tử Cơ Bản</a>
+  </div>
+  <ul class="kh-intro dd-intro">
+    <li><strong>Bài 1 – 4 (JFET):</strong> mạch tự phân cực: tìm điểm tĩnh Q(I<sub>D</sub>; V<sub>DS</sub>), chọn R<sub>S</sub>, R<sub>D</sub> theo điểm Q cho trước.</li>
+    <li><strong>Bài 5 – 8 (E-MOSFET):</strong> mạch phân cực hồi tiếp: tìm điểm Q, chọn R<sub>D</sub> theo I<sub>D</sub> cho trước.</li>
+    <li><strong>Bài 9 – 12 (E-MOSFET):</strong> mạch phân cực bằng cầu phân áp: tìm điểm Q và điện áp các cực, chọn R<sub>G2</sub>, R<sub>S</sub>, R<sub>D</sub> theo điểm Q.</li>
+    <li>Đọc sơ đồ, tính rồi nhập kết quả để tự chấm; mở lời giải để xem cách làm từng bước. Lý thuyết: <a href="/dientucoban-chuong5#tu-phan-cuc">Chương 5</a>.</li>
+  </ul>
+  <p class="pa-rule"><strong>Quy ước:</strong> FET kênh N, <span class="f">I<sub>G</sub> = 0</span>, <span class="f">I<sub>D</sub> = I<sub>S</sub></span>. Tính bằng mA và kΩ thì điện áp ra thẳng V (mA × kΩ = V); làm tròn 2 chữ số sau dấu phẩy, điện trở làm tròn tới 1 Ω.</p>
+  <details class="pa-theory">
+    <summary>Nhắc lại cách giải</summary>
+    <ul>
+      <li><strong>JFET:</strong> <span class="f">I<sub>D</sub> = I<sub>DSS</sub>(1 − V<sub>GS</sub>/V<sub>P</sub>)²</span>, nhận nghiệm thoả V<sub>P</sub> ≤ V<sub>GS</sub> ≤ 0.</li>
+      <li><strong>E-MOSFET:</strong> <span class="f">I<sub>D</sub> = k(V<sub>GS</sub> − V<sub>T</sub>)²</span>, nhận nghiệm thoả V<sub>GS</sub> ≥ V<sub>T</sub> &gt; 0.</li>
+      <li><strong>Tự phân cực JFET:</strong> <span class="f">V<sub>GS</sub> = −I<sub>D</sub>·R<sub>S</sub></span>, <span class="f">V<sub>DS</sub> = V<sub>DD</sub> − I<sub>D</sub>(R<sub>D</sub> + R<sub>S</sub>)</span>.</li>
+      <li><strong>Hồi tiếp E-MOSFET:</strong> <span class="f">V<sub>GS</sub> = V<sub>DS</sub> = V<sub>DD</sub> − I<sub>D</sub>·R<sub>D</sub></span>.</li>
+      <li><strong>Cầu phân áp E-MOSFET:</strong> <span class="f">V<sub>GG</sub> = V<sub>DD</sub>·R<sub>G2</sub>/(R<sub>G1</sub> + R<sub>G2</sub>)</span>, <span class="f">V<sub>GS</sub> = V<sub>GG</sub> − I<sub>D</sub>·R<sub>S</sub></span>, <span class="f">V<sub>DS</sub> = V<sub>DD</sub> − I<sub>D</sub>(R<sub>D</sub> + R<sub>S</sub>)</span>.</li>
+      <li><strong>Tìm Q:</strong> K2 vòng 1 cho V<sub>GS</sub> theo I<sub>D</sub>, thế vào công thức I<sub>D</sub>, giải phương trình bậc 2, loại nghiệm sai, rồi K2 vòng 2 tìm V<sub>DS</sub>.</li>
+      <li><strong>Chọn điện trở:</strong> từ I<sub>D</sub> cho trước tính ngược V<sub>GS</sub>, loại nghiệm sai, rồi dùng K2 vòng 1 và vòng 2 tìm điện trở, chọn giá trị chuẩn gần nhất.</li>
+      <li>Giá trị chuẩn dãy E12: 10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82 nhân 10ⁿ.</li>
+      <li>Đơn vị: volt <span class="say" title="Cách đọc">vôn</span> (V) · ampere <span class="say" title="Cách đọc">am-pe</span> (A), 1 mA (mili <span class="say" title="Cách đọc">mi-li</span>ampere) = 0,001 A · ohm <span class="say" title="Cách đọc">ôm</span> (Ω), 1 kΩ (kilo <span class="say" title="Cách đọc">ki-lô</span>ohm) = 1000 Ω, 1 MΩ (mega <span class="say" title="Cách đọc">mê-ga</span>ohm) = 1000 kΩ.</li>
+    </ul>
+  </details>
+  <main id="ftApp"></main>
+</div>
+<script src="/assets/posts.js?v=20261108d"></script>
+<script src="/assets/site.js?v=20261108d"></script>
+<script src="/assets/phanap-calc.js?v=2"></script>
+<script src="/assets/fet-calc.js"></script>
+<script src="/assets/fet-data.js"></script>
+<script src="/assets/fet-svg.js"></script>
+<script src="/assets/fet.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

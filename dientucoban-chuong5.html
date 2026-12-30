@@ -346,6 +346,7 @@
         <li><a href="#cau-phan-ap">E-MOSFET: cầu phân áp</a></li>
         <li><a href="#tom-tat">Bảng tóm tắt</a></li>
         <li><a href="#trac-nghiem">Trắc nghiệm ôn tập</a></li>
+        <li><a href="#bai-tap">Bài tập</a></li>
       </ol>
     </nav>
 
@@ -548,6 +549,7 @@
       <p>V<sub>D</sub> = V<sub>DD</sub> − I<sub>D</sub>·R<sub>D</sub> = 20 − 3,06 × 1,5 ≈ <span class="ans">15,41 V</span></p>
     </div>
     <div class="note"><strong>Kiểm tra lại:</strong> V<sub>D</sub> − V<sub>S</sub> = 15,41 − 2,29 = 13,12 V, đúng bằng V<sub>DS</sub>. Thế V<sub>GS</sub> = −2,29 V vào công thức: 8 × (1 − 2,29/6)² ≈ 3,06 mA, khớp.</div>
+    <a class="practice" href="/baitapfet#bai1"><span class="practice-k">Bài tập</span><span class="practice-t">Bài tập FET · Dạng 1</span><span class="practice-d">Bài 1 – 2: mạch tự phân cực JFET, xác định điểm tĩnh Q(I<sub>D</sub>; V<sub>DS</sub>) và V<sub>D</sub>, V<sub>S</sub>.</span><span class="practice-go" aria-hidden="true">Làm bài →</span></a>
     <figure class="sim" id="simS">
       <p class="sim-h">Thử ngay · Điểm Q là chỗ hai đường cắt nhau</p>
       <div class="simbox">
@@ -597,6 +599,8 @@
       <h4>Kiểm tra lại với giá trị đã chọn</h4>
       <p>R<sub>S</sub> = 150 Ω, R<sub>D</sub> = 680 Ω ⇒ I<sub>D</sub> ≈ 9,93 mA ; V<sub>DS</sub> = 12 − 9,93 × 0,83 ≈ 3,76 V: sát điểm Q cần thiết kế.</p>
     </div>
+
+    <a class="practice" href="/baitapfet#bai3"><span class="practice-k">Bài tập</span><span class="practice-t">Bài tập FET · Dạng 2</span><span class="practice-d">Bài 3 – 4: chọn R<sub>S</sub>, R<sub>D</sub> cho mạch tự phân cực JFET theo điểm Q cho trước.</span><span class="practice-go" aria-hidden="true">Làm bài →</span></a>
 
     <!-- 6 -->
     <h2 id="mosfet"><span class="num">06</span>MOSFET: cấu tạo và ký hiệu</h2>
@@ -732,6 +736,8 @@
     </div>
     <div class="note"><strong>Kiểm tra lại câu a:</strong> thế V<sub>GS</sub> = 9,13 V vào công thức: 0,3 × (9,13 − 5)² ≈ 5,12 mA, khớp. Nếu chọn R<sub>D</sub> = 220 Ω ở câu b thì I<sub>D</sub> ≈ 8,1 mA, sát yêu cầu 8 mA.</div>
 
+    <a class="practice" href="/baitapfet#bai5"><span class="practice-k">Bài tập</span><span class="practice-t">Bài tập FET · Dạng 3 và 4</span><span class="practice-d">Bài 5 – 8: mạch hồi tiếp E-MOSFET, xác định điểm Q và chọn R<sub>D</sub> theo I<sub>D</sub>.</span><span class="practice-go" aria-hidden="true">Làm bài →</span></a>
+
     <!-- 9 -->
     <h2 id="cau-phan-ap"><span class="num">09</span>E-MOSFET: mạch phân cực bằng cầu phân áp</h2>
     <p class="easy"><span class="tag">Dễ nhớ</span>Hai điện trở R<sub>G1</sub>, R<sub>G2</sub> <strong>chia nhỏ V<sub>DD</sub></strong> để đưa đúng mức điện áp cần thiết vào cực G. Vì G không lấy dòng nên dùng điện trở rất lớn (MΩ) cũng được, đỡ tốn điện.</p>
@@ -774,6 +780,7 @@
       <p>R<sub>D</sub> = (V<sub>DD</sub> − V<sub>DS</sub>)/I<sub>D</sub> − R<sub>S</sub> = (24 − 6)/15 − 0,155 = 1,045 kΩ = 1 045 Ω ⇒ <span class="ans">chọn R<sub>D</sub> = 1 kΩ</span></p>
     </div>
     <div class="note"><strong>Kiểm tra lại:</strong> câu a: V<sub>D</sub> − V<sub>S</sub> = 20,24 − 1,71 = 18,53 V = V<sub>DS</sub>, và V<sub>G</sub> − V<sub>S</sub> = 9,6 − 1,71 = 7,89 V = V<sub>GS</sub>, khớp. Câu b với giá trị đã chọn: I<sub>D</sub> ≈ 15,2 mA, V<sub>DS</sub> ≈ 6,5 V, sát điểm Q yêu cầu.</div>
+    <a class="practice" href="/baitapfet#bai9"><span class="practice-k">Bài tập</span><span class="practice-t">Bài tập FET · Dạng 5 và 6</span><span class="practice-d">Bài 9 – 12: mạch cầu phân áp E-MOSFET, xác định điểm Q và chọn R<sub>G2</sub>, R<sub>S</sub>, R<sub>D</sub>.</span><span class="practice-go" aria-hidden="true">Làm bài →</span></a>
     <figure class="sim" id="simM">
       <p class="sim-h">Thử ngay · Điểm Q của E-MOSFET</p>
       <div class="simbox">
@@ -820,6 +827,17 @@
     <h2 id="trac-nghiem"><span class="num">11</span>Trắc nghiệm ôn tập</h2>
     <p>10 câu hỏi tóm tắt lý thuyết của chương. Chọn một đáp án để xem đúng sai và giải thích.</p>
     <div class="quiz" id="quiz"></div>
+
+    <!-- 12 -->
+    <h2 id="bai-tap"><span class="num">12</span>Bài tập</h2>
+    <p>Luyện tìm điểm tĩnh Q và chọn điện trở phân cực cho JFET, E-MOSFET:</p>
+    <div class="exlist">
+      <a class="card" href="/baitapfet">
+        <h2>Bài tập transistor hiệu ứng trường FET</h2>
+        <p>Mạch tự phân cực JFET, mạch hồi tiếp và cầu phân áp E-MOSFET: xác định điểm Q, chọn R<sub>D</sub>, R<sub>S</sub>. 12 bài tự chấm, lời giải từng bước.</p>
+        <span class="go">Làm bài →</span>
+      </a>
+    </div>
 
     <a class="back" href="/namnhat-dientucoban">← Về Điện tử Cơ bản (Năm nhất)</a>
   </article>

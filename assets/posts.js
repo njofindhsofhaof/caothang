@@ -293,6 +293,15 @@ window.CT_POSTS = [
   },
   {
     section: "ontap",
+    title: "Bài tập transistor hiệu ứng trường FET (Chương 5)",
+    desc: "Mạch tự phân cực JFET, mạch hồi tiếp và cầu phân áp E-MOSFET: xác định điểm tĩnh Q, tính điện áp các cực, chọn RD, RS. 12 bài đủ 6 dạng, tự chấm, lời giải từng bước theo K2.",
+    short: "12 bài JFET, E-MOSFET: tìm điểm Q, chọn RD RS, tự chấm.",
+    date: "2026-12-30",
+    href: "/baitapfet",
+    parent: "/dientucoban"
+  },
+  {
+    section: "ontap",
     title: "Đề mẫu kiểm tra 1 tiết Điện tử cơ bản (Chương 1–4)",
     desc: "4 đề 45 phút / 10 điểm: chỉnh lưu bán kỳ dương/âm, đọc điện trở vòng màu, tụ, SMD, điện trở hỗn hợp, diode, Zener, transistor BJT. Mỗi câu ghi số phút và điểm, có sơ đồ, lời giải từng bước và bảng thời gian/điểm để tự ghép đề.",
     short: "4 đề kiểm tra 45 phút Chương 1–4, có thời gian, điểm và lời giải.",

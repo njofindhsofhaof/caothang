@@ -1,0 +1,9 @@
+/* Bo sung cho diode.css + bjt.css: trang /baitapfet (transistor hieu ung truong FET). */
+.ft-line{fill:none;stroke:var(--ink-soft);stroke-width:1.8;stroke-dasharray:7 4;}
+.ft-prob .pa-group-in + .pa-group-in{border-top:1px dashed var(--line);padding-top:10px;}
+/* Loi giai trinh bay nhu ghi trong tap: tieu de buoc, moi phep tinh mot dong. */
+.ft-steps{margin:12px 0 0;}
+.ft-steps h4{font-size:15px;margin:16px 0 4px;color:var(--accent);}
+.ft-steps h4:first-child{margin-top:0;}
+.ft-steps p{margin:3px 0;padding-left:14px;line-height:1.7;overflow-wrap:anywhere;}
+.ft-steps .ft-ans{font-weight:600;color:var(--accent-warm);}
