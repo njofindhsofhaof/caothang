@@ -500,28 +500,26 @@
     <figure class="sim" id="simBjt">
       <p class="sim-h">Thử ngay · Dòng nhỏ I<sub>B</sub> điều khiển dòng lớn I<sub>C</sub></p>
       <div class="simbox">
-        <svg viewBox="0 0 600 260" role="img" aria-labelledby="bjtTitle">
+        <svg viewBox="-10 -14 560 284" role="img" aria-labelledby="bjtTitle">
           <title id="bjtTitle">Mạch NPN: nguồn V BB qua R B cấp dòng I B vào cực B; nguồn V CC 9 V qua bóng đèn và R C 470 ohm cấp dòng I C vào cực C; dòng I E ra cực E xuống mass.</title>
-          <path class="w" d="M60 120 V60 H180 M220 60 H262 M380 30 V70 M380 110 V128 L340 158 M340 202 L380 232 V246 H60 V170"/>
-          <path class="w" d="M380 30 H520 V112 M520 148 V246 H380"/>
-          <rect class="part" x="180" y="50" width="40" height="20" rx="3"/>
-          <rect class="part" x="370" y="70" width="20" height="40" rx="3"/>
-          <circle class="src" cx="60" cy="145" r="24"/><text class="b" x="60" y="150" text-anchor="middle">V<tspan class="sub" dy="3">BB</tspan></text>
-          <g class="wire"><line class="w" x1="504" y1="112" x2="536" y2="112"/><line class="w" x1="510" y1="148" x2="530" y2="148" style="stroke-width:5"/></g>
-          <path class="w" d="M262 60 V180 H340"/>
+          <path class="w" d="M60 140 V60 H180 M220 60 H262 V180 H340 M380 -6 V64 M380 108 V128 L340 158 M340 202 L380 232 V254 M380 246 H60 V152"/>
+          <path class="w" d="M373 3 L380 -6 L387 3 M366 254 H394 M371 260 H389 M376 266 H384"/>
+          <path class="w" d="M180 60 L184.8 60 L187.3 68 L192.4 52 L197.5 68 L202.5 52 L207.6 68 L212.7 52 L215.2 60 L220 60"/><path class="w" d="M380 64 L380 69.3 L388 72.1 L372 77.6 L388 83.2 L372 88.8 L388 94.4 L372 99.9 L380 102.7 L380 108"/>
+          <line class="w" x1="44" y1="140" x2="76" y2="140"/><line class="w" x1="51" y1="152" x2="69" y2="152" style="stroke-width:5"/>
           <line class="w" x1="340" y1="150" x2="340" y2="210" style="stroke-width:4"/>
           <polygon class="node" points="372,226 359.4,222.8 365.4,214.8"/>
-          <circle class="bulb" id="bjtBulb" cx="450" cy="30" r="14"/>
-          <g class="ray" id="bjtRay"><line x1="450" y1="8" x2="450" y2="1"/><line x1="470" y1="18" x2="477" y2="13"/><line x1="430" y1="18" x2="423" y2="13"/></g>
-          <path class="ov" id="bjtFlowB" d="M60 120 V60 H262 V180 H340 V202 L380 232 V246 H60 V170"/>
-          <path class="ov c-w" id="bjtFlowC" d="M520 112 V30 H380 V128 L340 158 V202 L380 232 V246 H520 V148"/>
-          <text class="s" x="200" y="44" text-anchor="middle">R<tspan class="sub" dy="3">B</tspan></text>
-          <text class="s" x="396" y="94">R<tspan class="sub" dy="3">C</tspan><tspan dy="-3"> 470 Ω</tspan></text>
-          <text class="s" x="563" y="134" text-anchor="middle">V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3"> 9 V</tspan></text>
+          <circle class="bulb" id="bjtBulb" cx="380" cy="34" r="14"/>
+          <g class="ray" id="bjtRay"><line x1="359" y1="34" x2="351" y2="34"/><line x1="365" y1="19" x2="359" y2="13"/><line x1="365" y1="49" x2="359" y2="55"/><line x1="401" y1="34" x2="409" y2="34"/><line x1="395" y1="19" x2="401" y2="13"/><line x1="395" y1="49" x2="401" y2="55"/></g>
+          <path class="ov" id="bjtFlowB" d="M60 140 V60 L180 60 L184.8 60 L187.3 68 L192.4 52 L197.5 68 L202.5 52 L207.6 68 L212.7 52 L215.2 60 L220 60 H262 V180 H340 V202 L380 232 V246 H60 V152"/>
+          <path class="ov c-w" id="bjtFlowC" d="M380 -4 V64 L380 64 L380 69.3 L388 72.1 L372 77.6 L388 83.2 L372 88.8 L388 94.4 L372 99.9 L380 102.7 L380 108 V128 L340 158 V202 L380 232 V254"/>
+          <text class="s" x="200" y="42" text-anchor="middle">R<tspan class="sub" dy="3">B</tspan></text>
+          <text class="s" x="398" y="91">R<tspan class="sub" dy="3">C</tspan><tspan dy="-3"> 470 Ω</tspan></text>
+          <text class="s" x="396" y="4">V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3"> 9 V</tspan></text>
+          <text class="b" x="38" y="151" text-anchor="end">V<tspan class="sub" dy="3">BB</tspan></text>
           <text class="b ac" id="bjtIB" x="112" y="210"></text>
-          <text class="b warm" id="bjtIC" x="394" y="152"></text>
-          <text class="b" id="bjtIE" x="392" y="228"></text>
-          <text class="s" x="318" y="174">B</text><text class="s" x="390" y="126">C</text><text class="s" x="388" y="242">E</text>
+          <text class="b warm" id="bjtIC" x="396" y="152"></text>
+          <text class="b" id="bjtIE" x="396" y="222"></text>
+          <text class="s" x="318" y="174">B</text><text class="s" x="390" y="128">C</text><text class="s" x="390" y="242">E</text>
         </svg>
       </div>
       <div class="sl"><label for="bjtIb">Dòng I<sub>B</sub></label><input type="range" id="bjtIb" min="0" max="300" step="5" value="80"><output id="bjtIbo" for="bjtIb">80 µA</output></div>
@@ -578,9 +576,9 @@
       <svg class="il" viewBox="0 0 560 300" role="img" aria-label="Mạch phân cực cố định: nguồn V BB qua R B vào cực B của transistor NPN; V CC qua R C vào cực C; cực E qua R E xuống mass. Vòng 1 gồm V BB, R B, B E, R E; vòng 2 gồm V CC, R C, C E, R E">
   <path class="wire" d="M330 18 V40 M330 100 V122 L290 146 M290 166 L330 190 V210 M330 260 V280 M80 155 V190 M80 210 V280 H330 M80 155 H160 M230 155 H290"/>
   <path class="arr" d="M322 26 l8 -10 l8 10"/>
-  <rect class="load" x="320" y="40" width="20" height="60" rx="3"/>
-  <rect class="load" x="320" y="210" width="20" height="50" rx="3"/>
-  <rect class="load" x="160" y="145" width="70" height="20" rx="3"/>
+  <path class="wire" d="M330 40 L330 47.2 L338 51 L322 58.6 L338 66.2 L322 73.8 L338 81.4 L322 89 L330 92.8 L330 100"/>
+  <path class="wire" d="M330 210 L330 216 L338 219.2 L322 225.5 L338 231.8 L322 238.2 L338 244.5 L322 250.8 L330 254 L330 260"/>
+  <path class="wire" d="M160 155 L168.4 155 L172.8 163 L181.7 147 L190.6 163 L199.4 147 L208.3 163 L217.2 147 L221.6 155 L230 155"/>
   <line class="plate" x1="290" y1="132" x2="290" y2="180"/>
   <polygon class="cap" points="322,185 309.4,181.8 315.4,173.8"/>
   <g class="wire"><line x1="64" y1="190" x2="96" y2="190"/><line x1="70" y1="210" x2="90" y2="210" style="stroke-width:5"/></g>
@@ -716,9 +714,9 @@
       <svg class="il" viewBox="0 0 560 290" role="img" aria-label="Mạch phân cực dùng một nguồn V CC 9 V: R B nối từ V CC xuống cực B, R C từ V CC xuống cực C, R E từ cực E xuống mass">
   <path class="wire" d="M160 30 H330 V50 M330 110 V122 L290 146 M290 166 L330 190 V200 M330 250 V272 M160 30 V60 M160 120 V156 H290"/>
   <path class="arr" d="M237 22 l8 -10 l8 10 M245 12 V30"/>
-  <rect class="load" x="320" y="50" width="20" height="60" rx="3"/>
-  <rect class="load" x="320" y="200" width="20" height="50" rx="3"/>
-  <rect class="load" x="150" y="60" width="20" height="60" rx="3"/>
+  <path class="wire" d="M330 50 L330 57.2 L338 61 L322 68.6 L338 76.2 L322 83.8 L338 91.4 L322 99 L330 102.8 L330 110"/>
+  <path class="wire" d="M330 200 L330 206 L338 209.2 L322 215.5 L338 221.8 L322 228.2 L338 234.5 L322 240.8 L330 244 L330 250"/>
+  <path class="wire" d="M160 60 L160 67.2 L168 71 L152 78.6 L168 86.2 L152 93.8 L168 101.4 L152 109 L160 112.8 L160 120"/>
   <line class="plate" x1="290" y1="132" x2="290" y2="180"/>
   <polygon class="cap" points="322,185 309.4,181.8 315.4,173.8"/>
   <g class="wire"><line x1="314" y1="272" x2="346" y2="272"/><line x1="320" y1="278" x2="340" y2="278"/><line x1="326" y1="284" x2="334" y2="284"/></g>
@@ -770,19 +768,20 @@
     <figure class="sim" id="simDesign">
       <p class="sim-h">Thử ngay · Thiết kế điểm Q ở chế độ khuếch đại</p>
       <div class="simbox">
-        <svg viewBox="0 0 600 232" role="img" aria-labelledby="desTitle">
+        <svg viewBox="-40 -4 560 236" role="img" aria-labelledby="desTitle">
           <title id="desTitle">Mạch một nguồn V CC 9 V với ba điện trở R B, R C, R E; giá trị tính được hiện cạnh từng điện trở.</title>
           <path class="w" d="M120 24 H300 V40 M300 90 V100 L262 122 M262 140 L300 162 V168 M300 208 V214 M120 24 V40 M120 90 V131 H262"/>
-          <rect class="part" x="290" y="40" width="20" height="50" rx="3"/>
-          <rect class="part" x="290" y="168" width="20" height="40" rx="3"/>
-          <rect class="part" x="110" y="40" width="20" height="50" rx="3"/>
+          <path class="w" d="M300 40 L300 46 L308 49.2 L292 55.5 L308 61.8 L292 68.2 L308 74.5 L292 80.8 L300 84 L300 90"/>
+          <path class="w" d="M300 168 L300 172.8 L308 175.3 L292 180.4 L308 185.5 L292 190.5 L308 195.6 L292 200.7 L300 203.2 L300 208"/>
+          <path class="w" d="M120 40 L120 46 L128 49.2 L112 55.5 L128 61.8 L112 68.2 L128 74.5 L112 80.8 L120 84 L120 90"/>
+          <path class="w" d="M210 24 V5 M203 13 L210 4 L217 13"/>
           <path class="w" d="M288 214 H312 M293 220 H307 M297 226 H303"/>
           <line class="w" x1="262" y1="110" x2="262" y2="152" style="stroke-width:4"/>
           <polygon class="node" points="292,157 279.4,153.8 285.4,145.8"/>
-          <text class="s" x="180" y="16">V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3"> = 9 V</tspan></text>
+          <text class="s" x="224" y="14">V<tspan class="sub" dy="3">CC</tspan><tspan dy="-3"> = 9 V</tspan></text>
           <text class="b" x="320" y="62">R<tspan class="sub" dy="3">C</tspan></text><text class="b warm" id="desRc" x="350" y="62"></text>
           <text class="b" x="320" y="192">R<tspan class="sub" dy="3">E</tspan></text><text class="b warm" id="desRe" x="350" y="192"></text>
-          <text class="b" x="40" y="62">R<tspan class="sub" dy="3">B</tspan></text><text class="b warm" id="desRb" x="20" y="84"></text>
+          <text class="b" x="102" y="62" text-anchor="end">R<tspan class="sub" dy="3">B</tspan></text><text class="b warm" id="desRb" x="102" y="84" text-anchor="end"></text>
           <text class="s" id="desQ" x="330" y="126"></text>
         </svg>
       </div>
