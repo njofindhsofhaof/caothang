@@ -58,14 +58,17 @@
   const eventWhen = (e) => (ongoing(e) ? `Đang diễn ra, đến ${lastDay(e).slice(8)}/${lastDay(e).slice(5, 7)}` : whenText(e.date));
   const dm = (d) => `${d.slice(8)}/${d.slice(5, 7)}`;
 
-  // Link ôn tập: bài con (trong assets/posts.js) của các trang trong exam.review; đề ôn kiểm tra lên đầu.
+  // Link ôn tập: bài con (trong assets/posts.js) của các trang trong exam.review, hoặc chính bài đó nếu không có bài con;
+  // đề thi / ôn thi lên đầu, rồi tới đề kiểm tra.
+  const postRank = (p) => (/(^|\s)thi(?=[\s:]|$)/i.test(p.title) ? 0 : /kiểm tra/i.test(p.title) ? 1 : p.section === 'ontap' ? 2 : 3);
   function reviewLinks(exam) {
     const posts = window.CT_POSTS ?? [];
     const pages = new Set(exam.review ?? []);
-    return posts.filter((p) => pages.has(p.parent) && p.href.startsWith('/'))
-      .map((p) => ({ p, rank: /kiểm tra/i.test(p.title) ? 0 : p.section === 'ontap' ? 1 : 2 }))
+    const parents = new Set(posts.map((p) => p.parent));
+    return posts.filter((p) => p.href.startsWith('/') && (pages.has(p.parent) || (pages.has(p.href) && !parents.has(p.href))))
+      .map((p) => ({ p, rank: postRank(p) }))
       .sort((a, b) => a.rank - b.rank || (a.p.order ?? 99) - (b.p.order ?? 99) || a.p.title.localeCompare(b.p.title, 'vi'))
-      .map(({ p }) => h('a', { class: 'sv-review-link', href: p.href, 'data-kind': /kiểm tra/i.test(p.title) ? 'exam' : p.section }, p.title));
+      .map(({ p }) => h('a', { class: 'sv-review-link', href: p.href, 'data-kind': postRank(p) <= 1 ? 'exam' : p.section }, p.title));
   }
 
   function renderExams() {
