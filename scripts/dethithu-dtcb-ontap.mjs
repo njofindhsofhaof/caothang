@@ -1,4 +1,4 @@
-/* Cac dang bai trong file on tap (diode, BJT mot nguon, opamp nguon +12 V / 0 V) cho de 6, 7 cua scripts/dethithu-dtcb.mjs. */
+/* Cac dang bai trong file on tap (diode, BJT mot nguon, opamp so sanh) cho de 6, 7 cua scripts/dethithu-dtcb.mjs. */
 export function ontap({ step, ans, vn, ohm, nearest, round, fig, DIODE_CALC, DIODE_SVG, BJT_CALC, BJT_SVG, OPAMP_CALC, OPAMP_SVG }) {
   const mA = (x) => `${vn(x)} mA`;
   const E3 = '× 10^{−3}';
@@ -111,7 +111,7 @@ export function ontap({ step, ans, vn, ohm, nearest, round, fig, DIODE_CALC, DIO
     };
   }
 
-  /* ---------- opamp, opamp 3 cap nguon +V_CC va 0 V ---------- */
+  /* ---------- opamp ---------- */
   const inp = (i) => (i.sin !== undefined ? `${vn(i.sin)} sin 100πt (mV)` : `${vn(i.dc)} mV`);
   function opamp({ r, vcc, cases, minutes }) {
     const p = { r1: r[0], r2: r[1], r3: r[4], r4: r[5], rp: r[2], rs: r[3], vcc };
@@ -121,7 +121,7 @@ export function ontap({ step, ans, vn, ohm, nearest, round, fig, DIODE_CALC, DIO
       const ac = i.sin !== undefined; const x = i.sin ?? i.dc; const q = vn(x) + (ac ? ' sin 100πt' : '');
       return `V_{O${n}} = A_{v${n}} · V_{in${n}} = ${vn(gain)} × ${x < 0 ? `(${q})` : q} = ${vn(gain * x)}${ac ? ' sin 100πt (mV)' : ' mV'} = ${ans(val(v, ac))}`;
     };
-    const rail = (s) => ans(`V_{O3} = ${s > 0 ? `+V_{CC} = ${vcc} V` : '−V_{CC} = 0 V'}`);
+    const rail = (s) => ans(`V_{O3} = ${s > 0 ? `+V_{CC} = +${vcc} V` : `−V_{CC} = −${vcc} V`}`);
     const cmp = (s) => (s > 0 ? 'V_{+} &gt; V_{−} ⇒ bão hoà dương' : 'V_{+} &lt; V_{−} ⇒ bão hoà âm');
     const sol = cases.map(({ in1, in2, pts }, k) => {
       const c = OPAMP_CALC.compare(p, in1, in2);
@@ -130,12 +130,12 @@ export function ontap({ step, ans, vn, ohm, nearest, round, fig, DIODE_CALC, DIO
           ...['Từ 0 đến t_{1}', 'Từ t_{1} đến t_{2}', 'Từ t_{2} đến t_{3}', 'Từ t_{3} đến t_{4}'].map((t, i) => { const s = i % 2 ? -c.first : c.first; return `${t}: ${cmp(s)} ⇒ ${rail(s)}`; })]
         : c.ac ? [`Đỉnh V_{O1} = ${vn(Math.abs(c.o1))} V &lt; ${vn(Math.abs(c.o2))} V nên hai đường không cắt nhau`, `${cmp(c.first).replace(' ⇒', ' suốt chu kỳ ⇒')} ⇒ ${rail(c.first)}`]
           : [`V_{+} = ${vn(c.o1)} V, V_{−} = ${vn(c.o2)} V: ${cmp(c.first)} ⇒ ${rail(c.first)}`];
-      return `${step(`${'abc'[k]}. V_{in1} = ${inp(in1)}, V_{in2} = ${inp(in2)}`, pts, out(1, c.a1, in1, c.o1), out(2, c.a2, in2, c.o2), ...why)}\n${fig(OPAMP_SVG.waveCmp(c, vcc, 0), 'V_{O1}, V_{O2}, V_{O3} vẽ chung một hệ trục')}`;
+      return `${step(`${'abc'[k]}. V_{in1} = ${inp(in1)}, V_{in2} = ${inp(in2)}`, pts, out(1, c.a1, in1, c.o1), out(2, c.a2, in2, c.o2), ...why)}\n${fig(OPAMP_SVG.waveCmp(c, vcc), 'V_{O1}, V_{O2}, V_{O3} vẽ chung một hệ trục')}`;
     });
     return {
       title: 'Opamp khuếch đại rồi so sánh', points: 2, minutes,
-      intro: `Cho mạch như hình, opamp lý tưởng. Opamp 3 được cấp nguồn (+V_{CC}; −V_{CC}) = (+${vcc} V; 0 V). Tính V_{O1}, V_{O2}, V_{O3} và vẽ dạng sóng ngõ ra trong các trường hợp sau:`,
-      figure: fig(OPAMP_SVG.comparator(p, 0), 'Opamp 1 và opamp 2 khuếch đại, opamp 3 so sánh'),
+      intro: `Cho mạch như hình, opamp lý tưởng. Nguồn cấp (+V_{CC}; −V_{CC}) = (+${vcc} V; −${vcc} V). Tính V_{O1}, V_{O2}, V_{O3} và vẽ dạng sóng ngõ ra trong các trường hợp sau:`,
+      figure: fig(OPAMP_SVG.comparator(p), 'Opamp 1 và opamp 2 khuếch đại, opamp 3 so sánh'),
       asks: cases.map(({ in1, in2, pts }, k) => [`V_{in1} = ${inp(in1)}, V_{in2} = ${inp(in2)}.`, round(pts + (k ? 0 : 0.4), 2)]),
       solution: [step('Hệ số khuếch đại', 0.4, `Opamp 1 khuếch đại đảo: A_{v1} = −[[R_{2}|R_{1}]] = −[[${vn(p.r2)}|${vn(p.r1)}]] = ${ans(vn(g.a1))}`,
         `Opamp 2 khuếch đại không đảo: A_{v2} = 1 + [[R_{6}|R_{5}]] = 1 + [[${vn(p.r4)}|${vn(p.r3)}]] = ${ans(vn(g.a2))}`, 'Opamp 3 so sánh: V_{+} = V_{O1}, V_{−} = V_{O2}'), ...sol].join('\n'),

@@ -450,7 +450,7 @@ ${CSS}
 ${header}
     <a class="backlink" href="/dientucoban">&larr; Điện Tử Cơ Bản</a>
   </div>
-  <p class="kh-intro">Mỗi đề <strong>60 phút, 10 điểm</strong>, làm tự luận. Đề 1 đến 5 có 7 câu: nhận dạng linh kiện và ký hiệu FET, đọc điện trở và tụ điện, mạch điện trở, diode, Zener, BJT, opamp. Đề 6 và 7 có 6 câu, gồm các bài ôn tập cuối môn: diode, Zener, BJT một nguồn, opamp nguồn +12 V và 0 V. Đây là đề luyện tập, không phải đề thi chính thức. Làm hết đề ra giấy rồi mới bấm <strong>Xem đáp án &amp; thang điểm</strong> để tự chấm.</p>
+  <p class="kh-intro">Mỗi đề <strong>60 phút, 10 điểm</strong>, làm tự luận. Đề 1 đến 5 có 7 câu: nhận dạng linh kiện và ký hiệu FET, đọc điện trở và tụ điện, mạch điện trở, diode, Zener, BJT, opamp. Đề 6 và 7 có 6 câu, gồm các bài ôn tập cuối môn: diode, Zener, BJT một nguồn, opamp so sánh. Đây là đề luyện tập, không phải đề thi chính thức. Làm hết đề ra giấy rồi mới bấm <strong>Xem đáp án &amp; thang điểm</strong> để tự chấm.</p>
 ${tabs}
 <main>
 ${EXAMS.map(exam).join('\n')}
