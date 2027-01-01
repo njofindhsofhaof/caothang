@@ -12,12 +12,15 @@ test('reads resistor bands, SMD and capacitor codes', () => {
   assert.equal(decodeBands(['Cam', 'Cam', 'Đen', 'Cam', 'Nâu']).r, 330000);
   assert.throws(() => decodeBands(['Hồng', 'Đỏ', 'Cam', 'Bạc']));
   assert.deepEqual(['153', '2202', '6R8', '820'].map((c) => ohm(smdValue(c))), ['15 kΩ', '22 kΩ', '6,8 Ω', '82 Ω']);
+  assert.deepEqual(['M33', '5K6', '82K', '1001'].map((c) => smdValue(c)), [330000, 5600, 82000, 1000]);
+  assert.equal(ohm(decodeBands(['Vàng', 'Tím', 'Vàng kim', 'Vàng kim']).r), '4,7 Ω');
+  assert.equal(ohm(decodeBands(['Xám', 'Đỏ', 'Bạc', 'Vàng kim']).r), '0,82 Ω');
+  assert.equal(farad(capValue('33J')), '33 pF');
   assert.deepEqual(['104K', '335M', '331J'].map((c) => farad(capValue(c))), ['100 nF', '3,3 µF', '330 pF']);
 });
 
-test('5 exams, 7 essay questions each, no multiple choice', () => {
-  assert.equal(sections.length, 5);
-  for (const s of sections) assert.equal(s.match(/<article/g).length, 7);
+test('7 exams, 7 essay questions in 1-5 and 6 in 6-7, no multiple choice', () => {
+  assert.deepEqual(sections.map((s) => s.match(/<article/g).length), [7, 7, 7, 7, 7, 6, 6]);
   assert.doesNotMatch(html, /trắc nghiệm|data-q|dt-mc/i);
 });
 

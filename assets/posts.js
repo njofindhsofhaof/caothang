@@ -311,10 +311,10 @@ window.CT_POSTS = [
   },
   {
     section: "ontap",
-    title: "5 đề thi thử Điện tử cơ bản (60 phút)",
-    desc: "5 đề 60 phút / 10 điểm, mỗi đề 7 câu tự luận: nhận dạng linh kiện và ký hiệu FET, đọc điện trở và tụ điện, mạch điện trở, diode, Zener, BJT, opamp. Có đồng hồ tính giờ, lời giải từng bước và thang điểm.",
-    short: "5 đề thi thử ĐTCB 60 phút, 7 câu tự luận, có lời giải, thang điểm.",
-    date: "2026-12-30",
+    title: "7 đề thi thử Điện tử cơ bản (60 phút)",
+    desc: "7 đề tự luận 60 phút / 10 điểm: nhận dạng linh kiện và ký hiệu FET, đọc điện trở và tụ điện, mạch điện trở, diode, Zener, BJT, opamp. Có đồng hồ tính giờ, lời giải từng bước và thang điểm.",
+    short: "7 đề thi thử ĐTCB 60 phút, tự luận, có lời giải, thang điểm.",
+    date: "2027-01-01",
     href: "/dethithudientucoban",
     parent: "/dientucoban"
   },

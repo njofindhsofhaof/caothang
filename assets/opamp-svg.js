@@ -39,16 +39,18 @@
       text(32, 98, "V", "in", "", "op-b", "end") + text(262, 132, "V", "o1", "", "op-b op-ac", "middle") + text(578, 132, "V", "o2", "", "op-b op-ac"));
   }
 
-  /** Vi du 2: opamp 1 dao, opamp 2 khong dao, opamp 3 so sanh. */
-  function comparator(p) {
-    return svg(660, 380, "Opamp 1 khuếch đại đảo R1 " + num(p.r1) + " kilo ohm, R2 " + num(p.r2) + " kilo ohm ra V o1; opamp 2 khuếch đại không đảo R3 " +
-      num(p.r3) + " kilo ohm, R4 " + num(p.r4) + " kilo ohm ra V o2; opamp 3 so sánh V o1 ở ngõ cộng với V o2 ở ngõ trừ, nguồn cộng trừ " + p.vcc + " volt",
+  /** Vi du 2: opamp 1 dao, opamp 2 khong dao, opamp 3 so sanh.
+      p.rp, p.rs (neu co): dien tro o ngo + cua opamp 1 va 2, khi do danh so R1 - R6. low: nguon am (mac dinh -vcc). */
+  function comparator(p, low) {
+    var six = p.rp !== undefined;
+    return svg(660, 380, "Opamp 1 khuếch đại đảo R1 " + num(p.r1) + " kilo ohm, R2 " + num(p.r2) + " kilo ohm ra V o1; opamp 2 khuếch đại không đảo " + (six ? "R5 " : "R3 ") +
+      num(p.r3) + " kilo ohm, " + (six ? "R6 " : "R4 ") + num(p.r4) + " kilo ohm ra V o2; opamp 3 so sánh V o1 ở ngõ cộng với V o2 ở ngõ trừ, nguồn " + (low === undefined ? "cộng trừ " + p.vcc : "cộng " + p.vcc + " volt và " + low) + " volt",
       wire("M50 83H180M145 83V35H280V100M240 100H370V148H440M180 117H145V135M500 165H590M50 223H180M240 240H370V182H440M180 257H145V345M145 288H280V240") +
-      ground(145, 135) + ground(145, 345) +
-      resH(95, 83, "1", p.r1) + resH(212, 35, "2", p.r2) + resV(145, 302, "3", p.r3, true) + resH(212, 288, "4", p.r4, true) +
+      (six ? ground(145, 181) + wire("M145 135V181") + resV(145, 138, "3", p.rp, true) + resH(95, 223, "4", p.rs) : ground(145, 135)) + ground(145, 345) +
+      resH(95, 83, "1", p.r1) + resH(212, 35, "2", p.r2) + resV(145, 302, six ? "5" : "3", p.r3, true) + resH(212, 288, six ? "6" : "4", p.r4, true) +
       amp(180, 100, "1", false) + amp(180, 240, "2", true) + amp(440, 165, "3", true) +
       wire("M470 147V103m-5 8l5 -8l5 8M470 183V227m-5 -8l5 8l5 -8", "op-src") +
-      text(482, 113, "+V", "CC", " = +" + p.vcc + " V", "op-b op-warm") + text(482, 227, "−V", "CC", " = −" + p.vcc + " V", "op-b op-warm") +
+      text(482, 113, "+V", "CC", " = +" + p.vcc + " V", "op-b op-warm") + text(482, 227, "−V", "CC", " = " + (low === undefined ? "−" + p.vcc : low) + " V", "op-b op-warm") +
       dot(145, 83) + dot(280, 100) + dot(145, 288) + dot(280, 240) +
       text(42, 88, "V", "in1", "", "op-b", "end") + text(42, 228, "V", "in2", "", "op-b", "end") +
       text(325, 92, "V", "o1", "", "op-b op-ac", "middle") + text(325, 260, "V", "o2", "", "op-b op-warm", "middle") + text(598, 170, "V", "o3"));
@@ -94,12 +96,13 @@
   /**
    * Vi du 2: V_o1, V_o2, V_o3 chung MOT he truc nhu ghi trong tap (cung kieu voi hinh trong bai ly thuyet).
    * Truc dung khong theo ti le: V_o1, V_o2 cao toi da SMALL px, V_o3 o muc +-BIG px.
+   * low = 0: opamp so sanh cap nguon don, V_o3 chi o muc 0 hoac +V_CC.
    */
-  function waveCmp(r, vcc) {
+  function waveCmp(r, vcc, low) {
     var BIG = 132, SMALL = 78, Y0 = 170, x = r.cross;
     var amp = Math.abs(r.ac === 1 ? r.o1 : r.o2), level = r.ac === 1 ? r.o2 : r.o1;
     var scale = SMALL / Math.max(amp, Math.abs(level));
-    var c1 = "op-c op-c-ac", c2 = "op-c op-c-warm", y3 = function (sign) { return Y0 - sign * BIG; };
+    var c1 = "op-c op-c-ac", c2 = "op-c op-c-warm", y3 = function (sign) { return low === 0 && sign < 0 ? Y0 : Y0 - sign * BIG; };
     var ts = x ? [x.t1, x.t2, x.t1 + 20, x.t2 + 20] : [], out = "";
     var flat = function (v, cls) { return wire("M" + L + " " + (Y0 - v * scale).toFixed(1) + "H" + R, cls); };
     out += wire("M" + L + " " + Y0 + "H" + (R + 30) + "M" + L + " " + (Y0 + BIG + 16) + "V14", "op-axis") +
@@ -111,10 +114,12 @@
     });
     /* so tren truc cach nhau it nhat 14 px: muc mot chieu sat dinh song thi day nhan ra xa */
     var gap = (Math.abs(level) - amp) * scale, push = gap > 0 && gap < 14 ? (14 - gap) * (level < 0 ? -1 : 1) : 0;
-    [[vcc, BIG], [amp, amp * scale], [level, level * scale + push], [0, 0], [-amp, -amp * scale], [-vcc, -BIG]].forEach(function (k) {
+    var marks = r.ac ? [[vcc, BIG], [amp, amp * scale], [level, level * scale + push], [0, 0], [-amp, -amp * scale]]
+      : [[vcc, BIG], [r.o1, r.o1 * scale], [r.o2, r.o2 * scale], [0, 0]];
+    (low === 0 ? marks : marks.concat([[-vcc, -BIG]])).forEach(function (k) {
       out += text(L - 8, (Y0 - k[1] + 4).toFixed(1), num(k[0]), "", "", "op-s", "end");
     });
-    out += r.ac === 1 ? curve(sine(r.o1), Y0, scale, c1) + flat(r.o2, c2) : flat(r.o1, c1) + curve(sine(r.o2), Y0, scale, c2);
+    out += !r.ac ? flat(r.o1, c1) + flat(r.o2, c2) : r.ac === 1 ? curve(sine(r.o1), Y0, scale, c1) + flat(r.o2, c2) : flat(r.o1, c1) + curve(sine(r.o2), Y0, scale, c2);
     [0].concat(ts).forEach(function (t, i, all) {
       out += wire("M" + X(t).toFixed(1) + " " + y3(i % 2 ? -r.first : r.first) + "H" + (i + 1 < all.length ? X(all[i + 1]).toFixed(1) : R), "op-c op-c-out");
     });
@@ -122,7 +127,7 @@
     out += text(L + 90, 18, "V", "+", " = V" + tsub("o1"), "op-b op-ac") + text(L + 190, 18, "V", "−", " = V" + tsub("o2"), "op-b op-warm") +
       text(L + 290, 18, "V", "o3", " (nét đậm)");
     return svg(620, Y0 + BIG + 24, "V o1, V o2, V o3 vẽ chung một hệ trục; V o3 " +
-      (x ? "đổi qua lại giữa cộng và trừ " + vcc + " volt tại t1, t2, t3, t4" : "luôn bằng " + (r.first > 0 ? "cộng " : "trừ ") + vcc + " volt"), out);
+      (x ? "đổi qua lại giữa " + (low === 0 ? "0 và " : "cộng và trừ ") + vcc + " volt tại t1, t2, t3, t4" : "luôn bằng " + (r.first > 0 ? "cộng " + vcc : low === 0 ? "0" : "trừ " + vcc) + " volt"), out);
   }
 
   root.OPAMP_SVG = { twoStage: twoStage, comparator: comparator, waveAmp: waveAmp, waveCmp: waveCmp };

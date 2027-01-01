@@ -70,20 +70,25 @@ export function identify({ show, draw }, { step, ans }) {
 const COLORS = ['Đen', 'Nâu', 'Đỏ', 'Cam', 'Vàng', 'Xanh lục', 'Xanh lam', 'Tím', 'Xám', 'Trắng'];
 const FILL = { Đen: '#1b1b1b', Nâu: '#7a4a22', Đỏ: '#d1342f', Cam: '#f08a24', Vàng: '#f4d03f', 'Xanh lục': '#2e9e4f', 'Xanh lam': '#2d6cdf', Tím: '#8e44ad', Xám: '#8c8c8c', Trắng: '#f7f7f7', 'Vàng kim': '#c9a227', Bạc: '#c0c0c0' };
 const TOL = { 'Vàng kim': 5, Bạc: 10, Nâu: 1, Đỏ: 2 };
+const MULT = { 'Vàng kim': -1, Bạc: -2 };
+const pow = (e) => String(e).replace('-', '−');
 const CAP_TOL = { J: 5, K: 10, M: 20 };
 const vn = (x) => String(parseFloat(x.toPrecision(6))).replace('.', ',');
 export const ohm = (x) => (x >= 1e6 ? `${vn(x / 1e6)} MΩ` : x >= 1e3 ? `${vn(x / 1e3)} kΩ` : `${vn(x)} Ω`);
 export const farad = (pf) => (pf >= 1e6 ? `${vn(pf / 1e6)} µF` : pf >= 1e3 ? `${vn(pf / 1e3)} nF` : `${vn(pf)} pF`);
 export function decodeBands(bands) {
   const n = bands.length;
-  const idx = bands.slice(0, n - 1).map((b) => COLORS.indexOf(b));
-  if (idx.includes(-1) || !TOL[bands[n - 1]]) throw new Error(`Màu sai: ${bands}`);
+  /* vong nhan vang kim = x 0,1, bac = x 0,01 */
+  const idx = bands.slice(0, n - 1).map((b, i) => (i === n - 2 && MULT[b] !== undefined ? MULT[b] : COLORS.indexOf(b)));
+  if (idx.slice(0, -1).includes(-1) || (idx[n - 2] < 0 && MULT[bands[n - 2]] === undefined) || !TOL[bands[n - 1]]) throw new Error(`Màu sai: ${bands}`);
   const digits = Number(idx.slice(0, -1).join(''));
   const e = idx[n - 2];
   return { digits, e, r: digits * 10 ** e, tol: TOL[bands[n - 1]] };
 }
-export const smdValue = (c) => (c.includes('R') ? Number(c.replace('R', '.')) : Number(c.slice(0, -1)) * 10 ** Number(c.slice(-1)));
-export const capValue = (c) => Number(c.slice(0, 2)) * 10 ** Number(c[2]);
+const UNIT = { R: 1, K: 1e3, M: 1e6 };
+const smdLetter = (c) => (c.match(/[RKM]/) || [])[0];
+export const smdValue = (c) => (smdLetter(c) ? Number(c.replace(smdLetter(c), '.')) * UNIT[smdLetter(c)] : Number(c.slice(0, -1)) * 10 ** Number(c.slice(-1)));
+export const capValue = (c) => Number(c.slice(0, 2)) * 10 ** (/\d/.test(c[2]) ? Number(c[2]) : 0);
 function resistor(bands) {
   const pitch = bands.length === 4 ? 20 : 17;
   return `<svg class="qres" viewBox="0 0 240 70" role="img" aria-label="Điện trở có các vòng màu ${bands.join(', ')}"><path class="lead" d="M6 35 H54 M186 35 H234"/><rect x="54" y="17" width="132" height="36" rx="14" fill="#d9c39a"/>${bands.map((b, k) =>
@@ -94,13 +99,14 @@ export function reading({ four, five, value, smd, cap, capWrite }, { step, ans }
   const read = (b) => {
     const d = decodeBands(b);
     const last = b[b.length - 1];
-    return [`${b.slice(0, -2).map((c) => `${c} = ${COLORS.indexOf(c)}`).join(', ')} → ${d.digits} · ${b[b.length - 2]} = × 10^{${d.e}} · ${last} = ± ${d.tol} %`,
-      `R = ${d.digits} × 10^{${d.e}} = ${ans(`${ohm(d.r)} ± ${d.tol} %`)}`];
+    return [`${b.slice(0, -2).map((c) => `${c} = ${COLORS.indexOf(c)}`).join(', ')} → ${d.digits} · ${b[b.length - 2]} = × 10^{${pow(d.e)}} · ${last} = ± ${d.tol} %`,
+      `R = ${d.digits} × 10^{${pow(d.e)}} = ${ans(`${ohm(d.r)} ± ${d.tol} %`)}`];
   };
   const v = decodeBands(value);
   const pc = 0.25;
-  const tol = (c) => `${CAP_TOL[c[3]]} %`;
-  const smdLine = smd.includes('R') ? `Chữ R là dấu phẩy: ${smd} = ${ans(ohm(smdValue(smd)))}` : `${smd} = ${smd.slice(0, -1)} × 10^{${smd.slice(-1)}} = ${ans(ohm(smdValue(smd)))}`;
+  const tol = (c) => `${CAP_TOL[c.slice(-1)]} %`;
+  const letter = smdLetter(smd);
+  const smdLine = letter ? `Chữ ${letter} là dấu phẩy${letter === 'R' ? '' : `, đơn vị ${letter === 'K' ? 'kΩ' : 'MΩ'}`}: ${smd} = ${letter === 'M' ? `${vn(smdValue(smd) / 1e6)} MΩ = ${ans(`${vn(smdValue(smd) / 1e3)} kΩ`)}` : ans(ohm(smdValue(smd)))}` : `${smd} = ${smd.slice(0, -1)} × 10^{${smd.slice(-1)}} = ${ans(ohm(smdValue(smd)))}`;
   return {
     title: 'Đọc giá trị điện trở, tụ điện', points: 1.5, minutes: 6,
     intro: 'Đọc hoặc ghi giá trị các linh kiện sau, có kèm sai số nếu có.',
@@ -110,10 +116,10 @@ export function reading({ four, five, value, smd, cap, capWrite }, { step, ans }
     solution: [
       step('a. Điện trở 4 vòng màu', pc, ...read(four)),
       step('b. Điện trở 5 vòng màu', pc, ...read(five)),
-      step(`c. Vòng màu của ${ohm(v.r)} ± ${v.tol} %`, pc, `${ohm(v.r)} = ${v.digits} × 10^{${v.e}} Ω`,
-        `${[...String(v.digits)].map((c) => `${c} = ${COLORS[c]}`).join(', ')}, 10^{${v.e}} = ${COLORS[v.e]}, ± ${v.tol} % = ${value[3]}`, `Vòng màu: ${ans(value.join(' – '))}`),
+      step(`c. Vòng màu của ${ohm(v.r)} ± ${v.tol} %`, pc, `${ohm(v.r)} = ${v.digits} × 10^{${pow(v.e)}} Ω`,
+        `${[...String(v.digits)].map((c) => `${c} = ${COLORS[c]}`).join(', ')}, 10^{${pow(v.e)}} = ${value[2]}, ± ${v.tol} % = ${value[3]}`, `Vòng màu: ${ans(value.join(' – '))}`),
       step('d. Điện trở dán', pc, smdLine),
-      step('e. Tụ điện ghi mã', pc, `${cap.slice(0, 3)} = ${cap.slice(0, 2)} × 10^{${cap[2]}} pF = ${farad(capValue(cap))} · ${cap[3]} = ± ${tol(cap)}`, `C = ${ans(`${farad(capValue(cap))} ± ${tol(cap)}`)}`),
+      step('e. Tụ điện ghi mã', pc, cap.length === 3 ? `Mã 2 số đọc thẳng theo pF: ${cap.slice(0, 2)} = ${farad(capValue(cap))} · ${cap[2]} = ± ${tol(cap)}` : `${cap.slice(0, 3)} = ${cap.slice(0, 2)} × 10^{${cap[2]}} pF = ${farad(capValue(cap))} · ${cap[3]} = ± ${tol(cap)}`, `C = ${ans(`${farad(capValue(cap))} ± ${tol(cap)}`)}`),
       step('f. Ghi mã tụ điện', pc, `${farad(capValue(capWrite))} = ${capWrite.slice(0, 2)} × 10^{${capWrite[2]}} pF → ${capWrite.slice(0, 3)} · ± ${tol(capWrite)} → ${capWrite[3]}`, `Mã tụ: ${ans(capWrite)}`),
     ].join('\n'),
   };

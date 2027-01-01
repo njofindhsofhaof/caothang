@@ -1,8 +1,10 @@
-/* Sinh trang /dethithudientucoban (5 de thi thu 60 phut, 7 cau tu luan; mon nay khong thi trac nghiem).
+/* Sinh trang /dethithudientucoban (7 de thi thu 60 phut, tu luan; mon nay khong thi trac nghiem).
+   De 1 - 5: 7 cau theo de cuong. De 6, 7: 6 cau, lay bai va so lieu trong file on tap cua lop (dethithu-dtcb-ontap.mjs).
    Chay: node scripts/dethithu-dtcb.mjs && npm run prerender
    So lieu nam trong EXAMS; dap an, loi giai va so do deu tinh / ve tu so lieu, dung lai ham cua cac trang bai tap. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { identify, reading } from './dethithu-dtcb-parts.mjs';
+import { ontap } from './dethithu-dtcb-ontap.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (f) => readFileSync(new URL(f, root), 'utf8');
@@ -311,7 +313,9 @@ function comparator(p) {
   };
 }
 
-/* ---------- so lieu 5 de ---------- */
+/* ---------- so lieu cac de ---------- */
+const ON = ontap({ step, ans, vn, ohm, nearest, round, fig, DIODE_CALC, DIODE_SVG, BJT_CALC, BJT_SVG, OPAMP_CALC, OPAMP_SVG });
+const OP = { r: [1, 22, 10, 10, 1, 15], vcc: 12 };
 const EXAMS = [
   [
     ...part12({ show: ['led', 'npn', 'zener', 'opto', 'jn'], draw: ['en', 'jp'] },
@@ -358,6 +362,33 @@ const EXAMS = [
     bjt({ vcc: 9, rb: 33000, rc: 330, re: 100, beta: 80, cases: [{ vbb: 0.5 }, { vbb: 4 }, { vbb: 12 }] }),
     comparator({ r1: 1, r2: 20, r3: 1, r4: 11, vcc: 12, cases: [[{ dc: 50 }, { dc: -100 }], [{ sin: -100 }, { dc: 100 }]] }),
   ],
+  [
+    ...part12({ show: ['photo', 'ep', 'opto', 'ldr', 'pnp'], draw: ['dp', 'jn'] },
+      { four: ['Vàng', 'Tím', 'Vàng kim', 'Vàng kim'], five: ['Xanh lam', 'Xám', 'Xanh lục', 'Nâu', 'Đỏ'], value: ['Tím', 'Xanh lục', 'Vàng kim', 'Vàng kim'], smd: 'M33', cap: '224K', capWrite: '471J' }),
+    ON.diodes({ layout: [1, 1, 1], kinds: ['si', 'led', 'led'], showV: true, points: 1.5, minutes: 8,
+      intro: 'Cho mạch như hình: V_{CC} = 12 V, D_{1} là diode Si (V_{D1} = 0,7 V), D_{2} và D_{3} là LED có V_{D2} = 2,7 V, V_{D3} = 3,5 V.',
+      asks: [['Tính I_{R}, I_{D1}, I_{D2}, I_{D3}, V_{O1}, V_{O2}, V_{O3}, biết R = 330 Ω.', 0.8], ['Chọn điện trở R (giá trị chuẩn) để dòng qua mỗi diode là 18 mA. Tính V_{O1}, V_{O2}, V_{O3}.', 0.7]],
+      cases: [{ part: 'a', vcc: 12, vd: [0.7, 2.7, 3.5], r: 330, pts: 0.8 }, { part: 'b', vcc: 12, vd: [0.7, 2.7, 3.5], each: 18, pts: 0.7 }] }),
+    zener({ vz: 9.1, min: 5, max: 35, rs: 150, rl: 910, vs: [15], range: true }),
+    ON.bjtPoint({ vcc: 9, rb: 47000, rc: 330, re: 120, beta: 120 }),
+    ON.opamp({ ...OP, minutes: 14, cases: [{ in1: { dc: -50 }, in2: { dc: 100 }, pts: 0.5 }, { in1: { sin: 50 }, in2: { dc: 200 }, pts: 1.1 }] }),
+  ],
+  [
+    ...part12({ show: ['zener', 'phototr', 'coil', 'pot', 'dp'], draw: ['en', 'jp'] },
+      { four: ['Xám', 'Đỏ', 'Bạc', 'Vàng kim'], five: ['Nâu', 'Đỏ', 'Đen', 'Bạc', 'Nâu'], value: ['Xanh lục', 'Xanh lam', 'Vàng', 'Bạc'], smd: '5K6', cap: '33J', capWrite: '223K' }),
+    ON.diodes({ layout: [2], kinds: ['led', 'led'], points: 1.5, minutes: 10,
+      intro: 'Cho mạch như hình, D_{1} và D_{2} là LED.',
+      asks: [['Với R = 330 Ω, tính I_{R}, I_{D1}, I_{D2}, V_{O} khi V_{CC} = 5 V (V_{D1} = 1,8 V, V_{D2} = 3,5 V) và khi V_{CC} = 9 V (V_{D1} = V_{D2} = 1,8 V).', 0.8],
+        ['Chọn điện trở R (giá trị chuẩn) để LED dẫn sáng bình thường với dòng 10 mA và tính V_{O} khi V_{CC} = 9 V (V_{D1} = 1,8 V, V_{D2} = 3,5 V) và khi V_{CC} = 12 V (V_{D1} = V_{D2} = 3,5 V).', 0.7]],
+      cases: [{ part: 'a', vcc: 5, vd: [1.8, 3.5], r: 330, pts: 0.4, say: 'V_{D1} = 1,8 V, V_{D2} = 3,5 V' }, { part: 'a', vcc: 9, vd: [1.8, 1.8], r: 330, pts: 0.4, say: 'V_{D1} = V_{D2} = 1,8 V' },
+        { part: 'b', vcc: 9, vd: [1.8, 3.5], each: 10, pts: 0.35, say: 'V_{D1} = 1,8 V, V_{D2} = 3,5 V' }, { part: 'b', vcc: 12, vd: [3.5, 3.5], each: 10, pts: 0.35, say: 'V_{D1} = V_{D2} = 3,5 V' }] }),
+    ON.diodes({ layout: [5], kinds: ['led', 'led', 'led', 'led', 'led'], showV: true, points: 1.5, minutes: 10,
+      intro: 'Cho mạch như hình: V_{D1} = V_{D5} = 3,5 V, V_{D2} = V_{D3} = V_{D4} = 1,8 V.',
+      asks: [['Với R = 220 Ω, tính I_{R}, I_{D1}, I_{D2}, I_{D3}, I_{D4}, I_{D5}, V_{O} khi V_{CC} = 5 V và 12 V.', 0.8], ['Chọn điện trở R (giá trị chuẩn) để dòng qua mỗi diode dẫn là 10 mA khi V_{CC} = 5 V và 12 V.', 0.7]],
+      cases: [[5, 0], [12, 0], [5, 10], [12, 10]].map(([vcc, each]) => ({ part: each ? 'b' : 'a', vcc, vd: [3.5, 1.8, 1.8, 1.8, 3.5], ...(each ? { each, pts: 0.35 } : { r: 220, pts: 0.4 }) })) }),
+    ON.bjtDesign({ vcc: 9, a: { ic: 30, beta: 120 }, b: { ic: 50, beta: 60, k: 2 } }),
+    ON.opamp({ ...OP, minutes: 13, cases: [{ in1: { dc: -50 }, in2: { dc: -100 }, pts: 0.3 }, { in1: { sin: 50 }, in2: { dc: -200 }, pts: 0.4 }, { in1: { sin: 500 }, in2: { dc: 200 }, pts: 0.9 }] }),
+  ],
 ];
 
 /* ---------- ghep trang ---------- */
@@ -379,14 +410,14 @@ function exam(qs, k) {
   if (round(pts, 2) !== 10 || min > 58) throw new Error(`Đề ${e}: ${pts} điểm, ${min} phút`);
   return `<section class="ss-list dt-exam" role="tabpanel" id="de${e}" aria-label="Đề ${e}" hidden>
 <div class="dt-clock" role="group" aria-label="Đồng hồ làm bài"></div>
-<h2 class="ss-part">Đề ${e} · 7 câu tự luận (10 điểm)</h2>
+<h2 class="ss-part">Đề ${e} · ${qs.length} câu tự luận (10 điểm)</h2>
 <p class="ss-ask">Làm bài khoảng ${min} phút, còn ${60 - min} phút để đọc đề và soát bài.</p>
 ${qs.map((q, i) => question(q, e, i)).join('\n')}
 </section>`;
 }
 
-const TITLE = '5 đề thi thử Điện tử cơ bản (60 phút)';
-const DESC = '5 đề thi thử môn Điện tử cơ bản, 60 phút, 10 điểm, 7 câu tự luận: nhận dạng linh kiện, đọc điện trở và tụ, mạch điện trở, diode, Zener, BJT, opamp; có lời giải.';
+const TITLE = `${EXAMS.length} đề thi thử Điện tử cơ bản (60 phút)`;
+const DESC = `${EXAMS.length} đề thi thử môn Điện tử cơ bản, 60 phút, 10 điểm, tự luận: nhận dạng linh kiện, đọc điện trở và tụ, mạch điện trở, diode, Zener, BJT, opamp; có lời giải.`;
 const base = read('dethithudoluongdien.html');
 const pick = (re) => { const m = base.match(re); if (!m) throw new Error(`Không thấy ${re} trong dethithudoluongdien.html`); return m[0]; };
 const head = pick(/^[\s\S]*?(?=<style>)/)
@@ -407,7 +438,7 @@ const CSS = `${dtCss}
 .qres .lead{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;}
 .qres rect{stroke:var(--ink-faint);stroke-width:.8;}`;
 const header = pick(/<div class="wrap">[\s\S]*?<div class="backbar">/).replaceAll('5 đề thi thử Đo lường điện (60 phút)', TITLE);
-const tabs = pick(/<div class="kh-tabs"[\s\S]*?<\/div>/);
+const tabs = `<div class="kh-tabs" role="tablist" aria-label="Chọn đề">${EXAMS.map((_, k) => `<button type="button" role="tab" aria-controls="de${k + 1}">Đề ${k + 1}</button>`).join('')}</div>`;
 const tabScript = pick(/<script>\(function\(\)\{var t=[\s\S]*?<\/script>/);
 
 writeFileSync(new URL('dethithudientucoban.html', root), `${head}<style>
@@ -419,7 +450,7 @@ ${CSS}
 ${header}
     <a class="backlink" href="/dientucoban">&larr; Điện Tử Cơ Bản</a>
   </div>
-  <p class="kh-intro">Mỗi đề <strong>60 phút, 10 điểm</strong>, 7 câu tự luận: nhận dạng linh kiện và ký hiệu FET, đọc điện trở và tụ điện, mạch điện trở, diode, Zener, BJT, opamp. Đây là đề luyện tập, không phải đề thi chính thức. Làm hết đề ra giấy rồi mới bấm <strong>Xem đáp án &amp; thang điểm</strong> để tự chấm.</p>
+  <p class="kh-intro">Mỗi đề <strong>60 phút, 10 điểm</strong>, làm tự luận. Đề 1 đến 5 có 7 câu: nhận dạng linh kiện và ký hiệu FET, đọc điện trở và tụ điện, mạch điện trở, diode, Zener, BJT, opamp. Đề 6 và 7 có 6 câu, gồm các bài ôn tập cuối môn: diode, Zener, BJT một nguồn, opamp nguồn +12 V và 0 V. Đây là đề luyện tập, không phải đề thi chính thức. Làm hết đề ra giấy rồi mới bấm <strong>Xem đáp án &amp; thang điểm</strong> để tự chấm.</p>
 ${tabs}
 <main>
 ${EXAMS.map(exam).join('\n')}
