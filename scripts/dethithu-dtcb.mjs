@@ -199,55 +199,6 @@ function zener(p) {
   };
 }
 
-/* ---------- Cau 6: BJT ---------- */
-function bjt(p) {
-  const conf = p.cases.map((c) => ({ rb: p.rb, re: p.re, vbb: p.vcc, ...c }));
-  const loads = [...new Set(conf.map((c) => c.re))];
-  const icmax = (re) => round((p.vcc / (p.rc + re)) * 1000, 2);
-  const k = (r) => vn(r / 1000, 3);
-  const loadPts = 0.4;
-  const share = (c) => (conf.length === 3 ? (c.vbb < 0.7 ? 0.2 : 0.45) : 0.55);
-  const res = conf.map((c, i) => {
-    const max = icmax(c.re);
-    const name = `Q_{${i + 1}}`;
-    const vb = p.single ? 'V_{CC}' : 'V_{BB}';
-    const rc = c.re ? '(R_{C} + R_{E})' : 'R_{C}';
-    if (c.vbb < 0.7) return { ic: 0, vce: p.vcc, mode: 'cut', lines: [`${vb} = ${vn(c.vbb)} V &lt; 0,7 V ⇒ I_{B} = 0, I_{C} = 0`, `V_{CE} = V_{CC} = ${p.vcc} V`, `Transistor ngưng dẫn, ${ans(`${name}(0 mA; ${p.vcc} V)`)}`] };
-    const ib = round(((c.vbb - 0.7) / (c.rb + (1 + p.beta) * c.re)) * 1000, 4);
-    const bib = round(p.beta * ib, 2);
-    const head = c.re
-      ? `K2 vòng 1: I_{B} = [[${vb} − V_{BE}|R_{B} + (1 + β) · R_{E}]] = [[${vn(c.vbb)} − 0,7|${k(c.rb)} + ${1 + p.beta} × ${k(c.re)}]] = ${ans(`${vn(ib, 4)} mA`)}`
-      : `K2 vòng 1: I_{B} = [[${vb} − V_{BE}|R_{B}]] = [[${vn(c.vbb)} − 0,7|${k(c.rb)}]] = ${ans(`${vn(ib, 4)} mA`)}`;
-    const mul = `β · I_{B} = ${p.beta} × ${vn(ib, 4)} = ${vn(bib)} mA`;
-    if (bib >= max) return { ic: max, vce: 0.2, mode: 'sat', lines: [head, `${mul} &gt; I_{Cmax} = ${vn(max)} mA ⇒ transistor bão hoà`, `I_{C} = I_{Cmax} = ${vn(max)} mA, V_{CE} = 0,2 V ⇒ ${ans(`${name}(${vn(max)} mA; 0,2 V)`)}`] };
-    const vce = round(p.vcc - (bib * (p.rc + c.re)) / 1000, 2);
-    return { ic: bib, vce, mode: 'active', lines: [head, `${mul} &lt; I_{Cmax} = ${vn(max)} mA ⇒ transistor khuếch đại`, `I_{C} = ${vn(bib)} mA`, `K2 vòng 2: V_{CE} = V_{CC} − I_{C} · ${rc} = ${p.vcc} − ${vn(bib)} × ${k(p.rc + c.re)} = ${vn(vce)} V`, `⇒ ${ans(`${name}(${vn(bib)} mA; ${vn(vce)} V)`)}`] };
-  });
-  /* doi chieu voi ham cua trang /baitaptransistor */
-  conf.forEach((c, i) => {
-    const q = BJT_CALC.qPoint({ vcc: p.vcc, rc: p.rc, beta: p.beta, ...c });
-    if (q.mode !== res[i].mode || Math.abs(q.ic * 1000 - res[i].ic) > 0.02 || Math.abs(q.vce - res[i].vce) > 0.02) throw new Error(`BJT lệch: ${JSON.stringify([c, q, res[i]])}`);
-  });
-  const label = (c, i) => (p.single ? (i ? `Thay R_{B} = ${ohm(c.rb)} và nối thẳng cực E xuống mass (R_{E} = 0)` : `Với R_{B} = ${ohm(c.rb)}, R_{E} = ${ohm(c.re)}`) : `Khi V_{BB} = ${vn(c.vbb)} V`);
-  const graph = (re) => fig(BJT_SVG.loadLine(p.vcc, icmax(re), res.flatMap((r, i) => (conf[i].re === re ? [{ vce: r.vce, icMa: r.ic, name: `Q${i + 1}` }] : []))),
-    `Đường tải tĩnh DCLL${loads.length > 1 ? (re ? ' khi có R_{E}' : ' khi R_{E} = 0') : ''}`);
-  return {
-    title: 'Phân cực cho transistor BJT', points: 1.5, minutes: 10,
-    intro: `Cho mạch như hình: V_{CC} = ${p.vcc} V, ${p.single ? '' : `R_{B} = ${ohm(p.rb)}, `}R_{C} = ${ohm(p.rc)}, ${p.single ? '' : p.re ? `R_{E} = ${ohm(p.re)}, ` : 'R_{E} = 0, '}β = ${p.beta}, V_{BE} = 0,7 V.`,
-    figure: fig(BJT_SVG.bias({ two: !p.single, re: loads[0] > 0 }), p.single ? 'Mạch phân cực cố định dùng một nguồn' : 'Mạch phân cực cố định'),
-    asks: p.single
-      ? conf.map((c, i) => [`${label(c, i)}: vẽ đường tải tĩnh DCLL, xác định điểm làm việc Q(I_{C}; V_{CE}) và vùng làm việc của transistor.`, 0.75])
-      : [['Vẽ đường tải tĩnh DCLL.', loadPts], [`Xác định điểm làm việc Q(I_{C}; V_{CE}) và vùng làm việc của transistor khi V_{BB} = ${conf.map((c) => `${vn(c.vbb)} V`).join('; ')}.`, 1.1]],
-    solution: [
-      ...loads.map((re) => step(`Đường tải tĩnh${loads.length > 1 ? (re ? ' khi có R_{E}' : ' khi R_{E} = 0') : ''}`, loadPts / loads.length,
-        `V_{CE} = 0 ⇒ I_{Cmax} = ${re ? `[[V_{CC}|R_{C} + R_{E}]] = [[${p.vcc}|${p.rc} + ${re}]]` : `[[V_{CC}|R_{C}]] = [[${p.vcc}|${p.rc}]]`} = ${ans(`${vn(icmax(re))} mA`)}`,
-        `I_{C} = 0 ⇒ V_{CE} = V_{CC} = ${ans(`${p.vcc} V`)}`)),
-      ...res.map((r, i) => step(label(conf[i], i), share(conf[i]), ...r.lines)),
-      ...loads.map(graph),
-    ].join('\n'),
-  };
-}
-
 /* ---------- Cau 7: opamp ---------- */
 const mv = (x) => (Math.abs(x) >= 1000 ? `${vn(x / 1000, 3)} V` : `${vn(x)} mV`);
 const inp = (i) => (i.sin !== undefined ? `${vn(i.sin)} sin 100πt (mV)` : `${vn(i.dc)} mV`);
@@ -315,6 +266,9 @@ function comparator(p) {
 
 /* ---------- so lieu cac de ---------- */
 const ON = ontap({ step, ans, vn, ohm, nearest, round, fig, DIODE_CALC, DIODE_SVG, BJT_CALC, BJT_SVG, OPAMP_CALC, OPAMP_SVG });
+/* cau BJT 1,5 diem cua de 1 - 5 */
+const Q15 = { pts: [0.3, 0.4, 0.2, 0.15, 0.25, 0.2], minutes: 11 };
+const R15 = { pts: [0.2, 0.55], minutes: 11 };
 const OP = { r: [1, 22, 10, 10, 1, 15], vcc: 12 };
 const EXAMS = [
   [
@@ -323,7 +277,7 @@ const EXAMS = [
     resistors({ vcc: 20, stages: [['R1'], ['R2', 'R3'], ['R4']], values: { R1: 600, R2: 1500, R3: 1000, R4: 800 }, taps: [{ name: 'O1', node: 2 }, { name: 'O2', node: 1 }] }),
     diode({ levels: [[si('D1')], [led('D2'), led('D3', 3), led('D4')]], r: 330, cases: [2, 12] }),
     zener({ vz: 9.1, min: 2, max: 35, rs: 180, rl: 1200, vs: [16] }),
-    bjt({ vcc: 12, rb: 47000, rc: 560, re: 120, beta: 100, cases: [{ vbb: 5 }, { vbb: 12 }] }),
+    ON.bjtPoint({ ...Q15, vcc: 12, rb: 100000, rc: 470, re: 150, beta: 100 }),
     twoStage({ r1: 1, r2: 12, r5: 1, r6: 7, vcc: 12, cases: [{ dc: 100 }, { dc: -150 }, { sin: 50 }] }),
   ],
   [
@@ -332,7 +286,7 @@ const EXAMS = [
     resistors({ vcc: 30, stages: [['R1'], ['R2', 'R3', 'R4', 'R5'], ['R6']], values: { R1: 750, R2: 2000, R3: 2000, R4: 1000, R5: 500, R6: 500 }, taps: [{ name: 'O1', node: 2 }, { name: 'O2', node: 1 }] }),
     diode({ levels: [[led('D1'), led('D2')], [si('D3'), led('D4')]], r: 390, cases: [12], find: { mA: 20, vcc: [12] } }),
     zener({ vz: 5.1, min: 1, max: 50, rs: 100, rl: 300, vs: [10], range: true }),
-    bjt({ vcc: 10, rb: 56000, rc: 470, re: 0, beta: 120, cases: [{ vbb: 0 }, { vbb: 6 }, { vbb: 12 }] }),
+    ON.bjtDesign({ ...R15, vcc: 12, a: { ic: 20, beta: 100 }, b: { ic: 50, beta: 80, k: 2 } }),
     comparator({ r1: 1, r2: 10, r3: 1, r4: 14, vcc: 12, cases: [[{ dc: -80 }, { dc: 60 }], [{ sin: 200 }, { dc: 60 }]] }),
   ],
   [
@@ -341,7 +295,7 @@ const EXAMS = [
     resistors({ vcc: 36, stages: [['R1'], ['R2'], ['R3', 'R4', 'R5'], ['R6']], values: { R1: 150, R2: 250, R3: 1800, R4: 1800, R5: 900, R6: 350 }, taps: [{ name: 'O1', node: 3 }, { name: 'O2', node: 2 }] }),
     diode({ levels: [[si('D1')], [si('D2'), led('D3')]], r: 470, cases: [10] }),
     zener({ vz: 10, min: 5, pz: 0.5, rs: 100, rl: 500, vs: [15, 18] }),
-    bjt({ vcc: 15, rb: 68000, rc: 820, re: 180, beta: 150, cases: [{ vbb: 3 }, { vbb: 12 }] }),
+    ON.bjtPoint({ ...Q15, vcc: 15, rb: 150000, rc: 560, re: 220, beta: 120 }),
     comparator({ r1: 1, r2: 15, r3: 1, r4: 19, vcc: 15, cases: [[{ dc: -100 }, { dc: 100 }], [{ dc: -80 }, { sin: 150 }]] }),
   ],
   [
@@ -350,7 +304,7 @@ const EXAMS = [
     resistors({ vcc: 24, stages: [['R1', 'R2'], ['R3'], ['R4', 'R5']], values: { R1: 1800, R2: 900, R3: 1000, R4: 1200, R5: 600 }, taps: [{ name: 'O1', node: 2 }, { name: 'O2', node: 1 }] }),
     diode({ levels: [[led('D1')], [led('D2'), { ...si('D3'), rev: true }]], r: 390, cases: [3, 12], find: { mA: 10, vcc: [12] } }),
     zener({ vz: 12, min: 5, max: 40, rs: 200, rl: 1200, vs: [18], range: true }),
-    bjt({ single: true, vcc: 12, rc: 680, beta: 100, cases: [{ rb: 180000, re: 220 }, { rb: 56000, re: 0 }] }),
+    ON.bjtDesign({ ...R15, vcc: 15, a: { ic: 15, beta: 100 }, b: { ic: 30, beta: 50, k: 2 } }),
     twoStage({ r1: 2, r2: 30, r5: 2, r6: 18, vcc: 15, cases: [{ dc: 60 }, { dc: -120 }, { sin: 80 }] }),
   ],
   [
@@ -359,7 +313,7 @@ const EXAMS = [
     resistors({ vcc: 45, stages: [['R1'], ['R2', 'R3', 'R4'], ['R5'], ['R6']], values: { R1: 400, R2: 1200, R3: 1200, R4: 1200, R5: 200, R6: 500 }, taps: [{ name: 'O1', node: 3 }, { name: 'O2', node: 1 }] }),
     diode({ levels: [[led('D1')], [si('D2'), si('D3')]], r: 330, cases: [9], find: { mA: 10, vcc: [9] } }),
     zener({ vz: 9.1, min: 2, max: 35, rs: 220, rl: 470, vs: [14], range: true }),
-    bjt({ vcc: 9, rb: 33000, rc: 330, re: 100, beta: 80, cases: [{ vbb: 0.5 }, { vbb: 4 }, { vbb: 12 }] }),
+    ON.bjtPoint({ ...Q15, vcc: 9, rb: 56000, rc: 270, re: 100, beta: 100 }),
     comparator({ r1: 1, r2: 20, r3: 1, r4: 11, vcc: 12, cases: [[{ dc: 50 }, { dc: -100 }], [{ sin: -100 }, { dc: 100 }]] }),
   ],
   [

@@ -50,7 +50,8 @@ export function ontap({ step, ans, vn, ohm, nearest, round, fig, DIODE_CALC, DIO
   }
 
   /* ---------- BJT mot nguon ---------- */
-  function bjtPoint(p) {
+  /** pts: diem tung buoc [DCLL, Q, V cac cuc, DCLL khi R_E = 0, Q, V cac cuc] */
+  function bjtPoint({ pts = [0.4, 0.5, 0.3, 0.2, 0.35, 0.25], minutes = 13, ...p }) {
     const k = (r) => vn(r / 1000, 3);
     const one = (re, i) => {
       const max = round((p.vcc / (p.rc + re)) * 1000, 2);
@@ -77,34 +78,37 @@ export function ontap({ step, ans, vn, ohm, nearest, round, fig, DIODE_CALC, DIO
     const b = one(0, 2);
     const g = (r, i, cap) => fig(BJT_SVG.loadLine(p.vcc, r.max, [{ vce: r.vce, icMa: r.ic, name: `Q${i}` }]), cap);
     return {
-      title: 'Phân cực cho transistor BJT', points: 2, minutes: 13,
+      title: 'Phân cực cho transistor BJT', points: sum(pts), minutes,
       intro: `Cho mạch phân cực cố định như hình: V_{CC} = ${p.vcc} V, R_{B} = ${ohm(p.rb)}, R_{C} = ${ohm(p.rc)}, R_{E} = ${ohm(p.re)}, β = ${p.beta}, V_{BE} = 0,7 V.`,
       figure: fig(BJT_SVG.bias({ two: false, re: true }), 'Mạch phân cực cố định dùng một nguồn'),
-      asks: [['Vẽ đường tải tĩnh DCLL.', 0.4], ['Xác định điểm làm việc Q trên đường tải tĩnh và tính các điện áp V_{E}, V_{B}, V_{C}.', 0.8],
-        ['Cho R_{E} = 0. Vẽ lại đường tải tĩnh, xác định điểm làm việc Q và tính V_{E}, V_{B}, V_{C}.', 0.8]],
-      solution: [step('a. Đường tải tĩnh', 0.4, ...a.line), step('b. Điểm làm việc Q', 0.5, ...a.q), step('Điện áp tại các cực', 0.3, ...a.v), g(a, 1, 'Đường tải tĩnh DCLL khi có R_{E}'),
-        step('c. Khi R_{E} = 0: đường tải tĩnh', 0.2, ...b.line), step('Điểm làm việc Q', 0.35, ...b.q), step('Điện áp tại các cực', 0.25, ...b.v), g(b, 2, 'Đường tải tĩnh DCLL khi R_{E} = 0')].join('\n'),
+      asks: [['Vẽ đường tải tĩnh DCLL.', pts[0]], ['Xác định điểm làm việc Q trên đường tải tĩnh và tính các điện áp V_{E}, V_{B}, V_{C}.', sum(pts.slice(1, 3))],
+        ['Cho R_{E} = 0. Vẽ lại đường tải tĩnh, xác định điểm làm việc Q và tính V_{E}, V_{B}, V_{C}.', sum(pts.slice(3))]],
+      solution: [step('a. Đường tải tĩnh', pts[0], ...a.line), step('b. Điểm làm việc Q', pts[1], ...a.q), step('Điện áp tại các cực', pts[2], ...a.v), g(a, 1, 'Đường tải tĩnh DCLL khi có R_{E}'),
+        step('c. Khi R_{E} = 0: đường tải tĩnh', pts[3], ...b.line), step('Điểm làm việc Q', pts[4], ...b.q), step('Điện áp tại các cực', pts[5], ...b.v), g(b, 2, 'Đường tải tĩnh DCLL khi R_{E} = 0')].join('\n'),
     };
   }
-  function bjtDesign({ vcc, a, b }) {
+  /** pts: [tinh I_B, chon 3 dien tro], dung cho ca y a va b */
+  function bjtDesign({ vcc, a, b, pts = [0.25, 0.75], minutes = 12 }) {
+    const each = sum(pts);
     const ve = vcc / 10;
     const A = BJT_CALC.designActive({ vcc, ic: a.ic / 1000, vce: vcc / 2, beta: a.beta, ve });
     const B = BJT_CALC.designSat({ vcc, icmax: b.ic / 1000, beta: b.beta, k: b.k, ve });
+    if (B.std.rb >= B.rb) throw new Error('R_B bão hoà phải nhỏ hơn giá trị tính');
     const pick = (n, r) => `⇒ chọn ${ans(`R_{${n}} = ${ohm(r)}`)}`;
     const ibA = vn(A.ib * 1000, 3), ibB = vn(B.ib * 1000, 2);
     return {
-      title: 'Chọn điện trở phân cực cho transistor BJT', points: 2, minutes: 12,
+      title: 'Chọn điện trở phân cực cho transistor BJT', points: 2 * each, minutes,
       intro: `Cho mạch phân cực cố định như hình, V_{CC} = ${vcc} V. Chọn các điện trở R_{B}, R_{C}, R_{E} (giá trị chuẩn) để mạch phân cực:`,
       figure: fig(BJT_SVG.bias({ two: false, re: true }), 'Mạch phân cực cố định dùng một nguồn'),
-      asks: [[`Ở chế độ khuếch đại có điểm làm việc Q(I_{C} = ${a.ic} mA; V_{CE} = V_{CC}/2), V_{E} = V_{CC}/10, β = ${a.beta}.`, 1],
-        [`Ở chế độ bão hoà có I_{Cmax} = ${b.ic} mA, V_{E} = V_{CC}/10, β = ${b.beta}, hệ số bão hoà sâu k = ${b.k}.`, 1]],
+      asks: [[`Ở chế độ khuếch đại có điểm làm việc Q(I_{C} = ${a.ic} mA; V_{CE} = V_{CC}/2), V_{E} = V_{CC}/10, β = ${a.beta}.`, each],
+        [`Ở chế độ bão hoà có I_{Cmax} = ${b.ic} mA, V_{E} = V_{CC}/10, β = ${b.beta}, hệ số bão hoà sâu k = ${b.k}.`, each]],
       solution: [
-        step('a. Chế độ khuếch đại', 0.25, `V_{E} = [[V_{CC}|10]] = ${vn(ve)} V, V_{CE} = [[V_{CC}|2]] = ${vn(vcc / 2)} V, V_{BE} = 0,7 V`, `I_{B} = [[I_{C}|β]] = [[${a.ic}|${a.beta}]] = ${ans(`${ibA} mA`)}`),
-        step('Tính R_{E}, R_{C}, R_{B}', 0.75, `R_{E} = [[V_{E}|I_{E}]] ≈ [[V_{E}|I_{C}]] = [[${vn(ve)}|${a.ic} ${E3}]] = ${vn(A.re)} Ω ${pick('E', A.std.re)}`,
+        step('a. Chế độ khuếch đại', pts[0], `V_{E} = [[V_{CC}|10]] = ${vn(ve)} V, V_{CE} = [[V_{CC}|2]] = ${vn(vcc / 2)} V, V_{BE} = 0,7 V`, `I_{B} = [[I_{C}|β]] = [[${a.ic}|${a.beta}]] = ${ans(`${ibA} mA`)}`),
+        step('Tính R_{E}, R_{C}, R_{B}', pts[1], `R_{E} = [[V_{E}|I_{E}]] ≈ [[V_{E}|I_{C}]] = [[${vn(ve)}|${a.ic} ${E3}]] = ${vn(A.re)} Ω ${pick('E', A.std.re)}`,
           `K2 vòng 2: R_{C} = [[V_{CC} − V_{CE} − V_{E}|I_{C}]] = [[${vcc} − ${vn(vcc / 2)} − ${vn(ve)}|${a.ic} ${E3}]] = ${vn(A.rc)} Ω ${pick('C', A.std.rc)}`,
           `K2 vòng 1: R_{B} = [[V_{CC} − V_{BE} − V_{E}|I_{B}]] = [[${vcc} − 0,7 − ${vn(ve)}|${ibA} ${E3}]] = ${ohm(A.rb)} ${pick('B', A.std.rb)}`),
-        step('b. Chế độ bão hoà', 0.25, `V_{E} = ${vn(ve)} V, V_{CEsat} = 0,2 V, V_{BEsat} = 0,8 V`, `I_{B} = [[k · I_{Cmax}|β]] = [[${b.k} × ${b.ic}|${b.beta}]] ≈ ${ans(`${ibB} mA`)}`),
-        step('Tính R_{E}, R_{C}, R_{B}', 0.75, `R_{E} = [[V_{E}|I_{Cmax}]] = [[${vn(ve)}|${b.ic} ${E3}]] = ${vn(B.re)} Ω ${pick('E', B.std.re)}`,
+        step('b. Chế độ bão hoà', pts[0], `V_{E} = ${vn(ve)} V, V_{CEsat} = 0,2 V, V_{BEsat} = 0,8 V`, `I_{B} = [[k · I_{Cmax}|β]] = [[${b.k} × ${b.ic}|${b.beta}]] ≈ ${ans(`${ibB} mA`)}`),
+        step('Tính R_{E}, R_{C}, R_{B}', pts[1], `R_{E} = [[V_{E}|I_{Cmax}]] = [[${vn(ve)}|${b.ic} ${E3}]] = ${vn(B.re)} Ω ${pick('E', B.std.re)}`,
           `K2 vòng 2: R_{C} = [[V_{CC} − V_{CEsat} − V_{E}|I_{Cmax}]] = [[${vcc} − 0,2 − ${vn(ve)}|${b.ic} ${E3}]] = ${vn(B.rc)} Ω ${pick('C', B.std.rc)}`,
           `K2 vòng 1: R_{B} = [[V_{CC} − V_{BEsat} − V_{E}|I_{B}]] = [[${vcc} − 0,8 − ${vn(ve)}|${ibB} ${E3}]] ≈ ${ohm(B.rb)} ${pick('B', B.std.rb)} (nhỏ hơn giá trị tính để chắc chắn bão hoà)`),
       ].join('\n'),
